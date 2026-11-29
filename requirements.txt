@@ -1,2 +1,4 @@
 mujoco
 numpy
+rerun-sdk
+pytest

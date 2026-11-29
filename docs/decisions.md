@@ -18,9 +18,21 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Frost order.** Buy the glass test parts first, or everything at once.
   Which Pi model and camera are on hand is still unconfirmed.
 - **Repo name.** `loopwright` "for now".
+- **Ribbon: how many links the chain model uses.** The digital test showed
+  the predicted shape depends strongly on link length (see
+  `ribbon/README.md`). 200 links is a placeholder default. The value should
+  be fitted to real ribbon footage from the hand test.
 
 ## 2026-11-28
 
+- **Ribbon: the first software is a digital test of the trailing-chain
+  predictor**, built before the hand test and before any arm or camera. Give
+  it a tip path, get the predicted ribbon, look at it in Rerun. Why: it can
+  be tested alone, and it is the predictor the fidelity score will need.
+  This does not settle which project is built first.
+- **Ribbon: digital runs follow the same record-keeping as real ones.** Each
+  gets a run ID, a Rerun recording and a settings-and-scores file in `runs/`,
+  outside git.
 - **One Python environment for the whole repo: Python 3.12 in `.venv`, made
   with `uv`, with `requirements.txt` at the root.** Why: 3.12 is already
   installed, and it is a version the later stack (Rerun, OpenCV, LeRobot) is
