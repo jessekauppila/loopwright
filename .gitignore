@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+.ipynb_checkpoints/
+
+# Large run data: keep on a drive or the Hugging Face Hub, not in git
+*.rrd
+*.mp4
+*.mov
+*.avi
+*.h264
+data/
+datasets/
+recordings/
+runs/
+outputs/
+
+# Generated models
+burr/burr.xml
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
