@@ -21,6 +21,13 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## 2026-11-28
 
+- **One Python environment for the whole repo: Python 3.12 in `.venv`, made
+  with `uv`, with `requirements.txt` at the root.** Why: 3.12 is already
+  installed, and it is a version the later stack (Rerun, OpenCV, LeRobot) is
+  likely to support, where the machine's default 3.14 is a riskier bet.
+  `requirements.txt` is left unpinned for now; the versions that passed the
+  burr checks are in `burr/README.md`. (Claude's choice during setup; change
+  it if LeRobot turns out to need something else.)
 - **One shared repo for all the loop projects**, with a folder per project
   and a shared `docs/`. Why: the projects share a stack and a method, and one
   repo can be opened from the phone as well as the computer, which removes

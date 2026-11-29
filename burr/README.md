@@ -3,7 +3,8 @@
 A six-piece burr puzzle in MuJoCo, plus a grid solver that scores whether the
 way in is one path (a labyrinth) or a maze.
 
-    pip install mujoco numpy
+Set up the repo's `.venv` first (see the top-level README), then from this
+folder:
 
     python burr.py view            open the puzzle in the interactive viewer
     python burr.py drop            drop it on the floor: does it hold together?
@@ -23,6 +24,17 @@ Add `--gap 0.4` (millimetres) to change the clearance between pieces, and
   grid solver does not allow. The same twist appears at every clearance from
   0.1 to 1.2 mm, so it comes from the shape, not the fit.
 - The viewer has not been tested; everything was run without a screen.
+
+## Rechecked on macOS (Nov 28, 2026)
+
+Python 3.12.14, mujoco 4.0.1, numpy 2.5.5, Apple silicon.
+
+- `drop`: held together, largest shift between pieces 0.30 mm.
+- `probe --remove X1`: Z2 comes out along -y by twisting, as before.
+- `labyrinth`: trivial, a piece comes off straight away, as before.
+- `view`: starts with no error and macOS lists it as a foreground app. No
+  code change was needed. Nobody has yet looked at the window to confirm the
+  puzzle draws correctly.
 
 ## Limits
 

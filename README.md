@@ -12,3 +12,11 @@ decide, act, log, learn.
 - `docs/` — plans, decisions and research notes
 
 Start with `CLAUDE.md`.
+
+## Setup
+
+Python 3.12 in a `.venv` at the repo root, made with `uv`:
+
+    uv venv --python 3.12 .venv
+    uv pip install --python .venv/bin/python -r requirements.txt
+    source .venv/bin/activate
