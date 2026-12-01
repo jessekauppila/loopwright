@@ -69,6 +69,18 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## 2026-12-01
 
+- **Ribbon: the hand-test kit, as Jesse listed it.** Ordered from Amazon: a
+  filtered 365 nm UV flashlight, a 1 ft USB blacklight bar (385 to 400 nm),
+  four 2 m ribbon wands, fluorescent flagging tape, UV-blocking glasses and
+  a Manfrotto PIXI tripod with phone clamp. To buy in Draper: an ultralight
+  ice fishing rod (24 to 28 in) as the stick, trail marking ribbon, small
+  ball-bearing swivels, neon satin and sheer organza ribbon, neon crepe
+  streamer, black felt and painter's tape. Materials are checked in the
+  shop under the UV flashlight. Held until after the hand test: a Waveform
+  realUV 365 nm flood ($95), Glo-Line and a competition gymnastics ribbon.
+  Why: the hand test is also the chance to compare ribbon materials, and
+  the costly light waits until the test shows what is needed.
+
 - **Ribbon: a video reader is built before the hand test, with OpenCV.**
   `ribbon/reader.py` finds the stick tip from a coloured marker, walks the
   ribbon's centre line, and measures tip speed. Why: the hand test asks at
