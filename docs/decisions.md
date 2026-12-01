@@ -43,6 +43,16 @@ whenever a decision is made, and move items out of "Open" when they close.
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
 
+## 2026-12-01
+
+- **Ribbon: an industrial arm is a much later stage, for the piece itself.**
+  The hobby arm stays the plan for the learning loop. Why: sensing, scoring
+  and the search are the same on any arm, and a small arm Jesse can stand
+  beside runs far more often than one in a guarded cell. Jesse may get
+  access to a cell at Loupe (Portland) or at Autodesk; which robots those
+  cells hold is not known, and that will pick the brand (Comau, KUKA, ABB or
+  another).
+
 ## 2026-11-30
 
 - **Ribbon: try a fly rod tip section as the stick.** Why: it is built to
