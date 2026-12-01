@@ -37,6 +37,12 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Ribbon: how bendy the stick should be.** A fly rod's bend adds about a
   fifth to tip speed, and only when timed. Start stiff and predictable, or
   thin and lively: not decided.
+- **Ribbon: whether the later, industrial version is built on Loupe's
+  stack.** Jesse is interested (Dec 1): a Comau arm on B&R drives at Loupe in
+  Portland, with the piece doubling as a showcase for their software beside
+  Python, Rerun and OpenCV. Nothing has been asked of Loupe yet. Not known:
+  which arm, whether a laptop can set variables and read joint positions,
+  the cell's limits and guarding, and what Loupe would want in return.
 - **Repo name.** `loopwright` "for now".
 - **Ribbon: how many links the chain model uses.** The digital test showed
   the predicted shape depends strongly on link length (see
