@@ -172,7 +172,7 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.
 
     q = np.array([swung(a) for a in angle])
     q[:, 0] = -heading  # a positive base angle turns the arm toward -y
-    first = int(q[:, 1].argmax())  # start a run at the far end, leaning furthest forward
+    first = int(angle.argmax())  # start a run at the far end, leaning furthest forward
     q = np.roll(q, -first, axis=0)
     q = np.vstack([q, q[:1]])
     loop = np.array([tip(a, stick) for a in q])
@@ -346,11 +346,33 @@ def view(mount, pattern, size, stick, **dome):
     shown["max_tip_speed_m_s"] = round(v, 2)
     shown["ribbon_clearance_cm"] = round(r["ribbon_clearance_cm"], 1)
     shown["loops_per_s"] = round(r["loops_per_s"], 2)
-    doc = [f"# {run_id}", "", MOUNTS[mount]["about"] + ".", "",
+    about = MOUNTS[mount]["about"]
+    if r.get("fold"):
+        about = (f"Arm folded {r['fold']:g} degrees over the base, stick swung over the top. "
+                 "Pattern wrapped on the dome, long way front to back")
+    doc = [f"# {run_id}", "", about + ".", "",
            "On paper only: joint geometry from the public SO-101 model, servo speed from the no-load rating.",
            "", "| | |", "| --- | --- |"] + [f"| {k} | {val} |" for k, val in shown.items()]
     rr.log("run/summary", rr.TextDocument("\n".join(doc), media_type="text/markdown"), static=True)
-    rr.log("tip/path", rr.LineStrips3D([r["loop"]], colors=[255, 60, 200], radii=0.002), static=True)
+    # The path, coloured by how fast the tip could go at each point:
+    # blue where the joints hold it back most, yellow where it is freest.
+    limit = SERVO_SPEED / np.maximum(r["turn_per_metre"].max(axis=1), 1e-9)
+    share = np.clip((limit - limit.min()) / max(np.ptp(limit), 1e-9), 0, 1)[:, None]
+    colours = ((1 - share) * [60, 110, 255] + share * [255, 220, 60]).astype(int)
+    pieces = np.stack([r["loop"][:-1], r["loop"][1:]], axis=1)
+    rr.log("tip/path", rr.LineStrips3D(pieces, colors=colours, radii=0.003), static=True)
+
+    model = RUNS.parent / "data" / "so101" / "so101_new_calib.urdf"
+    joints = None
+    if model.exists():
+        from rerun.urdf import UrdfTree
+        tree = UrdfTree.from_file_path(model, entity_path_prefix="arm/model")
+        tree.log_to_recording()
+        joints = {j.name: j for j in tree.joints()}
+        for ours in ("arm/stick", "tip/path", "tip/point", "ribbon/hanging_at_start"):
+            rr.log(ours, rr.CoordinateFrame(tree.root_link().name), static=True)  # our own drawing sits in the base's frame
+    else:
+        print("  drawing the arm as lines; run ribbon/fetch_so101.py once for the real shape")
     start = skeleton(r["start_pose"], stick, tilt)[-1]
     drop = min(1.0, start[2])
     rr.log("ribbon/hanging_at_start", rr.LineStrips3D([[start, start - drop * UP]], colors=[70, 130, 255], radii=0.002), static=True)
@@ -364,7 +386,11 @@ def view(mount, pattern, size, stick, **dome):
     for i, t in enumerate(times):
         rr.set_time("time", duration=float(t))
         pts = skeleton(r["angles"][i], stick, tilt)
-        rr.log("arm/body", rr.LineStrips3D([pts[:-1]], colors=[200, 200, 200], radii=0.008))
+        if joints:
+            for j, name in enumerate(JOINTS):
+                rr.log(f"arm/joints/{name}", joints[name].compute_transform(float(r["angles"][i][j]), clamp=False))
+        else:
+            rr.log("arm/body", rr.LineStrips3D([pts[:-1]], colors=[200, 200, 200], radii=0.008))
         rr.log("arm/stick", rr.LineStrips3D([pts[-2:]], colors=[255, 200, 60], radii=0.003))
         rr.log("tip/point", rr.Points3D([pts[-1]], colors=[255, 255, 255], radii=0.01))
         speeds = np.degrees(r["turn_per_metre"][min(i, len(seg) - 1)] * v)

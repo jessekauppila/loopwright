@@ -64,7 +64,14 @@ faster than the servo's no-load rating of 270 degrees a second.
     .venv/bin/python ribbon/mounts.py --view forward-square --pattern circle --size 20
 
 `--view` opens a 3D view of the arm tracing the pattern, with each joint's
-speed and angle plotted beside it. `arm.py` holds the arm's geometry, taken
+speed and angle plotted beside it. Run `ribbon/fetch_so101.py` once to
+download the arm's real shape (15 MB, kept out of git in `data/so101/`);
+without it the arm is drawn as plain lines. The tip's path is coloured by how
+fast the joints would let the tip go there: blue slowest, yellow fastest.
+
+![The squat arm on the dome figure-eight](../docs/squat-dome-view.jpg)
+
+ `arm.py` holds the arm's geometry, taken
 from the public SO-101 model. The stick is assumed to start at the wrist-roll
 output, in place of the gripper.
 
