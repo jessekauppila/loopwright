@@ -50,3 +50,13 @@ def test_dome_figure_eight_crosses_above_the_base_with_a_quarter_turn_of_the_bas
 
 def test_dome_cannot_circle_the_top():
     assert check("dome", "circle", 60, 0.6)["max_tip_speed_m_s"] is None
+
+
+def test_a_squat_arm_hangs_out_less_and_loads_the_shoulder_less():
+    kw = dict(slim=0.5)
+    line = check("dome", "figure-eight", 150, 0.6, **kw)
+    squat = check("dome", "figure-eight", 150, 0.6, fold=40, lean=0, curl=1, flick=1, **kw)
+    assert squat["max_tip_speed_m_s"] is not None
+    assert squat["arm_overhang_cm"] < 0.6 * line["arm_overhang_cm"]
+    assert squat["shoulder_hold_kg_cm"] < 0.6 * line["shoulder_hold_kg_cm"]
+    assert squat["speed_through_top_m_s"] > line["speed_through_top_m_s"]

@@ -63,6 +63,38 @@ def skeleton(q, stick, tilt=0.0):
     return np.array(pts)
 
 
+# Mass (kg) and centre of mass of the four links past the shoulder, each in
+# its own joint's frame, from the same public model. The last is the gripper,
+# standing in for whatever socket replaces it.
+_MASSES = [
+    (1, 0.103, (-0.0898471, -0.00838224, 0.0184089)),   # upper arm
+    (2, 0.104, (-0.0980701, 0.00324376, 0.0182831)),    # forearm
+    (3, 0.079, (-0.000103312, -0.0386143, 0.0281156)),  # wrist
+    (4, 0.087, (0.000213627, 0.000245138, -0.025187)),  # gripper
+]
+
+
+def shoulder_load(q, stick, stick_mass=0.02):
+    """Torque (N m) the shoulder-lift servo needs just to hold this pose still.
+
+    An estimate: masses from the public model, and an assumed stick mass.
+    """
+    m = np.eye(4)
+    frames = []
+    for frame, a in zip(_FRAMES, q):
+        c, s = np.cos(a), np.sin(a)
+        turn = np.eye(4)
+        turn[:2, :2] = [[c, -s], [s, c]]
+        m = m @ frame @ turn
+        frames.append(m.copy())
+    origin, axis = frames[1][:3, 3], frames[1][:3, 2]
+    parts = [(mass, (frames[i] @ np.array([*com, 1.0]))[:3]) for i, mass, com in _MASSES]
+    pts = skeleton(q, stick)
+    parts.append((stick_mass, (pts[-1] + pts[-2]) / 2))
+    total = sum(np.cross(where - origin, [0.0, 0.0, -9.81 * mass]) for mass, where in parts)
+    return float(abs(total @ axis))
+
+
 def tip(q, stick, tilt=0.0):
     return skeleton(q, stick, tilt)[-1]
 

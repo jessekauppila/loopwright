@@ -6,6 +6,9 @@
     python ribbon/mounts.py --view dome --pattern figure-eight --size 100
     python ribbon/mounts.py --explore                the dome figure-eight, slimmer and with a wrist flick
     python ribbon/mounts.py --view dome --pattern figure-eight --size 150 --slim 0.4 --flick 1
+    python ribbon/mounts.py --gaits                  the dome figure-eight, straight arm against squat arm
+    python ribbon/mounts.py --view dome --pattern figure-eight --size 150 --slim 0.5 \\
+        --fold 40 --lean 0 --curl 1 --flick 1
     python ribbon/mounts.py --view forward-square --pattern circle --size 20
 
 For each mount, pattern and size it finds the fastest tip speed at which no
@@ -21,7 +24,7 @@ import sys
 
 import numpy as np
 
-from arm import JOINTS, LIMITS, SERVO_SPEED, skeleton, tip, track
+from arm import JOINTS, LIMITS, SERVO_SPEED, shoulder_load, skeleton, tip, track
 from patterns import PATTERNS
 
 RUNS = pathlib.Path(__file__).resolve().parent.parent / "runs"
@@ -81,11 +84,11 @@ def plane_of(mount, stick):
     return SIDE, across
 
 
-def check(mount, pattern, size_cm, stick, per_loop=360, slim=1.0, flick=0.0):
+def check(mount, pattern, size_cm, stick, per_loop=360, **dome):
     """Trace one pattern with one mount. Returns a dict of results."""
     m = MOUNTS[mount]
     if m.get("dome"):
-        return check_dome(mount, pattern, size_cm, stick, per_loop * 4, slim, flick)
+        return check_dome(mount, pattern, size_cm, stick, per_loop * 4, **dome)
     tilt = np.radians(m["tilt"])
     pose = np.array(m["pose"], float)
     centre = tip(pose, stick, tilt)
@@ -116,7 +119,8 @@ def check(mount, pattern, size_cm, stick, per_loop=360, slim=1.0, flick=0.0):
     }
 
 
-def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.0):
+def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.0,
+               fold=0.0, curl=0.0, lean=1.0):
     """Trace a pattern wrapped over the top of the dome the tip can paint.
 
     The shoulder-lift joint swings the arm and stick over the top, forward
@@ -128,19 +132,27 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.
     flick: how much the wrist bends along with the shoulder. 0 keeps arm and
         stick in one line. 1 bends the wrist as far as the shoulder swings,
         the same way, so the stick turns twice as fast as either joint.
+    fold: degrees. 0 is arm and stick in one line. 40 makes the arm squat: the
+        upper arm leans back 40 degrees, the forearm forward 40, and the stick
+        still stands upright above the base.
+    curl: how much the elbow bends along with the swing (it needs a fold to
+        have room to move both ways).
+    lean: how much the shoulder swings. 1 is the plain swing, 0 holds the
+        upper arm still, and below 0 leans it back as the stick goes forward.
     """
     m = MOUNTS[mount]
-    straight = np.array([0.0, 0.0, -1.5708, 0.0, 0.0])
+    f = np.radians(fold)
+    straight = np.array([0.0, -f, -1.5708 + 2 * f, -f, 0.0])
     pan_axis = skeleton(straight, stick)[1][:2]
 
     def reach(lift):  # how far forward of the base joint's axis the tip is
         return tip(straight + [0, lift, 0, 0, 0], stick)[0] - pan_axis[0]
 
-    lifts = np.linspace(LIMITS[1, 0], LIMITS[1, 1], 2001)
+    lifts = np.linspace(-0.5, 0.5, 2001)
     top = float(np.interp(0.0, [reach(a) for a in lifts], lifts))  # lift that puts the tip above the base
 
     def swung(a):  # the pose after swinging by angle a from the top
-        return straight + [0.0, top + a, 0.0, flick * a, 0.0]
+        return straight + [0.0, top + lean * a, curl * a, flick * a, 0.0]
 
     swing = np.linspace(-2.0, 2.0, 4001)
     tips = np.array([tip(swung(a), stick) for a in swing])
@@ -179,7 +191,10 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.
         accel = float(np.abs(np.diff(rate, axis=0) / (seg[1:] / v)[:, None]).max())
     return {
         "mount": mount, "pattern": pattern, "size_cm": size_cm, "stick_m": stick,
-        "slim": slim, "flick": flick,
+        "slim": slim, "flick": flick, "fold": fold, "curl": curl, "lean": lean,
+        "arm_overhang_cm": float(max(np.linalg.norm(skeleton(a, stick)[5, :2] - pan_axis) for a in q[::8]) * 100),
+        "shoulder_hold_kg_cm": float(max(shoulder_load(a, stick) for a in q[::8]) / 9.81 * 100),
+        "top_height_cm": float(loop[:, 2].max() * 100),
         "reachable": above_table, "within_joint_limits": in_limits,
         "max_tip_speed_m_s": v, "limiting_joint": JOINTS[int(worst.argmax())],
         "joint_travel_deg": np.degrees(q.max(axis=0) - q.min(axis=0)).round(1).tolist(),
@@ -233,6 +248,34 @@ def explore(stick):
         print()
 
 
+# Ways of driving the dome figure-eight: (fold, lean, curl, flick).
+GAITS = {
+    "line": (0, 1, 0, 0),
+    "line, wrist flick": (0, 1, 0, 1),
+    "squat, wrist only": (40, 0, 0, 1),
+    "squat, elbow and wrist": (40, 0, 1, 1),
+    "squat, all three": (40, 1, 1, 1),
+    "squat, shoulder leans back": (40, -0.5, 1, 1),
+}
+
+
+def gaits(stick, size=150, slim=0.5):
+    """Compare a straight arm with a squat one on the dome figure-eight."""
+    print(f"dome figure-eight {size:g} cm long, slim {slim:g}, stick {stick * 100:g} cm, "
+          f"servo limit {np.degrees(SERVO_SPEED):.0f} deg/s (no-load rating)")
+    print("overhang: furthest the wrist gets from above the base.  hold: most the shoulder servo")
+    print("needs just to hold the arm up (estimate; 20 g stick assumed).\n")
+    print(f"{'gait':<28}{'at ends m/s':>12}{'through top m/s':>17}{'overhang cm':>13}{'hold kg cm':>12}{'top height cm':>15}  joint travel deg (base, shoulder, elbow, wrist)")
+    for name, (fold, lean, curl, flick) in GAITS.items():
+        r = check_dome("dome", "figure-eight", size, stick, slim=slim, flick=flick, fold=fold, curl=curl, lean=lean)
+        if r["max_tip_speed_m_s"] is None:
+            why = "hits the table" if not r["reachable"] else "past a joint limit"
+            print(f"{name:<28}{why:>29}{r['arm_overhang_cm']:>13.0f}{r['shoulder_hold_kg_cm']:>12.1f}{r['top_height_cm']:>15.0f}  {r['joint_travel_deg'][:4]}")
+        else:
+            print(f"{name:<28}{r['slowest_speed_m_s']:>12.2f}{r['speed_through_top_m_s']:>17.2f}{r['arm_overhang_cm']:>13.0f}"
+                  f"{r['shoulder_hold_kg_cm']:>12.1f}{r['top_height_cm']:>15.0f}  {r['joint_travel_deg'][:4]}")
+
+
 def clearance(pose, stick, tilt, ribbon=1.0):
     """Smallest gap between a still, hanging ribbon and the arm (not the stick)."""
     pts = skeleton(pose, stick, tilt)
@@ -265,11 +308,11 @@ def table(stick, only=None):
     return rows
 
 
-def view(mount, pattern, size, stick, slim=1.0, flick=0.0):
+def view(mount, pattern, size, stick, **dome):
     import rerun as rr
     import rerun.blueprint as rrb
 
-    r = check(mount, pattern, size, stick, slim=slim, flick=flick)
+    r = check(mount, pattern, size, stick, **(dome if MOUNTS[mount].get("dome") else {}))
     v = r["max_tip_speed_m_s"]
     if v is None:
         sys.exit(f"{mount} cannot trace a {size:g} cm {pattern} with a {stick * 100:g} cm stick")
@@ -295,8 +338,11 @@ def view(mount, pattern, size, stick, slim=1.0, flick=0.0):
     rr.save(path, default_blueprint=blueprint)
     rr.log("/", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
 
-    shown = {k: r[k] for k in ("mount", "pattern", "size_cm", "stick_m", "slim", "flick",
+    shown = {k: r[k] for k in ("mount", "pattern", "size_cm", "stick_m", "slim", "flick", "fold", "curl", "lean",
                                "limiting_joint", "joint_travel_deg") if k in r}
+    for k in ("arm_overhang_cm", "shoulder_hold_kg_cm", "speed_through_top_m_s"):
+        if k in r:
+            shown[k] = round(r[k], 1)
     shown["max_tip_speed_m_s"] = round(v, 2)
     shown["ribbon_clearance_cm"] = round(r["ribbon_clearance_cm"], 1)
     shown["loops_per_s"] = round(r["loops_per_s"], 2)
@@ -344,12 +390,19 @@ def main():
     ap.add_argument("--explore", action="store_true", help="dome figure-eight: sweep slim and flick")
     ap.add_argument("--slim", type=float, default=1.0, help="dome mounts: width of the figure, 1 = plain")
     ap.add_argument("--flick", type=float, default=0.0, help="dome mounts: wrist bend as a share of the shoulder swing")
+    ap.add_argument("--gaits", action="store_true", help="dome figure-eight: straight arm against squat arm")
+    ap.add_argument("--fold", type=float, default=0.0, help="dome mounts: degrees of squat, 0 = arm in one line")
+    ap.add_argument("--curl", type=float, default=0.0, help="dome mounts: elbow bend as a share of the swing")
+    ap.add_argument("--lean", type=float, default=1.0, help="dome mounts: shoulder's share of the swing (default 1)")
     ap.add_argument("--no-view", action="store_true", help="with --view: write the files but do not open the viewer")
     args = ap.parse_args()
     if args.explore:
         explore(args.stick)
+    elif args.gaits:
+        gaits(args.stick, args.size if args.size != 20 else 150)
     elif args.view:
-        path = view(args.view, args.pattern, args.size, args.stick, args.slim, args.flick)
+        path = view(args.view, args.pattern, args.size, args.stick, slim=args.slim, flick=args.flick,
+                    fold=args.fold, curl=args.curl, lean=args.lean)
         if not args.no_view:
             rerun = pathlib.Path(sys.executable).parent / "rerun"
             subprocess.Popen([str(rerun), str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

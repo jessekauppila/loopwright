@@ -45,6 +45,11 @@ whenever a decision is made, and move items out of "Open" when they close.
   a sphere around the shoulder, and Jesse wants the arm to paint that
   sphere. This loosens the Nov 27 rule that patterns stay in one plane
   facing the camera; one camera may no longer be enough.
+- **Ribbon: the arm works squat, not stretched out.** On the dome, the arm
+  stays folded over the base and the elbow and wrist tip the stick; it is
+  not held in one line with the stick. Why: Jesse judged the stretched arm
+  awkward and too cantilevered, and on paper the squat arm halves the
+  shoulder's holding load for almost no loss of speed.
 - **Ribbon: mounts are compared on paper before any arm is bought**, with
   `ribbon/mounts.py`. Why: it costs nothing and already rules out the
   straight-up pose. Its numbers are estimates from the public SO-101 model

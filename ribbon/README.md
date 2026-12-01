@@ -176,6 +176,38 @@ down L/v seconds ago, and in that time it can fall at most g(L/v)^2/2. For a
 55 cm at 3 m/s and 9 cm at 7.4 m/s. Air slows the fall, so real ribbons
 should do better than this.
 
+### A squat arm (Nov 30, 2026)
+
+Jesse's point: with the arm and stick in one line, the arm ends up
+cantilevered far out at the ends of the loops, which looks awkward and loads
+the shoulder. The alternative is to fold the arm (upper arm leaning back,
+forearm leaning forward, stick still upright above the base) and let the
+elbow and wrist tip the stick over.
+
+    .venv/bin/python ribbon/mounts.py --gaits
+    .venv/bin/python ribbon/mounts.py --view dome --pattern figure-eight --size 150 --slim 0.5 --fold 40 --lean 0 --curl 1 --flick 1
+
+Figure-eight 150 cm long, 60 cm stick, arm folded 40 degrees. Same paper
+basis; the holding load also assumes the model's link masses and a 20 g
+stick.
+
+| How the swing is made | At ends | Over the top | Wrist's furthest reach from the base | Shoulder load to hold still |
+| --- | --- | --- | --- | --- |
+| Straight arm, shoulder only | 3.1 m/s | 4.3 m/s | 26 cm | 7.1 kg cm |
+| Straight arm, shoulder and wrist | 3.0 | 7.4 | 20 cm | 5.2 |
+| Squat, elbow and wrist, upper arm still | 2.9 | 6.7 | 14 cm | 3.7 |
+| Squat, all three joints | 3.0 | 10.9 | 18 cm | 5.1 |
+| Squat, upper arm leaning back as the stick goes forward | 2.7 | 4.7 | 10 cm | 1.7 |
+
+- **Squat costs almost nothing.** The tip's highest point drops 4 cm, and
+  the speed at the loop ends drops by a few percent.
+- **It roughly halves the cantilever,** in reach and in shoulder load.
+- **It frees the elbow.** A straight elbow can only bend one way; a folded
+  one can swing both ways, so it can add its speed to the swing.
+- **The wrist alone is not enough.** It runs out of travel on a 150 cm
+  figure.
+- Not checked: whether the folded arm's parts collide with each other.
+
 ## Next
 
 The hand test from the plan: a dowel, two or three ribbons and a phone
