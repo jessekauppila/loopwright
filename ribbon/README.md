@@ -139,6 +139,43 @@ over the dome's surface, end to end.
   joints reverse about once a second, not many times. Whether the servos can
   supply that acceleration is still not checked.
 
+### Getting more speed out of the dome (Nov 30, 2026)
+
+    .venv/bin/python ribbon/mounts.py --explore
+    .venv/bin/python ribbon/mounts.py --view dome --pattern figure-eight --size 150 --slim 0.5 --flick 1
+
+Same paper basis as above. Figure-eight 150 cm long over the dome, 60 cm
+stick:
+
+| How it is driven | Tip speed |
+| --- | --- |
+| One speed all the way round | 3.1 m/s |
+| Slowing at the far ends, arm and stick in one line | 3.1 m/s at the ends, 4.3 over the top |
+| The same, with the wrist bending along with the shoulder | 3.0 m/s at the ends, 7.4 over the top |
+| The same with an 80 cm stick | 9.3 over the top |
+
+- **The slow place is the far end of each loop,** where the tip turns
+  sideways and only the base joint can carry it. Its lever there is the
+  tip's distance out from the base, so a longer figure is faster.
+- **The fast place is the crossing over the top,** where the shoulder swings
+  the full 0.9 m radius.
+- **A wrist flick adds to the swing.** The shoulder, elbow and wrist all
+  turn the same way, so their speeds add. Bending the wrist as far as the
+  shoulder swings raises the top speed from 4.3 to 7.4 m/s. The elbow cannot
+  join in both directions: it stops 7 degrees past straight.
+- **Making the figure narrower does not raise the speed.** It only shortens
+  the loop, so more loops fit in a second.
+- **The over-the-top figures are a ceiling.** They ignore the time a joint
+  needs to change speed, and a servo has no torque left at its no-load
+  speed. Expect a real arm to reach a fraction of them.
+
+**What speed is needed is not known.** That is the hand test's question. A
+rough bound, not a measurement: the end of a ribbon of length L was laid
+down L/v seconds ago, and in that time it can fall at most g(L/v)^2/2. For a
+0.5 m ribbon that is 14 cm at 3 m/s and 8 cm at 4 m/s; for a 1 m ribbon,
+55 cm at 3 m/s and 9 cm at 7.4 m/s. Air slows the fall, so real ribbons
+should do better than this.
+
 ## Next
 
 The hand test from the plan: a dowel, two or three ribbons and a phone

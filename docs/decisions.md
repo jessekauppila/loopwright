@@ -22,6 +22,10 @@ whenever a decision is made, and move items out of "Open" when they close.
   (2) A level stick pointing at the camera with small flat patterns; faster
   on paper, less believable. Where the camera goes for the dome is not
   worked out. Nothing tried on a real arm.
+- **Ribbon: what tip speed is needed.** Unknown until the hand test. The
+  paper check puts the dome figure-eight at about 3 m/s steady and 4 to 7 m/s
+  over the top, before any allowance for load. A rough fall bound suggests a
+  0.5 m ribbon is within that and a 1 m ribbon is marginal.
 - **Repo name.** `loopwright` "for now".
 - **Ribbon: how many links the chain model uses.** The digital test showed
   the predicted shape depends strongly on link length (see

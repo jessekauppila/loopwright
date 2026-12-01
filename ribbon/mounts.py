@@ -4,6 +4,8 @@
     python ribbon/mounts.py --stick 0.8              the same for an 80 cm stick
     python ribbon/mounts.py --only dome,dome-sideways
     python ribbon/mounts.py --view dome --pattern figure-eight --size 100
+    python ribbon/mounts.py --explore                the dome figure-eight, slimmer and with a wrist flick
+    python ribbon/mounts.py --view dome --pattern figure-eight --size 150 --slim 0.4 --flick 1
     python ribbon/mounts.py --view forward-square --pattern circle --size 20
 
 For each mount, pattern and size it finds the fastest tip speed at which no
@@ -79,11 +81,11 @@ def plane_of(mount, stick):
     return SIDE, across
 
 
-def check(mount, pattern, size_cm, stick, per_loop=360):
+def check(mount, pattern, size_cm, stick, per_loop=360, slim=1.0, flick=0.0):
     """Trace one pattern with one mount. Returns a dict of results."""
     m = MOUNTS[mount]
     if m.get("dome"):
-        return check_dome(mount, pattern, size_cm, stick, per_loop * 4)
+        return check_dome(mount, pattern, size_cm, stick, per_loop * 4, slim, flick)
     tilt = np.radians(m["tilt"])
     pose = np.array(m["pose"], float)
     centre = tip(pose, stick, tilt)
@@ -114,12 +116,18 @@ def check(mount, pattern, size_cm, stick, per_loop=360):
     }
 
 
-def check_dome(mount, pattern, size_cm, stick, per_loop=1440):
+def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.0):
     """Trace a pattern wrapped over the top of the dome the tip can paint.
 
-    The arm and stick stay in one straight line. The shoulder-lift joint
-    swings that line over the top, forward and back; the base joint turns
-    the direction of the swing. Size is measured along the dome's surface.
+    The shoulder-lift joint swings the arm and stick over the top, forward
+    and back; the base joint turns the direction of the swing. Size is
+    measured along the path the tip takes over the top.
+
+    slim: squeezes the pattern's short way. 1 is the plain pattern; 0.5 makes
+        a figure-eight half as wide, so the base joint has less turning to do.
+    flick: how much the wrist bends along with the shoulder. 0 keeps arm and
+        stick in one line. 1 bends the wrist as far as the shoulder swings,
+        the same way, so the stick turns twice as fast as either joint.
     """
     m = MOUNTS[mount]
     straight = np.array([0.0, 0.0, -1.5708, 0.0, 0.0])
@@ -130,10 +138,17 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440):
 
     lifts = np.linspace(LIMITS[1, 0], LIMITS[1, 1], 2001)
     top = float(np.interp(0.0, [reach(a) for a in lifts], lifts))  # lift that puts the tip above the base
-    radius = abs(reach(top + 1e-4) - reach(top - 1e-4)) / 2e-4     # tip's distance from the shoulder axis
+
+    def swung(a):  # the pose after swinging by angle a from the top
+        return straight + [0.0, top + a, 0.0, flick * a, 0.0]
+
+    swing = np.linspace(-2.0, 2.0, 4001)
+    tips = np.array([tip(swung(a), stick) for a in swing])
+    travelled = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(tips, axis=0), axis=1))])
+    travelled -= np.interp(0.0, swing, travelled)  # distance along the tip's path, zero at the top
 
     u = (np.arange(per_loop) + 0.5) / per_loop  # half a step off, so no sample sits exactly on top
-    flat = PATTERNS[pattern](u, size_cm / 100)
+    flat = PATTERNS[pattern](u, size_cm / 100) * [1.0, slim]
     c, s = np.cos(np.radians(m["turn"])), np.sin(np.radians(m["turn"]))
     flat = flat @ np.array([[c, s], [-s, c]])
     # The swing can pass over the top, so its direction only matters up to a
@@ -141,10 +156,10 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440):
     heading = np.unwrap(2 * np.arctan2(flat[:, 1], flat[:, 0]), period=2 * np.pi) / 2
     heading -= np.pi * np.round(heading.mean() / np.pi)
     along = flat[:, 0] * np.cos(heading) + flat[:, 1] * np.sin(heading)  # signed distance from the top
+    angle = np.interp(along, travelled, swing)
 
-    q = np.tile(straight, (per_loop, 1))
+    q = np.array([swung(a) for a in angle])
     q[:, 0] = -heading  # a positive base angle turns the arm toward -y
-    q[:, 1] = top + along / radius
     first = int(q[:, 1].argmax())  # start a run at the far end, leaning furthest forward
     q = np.roll(q, -first, axis=0)
     q = np.vstack([q, q[:1]])
@@ -155,17 +170,67 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440):
     worst = turn_per_metre.max(axis=0)
     closes = bool(np.abs(heading[-1] - heading[0]) < 0.1)  # else the base would have to keep turning
     in_limits = bool(closes and ((q >= LIMITS[:, 0]) & (q <= LIMITS[:, 1])).all())
-    v = float(SERVO_SPEED / worst.max()) if in_limits else None
+    above_table = bool(skeleton_lowest(q, stick) > 0.05)
+    ok = in_limits and above_table
+    v = float(SERVO_SPEED / worst.max()) if ok else None
+    accel = None
+    if ok:
+        rate = np.diff(q, axis=0) / (seg / v)[:, None]
+        accel = float(np.abs(np.diff(rate, axis=0) / (seg[1:] / v)[:, None]).max())
     return {
         "mount": mount, "pattern": pattern, "size_cm": size_cm, "stick_m": stick,
-        "reachable": True, "within_joint_limits": in_limits,
+        "slim": slim, "flick": flick,
+        "reachable": above_table, "within_joint_limits": in_limits,
         "max_tip_speed_m_s": v, "limiting_joint": JOINTS[int(worst.argmax())],
         "joint_travel_deg": np.degrees(q.max(axis=0) - q.min(axis=0)).round(1).tolist(),
         "ribbon_clearance_cm": clearance(q[0], stick, 0.0) * 100,
         "loops_per_s": v / seg.sum() if v else None,
-        "dome_radius_m": float(radius),
+        "peak_joint_accel_deg_s2": np.degrees(accel) if accel else None,
+        **(varying_speed(loop, turn_per_metre) if ok else {}),
         "angles": q, "loop": loop, "turn_per_metre": turn_per_metre, "start_pose": q[0],
     }
+
+
+def skeleton_lowest(angles, stick):
+    """Lowest height the stick tip or wrist reaches over a set of poses."""
+    return min(skeleton(a, stick)[4:, 2].min() for a in angles[::8])
+
+
+def varying_speed(loop, turn_per_metre):
+    """Speeds if the tip need not hold one speed all the way round.
+
+    At each point the tip goes as fast as the busiest joint allows. This
+    ignores the time joints need to speed up and slow down, so it is a
+    ceiling, not a plan.
+    """
+    limit = SERVO_SPEED / np.maximum(turn_per_metre.max(axis=1), 1e-9)
+    seg = np.linalg.norm(np.diff(loop, axis=0), axis=1)
+    mid = (loop[:-1] + loop[1:]) / 2
+    highest = mid[:, 2] > mid[:, 2].max() - 0.002  # the stretch through the top
+    return {"speed_through_top_m_s": float(limit[highest].min()),
+            "slowest_speed_m_s": float(limit.min()),
+            "varying_loops_per_s": float(1.0 / (seg / limit).sum())}
+
+
+def explore(stick):
+    """Ways to get more tip speed out of the dome figure-eight."""
+    print(f"dome figure-eight, stick {stick * 100:g} cm, servo limit {np.degrees(SERVO_SPEED):.0f} deg/s (no-load rating)")
+    print("slim: width of the figure, 1 = plain.  flick: wrist bend as a share of the shoulder swing.")
+    print("steady: one tip speed all the way round.  through top / at ends: the tip slows at the far")
+    print("ends of the loops and speeds up over the top; a ceiling that ignores acceleration.\n")
+    print(f"{'size cm':>8}{'slim':>6}{'flick':>7}{'steady m/s':>20}{'through top m/s':>17}{'at ends m/s':>13}{'loops a second':>16}")
+    for size in (100, 150, 200):
+        for slim in (1.0, 0.5):
+            for flick in (0.0, 0.5, 1.0):
+                r = check_dome("dome", "figure-eight", size, stick, slim=slim, flick=flick)
+                v = r["max_tip_speed_m_s"]
+                if v is None:
+                    why = "hits the table" if not r["reachable"] else "past a joint limit"
+                    print(f"{size:>8}{slim:>6g}{flick:>7g}{why:>20}")
+                else:
+                    print(f"{size:>8}{slim:>6g}{flick:>7g}{v:>20.2f}{r['speed_through_top_m_s']:>17.2f}"
+                          f"{r['slowest_speed_m_s']:>13.2f}{r['varying_loops_per_s']:>16.1f}")
+        print()
 
 
 def clearance(pose, stick, tilt, ribbon=1.0):
@@ -200,11 +265,11 @@ def table(stick, only=None):
     return rows
 
 
-def view(mount, pattern, size, stick):
+def view(mount, pattern, size, stick, slim=1.0, flick=0.0):
     import rerun as rr
     import rerun.blueprint as rrb
 
-    r = check(mount, pattern, size, stick)
+    r = check(mount, pattern, size, stick, slim=slim, flick=flick)
     v = r["max_tip_speed_m_s"]
     if v is None:
         sys.exit(f"{mount} cannot trace a {size:g} cm {pattern} with a {stick * 100:g} cm stick")
@@ -230,7 +295,8 @@ def view(mount, pattern, size, stick):
     rr.save(path, default_blueprint=blueprint)
     rr.log("/", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
 
-    shown = {k: r[k] for k in ("mount", "pattern", "size_cm", "stick_m", "limiting_joint", "joint_travel_deg")}
+    shown = {k: r[k] for k in ("mount", "pattern", "size_cm", "stick_m", "slim", "flick",
+                               "limiting_joint", "joint_travel_deg") if k in r}
     shown["max_tip_speed_m_s"] = round(v, 2)
     shown["ribbon_clearance_cm"] = round(r["ribbon_clearance_cm"], 1)
     shown["loops_per_s"] = round(r["loops_per_s"], 2)
@@ -275,10 +341,15 @@ def main():
     ap.add_argument("--only", help="mounts to list in the table, e.g. dome,dome-sideways")
     ap.add_argument("--pattern", choices=list(PATTERNS), default="circle")
     ap.add_argument("--size", type=float, default=20, help="pattern size across, cm (default 20)")
+    ap.add_argument("--explore", action="store_true", help="dome figure-eight: sweep slim and flick")
+    ap.add_argument("--slim", type=float, default=1.0, help="dome mounts: width of the figure, 1 = plain")
+    ap.add_argument("--flick", type=float, default=0.0, help="dome mounts: wrist bend as a share of the shoulder swing")
     ap.add_argument("--no-view", action="store_true", help="with --view: write the files but do not open the viewer")
     args = ap.parse_args()
-    if args.view:
-        path = view(args.view, args.pattern, args.size, args.stick)
+    if args.explore:
+        explore(args.stick)
+    elif args.view:
+        path = view(args.view, args.pattern, args.size, args.stick, args.slim, args.flick)
         if not args.no_view:
             rerun = pathlib.Path(sys.executable).parent / "rerun"
             subprocess.Popen([str(rerun), str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
