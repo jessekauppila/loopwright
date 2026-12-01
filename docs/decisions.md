@@ -69,6 +69,20 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## 2026-12-01
 
+- **Stack choices that follow what robotics job postings ask for.** From a
+  small sample of 2026 postings (about a dozen, not verified as open):
+  - If the crawling arm is built, it trains in MuJoCo with a PyTorch-based
+    reinforcement learning library, and its servo model is fitted from real
+    logs. Why: sim-to-real postings ask for exactly this. Isaac Lab is the
+    other simulator they name, but it needs an NVIDIA graphics card.
+  - Every dataset is published in LeRobot format on the Hugging Face Hub.
+    Why: it was the only data format a posting named.
+  - ROS 2 is added once, as a thin bridge (joint states out, a run command
+    in), not as the base of either project. Why: it was the most common
+    requirement, and neither project needs it. It runs on Linux.
+  - Rerun and OpenCV stay. C++ and whole-body control are left out unless
+    Jesse aims at humanoid controls roles.
+
 - **Ribbon: an industrial arm is a much later stage, for the piece itself.**
   The hobby arm stays the plan for the learning loop. Why: sensing, scoring
   and the search are the same on any arm, and a small arm Jesse can stand
