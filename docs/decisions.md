@@ -27,8 +27,10 @@ whenever a decision is made, and move items out of "Open" when they close.
   `docs/ribbon-speed-notes.md`), which is the range the dome figure-eight
   reaches on paper.
 - **Ribbon: a faster servo on the base joint.** The ST3215-HS (106 RPM
-  against 45) would roughly double the speed at the loop ends on paper. Not
-  decided; fit in the SO-101 base is unconfirmed.
+  against 45) would lift the steady speed from about 2.9 to about 4.5 m/s on
+  paper with a 20 g stick. Same size and bus as the standard servo; shaft
+  fit and LeRobot support are unconfirmed, and no one was found doing it.
+  Not decided.
 - **Ribbon: how bendy the stick should be.** A fly rod's bend adds about a
   fifth to tip speed, and only when timed. Start stiff and predictable, or
   thin and lively: not decided.

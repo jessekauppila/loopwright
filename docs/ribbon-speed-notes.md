@@ -79,7 +79,59 @@ On paper, for the squat dome figure-eight:
 | Base joint only | 6.7 | 6.7 |
 | All | 6.9 | 15.9 |
 
-The base joint is what limits the speed at the loop ends, and with the arm
-squat it carries little load, so it is the one joint where trading torque
-for speed costs least. Not confirmed: that the HS servo fits the SO-101's
-base without changes.
+The table above counts joint speed only. With torque counted as well
+(`ribbon/dynamics.py`, rigid arm, motor and gear inertia left out), the gain
+from a fast base servo is smaller, and it depends on the stick's weight:
+
+| Stick weight | Standard servos | Fast base servo |
+| --- | --- | --- |
+| 5 g | 2.9 m/s | 5.3 m/s |
+| 10 g | 2.9 | 5.0 |
+| 20 g | 2.9 | 4.5 |
+| 40 g | 2.8 | 3.8 |
+
+Steady tip speed, squat arm with the upper arm still, 150 cm figure-eight.
+
+- **With standard servos the stick's weight hardly matters,** because the
+  base joint's speed is the limit.
+- **With a fast base servo the elbow's torque becomes the limit,** so every
+  gram on the stick costs speed.
+- **Fast servos everywhere is worse than a fast base alone** (3.8 m/s
+  against 4.5), because the HS servo has a third less torque.
+
+### Is the swap simple? (searched Nov 30, 2026)
+
+- **Size:** Waveshare lists the HS at 45.22 x 35 x 24.72 mm, the same three
+  figures as the standard ST3215. (Stated.)
+- **Bus:** same serial bus, same voltage range (6 to 12.6 V). Mixed gear
+  ratios on one bus are normal: the SO-101 leader arm ships with three.
+  (Stated by retailers and the Seeed wiki.)
+- **Not confirmed:** that the output shaft and horn match the SO-101's
+  printed parts (the HS page sells a "flat key shaft flange" separately);
+  that LeRobot's driver accepts the HS's model number; the HS's gear ratio.
+- **Nobody found doing it.** No write-up of an HS servo in an SO-100 or
+  SO-101 turned up.
+
+Sources: [ST3215-HS](https://www.waveshare.com/product/robotics/motors-servos/st3215-hs-servo-motor.htm),
+[ST3215-HS wiki](https://www.waveshare.com/wiki/ST3215-HS_Servo_Motor),
+[servo choices for the SO-101](https://discuss.huggingface.co/t/picking-sts3215-servos-for-so-101-am-i-the-only-one-confused/190529),
+[Seeed SO-10x guide](https://wiki.seeedstudio.com/lerobot_so100m/).
+
+## Carbon or fibreglass for the stick
+
+From beam formulas and the torque check, not from a test:
+
+| | Carbon | Fibreglass |
+| --- | --- | --- |
+| Stiffness for the same thickness | About three times higher | |
+| Weight, 60 cm solid rod, 4 mm | 12 g | 14 g |
+| Own wobble rate, same rod | 13.5 Hz | 7.1 Hz |
+| Extra tip swing from bend on our figure-eight | About 1% | About 5% |
+| When overloaded | Snaps, with sharp splinters | Bends a long way first |
+
+- **Carbon puts the tip where the arm's geometry says it is,** which suits
+  the mapping phases, where the chain model needs a known tip path.
+- **Carbon can be thinner or hollow for the same stiffness,** so lighter,
+  which matters once the base servo is fast.
+- **Fibreglass is kinder to the servos and safer when it breaks,** which is
+  what working rule 8 (a flexible stick) was written for.
