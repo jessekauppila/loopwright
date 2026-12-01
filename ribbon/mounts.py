@@ -261,19 +261,30 @@ GAITS = {
 
 def gaits(stick, size=150, slim=0.5):
     """Compare a straight arm with a squat one on the dome figure-eight."""
+    from dynamics import along_loop, drivable_speed, torques
+
     print(f"dome figure-eight {size:g} cm long, slim {slim:g}, stick {stick * 100:g} cm, "
-          f"servo limit {np.degrees(SERVO_SPEED):.0f} deg/s (no-load rating)")
-    print("overhang: furthest the wrist gets from above the base.  hold: most the shoulder servo")
-    print("needs just to hold the arm up (estimate; 20 g stick assumed).\n")
-    print(f"{'gait':<28}{'at ends m/s':>12}{'through top m/s':>17}{'overhang cm':>13}{'hold kg cm':>12}{'top height cm':>15}  joint travel deg (base, shoulder, elbow, wrist)")
+          f"servo {np.degrees(SERVO_SPEED):.0f} deg/s no-load and 30 kg cm stall (maker's figures)")
+    print("at ends / through top: limits from joint speed alone.")
+    print("torque ok to: fastest steady tip speed the servos' torque allows (rigid arm, 20 g stick,")
+    print("  motor and gear inertia left out, so still optimistic).")
+    print("overhang: furthest the wrist gets from above the base.  hold: shoulder torque to hold still.")
+    print("peak torque: most each joint needs at a steady 2.5 m/s, as base / shoulder / elbow / wrist.\n")
+    print(f"{'gait':<28}{'at ends m/s':>12}{'through top m/s':>17}{'torque ok to m/s':>18}{'overhang cm':>13}"
+          f"{'hold kg cm':>12}  {'peak torque kg cm':<22}joint travel deg")
     for name, (fold, lean, curl, flick) in GAITS.items():
         r = check_dome("dome", "figure-eight", size, stick, slim=slim, flick=flick, fold=fold, curl=curl, lean=lean)
         if r["max_tip_speed_m_s"] is None:
             why = "hits the table" if not r["reachable"] else "past a joint limit"
-            print(f"{name:<28}{why:>29}{r['arm_overhang_cm']:>13.0f}{r['shoulder_hold_kg_cm']:>12.1f}{r['top_height_cm']:>15.0f}  {r['joint_travel_deg'][:4]}")
-        else:
-            print(f"{name:<28}{r['slowest_speed_m_s']:>12.2f}{r['speed_through_top_m_s']:>17.2f}{r['arm_overhang_cm']:>13.0f}"
-                  f"{r['shoulder_hold_kg_cm']:>12.1f}{r['top_height_cm']:>15.0f}  {r['joint_travel_deg'][:4]}")
+            print(f"{name:<28}{why:>29}{'':>18}{r['arm_overhang_cm']:>13.0f}{r['shoulder_hold_kg_cm']:>12.1f}"
+                  f"  {'':<22}{r['joint_travel_deg'][:4]}")
+            continue
+        ok_to, _ = drivable_speed(r["angles"], r["loop"], stick)
+        q, dq, ddq = along_loop(r["angles"], r["loop"])
+        peak = np.abs(torques(q, dq * 2.5, ddq * 2.5**2, stick)).max(axis=0)[:4] / 9.81 * 100
+        peaks = " / ".join(f"{x:.0f}" for x in peak)
+        print(f"{name:<28}{r['slowest_speed_m_s']:>12.2f}{r['speed_through_top_m_s']:>17.2f}{ok_to:>18.2f}"
+              f"{r['arm_overhang_cm']:>13.0f}{r['shoulder_hold_kg_cm']:>12.1f}  {peaks:<22}{r['joint_travel_deg'][:4]}")
 
 
 def clearance(pose, stick, tilt, ribbon=1.0):

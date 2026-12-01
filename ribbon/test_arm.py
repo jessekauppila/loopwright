@@ -60,3 +60,19 @@ def test_a_squat_arm_hangs_out_less_and_loads_the_shoulder_less():
     assert squat["arm_overhang_cm"] < 0.6 * line["arm_overhang_cm"]
     assert squat["shoulder_hold_kg_cm"] < 0.6 * line["shoulder_hold_kg_cm"]
     assert squat["speed_through_top_m_s"] > line["speed_through_top_m_s"]
+
+
+def test_mujoco_holding_torque_matches_the_hand_estimate():
+    from arm import shoulder_load
+    from dynamics import torques
+    for q in ([0, 0, 0, 0, 0], [0, 0.5, -1.0, 0.3, 0]):
+        q = np.array(q, float)
+        t = torques(q[None], np.zeros((1, 5)), np.zeros((1, 5)), 0.6)[0]
+        assert np.isclose(abs(t[1]), shoulder_load(q, 0.6), rtol=1e-3)
+
+
+def test_torque_never_allows_more_than_joint_speed_does():
+    from dynamics import drivable_speed
+    r = check("dome", "figure-eight", 150, 0.6, slim=0.5, fold=40, lean=0, curl=1, flick=1)
+    ok_to, _ = drivable_speed(r["angles"], r["loop"], 0.6)
+    assert 0 < ok_to <= r["max_tip_speed_m_s"] + 1e-6

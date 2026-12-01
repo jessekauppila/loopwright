@@ -215,6 +215,40 @@ stick.
   figure.
 - Not checked: whether the folded arm's parts collide with each other.
 
+### Torque, and whether the shoulder should swing too (Nov 30, 2026)
+
+`dynamics.py` uses MuJoCo to work out the torque each joint needs to follow a
+motion, from the public model's link masses and a 20 g stick. A servo's
+torque is taken to fall in a straight line from 30 kg cm at rest to nothing
+at its no-load speed. Left out: the servo's own motor and gears, friction,
+stick bend and the ribbon's pull, so this is still optimistic.
+
+    .venv/bin/python ribbon/mounts.py --gaits
+
+Squat arm, figure-eight 150 cm long, steady 2.5 m/s at the tip:
+
+| | Upper arm still | Shoulder swings too |
+| --- | --- | --- |
+| Speed at the loop ends | 2.9 m/s | 3.0 m/s |
+| Speed over the top (ceiling) | 6.7 m/s | 10.9 m/s |
+| Steady speed the torque allows | 2.9 m/s | 2.9 m/s |
+| Hardest acceleration of any swinging joint | 1,520 deg/s² | 870 deg/s² |
+| Peak torque: shoulder | 11 kg cm | 14 kg cm |
+| Peak torque: elbow | 10 kg cm | 10 kg cm |
+| Peak torque: wrist | 5 kg cm | 5 kg cm |
+| Wrist's furthest reach from the base | 14 cm | 18 cm |
+
+- **Sharing the swing three ways cuts each joint's acceleration by over
+  40%,** but not its torque. The shoulder works harder because it now swings
+  the whole arm.
+- **The still shoulder is not idle.** It needs 11 kg cm just to stay put
+  against the elbow and wrist throwing the stick.
+- **Torque is not what limits the steady speed here.** Every joint stays
+  under half its stall torque; the base joint's speed is the limit. That
+  could change once motor and gear inertia are counted.
+- **The shoulder's real gain is over the top,** where three joints adding
+  their speeds raise the ceiling from 6.7 to 10.9 m/s.
+
 How these speeds compare with the other projects, and what a bendy stick or
 a faster servo would add, is in `../docs/ribbon-speed-notes.md`.
 
