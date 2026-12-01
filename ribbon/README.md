@@ -215,6 +215,9 @@ stick.
   figure.
 - Not checked: whether the folded arm's parts collide with each other.
 
+How these speeds compare with the other projects, and what a bendy stick or
+a faster servo would add, is in `../docs/ribbon-speed-notes.md`.
+
 ## Next
 
 The hand test from the plan: a dowel, two or three ribbons and a phone

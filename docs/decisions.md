@@ -23,9 +23,15 @@ whenever a decision is made, and move items out of "Open" when they close.
   on paper, less believable. Where the camera goes for the dome is not
   worked out. Nothing tried on a real arm.
 - **Ribbon: what tip speed is needed.** Unknown until the hand test. The
-  paper check puts the dome figure-eight at about 3 m/s steady and 4 to 7 m/s
-  over the top, before any allowance for load. A rough fall bound suggests a
-  0.5 m ribbon is within that and a 1 m ribbon is marginal.
+  Tokyo ribbon shapes were drawn at about 1.5 to 3.7 m/s (derived, see
+  `docs/ribbon-speed-notes.md`), which is the range the dome figure-eight
+  reaches on paper.
+- **Ribbon: a faster servo on the base joint.** The ST3215-HS (106 RPM
+  against 45) would roughly double the speed at the loop ends on paper. Not
+  decided; fit in the SO-101 base is unconfirmed.
+- **Ribbon: how bendy the stick should be.** A fly rod's bend adds about a
+  fifth to tip speed, and only when timed. Start stiff and predictable, or
+  thin and lively: not decided.
 - **Repo name.** `loopwright` "for now".
 - **Ribbon: how many links the chain model uses.** The digital test showed
   the predicted shape depends strongly on link length (see
