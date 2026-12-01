@@ -102,6 +102,43 @@ Fastest tip speed for a 20 cm circle with a 60 cm stick:
   at 80, for the level stick. Not counted: a longer stick is heavier to
   swing and bends more.
 
+### Painting a dome (Nov 30, 2026)
+
+Jesse's idea, tested on paper the same way: keep the arm and stick in one
+straight line, swing it about the shoulder so the tip paints a dome about
+0.9 m in radius, and wrap the pattern over the top with its middle straight
+above the base. Only the base joint and the shoulder-lift joint move.
+
+    .venv/bin/python ribbon/mounts.py --only dome,dome-sideways
+    .venv/bin/python ribbon/mounts.py --view dome --pattern figure-eight --size 100
+
+Figure-eight with its crossing above the base, 60 cm stick. Size is measured
+over the dome's surface, end to end.
+
+| Size | Fastest tip speed | Loops a second | Ribbon clear of the arm at the start |
+| --- | --- | --- | --- |
+| 30 cm | 0.7 m/s | 0.8 | 6 cm |
+| 60 cm | 1.4 m/s | 0.8 | 16 cm |
+| 100 cm | 2.2 m/s | 0.7 | 28 cm |
+| 150 cm | 3.1 m/s | 0.7 | 42 cm |
+
+- **A figure-eight through the top is the natural pattern for this mount.**
+  The shoulder swings the stick over the top and back; the base joint only
+  rocks 45 degrees each way to steer the swing. No joint goes near a limit.
+- **The base joint sets the pace.** It makes the same quarter turn however
+  big the figure is, so every size takes about 1.3 seconds a loop. Bigger
+  figures are faster at the tip because they cover more ground in that time.
+- **The long way must run front to back.** Turned side to side, the base
+  joint would need more than its 220 degrees of travel.
+- **A circle around the top cannot be drawn.** It needs the base joint to
+  turn all the way round, and it cannot.
+- **The start matters for the ribbon.** At the top the ribbon hangs on the
+  arm. Starting a run at the far end of the figure, leaning forward, hangs
+  it clear by the distances in the table.
+- **These speeds are more believable than the flat-pattern ones.** The
+  joints reverse about once a second, not many times. Whether the servos can
+  supply that acceleration is still not checked.
+
 ## Next
 
 The hand test from the plan: a dowel, two or three ribbons and a phone

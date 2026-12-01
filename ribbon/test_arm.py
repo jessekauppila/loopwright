@@ -37,3 +37,16 @@ def test_pattern_square_to_a_level_stick_is_limited_by_the_pan_lever():
 
 def test_arm_and_stick_in_one_line_cannot_draw_a_circle():
     assert not check("straight-up", "circle", 10, 0.6)["reachable"]
+
+
+def test_dome_figure_eight_crosses_above_the_base_with_a_quarter_turn_of_the_base():
+    r = check("dome", "figure-eight", 100, 0.6)
+    from_axis = np.linalg.norm(r["loop"][:, :2] - [0.0388353, 0.0], axis=1)
+    assert from_axis.min() < 0.005
+    assert np.isclose(r["joint_travel_deg"][0], 90.0, atol=1.0)
+    assert r["joint_travel_deg"][2:] == [0.0, 0.0, 0.0]
+    assert r["limiting_joint"] == "shoulder_pan"
+
+
+def test_dome_cannot_circle_the_top():
+    assert check("dome", "circle", 60, 0.6)["max_tip_speed_m_s"] is None

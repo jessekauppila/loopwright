@@ -2,6 +2,8 @@
 
     python ribbon/mounts.py                          print the comparison table
     python ribbon/mounts.py --stick 0.8              the same for an 80 cm stick
+    python ribbon/mounts.py --only dome,dome-sideways
+    python ribbon/mounts.py --view dome --pattern figure-eight --size 100
     python ribbon/mounts.py --view forward-square --pattern circle --size 20
 
 For each mount, pattern and size it finds the fastest tip speed at which no
@@ -51,6 +53,16 @@ MOUNTS = {
     "angled-square": {
         "about": "As forward-square, but the stick sits in a socket angled 15 degrees off the wrist",
         "pose": [0.0, 0.0, 0.0, 0.0, 0.0], "tilt": 15, "plane": "square"},
+    # Dome mounts: arm and stick in one line, swung about the shoulder so the
+    # tip paints a dome. The pattern is wrapped over the top of the dome, its
+    # middle straight above the base. Only the base and shoulder joints move.
+    # turn: 0 puts the pattern's long way front to back, 90 side to side.
+    "dome": {
+        "about": "Arm and stick in one line, swung over the top. Pattern wrapped on the dome, long way front to back",
+        "dome": True, "turn": 0, "tilt": 0, "sizes": (30, 60, 100, 150)},
+    "dome-sideways": {
+        "about": "The same, with the pattern turned so its long way runs side to side",
+        "dome": True, "turn": 90, "tilt": 0, "sizes": (30, 60, 100, 150)},
 }
 
 
@@ -70,6 +82,8 @@ def plane_of(mount, stick):
 def check(mount, pattern, size_cm, stick, per_loop=360):
     """Trace one pattern with one mount. Returns a dict of results."""
     m = MOUNTS[mount]
+    if m.get("dome"):
+        return check_dome(mount, pattern, size_cm, stick, per_loop * 4)
     tilt = np.radians(m["tilt"])
     pose = np.array(m["pose"], float)
     centre = tip(pose, stick, tilt)
@@ -95,7 +109,62 @@ def check(mount, pattern, size_cm, stick, per_loop=360):
         "limiting_joint": JOINTS[limiting],
         "joint_travel_deg": np.degrees(q.max(axis=0) - q.min(axis=0)).round(1).tolist(),
         "ribbon_clearance_cm": clearance(pose, stick, tilt) * 100,
-        "angles": q, "loop": loop, "turn_per_metre": turn_per_metre, "centre": centre,
+        "loops_per_s": float(SERVO_SPEED / worst.max() / seg.sum()) if reachable and in_limits else None,
+        "angles": q, "loop": loop, "turn_per_metre": turn_per_metre, "start_pose": pose,
+    }
+
+
+def check_dome(mount, pattern, size_cm, stick, per_loop=1440):
+    """Trace a pattern wrapped over the top of the dome the tip can paint.
+
+    The arm and stick stay in one straight line. The shoulder-lift joint
+    swings that line over the top, forward and back; the base joint turns
+    the direction of the swing. Size is measured along the dome's surface.
+    """
+    m = MOUNTS[mount]
+    straight = np.array([0.0, 0.0, -1.5708, 0.0, 0.0])
+    pan_axis = skeleton(straight, stick)[1][:2]
+
+    def reach(lift):  # how far forward of the base joint's axis the tip is
+        return tip(straight + [0, lift, 0, 0, 0], stick)[0] - pan_axis[0]
+
+    lifts = np.linspace(LIMITS[1, 0], LIMITS[1, 1], 2001)
+    top = float(np.interp(0.0, [reach(a) for a in lifts], lifts))  # lift that puts the tip above the base
+    radius = abs(reach(top + 1e-4) - reach(top - 1e-4)) / 2e-4     # tip's distance from the shoulder axis
+
+    u = (np.arange(per_loop) + 0.5) / per_loop  # half a step off, so no sample sits exactly on top
+    flat = PATTERNS[pattern](u, size_cm / 100)
+    c, s = np.cos(np.radians(m["turn"])), np.sin(np.radians(m["turn"]))
+    flat = flat @ np.array([[c, s], [-s, c]])
+    # The swing can pass over the top, so its direction only matters up to a
+    # half turn. Doubling the angle before unwrapping keeps it continuous there.
+    heading = np.unwrap(2 * np.arctan2(flat[:, 1], flat[:, 0]), period=2 * np.pi) / 2
+    heading -= np.pi * np.round(heading.mean() / np.pi)
+    along = flat[:, 0] * np.cos(heading) + flat[:, 1] * np.sin(heading)  # signed distance from the top
+
+    q = np.tile(straight, (per_loop, 1))
+    q[:, 0] = -heading  # a positive base angle turns the arm toward -y
+    q[:, 1] = top + along / radius
+    first = int(q[:, 1].argmax())  # start a run at the far end, leaning furthest forward
+    q = np.roll(q, -first, axis=0)
+    q = np.vstack([q, q[:1]])
+    loop = np.array([tip(a, stick) for a in q])
+
+    seg = np.linalg.norm(np.diff(loop, axis=0), axis=1)
+    turn_per_metre = np.abs(np.diff(q, axis=0)) / seg[:, None]
+    worst = turn_per_metre.max(axis=0)
+    closes = bool(np.abs(heading[-1] - heading[0]) < 0.1)  # else the base would have to keep turning
+    in_limits = bool(closes and ((q >= LIMITS[:, 0]) & (q <= LIMITS[:, 1])).all())
+    v = float(SERVO_SPEED / worst.max()) if in_limits else None
+    return {
+        "mount": mount, "pattern": pattern, "size_cm": size_cm, "stick_m": stick,
+        "reachable": True, "within_joint_limits": in_limits,
+        "max_tip_speed_m_s": v, "limiting_joint": JOINTS[int(worst.argmax())],
+        "joint_travel_deg": np.degrees(q.max(axis=0) - q.min(axis=0)).round(1).tolist(),
+        "ribbon_clearance_cm": clearance(q[0], stick, 0.0) * 100,
+        "loops_per_s": v / seg.sum() if v else None,
+        "dome_radius_m": float(radius),
+        "angles": q, "loop": loop, "turn_per_metre": turn_per_metre, "start_pose": q[0],
     }
 
 
@@ -109,23 +178,25 @@ def clearance(pose, stick, tilt, ribbon=1.0):
     return float(np.linalg.norm(hang[:, None] - body[None], axis=-1).min())
 
 
-def table(stick):
+def table(stick, only=None):
     print(f"stick {stick * 100:g} cm, servo limit {np.degrees(SERVO_SPEED):.0f} deg/s (no-load rating)\n")
-    for name, m in MOUNTS.items():
-        print(f"{name}: {m['about']}")
+    names = [n for n in MOUNTS if only is None or n in only]
+    for name in names:
+        print(f"{name}: {MOUNTS[name]['about']}")
     print()
-    print(f"{'mount':<16}{'pattern':<13}{'size cm':>8}{'max tip m/s':>20}  {'limiting joint':<15}{'ribbon gap cm':>14}")
+    print(f"{'mount':<16}{'pattern':<13}{'size cm':>8}{'max tip m/s':>20}  {'limiting joint':<15}{'ribbon gap cm':>14}{'loops a second':>16}")
     rows = []
-    for mount in MOUNTS:
+    for mount in names:
         for pattern in PATTERNS:
-            for size in (10, 20, 30):
+            for size in MOUNTS[mount].get("sizes", (10, 20, 30)):
                 r = check(mount, pattern, size, stick)
                 v = r["max_tip_speed_m_s"]
                 why = "out of reach" if not r["reachable"] else "past a joint limit"
                 speed = f"{v:.2f}" if v is not None else why
+                laps = f"{r['loops_per_s']:.1f}" if v is not None else "-"
                 print(f"{mount:<16}{pattern:<13}{size:>8}{speed:>20}  "
-                      f"{r['limiting_joint'] if v is not None else '-':<15}{r['ribbon_clearance_cm']:>14.1f}")
-                rows.append({k: r[k] for k in r if k not in ("angles", "loop", "turn_per_metre", "centre")})
+                      f"{r['limiting_joint'] if v is not None else '-':<15}{r['ribbon_clearance_cm']:>14.1f}{laps:>16}")
+                rows.append({k: r[k] for k in r if k not in ("angles", "loop", "turn_per_metre", "start_pose")})
     return rows
 
 
@@ -162,12 +233,13 @@ def view(mount, pattern, size, stick):
     shown = {k: r[k] for k in ("mount", "pattern", "size_cm", "stick_m", "limiting_joint", "joint_travel_deg")}
     shown["max_tip_speed_m_s"] = round(v, 2)
     shown["ribbon_clearance_cm"] = round(r["ribbon_clearance_cm"], 1)
+    shown["loops_per_s"] = round(r["loops_per_s"], 2)
     doc = [f"# {run_id}", "", MOUNTS[mount]["about"] + ".", "",
            "On paper only: joint geometry from the public SO-101 model, servo speed from the no-load rating.",
            "", "| | |", "| --- | --- |"] + [f"| {k} | {val} |" for k, val in shown.items()]
     rr.log("run/summary", rr.TextDocument("\n".join(doc), media_type="text/markdown"), static=True)
     rr.log("tip/path", rr.LineStrips3D([r["loop"]], colors=[255, 60, 200], radii=0.002), static=True)
-    start = skeleton(MOUNTS[mount]["pose"], stick, tilt)[-1]
+    start = skeleton(r["start_pose"], stick, tilt)[-1]
     drop = min(1.0, start[2])
     rr.log("ribbon/hanging_at_start", rr.LineStrips3D([[start, start - drop * UP]], colors=[70, 130, 255], radii=0.002), static=True)
     for i, name in enumerate(JOINTS):
@@ -200,6 +272,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--stick", type=float, default=0.6, help="stick length, m (default 0.6)")
     ap.add_argument("--view", choices=list(MOUNTS), help="show one mount in Rerun instead of the table")
+    ap.add_argument("--only", help="mounts to list in the table, e.g. dome,dome-sideways")
     ap.add_argument("--pattern", choices=list(PATTERNS), default="circle")
     ap.add_argument("--size", type=float, default=20, help="pattern size across, cm (default 20)")
     ap.add_argument("--no-view", action="store_true", help="with --view: write the files but do not open the viewer")
@@ -210,7 +283,7 @@ def main():
             rerun = pathlib.Path(sys.executable).parent / "rerun"
             subprocess.Popen([str(rerun), str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
-        table(args.stick)
+        table(args.stick, args.only.split(",") if args.only else None)
 
 
 if __name__ == "__main__":

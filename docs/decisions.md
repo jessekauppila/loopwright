@@ -15,13 +15,13 @@ whenever a decision is made, and move items out of "Open" when they close.
   open: what replaces it. A straight socket on the wrist is the leading
   option; an angled socket showed no gain on paper; a spinner motor has not
   been looked at.
-- **Ribbon: stick direction and camera position.** The paper check favours a
-  level stick pointing at the camera, with the pattern square to the stick.
-  Not decided, and not yet tried on a real arm.
-- **UV wavelength.** 365 nm gives the stronger glow for the rig; a public
-  piece may call for something else.
-- **Frost order.** Buy the glass test parts first, or everything at once.
-  Which Pi model and camera are on hand is still unconfirmed.
+- **Ribbon: stick direction, pattern surface and camera position.** Two
+  candidates from the paper check. (1) Jesse's dome: arm and stick in one
+  line, swung over the top, patterns wrapped on the dome, figure-eight
+  crossing above the base; about 2 to 3 m/s for figures 1 m or more across.
+  (2) A level stick pointing at the camera with small flat patterns; faster
+  on paper, less believable. Where the camera goes for the dome is not
+  worked out. Nothing tried on a real arm.
 - **Repo name.** `loopwright` "for now".
 - **Ribbon: how many links the chain model uses.** The digital test showed
   the predicted shape depends strongly on link length (see
@@ -36,6 +36,11 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Ribbon: stick length is a variable to test, starting at 60 cm.** Why:
   length trades tip speed against weight and flex, and the paper check
   cannot weigh those.
+- **Ribbon: patterns may be drawn on a dome, not only in a flat plane.**
+  Why: the stick is much longer than the arm, so the tip naturally moves on
+  a sphere around the shoulder, and Jesse wants the arm to paint that
+  sphere. This loosens the Nov 27 rule that patterns stay in one plane
+  facing the camera; one camera may no longer be enough.
 - **Ribbon: mounts are compared on paper before any arm is bought**, with
   `ribbon/mounts.py`. Why: it costs nothing and already rules out the
   straight-up pose. Its numbers are estimates from the public SO-101 model
