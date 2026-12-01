@@ -1,0 +1,39 @@
+"""Checks on the paper arm.
+
+    pytest ribbon
+"""
+import numpy as np
+
+from arm import SERVO_SPEED, jacobian, skeleton, tip, track
+from mounts import check
+
+
+def test_rest_pose_matches_the_public_model():
+    # Upper arm vertical, forearm and stick level, pointing forward.
+    pts = skeleton([0, 0, 0, 0, 0], stick=0.6)
+    assert np.allclose(pts[-2], [0.293, 0.0, 0.234], atol=1e-3)
+    assert np.allclose(pts[-1], [0.893, 0.0, 0.234], atol=1e-3)
+
+
+def test_pan_swings_the_tip_at_its_distance_from_the_pan_axis():
+    q = np.zeros(5)
+    reach = tip(q, 0.6)[0] - 0.0388353  # the pan axis sits 39 mm forward of the base origin
+    assert np.isclose(np.linalg.norm(jacobian(q, 0.6)[:, 0]), reach, atol=1e-4)
+
+
+def test_tracking_keeps_the_tip_on_the_line():
+    q0 = np.zeros(5)
+    start = tip(q0, 0.6)
+    line = start + np.linspace(0, 0.1, 50)[:, None] * np.array([0, 1.0, 0])
+    q, miss = track(line, q0, 0.6)
+    assert miss.max() < 1e-4
+    assert np.allclose(tip(q[-1], 0.6), line[-1], atol=1e-4)
+
+
+def test_pattern_square_to_a_level_stick_is_limited_by_the_pan_lever():
+    r = check("forward-square", "circle", 20, 0.6)
+    assert np.isclose(r["max_tip_speed_m_s"], SERVO_SPEED * 0.854, rtol=0.03)
+
+
+def test_arm_and_stick_in_one_line_cannot_draw_a_circle():
+    assert not check("straight-up", "circle", 10, 0.6)["reachable"]

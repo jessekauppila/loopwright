@@ -11,8 +11,13 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Which SO-101 kit, and whether to get the leader arm with it.** The
   follower alone covers the ribbon's first five phases; the leader is wanted
   for hand-led demonstrations.
-- **Ribbon end effector.** Stick in the gripper, an angled socket on the
-  wrist, or a small spinner motor at the wrist.
+- **Ribbon end effector.** The gripper is ruled out (see 2026-11-30). Still
+  open: what replaces it. A straight socket on the wrist is the leading
+  option; an angled socket showed no gain on paper; a spinner motor has not
+  been looked at.
+- **Ribbon: stick direction and camera position.** The paper check favours a
+  level stick pointing at the camera, with the pattern square to the stick.
+  Not decided, and not yet tried on a real arm.
 - **UV wavelength.** 365 nm gives the stronger glow for the rig; a public
   piece may call for something else.
 - **Frost order.** Buy the glass test parts first, or everything at once.
@@ -22,6 +27,19 @@ whenever a decision is made, and move items out of "Open" when they close.
   the predicted shape depends strongly on link length (see
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
+
+## 2026-11-30
+
+- **Ribbon: the stick will not be held in the gripper.** A different end
+  effector comes first. Why: Jesse does not expect the gripper to hold a
+  swinging stick. This replaces the plan's "held in the gripper at first".
+- **Ribbon: stick length is a variable to test, starting at 60 cm.** Why:
+  length trades tip speed against weight and flex, and the paper check
+  cannot weigh those.
+- **Ribbon: mounts are compared on paper before any arm is bought**, with
+  `ribbon/mounts.py`. Why: it costs nothing and already rules out the
+  straight-up pose. Its numbers are estimates from the public SO-101 model
+  and the servo's no-load speed.
 
 ## 2026-11-28
 

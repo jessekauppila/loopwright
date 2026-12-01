@@ -4,7 +4,8 @@ An SO-101 arm swings a ribbon on a stick. A camera scores what the ribbon
 does, and a search maps which patterns, sizes and speeds hold a shape.
 
 The plan is in `../docs/ribbon-test-plan.md`. There is no arm and no camera
-yet. What exists is a digital test of the predictor.
+yet. What exists is two digital tests: the ribbon predictor, and a paper
+comparison of ways to hold the stick.
 
 ## The digital test: the trailing-chain predictor
 
@@ -51,6 +52,55 @@ real ribbon.
 
 So the link length is a setting that has to come from a real ribbon. The hand
 test footage is the first chance to fit it.
+
+## The mount check: where and how to hold the stick
+
+`mounts.py` compares ways of holding the stick, on paper. For each mount,
+pattern and size it finds the fastest tip speed at which no joint turns
+faster than the servo's no-load rating of 270 degrees a second.
+
+    .venv/bin/python ribbon/mounts.py
+    .venv/bin/python ribbon/mounts.py --stick 0.8
+    .venv/bin/python ribbon/mounts.py --view forward-square --pattern circle --size 20
+
+`--view` opens a 3D view of the arm tracing the pattern, with each joint's
+speed and angle plotted beside it. `arm.py` holds the arm's geometry, taken
+from the public SO-101 model. The stick is assumed to start at the wrist-roll
+output, in place of the gripper.
+
+### What the mount check showed (Nov 30, 2026)
+
+All of this is an estimate. The arm's geometry is from the public model, not
+a measured arm. The speed limit is the no-load rating, so real speeds will be
+lower, and acceleration, heat and stick flex are not considered.
+
+Fastest tip speed for a 20 cm circle with a 60 cm stick:
+
+| Mount | Fastest tip speed | Ribbon hangs clear of the arm by |
+| --- | --- | --- |
+| Arm and stick in one line, straight up | Cannot draw it: the tip is already at full reach | 0 cm |
+| Stick straight up, forearm level, camera at the side | Cannot draw it: the wrist is at its limit | 0 cm |
+| Stick straight up, forearm level, camera overhead | Past a joint limit (0.7 m/s for a 10 cm circle) | 0 cm |
+| Stick leaning 45 degrees, camera at the side | Cannot draw it (0.3 m/s for a 10 cm circle) | 42 cm |
+| Stick leaning 45 degrees, pattern square to the stick | 2.8 m/s | 42 cm |
+| Stick level, pointing at the camera, pattern square to the stick | 4.0 m/s | 60 cm |
+| The same with a socket angled 15 degrees | 3.9 m/s | 58 cm |
+
+- **The tip is fast across the stick and slow along it.** The stick is much
+  longer than the arm, so every joint swings the tip sideways and none can
+  push it far in or out. A pattern has to lie square to the stick.
+- **So the camera looks down the length of the stick,** not at the arm from
+  the side.
+- **Pointing the stick straight up loses the base joint.** That joint then
+  turns about the stick's own line and barely moves the tip. A level stick
+  gives it the longest lever.
+- **A straight-up stick hangs the ribbon on the arm.** A level or leaning
+  stick hangs it 40 to 60 cm clear.
+- **An angled socket gains nothing here.** It matters only if the wrist-roll
+  joint is to draw circles by itself.
+- **A longer stick is faster on paper:** 3.1 m/s at 40 cm, 4.0 at 60 and 5.0
+  at 80, for the level stick. Not counted: a longer stick is heavier to
+  swing and bends more.
 
 ## Next
 
