@@ -52,6 +52,15 @@ whenever a decision is made, and move items out of "Open" when they close.
   Madeline Gannon's work. Claude's suggestion: a person's position picks
   among shapes the search has already found, so an action stays a few
   numbers per run. It comes after the search has produced a map.
+- **Whether a crawling arm joins the projects, and where it sits in the
+  order.** From a Nov 23 chat, not yet in this repo: an SO-101 unbolted from
+  its table learns to inch along, with a gait trained by reinforcement
+  learning in MuJoCo and a servo model fitted from real logs (after ETH
+  Zurich's balancing loader). Jesse's aims (Dec 1): a physical-AI job that
+  uses his controls experience, or a return to the arts through one strong
+  piece. Claude's view: the crawl is the more direct bet for both aims, the
+  ribbon the better fit for what Jesse wants to learn and for a gallery
+  piece; both use the same arm. Not decided.
 - **Repo name.** `loopwright` "for now".
 - **Ribbon: how many links the chain model uses.** The digital test showed
   the predicted shape depends strongly on link length (see
