@@ -8,9 +8,11 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Which project is built first.** Frost was chosen as the first loop
   project on Nov 27. The ribbon's much faster loop (seconds per run, not
   twenty minutes) may move it ahead. Not decided.
-- **Which SO-101 kit, and whether to get the leader arm with it.** The
-  follower alone covers the ribbon's first five phases; the leader is wanted
-  for hand-led demonstrations.
+- **Which arm.** The plans assume an SO-101. Jesse is also considering the
+  Robonine SO-ARM102 ($389 for leader and follower): stiffer carbon-filled
+  frame, faster shoulder and elbow servos, a base that turns 352 degrees.
+  Its base servo is the same speed as the SO-101's. All paper checks so far
+  use the SO-101's geometry. See `docs/ribbon-speed-notes.md`.
 - **Ribbon end effector.** The gripper is ruled out (see 2026-11-30). Still
   open: what replaces it. A straight socket on the wrist is the leading
   option; an angled socket showed no gain on paper; a spinner motor has not

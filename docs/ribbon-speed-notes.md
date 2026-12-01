@@ -135,3 +135,83 @@ From beam formulas and the torque check, not from a test:
   which matters once the base servo is fast.
 - **Fibreglass is kinder to the servos and safer when it breaks,** which is
   what working rule 8 (a flexible stick) was written for.
+
+## The Robonine SO-ARM102 (looked up Nov 30, 2026)
+
+Jesse is considering this arm in place of the SO-101. Figures are Robonine's
+own, from its [product page](https://robonine.com/shop/so-arm102-robotic-arm-kit/)
+and [hardware repo](https://github.com/roboninecom/SO-ARM102), unless marked.
+
+| | SO-ARM101 (their figures) | SO-ARM102 |
+| --- | --- | --- |
+| Frame | PLA | PET-CF (carbon-filled plastic) |
+| Reach | 441 mm | 483 mm |
+| Base rotation | 220 degrees | 352 degrees |
+| Rated payload | 150 g | 300 g |
+| Tip sag at 300 g | 7.5 mm | 3.9 mm |
+| Price | | $389 for leader and follower, unassembled |
+
+Follower servos, all 12 V:
+
+| Joint | Servo | No-load speed | Stall torque |
+| --- | --- | --- | --- |
+| Base | STS3235 | 45 RPM (retailers; Robonine gives none) | 30 kg cm |
+| Shoulder lift, elbow | STS3250, brushless | 75 RPM | 50 kg cm |
+| Wrist flex | STS3235 | 45 RPM | 30 kg cm |
+| Wrist roll, gripper | STS3215 | 45 RPM | 30 kg cm |
+
+- **The base is still a 45 RPM servo**, so it is still what limits the
+  steady speed of the dome figure-eight.
+- **The base turns 352 degrees, not 220.** A figure-eight with its long way
+  side to side, which the SO-101 could not do, should be possible.
+- **A URDF is published** (`simulation/urdf/so_arm_102.urdf`), so the paper
+  check can be redone on this arm's real geometry. Not done yet.
+
+Rough speeds, using these servo figures on the SO-101's geometry as a
+stand-in (the SO-ARM102 is about a tenth longer): steady 2.9 m/s as sold,
+about 4.3 to 4.7 m/s with a fast base servo. Unchanged from the SO-101,
+because the base is the same speed.
+
+### Swapping the base servo on the SO-ARM102
+
+- **Body:** STS3235 is listed at 45.22 x 24.72 x 35 mm with a 25-tooth
+  output spline; the ST3215-HS at the same three dimensions. (Retailer and
+  maker pages.)
+- **Load:** the base turns on a 6812 ball bearing, so the servo there
+  supplies torque and little else.
+- **Not confirmed:** the HS's output shaft and horn; whether the STS3235's
+  metal case and double shaft are used by the printed base; whether
+  Robonine's LeRobot plugin, which names the three servo models it supports,
+  accepts a fourth.
+
+### Who to ask
+
+- **Robonine:** hello@robonine.com, or an issue on
+  [their hardware repo](https://github.com/roboninecom/SO-ARM102/issues).
+  They designed the base and wrote the plugin, so both open questions are
+  theirs to answer.
+- **Feetech,** the servo maker: whether a faster-geared 12 V servo exists in
+  the STS3235's body.
+- **The LeRobot community** (Hugging Face Discord and forum): whether anyone
+  runs a faster servo on one joint of a follower.
+
+## Fly rod tips for the stick (searched Nov 30, 2026)
+
+| What | Price found | Note |
+| --- | --- | --- |
+| Generic solid carbon tip blanks | $10 on eBay; 5 for an unlisted price on Amazon (39 cm, 0.8 mm tip, 2.1 mm butt) | Short and very thin |
+| Echo Carbon XL replacement tip section | $25 | A real fly rod's top section |
+| K&E Drift replacement section | $24.95 | |
+| Maxxon Falcon tip section | $70 | |
+
+A fly rod's top section is tapered: stiff at the hand end, fine at the tip.
+Its length and wobble rate are not given in any listing, so they would have
+to be measured: clamp it, pluck it, and film it.
+
+Sources: [eBay solid carbon tip](https://www.ebay.com/itm/197924848766),
+[LureSport tip blanks](https://www.amazon.com/LureSport-Building-Components-Fishing-Accessories/dp/B0BFKZ9WLK),
+[Echo Carbon XL tip](https://pros.rajeffsports.com/products/replacement-rod-tip-section-echo-carbon-xl),
+[K&E Drift sections](https://keoutfitters.com/products/replacement-rod-sections),
+[Maxxon Falcon tip](https://maxxonfly.com/products/falcon-fly-rod-tip-section-only),
+[STS3235 at Feetech](https://www.feetechrc.com/12v-30kg-metal-shell-metal-tooth-iron-core-motor-magnetic-coding-double-shaft-ttl-series-steering-gear.html),
+[STS3235 in the servo database](https://servodatabase.com/servo/feetech/sts3235).
