@@ -9,8 +9,11 @@ place of the gripper.
     import arm
     arm.use("so102")              # switch arm; "so101" is the default
     arm.use("so101", fast_base=True)
+    arm.use("so101", hung=True)   # base bolted overhead, arm hanging down
 
-Units are metres and radians. x points forward from the base, z up.
+Units are metres and radians, in the base's own frame: x points forward and
+z away from whatever the base is bolted to. That is up for an arm on a
+table, and down for a hung arm, whose gravity therefore pulls along +z.
 """
 import json
 import pathlib
@@ -46,10 +49,11 @@ def _turn(axis, angle):
 
 
 class Arm:
-    def __init__(self, name, fast_base=False):
+    def __init__(self, name, fast_base=False, hung=False):
         d = json.loads((ARMS / f"{name}.json").read_text())
         j = d["joints"]
-        self.name, self.label, self.fast_base = name, d["label"], fast_base
+        self.name, self.label, self.fast_base, self.hung = name, d["label"], fast_base, hung
+        self.down = np.array([0.0, 0.0, 1.0 if hung else -1.0])  # the way gravity pulls
         self.servo_note = d["servo_note"]
         self.urdf_joints = [x["urdf_name"] for x in j]
         self.frames = [_frame(x["xyz"], x["rpy"]) for x in j]
@@ -61,6 +65,8 @@ class Arm:
         if fast_base:
             self.speed[0], self.torque[0] = FAST_SPEED, FAST_TORQUE
             self.label += " + fast base servo"
+        if hung:
+            self.label += ", hung"
         self.tool, self.tool_side = np.array(d["tool"], float), np.array(d["tool_side"], float)
         self.straight = None if d["straight"] is None else np.array(d["straight"], float)
         if self.straight is not None:
@@ -121,21 +127,21 @@ class Arm:
                  for i, (mass, com) in enumerate(self.masses) if i >= 1]
         pts = self.skeleton(q, stick)
         parts.append((stick_mass, (pts[-1] + pts[-2]) / 2))
-        total = sum(np.cross(where - origin, [0.0, 0.0, -9.81 * mass]) for mass, where in parts)
+        total = sum(np.cross(where - origin, 9.81 * mass * self.down) for mass, where in parts)
         return float(abs(total @ axis))
 
 
-def load(name, fast_base=False):
-    return Arm(name, fast_base)
+def load(name, fast_base=False, hung=False):
+    return Arm(name, fast_base, hung)
 
 
 A = Arm("so101")  # the arm the functions below work on
 
 
-def use(name, fast_base=False):
+def use(name, fast_base=False, hung=False):
     """Switch the arm every check uses. Returns it."""
     global A
-    A = Arm(name, fast_base)
+    A = Arm(name, fast_base, hung)
     return A
 
 

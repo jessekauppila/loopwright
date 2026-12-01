@@ -310,14 +310,14 @@ def compare(stick, size=150, slim=0.5, fold=40):
     """The squat dome figure-eight on both arms, with and without a fast base servo."""
     from dynamics import drivable_speed
 
-    before = (arm.A.name, arm.A.fast_base)
+    before = (arm.A.name, arm.A.fast_base, arm.A.hung)
     print(f"dome figure-eight {size:g} cm long, slim {slim:g}, arm folded {fold:g} degrees, stick {stick * 100:g} cm (20 g)")
     print("at ends: steady tip speed from joint speed alone.   steady: the same with servo torque counted")
     print("(rigid arm; motor and gear inertia left out).   over top: ceiling if the tip slows at the loop ends.")
     print("shared by servo speed: each joint swings in proportion to how fast its servo is.\n")
     print(f"{'arm':<30}{'how the swing is made':<24}{'at ends':>9}{'steady':>8}  {'runs out first':<22}{'over top':>9}{'overhang cm':>13}{'hold kg cm':>12}")
     for name, fast in (("so101", False), ("so101", True), ("so102", False), ("so102", True)):
-        A = arm.use(name, fast)
+        A = arm.use(name, fast, before[2])
         share = A.speed[1:4] / A.speed[3]
         gaits_here = {"upper arm still": (0, 1, 1), "all three equally": (1, 1, 1),
                       "shared by servo speed": tuple(share)}
@@ -337,12 +337,45 @@ def compare(stick, size=150, slim=0.5, fold=40):
     arm.use(*before)
 
 
+def hang(stick, size=150, slim=0.5, fold=40):
+    """The squat dome figure-eight with the arm on a table and hung from above."""
+    from dynamics import along_loop, drivable_speed, torques
+
+    before = (arm.A.name, arm.A.fast_base, arm.A.hung)
+    print(f"dome figure-eight {size:g} cm long, slim {slim:g}, arm folded {fold:g} degrees, stick {stick * 100:g} cm (20 g)")
+    print("The joint movement is the same either way up; only the pull of gravity is turned over.")
+    print("steady: fastest steady tip speed with servo torque counted (rigid arm; motor and gear inertia left out).")
+    print("hold: most the shoulder needs to hold the arm still.   peak torque: most each joint needs at a steady")
+    print("2.5 m/s, as base / shoulder / elbow / wrist.   ribbon gap: nearest a 1 m ribbon would come")
+    print("to the arm if the tip stopped anywhere on the loop and the ribbon hung still.\n")
+    print(f"{'arm':<36}{'how the swing is made':<20}{'at ends':>8}{'steady':>8}  {'runs out first':<22}"
+          f"{'hold kg cm':>11}  {'peak torque kg cm':<20}{'ribbon gap cm':>14}")
+    for name in ("so101", "so102"):
+        for gait, (lean, curl, flick) in {"upper arm still": (0, 1, 1), "all three equally": (1, 1, 1)}.items():
+            for hung in (False, True):
+                A = arm.use(name, before[1], hung)
+                r = check_dome("dome", "figure-eight", size, stick, slim=slim, fold=fold, lean=lean, curl=curl, flick=flick)
+                if r["max_tip_speed_m_s"] is None:
+                    print(f"{A.label:<36}{gait:<20}{'cannot make this movement':>30}")
+                    continue
+                steady, joint = drivable_speed(r["angles"], r["loop"], stick)
+                why = f"{joint} " + ("speed" if steady > 0.98 * r["max_tip_speed_m_s"] else "torque")
+                q, dq, ddq = along_loop(r["angles"], r["loop"])
+                peak = np.abs(torques(q, dq * 2.5, ddq * 2.5**2, stick)).max(axis=0)[:4] / 9.81 * 100
+                peaks = " / ".join(f"{x:.1f}" for x in peak)
+                gap = min(clearance(pose, stick, 0.0) for pose in r["angles"][::16]) * 100
+                print(f"{A.label:<36}{gait:<20}{r['max_tip_speed_m_s']:>8.2f}{steady:>8.2f}  {why:<22}"
+                      f"{r['shoulder_hold_kg_cm']:>11.1f}  {peaks:<20}{gap:>14.1f}")
+        print()
+    arm.use(*before)
+
+
 def clearance(pose, stick, tilt, ribbon=1.0):
     """Smallest gap between a still, hanging ribbon and the arm (not the stick)."""
     pts = skeleton(pose, stick, tilt)
     top = pts[-1]
-    drop = min(ribbon, top[2])  # the ribbon stops at the table
-    hang = top - np.linspace(0, drop, 200)[:, None] * UP
+    drop = ribbon if arm.A.hung else min(ribbon, top[2])  # on a table the ribbon stops at the table
+    hang = top + np.linspace(0, drop, 200)[:, None] * arm.A.down
     body = np.concatenate([np.linspace(a, b, 40) for a, b in zip(pts[:-2], pts[1:-1])])
     return float(np.linalg.norm(hang[:, None] - body[None], axis=-1).min())
 
@@ -379,7 +412,7 @@ def view(mount, pattern, size, stick, **dome):
         sys.exit(f"{mount} cannot trace a {size:g} cm {pattern} with a {stick * 100:g} cm stick")
     tilt = np.radians(MOUNTS[mount]["tilt"])
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_id = f"mount-{stamp}-{arm.A.name}{'-fastbase' if arm.A.fast_base else ''}-{mount}-{pattern}-{size:g}cm-stick{stick * 100:g}cm"
+    run_id = f"mount-{stamp}-{arm.A.name}{'-fastbase' if arm.A.fast_base else ''}{'-hung' if arm.A.hung else ''}-{mount}-{pattern}-{size:g}cm-stick{stick * 100:g}cm"
     RUNS.mkdir(exist_ok=True)
     path = RUNS / f"{run_id}.rrd"
 
@@ -397,7 +430,8 @@ def view(mount, pattern, size, stick, **dome):
     )
     rr.init("loopwright_ribbon_mounts", recording_id=run_id)
     rr.save(path, default_blueprint=blueprint)
-    rr.log("/", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
+    # A hung arm is drawn with its own z pointing down the screen.
+    rr.log("/", rr.ViewCoordinates.RIGHT_HAND_Z_DOWN if arm.A.hung else rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
 
     shown = {"arm": arm.A.label}
     shown |= {k: r[k] for k in ("mount", "pattern", "size_cm", "stick_m", "slim", "flick", "fold", "curl", "lean",
@@ -412,8 +446,11 @@ def view(mount, pattern, size, stick, **dome):
     if r.get("fold"):
         about = (f"Arm folded {r['fold']:g} degrees over the base, stick swung over the top. "
                  "Pattern wrapped on the dome, long way front to back")
+        if arm.A.hung:
+            about = (f"Arm hung from above and folded {r['fold']:g} degrees under the base, stick swung "
+                     "through the bottom. Pattern wrapped on a bowl below the arm, long way front to back")
     doc = [f"# {run_id}", "", about + ".", "",
-           f"On paper only: joint geometry from the public {arm.A.label} model, servo speed from the no-load rating.",
+           f"On paper only: joint geometry from the public {arm.A.label.split(',')[0]} model, servo speed from the no-load rating.",
            "", "| | |", "| --- | --- |"] + [f"| {k} | {val} |" for k, val in shown.items()]
     rr.log("run/summary", rr.TextDocument("\n".join(doc), media_type="text/markdown"), static=True)
     # The path, coloured by how fast the tip could go at each point:
@@ -438,8 +475,8 @@ def view(mount, pattern, size, stick, **dome):
     else:
         print("  drawing the arm as lines; run ribbon/fetch_arms.py once for the real shape")
     start = skeleton(r["start_pose"], stick, tilt)[-1]
-    drop = min(1.0, start[2])
-    rr.log("ribbon/hanging_at_start", rr.LineStrips3D([[start, start - drop * UP]], colors=[70, 130, 255], radii=0.002), static=True)
+    drop = 1.0 if arm.A.hung else min(1.0, start[2])
+    rr.log("ribbon/hanging_at_start", rr.LineStrips3D([[start, start + drop * arm.A.down]], colors=[70, 130, 255], radii=0.002), static=True)
     for i, name in enumerate(JOINTS):
         rr.log(f"joint_speed/{name}", rr.SeriesLines(names=name), static=True)
         rr.log(f"joint_angle/{name}", rr.SeriesLines(names=name), static=True)
@@ -488,10 +525,14 @@ def main():
     ap.add_argument("--arm", choices=["so101", "so102"], default="so101", help="which arm (default so101)")
     ap.add_argument("--fast-base", action="store_true", help="put the fast ST3215-HS servo on the base joint")
     ap.add_argument("--compare", action="store_true", help="dome figure-eight on both arms, with and without a fast base")
+    ap.add_argument("--hung", action="store_true", help="hang the arm from above, base bolted overhead")
+    ap.add_argument("--hang", action="store_true", help="dome figure-eight: arm on a table against arm hung from above")
     ap.add_argument("--no-view", action="store_true", help="with --view: write the files but do not open the viewer")
     args = ap.parse_args()
-    arm.use(args.arm, args.fast_base)
-    if args.compare:
+    arm.use(args.arm, args.fast_base, args.hung)
+    if args.hang:
+        hang(args.stick, args.size if args.size != 20 else 150)
+    elif args.compare:
         compare(args.stick, args.size if args.size != 20 else 150)
     elif args.explore:
         explore(args.stick)

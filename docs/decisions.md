@@ -43,6 +43,15 @@ whenever a decision is made, and move items out of "Open" when they close.
   Python, Rerun and OpenCV. Nothing has been asked of Loupe yet. Not known:
   which arm, whether a laptop can set variables and read joint positions,
   the cell's limits and guarding, and what Loupe would want in return.
+- **Ribbon: arm on a table or hung from above.** On paper (Dec 1) hanging
+  leaves tip speed unchanged, cuts the swing's peak servo torque to about a
+  third, and lets a stopped ribbon fall clear of the arm. Against it: it
+  needs a stiff overhead frame, and the pattern becomes a bowl below the arm.
+  To be judged by eye in the hand test, rod held both ways up.
+- **Ribbon: whether the piece reacts to people.** Jesse's idea (Dec 1), after
+  Madeline Gannon's work. Claude's suggestion: a person's position picks
+  among shapes the search has already found, so an action stays a few
+  numbers per run. It comes after the search has produced a map.
 - **Repo name.** `loopwright` "for now".
 - **Ribbon: how many links the chain model uses.** The digital test showed
   the predicted shape depends strongly on link length (see

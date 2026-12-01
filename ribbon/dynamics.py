@@ -21,7 +21,7 @@ from arm import JOINTS
 def build(stick, stick_mass=0.02):
     """A MuJoCo model of the arm with a stick in place of the gripper's load."""
     A = arm.A
-    out = ['<mujoco><option gravity="0 0 -9.81"/><worldbody>']
+    out = [f'<mujoco><option gravity="{" ".join(map(str, 9.81 * A.down))}"/><worldbody>']
     for name, frame, axis, (mass, com) in zip(JOINTS, A.frames, A.axes, A.masses):
         quat = np.zeros(4)
         mujoco.mju_mat2Quat(quat, frame[:3, :3].flatten())

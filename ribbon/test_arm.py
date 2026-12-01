@@ -7,6 +7,7 @@ import pytest
 
 import arm
 from arm import jacobian, skeleton, tip, track
+import mounts
 from mounts import check
 
 
@@ -111,3 +112,16 @@ def test_a_fast_base_servo_raises_the_speed_at_the_loop_ends():
     arm.use("so102", fast_base=True)
     fast = check("dome", "figure-eight", 150, 0.6, **kw)["max_tip_speed_m_s"]
     assert fast > 1.3 * slow
+
+
+def test_hanging_the_arm_turns_the_holding_torque_over_and_eases_the_swing():
+    from dynamics import along_loop, torques
+    peak = {}
+    for hung in (False, True):
+        arm.use("so101", hung=hung)
+        r = mounts.check_dome("dome", "figure-eight", 150, 0.6, slim=0.5, fold=40, lean=0, curl=1, flick=1)
+        q, dq, ddq = along_loop(r["angles"], r["loop"])
+        still = torques(q[:1], 0 * q[:1], 0 * q[:1], 0.6)[0]
+        peak[hung] = (still, np.abs(torques(q, dq * 2.5, ddq * 2.5**2, 0.6)).max(axis=0))
+    assert np.allclose(peak[True][0], -peak[False][0], atol=1e-9)   # same pose, gravity reversed
+    assert peak[True][1][1] < 0.6 * peak[False][1][1]               # shoulder works less when hung

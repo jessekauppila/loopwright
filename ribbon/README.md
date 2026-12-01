@@ -290,6 +290,39 @@ joints equally, and each joint in proportion to its servo's speed.
 
 ![The SO-ARM102 on the dome figure-eight](../docs/so102-dome-view.jpg)
 
+### Hanging the arm upside down (Dec 1, 2026)
+
+    .venv/bin/python ribbon/mounts.py --hang
+    .venv/bin/python ribbon/mounts.py --hung --view dome --pattern figure-eight --size 150 --slim 0.5 --fold 40 --lean 0 --curl 1 --flick 1
+
+The same squat figure-eight with the base bolted overhead and the arm
+hanging down, so the dome becomes a bowl below the arm. `--hung` works with
+every other option. The joint movement is identical; only the pull of
+gravity is turned over. Still paper, with the same things left out as above.
+
+| SO-101, upper arm still | On a table | Hung |
+| --- | --- | --- |
+| Steady tip speed | 2.9 m/s | 2.9 m/s |
+| Steady, with a fast base servo | 4.5 m/s | 4.7 m/s |
+| Torque to hold still, shoulder | 3.7 kg cm | 3.7 kg cm |
+| Peak torque at 2.5 m/s: shoulder / elbow / wrist | 10.8 / 10.2 / 4.5 kg cm | 3.8 / 3.6 / 1.6 kg cm |
+| Nearest a still 1 m ribbon comes to the arm | 1 cm | 60 cm |
+
+- **Speed does not change.** The base servo sets the pace either way up.
+- **The swing takes about a third of the torque.** A hung arm is a pendulum:
+  at each end of the swing gravity pulls it back toward the middle, where on
+  a table gravity pulls it further over and the servos must fight that as
+  well as turn the arm round. The SO-ARM102 shows the same (shoulder 13.9
+  down to 5.2 kg cm).
+- **The ribbon falls clear.** On a table, a tip that stops near the top
+  drops the ribbon down the stick and onto the arm. Hung, the ribbon hangs
+  below the tip, a stick's length from the arm, wherever the tip stops.
+- **Not checked:** how stiff the overhead frame must be, whether these
+  servos and their gears mind running upside down, and how a bowl below the
+  arm looks beside a dome above it.
+
+![The SO-101 hung from above on the same figure-eight](../docs/hung-dome-view.jpg)
+
 How these speeds compare with the other projects, and what a bendy stick or
 a faster servo would add, is in `../docs/ribbon-speed-notes.md`.
 
