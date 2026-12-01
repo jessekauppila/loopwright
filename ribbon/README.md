@@ -326,6 +326,49 @@ gravity is turned over. Still paper, with the same things left out as above.
 How these speeds compare with the other projects, and what a bendy stick or
 a faster servo would add, is in `../docs/ribbon-speed-notes.md`.
 
+## The video reader: tip, ribbon line and tip speed from a clip (Dec 1, 2026)
+
+    .venv/bin/python ribbon/fake_video.py
+    .venv/bin/python ribbon/reader.py runs/fake-figure-eight.mp4 --scale-m 1 --scale-px 300
+
+`reader.py` reads a ribbon video with OpenCV. For each frame it finds the
+stick tip from a coloured marker (red by default), walks the ribbon's centre
+line from the tip toward the tail, and works out tip speed. It logs the
+video with the tip and line drawn over it to Rerun, so you can see whether
+it found the right thing.
+
+![The reader on a fake clip](../docs/reader-view.jpg)
+
+**It has only been tested on fake videos.** `fake_video.py` draws a ribbon
+from the chain predictor, so the true tip, shape and scale are known. Those
+clips have no blur, no hand in shot and even light. On them:
+
+| What | Result on the fake clips |
+| --- | --- |
+| Tip position | Within 0.3 pixels |
+| Tip speed | Within 2 percent once up to speed |
+| Centre line, open shapes (40 cm circle, 100 cm figure-eight) | Whole ribbon traced in every frame |
+| Centre line, looping shapes (60 cm figure-eight) | Whole ribbon in about 9 frames in 10 |
+| Centre line, ribbon coiled on itself (15 cm circle) | Whole ribbon in about 2 frames in 10 |
+
+Where the ribbon lies on or beside itself, one frame cannot say which
+strand is which, and the line stops short. It stays on the ribbon; it just
+does not reach the tail.
+
+Two things you must tell it:
+
+- **The scale.** A known length in the shot and the pixels it spans
+  (`--scale-m`, `--scale-px`). Without it, speeds are in pixels a second.
+  To find the pixels: run once without, then hover over the two ends of the
+  stick in the viewer and read off the positions.
+- **The real frame rate of slow-motion footage** (`--fps 240`). A phone
+  saves slow motion to play back at 30 frames a second, and the file only
+  says 30. Left alone, every speed comes out eight times too low.
+
+For the hand test this asks for: a red marker on the stick tip (or give
+another colour with `--marker-hue`), a ribbon of a different strong colour,
+a plain dark background, and a fixed camera square to the swing.
+
 ## Next
 
 The hand test from the plan: a dowel, two or three ribbons and a phone

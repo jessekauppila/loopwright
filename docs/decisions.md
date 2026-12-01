@@ -69,6 +69,16 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## 2026-12-01
 
+- **Ribbon: a video reader is built before the hand test, with OpenCV.**
+  `ribbon/reader.py` finds the stick tip from a coloured marker, walks the
+  ribbon's centre line, and measures tip speed. Why: the hand test asks at
+  what tip speed a shape holds, and speed cannot be read off a video by
+  eye. The same code is the start of phase 4's scoring. It has been tested
+  on fake videos only.
+- **Ribbon: the hand test uses a coloured marker on the stick tip.** Red by
+  default, and a different strong colour from the ribbon. Why: it is what
+  the reader tracks.
+
 - **Stack choices that follow what robotics job postings ask for.** From a
   small sample of 2026 postings (about a dozen, not verified as open):
   - If the crawling arm is built, it trains in MuJoCo with a PyTorch-based

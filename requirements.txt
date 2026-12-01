@@ -2,3 +2,4 @@ mujoco
 numpy
 rerun-sdk
 pytest
+opencv-python-headless
