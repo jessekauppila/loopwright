@@ -64,8 +64,8 @@ faster than the servo's no-load rating of 270 degrees a second.
     .venv/bin/python ribbon/mounts.py --view forward-square --pattern circle --size 20
 
 `--view` opens a 3D view of the arm tracing the pattern, with each joint's
-speed and angle plotted beside it. Run `ribbon/fetch_so101.py` once to
-download the arm's real shape (15 MB, kept out of git in `data/so101/`);
+speed and angle plotted beside it. Run `ribbon/fetch_arms.py` once to
+download the arms' real shapes (about 15 MB each, kept out of git in `data/`);
 without it the arm is drawn as plain lines. The tip's path is coloured by how
 fast the joints would let the tip go there: blue slowest, yellow fastest.
 
@@ -248,6 +248,47 @@ Squat arm, figure-eight 150 cm long, steady 2.5 m/s at the tip:
   could change once motor and gear inertia are counted.
 - **The shoulder's real gain is over the top,** where three joints adding
   their speeds raise the ceiling from 6.7 to 10.9 m/s.
+
+### Two arms, with and without a fast base servo (Nov 30, 2026)
+
+    .venv/bin/python ribbon/mounts.py --compare
+    .venv/bin/python ribbon/mounts.py --arm so102 --view dome --pattern figure-eight --size 150 --slim 0.5 --fold 40 --curl 1 --flick 1
+
+The same squat dome figure-eight (150 cm long, 60 cm stick of 20 g) on the
+SO-101 and on Robonine's SO-ARM102, each from its own public model and its
+own servo figures. "Fast base" swaps the base servo for an ST3215-HS (106 RPM
+against 45, 20 kg cm against 30). Still paper: no-load speeds, rigid arm,
+motor and gear inertia left out.
+
+| Arm | Steady, joint speed only | Steady, torque counted | Over the top (ceiling) |
+| --- | --- | --- | --- |
+| SO-101 | 2.9 m/s | 2.9 m/s | 6.7 to 10.9 m/s |
+| SO-101, fast base | 6.7 | 3.9 to 4.5 | 6.7 to 10.9 |
+| SO-ARM102 | 3.0 | 2.9 | 6.8 to 16.1 |
+| SO-ARM102, fast base | 6.8 | 4.2 to 4.7 | 6.8 to 16.1 |
+
+The ranges cover three ways of sharing the swing: upper arm still, all three
+joints equally, and each joint in proportion to its servo's speed.
+
+- **As sold, the two arms are the same at steady speed.** Both have a 45 RPM
+  base servo, and the base sets the pace.
+- **A fast base servo lifts both to about 4 to 4.7 m/s.** After that, torque
+  runs out: the elbow or shoulder on the SO-101, the weaker fast base servo
+  itself on the SO-ARM102.
+- **The SO-ARM102's advantage is over the top.** Its shoulder and elbow
+  servos are two thirds faster, which raises the ceiling there from 10.9 to
+  16.1 m/s when they take a bigger share of the swing.
+- **The SO-ARM102 can also turn the figure sideways.** Its base turns 352
+  degrees, so the long way can run side to side. A circle round the top is
+  still out: it needs a full turn.
+- **Its elbow bends 63 degrees past straight,** where the SO-101's stops at 7.
+- **In this model the SO-ARM102 is not longer** than the SO-101 (wrist 41 cm
+  above the table against 43 with the arm straight up). Robonine's 483 mm
+  reach figure presumably includes the gripper.
+- **It is heavier to hold up** (5.6 kg cm against 3.7 at the shoulder), on a
+  shoulder servo rated 50 against 30.
+
+![The SO-ARM102 on the dome figure-eight](../docs/so102-dome-view.jpg)
 
 How these speeds compare with the other projects, and what a bendy stick or
 a faster servo would add, is in `../docs/ribbon-speed-notes.md`.

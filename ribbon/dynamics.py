@@ -2,7 +2,7 @@
 servos could really drive it.
 
 MuJoCo works out the torques from a rigid model of the arm: the joint
-positions and link masses of the public SO-101 model, plus a stick.
+positions and link masses of the arm's public model, plus a stick.
 
 What this leaves out, so the answers are still on the optimistic side:
 - the servo's own motor and gears, which also have to be spun up;
@@ -14,26 +14,23 @@ mass), and the gripper's mass stands in for whatever socket replaces it.
 import mujoco
 import numpy as np
 
-from arm import _FRAMES, _MASSES, JOINTS, SERVO_SPEED
-
-# ST3215 at 12 V: 30 kg cm stall torque (maker's figure).
-STALL_TORQUE = 30 * 9.81 / 100
-_SHOULDER_LINK = (0.100, (-0.0307604, 0.0, -0.0252713))
+import arm
+from arm import JOINTS
 
 
 def build(stick, stick_mass=0.02):
     """A MuJoCo model of the arm with a stick in place of the gripper's load."""
-    lumps = [_SHOULDER_LINK] + [(m, com) for _, m, com in _MASSES]
+    A = arm.A
     out = ['<mujoco><option gravity="0 0 -9.81"/><worldbody>']
-    for name, frame, (mass, com) in zip(JOINTS, _FRAMES, lumps):
+    for name, frame, axis, (mass, com) in zip(JOINTS, A.frames, A.axes, A.masses):
         quat = np.zeros(4)
         mujoco.mju_mat2Quat(quat, frame[:3, :3].flatten())
         r = 0.03  # spread of the lump, metres
         out.append(f'<body name="{name}" pos="{" ".join(map(str, frame[:3, 3]))}" quat="{" ".join(map(str, quat))}">'
-                   f'<joint name="{name}" type="hinge" axis="0 0 1"/>'
+                   f'<joint name="{name}" type="hinge" axis="{" ".join(map(str, axis))}"/>'
                    f'<inertial pos="{" ".join(map(str, com))}" mass="{mass}" diaginertia="{mass * r * r} {mass * r * r} {mass * r * r}"/>')
     # The stick is a body of its own: a body given an explicit mass ignores its shapes.
-    out.append(f'<body name="stick"><geom type="capsule" fromto="0 0 0 0 0 {-stick}" size="0.002" mass="{stick_mass}"/></body>')
+    out.append(f'<body name="stick"><geom type="capsule" fromto="0 0 0 {" ".join(map(str, A.tool * stick))}" size="0.002" mass="{stick_mass}"/></body>')
     out.append("</body>" * len(JOINTS) + "</worldbody></mujoco>")
     model = mujoco.MjModel.from_xml_string("".join(out))
     return model, mujoco.MjData(model)
@@ -75,7 +72,7 @@ def servo_headroom(angles, loop, tip_speed, stick, stick_mass=0.02):
     q, dq, ddq = along_loop(angles, loop)
     speed, accel = dq * tip_speed, ddq * tip_speed**2
     need = np.abs(torques(q, speed, accel, stick, stick_mass))
-    have = STALL_TORQUE * np.clip(1 - np.abs(speed) / SERVO_SPEED, 1e-6, None)
+    have = arm.A.torque * np.clip(1 - np.abs(speed) / arm.A.speed, 1e-6, None)
     share = need / have
     j = int(share.max(axis=0).argmax())
     return float(share.max()), JOINTS[j], float(need[:, j].max())

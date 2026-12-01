@@ -1,0 +1,179 @@
+{
+ "label": "SO-101",
+ "source": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/Simulation/SO101/so101_new_calib.urdf",
+ "servo_note": "ST3215 at 12 V on every joint: 45 RPM no-load, 30 kg cm stall (Waveshare)",
+ "tool": [
+  0,
+  0,
+  -1
+ ],
+ "tool_side": [
+  1,
+  0,
+  0
+ ],
+ "joints": [
+  {
+   "name": "shoulder_pan",
+   "urdf_name": "shoulder_pan",
+   "xyz": [
+    0.0388353,
+    -8.97657e-09,
+    0.0624
+   ],
+   "rpy": [
+    3.14159,
+    4.18253e-17,
+    -3.14159
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits": [
+    -1.91986,
+    1.91986
+   ],
+   "link_mass": 0.100006,
+   "link_com": [
+    -0.0307604,
+    -1.66727e-05,
+    -0.0252713
+   ],
+   "servo_speed": 4.71238898038469,
+   "servo_torque": 2.943
+  },
+  {
+   "name": "shoulder_lift",
+   "urdf_name": "shoulder_lift",
+   "xyz": [
+    -0.0303992,
+    -0.0182778,
+    -0.0542
+   ],
+   "rpy": [
+    -1.5708,
+    -1.5708,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits": [
+    -1.74533,
+    1.74533
+   ],
+   "link_mass": 0.103,
+   "link_com": [
+    -0.0898471,
+    -0.00838224,
+    0.0184089
+   ],
+   "servo_speed": 4.71238898038469,
+   "servo_torque": 2.943
+  },
+  {
+   "name": "elbow_flex",
+   "urdf_name": "elbow_flex",
+   "xyz": [
+    -0.11257,
+    -0.028,
+    1.73763e-16
+   ],
+   "rpy": [
+    -3.63608e-16,
+    8.74301e-16,
+    1.5708
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits": [
+    -1.69,
+    1.69
+   ],
+   "link_mass": 0.104,
+   "link_com": [
+    -0.0980701,
+    0.00324376,
+    0.0182831
+   ],
+   "servo_speed": 4.71238898038469,
+   "servo_torque": 2.943
+  },
+  {
+   "name": "wrist_flex",
+   "urdf_name": "wrist_flex",
+   "xyz": [
+    -0.1349,
+    0.0052,
+    3.62355e-17
+   ],
+   "rpy": [
+    4.02456e-15,
+    8.67362e-16,
+    -1.5708
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits": [
+    -1.65806,
+    1.65806
+   ],
+   "link_mass": 0.079,
+   "link_com": [
+    -0.000103312,
+    -0.0386143,
+    0.0281156
+   ],
+   "servo_speed": 4.71238898038469,
+   "servo_torque": 2.943
+  },
+  {
+   "name": "wrist_roll",
+   "urdf_name": "wrist_roll",
+   "xyz": [
+    5.55112e-17,
+    -0.0611,
+    0.0181
+   ],
+   "rpy": [
+    1.5708,
+    0.0486795,
+    3.14159
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits": [
+    -2.74385,
+    2.84121
+   ],
+   "link_mass": 0.087,
+   "link_com": [
+    0.000213627,
+    0.000245138,
+    -0.025187
+   ],
+   "servo_speed": 4.71238898038469,
+   "servo_torque": 2.943
+  }
+ ],
+ "straight": [
+  0.0,
+  0.0,
+  -1.5708,
+  0.0,
+  0.0
+ ]
+}

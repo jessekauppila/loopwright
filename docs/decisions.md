@@ -9,10 +9,11 @@ whenever a decision is made, and move items out of "Open" when they close.
   project on Nov 27. The ribbon's much faster loop (seconds per run, not
   twenty minutes) may move it ahead. Not decided.
 - **Which arm.** The plans assume an SO-101. Jesse is also considering the
-  Robonine SO-ARM102 ($389 for leader and follower): stiffer carbon-filled
-  frame, faster shoulder and elbow servos, a base that turns 352 degrees.
-  Its base servo is the same speed as the SO-101's. All paper checks so far
-  use the SO-101's geometry. See `docs/ribbon-speed-notes.md`.
+  Robonine SO-ARM102 ($389 for leader and follower). On paper the two are
+  equal at steady speed (the base servo is the same); the SO-ARM102 is
+  stiffer, faster over the top, and its base turns nearly all the way
+  round. See `ribbon/README.md` and `docs/ribbon-speed-notes.md`. Not
+  decided.
 - **Ribbon end effector.** The gripper is ruled out (see 2026-11-30). Still
   open: what replaces it. A straight socket on the wrist is the leading
   option; an angled socket showed no gain on paper; a spinner motor has not
@@ -43,6 +44,14 @@ whenever a decision is made, and move items out of "Open" when they close.
   be fitted to real ribbon footage from the hand test.
 
 ## 2026-11-30
+
+- **Ribbon: try a fly rod tip section as the stick.** Why: it is built to
+  throw a light line with a flick, it is tapered, replacements cost about
+  $25, and Jesse fly fishes. Its length and wobble rate are to be measured
+  in the hand test. The carbon-or-fibreglass question stays open behind it.
+- **Ribbon: paper checks run on both arms.** `ribbon/arms/` holds the SO-101
+  and the SO-ARM102, each from its public model, so any check can be run on
+  either with `--arm`.
 
 - **Ribbon: the stick will not be held in the gripper.** A different end
   effector comes first. Why: Jesse does not expect the gripper to hold a

@@ -1,31 +1,28 @@
-"""SO-101 geometry on paper: where the stick tip is, and how fast it can go.
+"""An arm on paper: where the stick tip is, and how fast it can go.
 
-The joint positions come from the public SO-101 model, not from a measured
-arm:
-https://github.com/TheRobotStudio/SO-ARM100/blob/main/Simulation/SO101/so101_new_calib.urdf
-(read on Nov 30, 2026). The stick is assumed to start at the wrist-roll
-output, in place of the gripper.
+Two arms are described in ribbon/arms/: the SO-101 and Robonine's SO-ARM102.
+Each file holds joint positions, limits, link masses and servo figures taken
+from that arm's public model (see urdf_to_arm.py). Nothing here was measured
+on a real arm. The stick is assumed to start at the wrist-roll joint, in
+place of the gripper.
+
+    import arm
+    arm.use("so102")              # switch arm; "so101" is the default
+    arm.use("so101", fast_base=True)
 
 Units are metres and radians. x points forward from the base, z up.
 """
+import json
+import pathlib
+
 import numpy as np
 
 JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
+ARMS = pathlib.Path(__file__).resolve().parent / "arms"
 
-# (position, roll-pitch-yaw) of each joint in the frame of the one before,
-# and its (lower, upper) limit. Every joint turns about its own z axis.
-_ORIGINS = [
-    ((0.0388353, 0.0, 0.0624), (3.14159, 0.0, -3.14159)),
-    ((-0.0303992, -0.0182778, -0.0542), (-1.5708, -1.5708, 0.0)),
-    ((-0.11257, -0.028, 0.0), (0.0, 0.0, 1.5708)),
-    ((-0.1349, 0.0052, 0.0), (0.0, 0.0, -1.5708)),
-    ((0.0, -0.0611, 0.0181), (1.5708, 0.0486795, 3.14159)),
-]
-LIMITS = np.array([(-1.91986, 1.91986), (-1.74533, 1.74533), (-1.69, 1.69),
-                   (-1.65806, 1.65806), (-2.74385, 2.84121)])
-
-# ST3215 servo at 12 V with no load: 45 RPM. Under load it will be slower.
-SERVO_SPEED = 45 * 2 * np.pi / 60
+# ST3215-HS at 12 V, maker's figures: the fast servo tried on the base joint.
+FAST_SPEED = 106 * 2 * np.pi / 60
+FAST_TORQUE = 20 * 9.81 / 100
 
 
 def _frame(xyz, rpy):
@@ -39,64 +36,119 @@ def _frame(xyz, rpy):
     return m
 
 
-_FRAMES = [_frame(*o) for o in _ORIGINS]
+def _turn(axis, angle):
+    """Rotation by `angle` about a unit axis, as a 4 x 4 transform."""
+    x, y, z = axis
+    k = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+    m = np.eye(4)
+    m[:3, :3] = np.eye(3) + np.sin(angle) * k + (1 - np.cos(angle)) * (k @ k)
+    return m
+
+
+class Arm:
+    def __init__(self, name, fast_base=False):
+        d = json.loads((ARMS / f"{name}.json").read_text())
+        j = d["joints"]
+        self.name, self.label, self.fast_base = name, d["label"], fast_base
+        self.servo_note = d["servo_note"]
+        self.urdf_joints = [x["urdf_name"] for x in j]
+        self.frames = [_frame(x["xyz"], x["rpy"]) for x in j]
+        self.axes = [np.array(x["axis"]) / np.linalg.norm(x["axis"]) for x in j]
+        self.limits = np.array([x["limits"] for x in j])
+        self.masses = [(x["link_mass"], np.array(x["link_com"])) for x in j]  # the link each joint carries
+        self.speed = np.array([x["servo_speed"] for x in j], float)    # no-load, rad/s
+        self.torque = np.array([x["servo_torque"] for x in j], float)  # stall, N m
+        if fast_base:
+            self.speed[0], self.torque[0] = FAST_SPEED, FAST_TORQUE
+            self.label += " + fast base servo"
+        self.tool, self.tool_side = np.array(d["tool"], float), np.array(d["tool_side"], float)
+        self.straight = None if d["straight"] is None else np.array(d["straight"], float)
+        if self.straight is not None:
+            # Which way each joint turns: +1 if a positive angle tips the stick
+            # forward (shoulder, elbow, wrist) or swings it toward +y (base).
+            self.forward = np.ones(5)
+            for i in (1, 2, 3):
+                d_q = np.zeros(5)
+                d_q[i] = 1e-4
+                self.forward[i] = np.sign(self.tip(self.straight + d_q, 1.0)[0] - self.tip(self.straight - d_q, 1.0)[0])
+            level = self.pose(0, np.pi / 2, 0)
+            d_q = np.zeros(5)
+            d_q[0] = 1e-4
+            self.forward[0] = np.sign(self.tip(level + d_q, 1.0)[1] - self.tip(level - d_q, 1.0)[1])
+
+    def pose(self, lift, elbow, wrist, base=0.0):
+        """Joint angles for a pose given as forward tips from straight up.
+
+        (0, 0, 0) is arm and stick in one line, pointing up. (0, 90 deg, 0)
+        is the rest pose: upper arm upright, forearm and stick level.
+        """
+        return self.straight + self.forward * [base, lift, elbow, wrist, 0.0]
+
+    def link_frames(self, q):
+        m = np.eye(4)
+        out = []
+        for frame, axis, a in zip(self.frames, self.axes, q):
+            m = m @ frame @ _turn(axis, a)
+            out.append(m.copy())
+        return out
+
+    def skeleton(self, q, stick, tilt=0.0):
+        """Points along the arm for joint angles q: base, five joints, stick tip.
+
+        stick: stick length. tilt: angle between the stick and the wrist-roll
+        axis; 0 means the stick continues the line of the forearm.
+        Returns (7, 3). The last point is the tip, the one before it the
+        stick's base.
+        """
+        frames = self.link_frames(q)
+        pts = [np.zeros(3)] + [f[:3, 3] for f in frames]
+        along = np.cos(tilt) * self.tool + np.sin(tilt) * self.tool_side
+        pts.append(frames[-1][:3, 3] + stick * (frames[-1][:3, :3] @ along))
+        return np.array(pts)
+
+    def tip(self, q, stick, tilt=0.0):
+        return self.skeleton(q, stick, tilt)[-1]
+
+    def shoulder_load(self, q, stick, stick_mass=0.02):
+        """Torque (N m) the shoulder-lift servo needs just to hold this pose still.
+
+        An estimate: masses from the public model, and an assumed stick mass.
+        """
+        frames = self.link_frames(q)
+        origin = frames[1][:3, 3]
+        axis = frames[1][:3, :3] @ self.axes[1]
+        parts = [(mass, (frames[i] @ np.array([*com, 1.0]))[:3])
+                 for i, (mass, com) in enumerate(self.masses) if i >= 1]
+        pts = self.skeleton(q, stick)
+        parts.append((stick_mass, (pts[-1] + pts[-2]) / 2))
+        total = sum(np.cross(where - origin, [0.0, 0.0, -9.81 * mass]) for mass, where in parts)
+        return float(abs(total @ axis))
+
+
+def load(name, fast_base=False):
+    return Arm(name, fast_base)
+
+
+A = Arm("so101")  # the arm the functions below work on
+
+
+def use(name, fast_base=False):
+    """Switch the arm every check uses. Returns it."""
+    global A
+    A = Arm(name, fast_base)
+    return A
 
 
 def skeleton(q, stick, tilt=0.0):
-    """Points along the arm for joint angles q: base, five joints, stick tip.
-
-    stick: stick length. tilt: angle between the stick and the wrist-roll
-    axis; 0 means the stick continues the line of the forearm.
-    Returns (7, 3). The last point is the tip, the one before it the stick's
-    base.
-    """
-    m = np.eye(4)
-    pts = [np.zeros(3)]
-    for frame, a in zip(_FRAMES, q):
-        c, s = np.cos(a), np.sin(a)
-        turn = np.eye(4)
-        turn[:2, :2] = [[c, -s], [s, c]]
-        m = m @ frame @ turn
-        pts.append(m[:3, 3].copy())
-    along = np.array([np.sin(tilt), 0.0, -np.cos(tilt)])  # the tool points along -z
-    pts.append(m[:3, 3] + stick * (m[:3, :3] @ along))
-    return np.array(pts)
-
-
-# Mass (kg) and centre of mass of the four links past the shoulder, each in
-# its own joint's frame, from the same public model. The last is the gripper,
-# standing in for whatever socket replaces it.
-_MASSES = [
-    (1, 0.103, (-0.0898471, -0.00838224, 0.0184089)),   # upper arm
-    (2, 0.104, (-0.0980701, 0.00324376, 0.0182831)),    # forearm
-    (3, 0.079, (-0.000103312, -0.0386143, 0.0281156)),  # wrist
-    (4, 0.087, (0.000213627, 0.000245138, -0.025187)),  # gripper
-]
-
-
-def shoulder_load(q, stick, stick_mass=0.02):
-    """Torque (N m) the shoulder-lift servo needs just to hold this pose still.
-
-    An estimate: masses from the public model, and an assumed stick mass.
-    """
-    m = np.eye(4)
-    frames = []
-    for frame, a in zip(_FRAMES, q):
-        c, s = np.cos(a), np.sin(a)
-        turn = np.eye(4)
-        turn[:2, :2] = [[c, -s], [s, c]]
-        m = m @ frame @ turn
-        frames.append(m.copy())
-    origin, axis = frames[1][:3, 3], frames[1][:3, 2]
-    parts = [(mass, (frames[i] @ np.array([*com, 1.0]))[:3]) for i, mass, com in _MASSES]
-    pts = skeleton(q, stick)
-    parts.append((stick_mass, (pts[-1] + pts[-2]) / 2))
-    total = sum(np.cross(where - origin, [0.0, 0.0, -9.81 * mass]) for mass, where in parts)
-    return float(abs(total @ axis))
+    return A.skeleton(q, stick, tilt)
 
 
 def tip(q, stick, tilt=0.0):
-    return skeleton(q, stick, tilt)[-1]
+    return A.tip(q, stick, tilt)
+
+
+def shoulder_load(q, stick, stick_mass=0.02):
+    return A.shoulder_load(q, stick, stick_mass)
 
 
 def jacobian(q, stick, tilt=0.0, h=1e-6):

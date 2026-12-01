@@ -3,9 +3,18 @@
     pytest ribbon
 """
 import numpy as np
+import pytest
 
-from arm import SERVO_SPEED, jacobian, skeleton, tip, track
+import arm
+from arm import jacobian, skeleton, tip, track
 from mounts import check
+
+
+@pytest.fixture(autouse=True)
+def so101():
+    arm.use("so101")
+    yield
+    arm.use("so101")
 
 
 def test_rest_pose_matches_the_public_model():
@@ -32,7 +41,7 @@ def test_tracking_keeps_the_tip_on_the_line():
 
 def test_pattern_square_to_a_level_stick_is_limited_by_the_pan_lever():
     r = check("forward-square", "circle", 20, 0.6)
-    assert np.isclose(r["max_tip_speed_m_s"], SERVO_SPEED * 0.854, rtol=0.03)
+    assert np.isclose(r["max_tip_speed_m_s"], arm.A.speed[0] * 0.854, rtol=0.03)
 
 
 def test_arm_and_stick_in_one_line_cannot_draw_a_circle():
@@ -76,3 +85,29 @@ def test_torque_never_allows_more_than_joint_speed_does():
     r = check("dome", "figure-eight", 150, 0.6, slim=0.5, fold=40, lean=0, curl=1, flick=1)
     ok_to, _ = drivable_speed(r["angles"], r["loop"], 0.6)
     assert 0 < ok_to <= r["max_tip_speed_m_s"] + 1e-6
+
+
+def test_so102_points_straight_up_and_rests_level():
+    A = arm.use("so102")
+    up = A.skeleton(A.pose(0, 0, 0), 0.6)
+    assert up[-1][2] - up[-2][2] > 0.599          # stick vertical
+    level = A.skeleton(A.pose(0, np.pi / 2, 0), 0.6)
+    assert abs(level[-1][2] - level[-2][2]) < 1e-3  # stick level
+    assert level[-1][0] > 0.8                       # and pointing forward
+
+
+def test_so102_draws_the_dome_figure_eight_with_its_faster_shoulder_and_elbow():
+    A = arm.use("so102")
+    assert A.speed[1] > 1.6 * A.speed[0]
+    r = check("dome", "figure-eight", 150, 0.6, slim=0.5, fold=40, lean=0, curl=1, flick=1)
+    assert r["max_tip_speed_m_s"] is not None
+    assert r["limiting_joint"] == "shoulder_pan"
+
+
+def test_a_fast_base_servo_raises_the_speed_at_the_loop_ends():
+    kw = dict(slim=0.5, fold=40, lean=0, curl=1, flick=1)
+    arm.use("so102")
+    slow = check("dome", "figure-eight", 150, 0.6, **kw)["max_tip_speed_m_s"]
+    arm.use("so102", fast_base=True)
+    fast = check("dome", "figure-eight", 150, 0.6, **kw)["max_tip_speed_m_s"]
+    assert fast > 1.3 * slow

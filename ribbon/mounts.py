@@ -10,6 +10,10 @@
     python ribbon/mounts.py --view dome --pattern figure-eight --size 150 --slim 0.5 \\
         --fold 40 --lean 0 --curl 1 --flick 1
     python ribbon/mounts.py --view forward-square --pattern circle --size 20
+    python ribbon/mounts.py --compare                both arms, with and without a fast base servo
+
+Add --arm so102 for Robonine's SO-ARM102 (default so101), and --fast-base to
+put the fast ST3215-HS servo on the base joint.
 
 For each mount, pattern and size it finds the fastest tip speed at which no
 joint has to turn faster than the servo's no-load rating. That is an upper
@@ -24,40 +28,44 @@ import sys
 
 import numpy as np
 
-from arm import JOINTS, LIMITS, SERVO_SPEED, shoulder_load, skeleton, tip, track
+import arm
+from arm import JOINTS, shoulder_load, skeleton, tip, track
 from patterns import PATTERNS
 
 RUNS = pathlib.Path(__file__).resolve().parent.parent / "runs"
 FORWARD, SIDE, UP = np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
 
-# pose: the joint angles that put the tip at the middle of the pattern.
-#   Zero is the model's rest pose: upper arm vertical, forearm level, stick
-#   pointing forward. The fourth angle (wrist flex) raises the stick.
+QUARTER = np.pi / 2
+
+# bend: how far the shoulder, elbow and wrist are each tipped forward from
+#   "arm and stick in one line, straight up", in radians. It puts the tip at
+#   the middle of the pattern. (0, QUARTER, 0) is the arm's rest pose: upper
+#   arm upright, forearm and stick level.
 # tilt: angle between the stick and the wrist-roll axis, degrees.
 # plane: the two directions the pattern is drawn in, or "square" for the
 #   plane square to the stick (side to side, and across the stick).
 MOUNTS = {
     "straight-up": {
         "about": "Whole arm and stick in one line, straight up. Pattern in the arm's own plane, camera at the side",
-        "pose": [0.0, 0.0, -1.5708, 0.0, 0.0], "tilt": 0, "plane": (FORWARD, UP)},
+        "bend": (0, 0, 0), "tilt": 0, "plane": (FORWARD, UP)},
     "up-bent": {
         "about": "Stick straight up, forearm level under it. Pattern in the arm's own plane, camera at the side",
-        "pose": [0.0, 0.0, 0.0, -1.5708, 0.0], "tilt": 0, "plane": (FORWARD, UP)},
+        "bend": (0, QUARTER, -QUARTER), "tilt": 0, "plane": (FORWARD, UP)},
     "up-overhead": {
         "about": "Stick straight up, forearm level under it. Pattern flat above the arm, camera overhead",
-        "pose": [0.0, 0.0, 0.0, -1.5708, 0.0], "tilt": 0, "plane": "square"},
+        "bend": (0, QUARTER, -QUARTER), "tilt": 0, "plane": "square"},
     "lean-side": {
         "about": "Stick leaning forward 45 degrees. Pattern in the arm's own plane, camera at the side",
-        "pose": [0.0, 0.0, 0.0, -0.7854, 0.0], "tilt": 0, "plane": (FORWARD, UP)},
+        "bend": (0, QUARTER, -QUARTER / 2), "tilt": 0, "plane": (FORWARD, UP)},
     "lean-square": {
         "about": "Stick leaning forward 45 degrees. Pattern square to the stick, camera looking down the stick",
-        "pose": [0.0, 0.0, 0.0, -0.7854, 0.0], "tilt": 0, "plane": "square"},
+        "bend": (0, QUARTER, -QUARTER / 2), "tilt": 0, "plane": "square"},
     "forward-square": {
         "about": "Stick pointing level at the camera. Pattern square to the stick, camera in front",
-        "pose": [0.0, 0.0, 0.0, 0.0, 0.0], "tilt": 0, "plane": "square"},
+        "bend": (0, QUARTER, 0), "tilt": 0, "plane": "square"},
     "angled-square": {
         "about": "As forward-square, but the stick sits in a socket angled 15 degrees off the wrist",
-        "pose": [0.0, 0.0, 0.0, 0.0, 0.0], "tilt": 15, "plane": "square"},
+        "bend": (0, QUARTER, 0), "tilt": 15, "plane": "square"},
     # Dome mounts: arm and stick in one line, swung about the shoulder so the
     # tip paints a dome. The pattern is wrapped over the top of the dome, its
     # middle straight above the base. Only the base and shoulder joints move.
@@ -71,11 +79,21 @@ MOUNTS = {
 }
 
 
+def fastest(turn_per_metre):
+    """Fastest tip speed at each row before some joint passes its servo's no-load speed."""
+    return (arm.A.speed / np.maximum(turn_per_metre, 1e-9)).min(axis=-1)
+
+
+def within_limits(q):
+    lim = arm.A.limits
+    return bool(((q >= lim[:, 0] - 1e-6) & (q <= lim[:, 1] + 1e-6)).all())
+
+
 def plane_of(mount, stick):
     m = MOUNTS[mount]
     if m["plane"] != "square":
         return m["plane"]
-    pts = skeleton(m["pose"], stick, np.radians(m["tilt"]))
+    pts = skeleton(arm.A.pose(*m["bend"]), stick, np.radians(m["tilt"]))
     along = (pts[-1] - pts[-2]) / stick
     across = np.cross(along, SIDE)
     across /= np.linalg.norm(across)
@@ -90,7 +108,7 @@ def check(mount, pattern, size_cm, stick, per_loop=360, **dome):
     if m.get("dome"):
         return check_dome(mount, pattern, size_cm, stick, per_loop * 4, **dome)
     tilt = np.radians(m["tilt"])
-    pose = np.array(m["pose"], float)
+    pose = arm.A.pose(*m["bend"])
     centre = tip(pose, stick, tilt)
     flat = PATTERNS[pattern](np.linspace(0, 1, per_loop + 1), size_cm / 100)
     side, across = plane_of(mount, stick)
@@ -104,17 +122,18 @@ def check(mount, pattern, size_cm, stick, per_loop=360, **dome):
     seg = np.linalg.norm(np.diff(loop, axis=0), axis=1)
     turn_per_metre = np.abs(np.diff(q, axis=0)) / seg[:, None]
     worst = turn_per_metre.max(axis=0)
-    limiting = int(worst.argmax())
+    limiting = int((worst / arm.A.speed).argmax())
     reachable = bool(miss.max() < 0.001)
-    in_limits = bool(((q >= LIMITS[:, 0]) & (q <= LIMITS[:, 1])).all())
+    in_limits = within_limits(q)
+    top_speed = float(fastest(worst))
     return {
         "mount": mount, "pattern": pattern, "size_cm": size_cm, "stick_m": stick,
         "reachable": reachable, "within_joint_limits": in_limits,
-        "max_tip_speed_m_s": float(SERVO_SPEED / worst.max()) if reachable and in_limits else None,
+        "max_tip_speed_m_s": top_speed if reachable and in_limits else None,
         "limiting_joint": JOINTS[limiting],
         "joint_travel_deg": np.degrees(q.max(axis=0) - q.min(axis=0)).round(1).tolist(),
         "ribbon_clearance_cm": clearance(pose, stick, tilt) * 100,
-        "loops_per_s": float(SERVO_SPEED / worst.max() / seg.sum()) if reachable and in_limits else None,
+        "loops_per_s": top_speed / seg.sum() if reachable and in_limits else None,
         "angles": q, "loop": loop, "turn_per_metre": turn_per_metre, "start_pose": pose,
     }
 
@@ -142,17 +161,17 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.
     """
     m = MOUNTS[mount]
     f = np.radians(fold)
-    straight = np.array([0.0, -f, -1.5708 + 2 * f, -f, 0.0])
-    pan_axis = skeleton(straight, stick)[1][:2]
+    A = arm.A
+    pan_axis = skeleton(A.pose(-f, 2 * f, -f), stick)[1][:2]
 
     def reach(lift):  # how far forward of the base joint's axis the tip is
-        return tip(straight + [0, lift, 0, 0, 0], stick)[0] - pan_axis[0]
+        return tip(A.pose(-f + lift, 2 * f, -f), stick)[0] - pan_axis[0]
 
     lifts = np.linspace(-0.5, 0.5, 2001)
     top = float(np.interp(0.0, [reach(a) for a in lifts], lifts))  # lift that puts the tip above the base
 
     def swung(a):  # the pose after swinging by angle a from the top
-        return straight + [0.0, top + lean * a, curl * a, flick * a, 0.0]
+        return A.pose(-f + top + lean * a, 2 * f + curl * a, -f + flick * a)
 
     swing = np.linspace(-2.0, 2.0, 4001)
     tips = np.array([tip(swung(a), stick) for a in swing])
@@ -171,7 +190,7 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.
     angle = np.interp(along, travelled, swing)
 
     q = np.array([swung(a) for a in angle])
-    q[:, 0] = -heading  # a positive base angle turns the arm toward -y
+    q[:, 0] = heading * A.forward[0]  # the base joint points the swing
     first = int(angle.argmax())  # start a run at the far end, leaning furthest forward
     q = np.roll(q, -first, axis=0)
     q = np.vstack([q, q[:1]])
@@ -181,10 +200,10 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.
     turn_per_metre = np.abs(np.diff(q, axis=0)) / seg[:, None]
     worst = turn_per_metre.max(axis=0)
     closes = bool(np.abs(heading[-1] - heading[0]) < 0.1)  # else the base would have to keep turning
-    in_limits = bool(closes and ((q >= LIMITS[:, 0]) & (q <= LIMITS[:, 1])).all())
+    in_limits = bool(closes and within_limits(q))
     above_table = bool(skeleton_lowest(q, stick) > 0.05)
     ok = in_limits and above_table
-    v = float(SERVO_SPEED / worst.max()) if ok else None
+    v = float(fastest(worst)) if ok else None
     accel = None
     if ok:
         rate = np.diff(q, axis=0) / (seg / v)[:, None]
@@ -196,7 +215,7 @@ def check_dome(mount, pattern, size_cm, stick, per_loop=1440, slim=1.0, flick=0.
         "shoulder_hold_kg_cm": float(max(shoulder_load(a, stick) for a in q[::8]) / 9.81 * 100),
         "top_height_cm": float(loop[:, 2].max() * 100),
         "reachable": above_table, "within_joint_limits": in_limits,
-        "max_tip_speed_m_s": v, "limiting_joint": JOINTS[int(worst.argmax())],
+        "max_tip_speed_m_s": v, "limiting_joint": JOINTS[int((worst / A.speed).argmax())],
         "joint_travel_deg": np.degrees(q.max(axis=0) - q.min(axis=0)).round(1).tolist(),
         "ribbon_clearance_cm": clearance(q[0], stick, 0.0) * 100,
         "loops_per_s": v / seg.sum() if v else None,
@@ -218,7 +237,7 @@ def varying_speed(loop, turn_per_metre):
     ignores the time joints need to speed up and slow down, so it is a
     ceiling, not a plan.
     """
-    limit = SERVO_SPEED / np.maximum(turn_per_metre.max(axis=1), 1e-9)
+    limit = fastest(turn_per_metre)
     seg = np.linalg.norm(np.diff(loop, axis=0), axis=1)
     mid = (loop[:-1] + loop[1:]) / 2
     highest = mid[:, 2] > mid[:, 2].max() - 0.002  # the stretch through the top
@@ -229,7 +248,7 @@ def varying_speed(loop, turn_per_metre):
 
 def explore(stick):
     """Ways to get more tip speed out of the dome figure-eight."""
-    print(f"dome figure-eight, stick {stick * 100:g} cm, servo limit {np.degrees(SERVO_SPEED):.0f} deg/s (no-load rating)")
+    print(f"{arm.A.label}: dome figure-eight, stick {stick * 100:g} cm. Servos: {arm.A.servo_note}")
     print("slim: width of the figure, 1 = plain.  flick: wrist bend as a share of the shoulder swing.")
     print("steady: one tip speed all the way round.  through top / at ends: the tip slows at the far")
     print("ends of the loops and speeds up over the top; a ceiling that ignores acceleration.\n")
@@ -263,8 +282,8 @@ def gaits(stick, size=150, slim=0.5):
     """Compare a straight arm with a squat one on the dome figure-eight."""
     from dynamics import along_loop, drivable_speed, torques
 
-    print(f"dome figure-eight {size:g} cm long, slim {slim:g}, stick {stick * 100:g} cm, "
-          f"servo {np.degrees(SERVO_SPEED):.0f} deg/s no-load and 30 kg cm stall (maker's figures)")
+    print(f"{arm.A.label}: dome figure-eight {size:g} cm long, slim {slim:g}, stick {stick * 100:g} cm")
+    print(f"servos: {arm.A.servo_note}")
     print("at ends / through top: limits from joint speed alone.")
     print("torque ok to: fastest steady tip speed the servos' torque allows (rigid arm, 20 g stick,")
     print("  motor and gear inertia left out, so still optimistic).")
@@ -287,6 +306,37 @@ def gaits(stick, size=150, slim=0.5):
               f"{r['arm_overhang_cm']:>13.0f}{r['shoulder_hold_kg_cm']:>12.1f}  {peaks:<22}{r['joint_travel_deg'][:4]}")
 
 
+def compare(stick, size=150, slim=0.5, fold=40):
+    """The squat dome figure-eight on both arms, with and without a fast base servo."""
+    from dynamics import drivable_speed
+
+    before = (arm.A.name, arm.A.fast_base)
+    print(f"dome figure-eight {size:g} cm long, slim {slim:g}, arm folded {fold:g} degrees, stick {stick * 100:g} cm (20 g)")
+    print("at ends: steady tip speed from joint speed alone.   steady: the same with servo torque counted")
+    print("(rigid arm; motor and gear inertia left out).   over top: ceiling if the tip slows at the loop ends.")
+    print("shared by servo speed: each joint swings in proportion to how fast its servo is.\n")
+    print(f"{'arm':<30}{'how the swing is made':<24}{'at ends':>9}{'steady':>8}  {'runs out first':<22}{'over top':>9}{'overhang cm':>13}{'hold kg cm':>12}")
+    for name, fast in (("so101", False), ("so101", True), ("so102", False), ("so102", True)):
+        A = arm.use(name, fast)
+        share = A.speed[1:4] / A.speed[3]
+        gaits_here = {"upper arm still": (0, 1, 1), "all three equally": (1, 1, 1),
+                      "shared by servo speed": tuple(share)}
+        for gait, (lean, curl, flick) in gaits_here.items():
+            if gait == "shared by servo speed" and np.allclose(share, 1):
+                continue
+            r = check_dome("dome", "figure-eight", size, stick, slim=slim, fold=fold, lean=lean, curl=curl, flick=flick)
+            if r["max_tip_speed_m_s"] is None:
+                why = "hits the table" if not r["reachable"] else "past a joint limit"
+                print(f"{A.label:<30}{gait:<24}{why:>17}")
+                continue
+            steady, joint = drivable_speed(r["angles"], r["loop"], stick)
+            why = f"{joint} " + ("speed" if steady > 0.98 * r["max_tip_speed_m_s"] else "torque")
+            print(f"{A.label:<30}{gait:<24}{r['max_tip_speed_m_s']:>9.2f}{steady:>8.2f}  {why:<22}"
+                  f"{r['speed_through_top_m_s']:>9.1f}{r['arm_overhang_cm']:>13.0f}{r['shoulder_hold_kg_cm']:>12.1f}")
+        print()
+    arm.use(*before)
+
+
 def clearance(pose, stick, tilt, ribbon=1.0):
     """Smallest gap between a still, hanging ribbon and the arm (not the stick)."""
     pts = skeleton(pose, stick, tilt)
@@ -298,7 +348,7 @@ def clearance(pose, stick, tilt, ribbon=1.0):
 
 
 def table(stick, only=None):
-    print(f"stick {stick * 100:g} cm, servo limit {np.degrees(SERVO_SPEED):.0f} deg/s (no-load rating)\n")
+    print(f"{arm.A.label}, stick {stick * 100:g} cm. Servos: {arm.A.servo_note}\n")
     names = [n for n in MOUNTS if only is None or n in only]
     for name in names:
         print(f"{name}: {MOUNTS[name]['about']}")
@@ -329,7 +379,7 @@ def view(mount, pattern, size, stick, **dome):
         sys.exit(f"{mount} cannot trace a {size:g} cm {pattern} with a {stick * 100:g} cm stick")
     tilt = np.radians(MOUNTS[mount]["tilt"])
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_id = f"mount-{stamp}-{mount}-{pattern}-{size:g}cm-stick{stick * 100:g}cm"
+    run_id = f"mount-{stamp}-{arm.A.name}{'-fastbase' if arm.A.fast_base else ''}-{mount}-{pattern}-{size:g}cm-stick{stick * 100:g}cm"
     RUNS.mkdir(exist_ok=True)
     path = RUNS / f"{run_id}.rrd"
 
@@ -349,7 +399,8 @@ def view(mount, pattern, size, stick, **dome):
     rr.save(path, default_blueprint=blueprint)
     rr.log("/", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
 
-    shown = {k: r[k] for k in ("mount", "pattern", "size_cm", "stick_m", "slim", "flick", "fold", "curl", "lean",
+    shown = {"arm": arm.A.label}
+    shown |= {k: r[k] for k in ("mount", "pattern", "size_cm", "stick_m", "slim", "flick", "fold", "curl", "lean",
                                "limiting_joint", "joint_travel_deg") if k in r}
     for k in ("arm_overhang_cm", "shoulder_hold_kg_cm", "speed_through_top_m_s"):
         if k in r:
@@ -362,35 +413,38 @@ def view(mount, pattern, size, stick, **dome):
         about = (f"Arm folded {r['fold']:g} degrees over the base, stick swung over the top. "
                  "Pattern wrapped on the dome, long way front to back")
     doc = [f"# {run_id}", "", about + ".", "",
-           "On paper only: joint geometry from the public SO-101 model, servo speed from the no-load rating.",
+           f"On paper only: joint geometry from the public {arm.A.label} model, servo speed from the no-load rating.",
            "", "| | |", "| --- | --- |"] + [f"| {k} | {val} |" for k, val in shown.items()]
     rr.log("run/summary", rr.TextDocument("\n".join(doc), media_type="text/markdown"), static=True)
     # The path, coloured by how fast the tip could go at each point:
     # blue where the joints hold it back most, yellow where it is freest.
-    limit = SERVO_SPEED / np.maximum(r["turn_per_metre"].max(axis=1), 1e-9)
+    limit = fastest(r["turn_per_metre"])
     share = np.clip((limit - limit.min()) / max(np.ptp(limit), 1e-9), 0, 1)[:, None]
     colours = ((1 - share) * [60, 110, 255] + share * [255, 220, 60]).astype(int)
     pieces = np.stack([r["loop"][:-1], r["loop"][1:]], axis=1)
     rr.log("tip/path", rr.LineStrips3D(pieces, colors=colours, radii=0.003), static=True)
 
-    model = RUNS.parent / "data" / "so101" / "so101_new_calib.urdf"
+    from fetch_arms import urdf_path
+    model = urdf_path(arm.A.name)
     joints = None
     if model.exists():
         from rerun.urdf import UrdfTree
         tree = UrdfTree.from_file_path(model, entity_path_prefix="arm/model")
         tree.log_to_recording()
-        joints = {j.name: j for j in tree.joints()}
+        by_name = {j.name: j for j in tree.joints()}
+        joints = {ours: by_name[theirs] for ours, theirs in zip(JOINTS, arm.A.urdf_joints)}
         for ours in ("arm/stick", "tip/path", "tip/point", "ribbon/hanging_at_start"):
             rr.log(ours, rr.CoordinateFrame(tree.root_link().name), static=True)  # our own drawing sits in the base's frame
     else:
-        print("  drawing the arm as lines; run ribbon/fetch_so101.py once for the real shape")
+        print("  drawing the arm as lines; run ribbon/fetch_arms.py once for the real shape")
     start = skeleton(r["start_pose"], stick, tilt)[-1]
     drop = min(1.0, start[2])
     rr.log("ribbon/hanging_at_start", rr.LineStrips3D([[start, start - drop * UP]], colors=[70, 130, 255], radii=0.002), static=True)
     for i, name in enumerate(JOINTS):
         rr.log(f"joint_speed/{name}", rr.SeriesLines(names=name), static=True)
         rr.log(f"joint_angle/{name}", rr.SeriesLines(names=name), static=True)
-    rr.log("joint_speed/servo_limit", rr.SeriesLines(names="servo limit", colors=[255, 255, 255]), static=True)
+    limiting = JOINTS.index(r["limiting_joint"])
+    rr.log("joint_speed/servo_limit", rr.SeriesLines(names=f"servo limit of {r['limiting_joint']}", colors=[255, 255, 255]), static=True)
 
     seg = np.linalg.norm(np.diff(r["loop"], axis=0), axis=1)
     times = np.concatenate([[0.0], np.cumsum(seg / v)])
@@ -408,7 +462,7 @@ def view(mount, pattern, size, stick, **dome):
         for j, name in enumerate(JOINTS):
             rr.log(f"joint_speed/{name}", rr.Scalars(float(speeds[j])))
             rr.log(f"joint_angle/{name}", rr.Scalars(float(np.degrees(r["angles"][i][j]))))
-        rr.log("joint_speed/servo_limit", rr.Scalars(float(np.degrees(SERVO_SPEED))))
+        rr.log("joint_speed/servo_limit", rr.Scalars(float(np.degrees(arm.A.speed[limiting]))))
     rr.disconnect()
 
     (RUNS / f"{run_id}.json").write_text(json.dumps(
@@ -431,9 +485,15 @@ def main():
     ap.add_argument("--fold", type=float, default=0.0, help="dome mounts: degrees of squat, 0 = arm in one line")
     ap.add_argument("--curl", type=float, default=0.0, help="dome mounts: elbow bend as a share of the swing")
     ap.add_argument("--lean", type=float, default=1.0, help="dome mounts: shoulder's share of the swing (default 1)")
+    ap.add_argument("--arm", choices=["so101", "so102"], default="so101", help="which arm (default so101)")
+    ap.add_argument("--fast-base", action="store_true", help="put the fast ST3215-HS servo on the base joint")
+    ap.add_argument("--compare", action="store_true", help="dome figure-eight on both arms, with and without a fast base")
     ap.add_argument("--no-view", action="store_true", help="with --view: write the files but do not open the viewer")
     args = ap.parse_args()
-    if args.explore:
+    arm.use(args.arm, args.fast_base)
+    if args.compare:
+        compare(args.stick, args.size if args.size != 20 else 150)
+    elif args.explore:
         explore(args.stick)
     elif args.gaits:
         gaits(args.stick, args.size if args.size != 20 else 150)
