@@ -28,7 +28,11 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Ribbon: what tip speed is needed.** Unknown until the hand test. The
   Tokyo ribbon shapes were drawn at about 1.5 to 3.7 m/s (derived, see
   `docs/ribbon-speed-notes.md`), which is the range the dome figure-eight
-  reaches on paper.
+  reaches on paper. First hand result (Dec 1, Jesse's judgment by eye, no
+  measurement): a 24 in flagging-tape ribbon stays aloft at 40 loops a
+  minute, roughly 1.3 m/s if the circle is 2 ft across. Jesse wants longer
+  ribbons for more intricate shapes; how the needed speed grows with length
+  is the next thing to test.
 - **Ribbon: a faster servo on the base joint.** The ST3215-HS (106 RPM
   against 45) would lift the steady speed from about 2.9 to about 4.5 m/s on
   paper with a 20 g stick. Same size and bus as the standard servo; shaft
