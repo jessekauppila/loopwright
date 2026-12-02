@@ -37,7 +37,12 @@ whenever a decision is made, and move items out of "Open" when they close.
   against 45) would lift the steady speed from about 2.9 to about 4.5 m/s on
   paper with a 20 g stick. Same size and bus as the standard servo; shaft
   fit and LeRobot support are unconfirmed, and no one was found doing it.
-  Not decided.
+  Robonine replied (Dec 2) about the SO-ARM102: their LeRobot plugin checks
+  the servo model on ID 1, so its mapping must be edited and the base
+  recalibrated; they did not confirm the fit (mount, horn, rear shaft); the
+  standard STS3215 showed more backlash than their STS3235 in their tests
+  (0.77 against 0.44 degrees); they have no joint speeds measured under
+  load. Not decided.
 - **Ribbon: how bendy the stick should be.** A fly rod's bend adds about a
   fifth to tip speed, and only when timed. Start stiff and predictable, or
   thin and lively: not decided.
