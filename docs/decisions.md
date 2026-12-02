@@ -73,6 +73,18 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## 2026-12-01
 
+- **Ribbon: arm runs approach the limits step by step, as a flight test
+  does.** Jesse's rule. Runs go from gentle to harsh, one setting changed at
+  a time, with servo load, temperature and position error watched and stop
+  limits agreed before each batch. A branch of the grid ends when a limit is
+  reached; no run jumps straight to a corner of the grid. Why: to find the
+  arm's limits without damaging it. The limit values wait for a real arm.
+- **Ribbon: the tip path may be bent so the ribbon looks right.** Jesse's
+  idea: if the ribbon sags, shift or stretch the pattern so the shape still
+  appears aloft. The score judges the ribbon seen, not the path drawn. How
+  to do it (extra settings for the search, or a sink term in the predictor
+  fitted from footage) is not decided.
+
 - **Ribbon: the hand-test kit, as Jesse listed it.** Ordered from Amazon: a
   filtered 365 nm UV flashlight, a 1 ft USB blacklight bar (385 to 400 nm),
   four 2 m ribbon wands, fluorescent flagging tape, UV-blocking glasses and
