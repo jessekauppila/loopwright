@@ -8,12 +8,6 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Which project is built first.** Frost was chosen as the first loop
   project on Nov 27. The ribbon's much faster loop (seconds per run, not
   twenty minutes) may move it ahead. Not decided.
-- **Which arm.** The plans assume an SO-101. Jesse is also considering the
-  Robonine SO-ARM102 ($389 for leader and follower). On paper the two are
-  equal at steady speed (the base servo is the same); the SO-ARM102 is
-  stiffer, faster over the top, and its base turns nearly all the way
-  round. See `ribbon/README.md` and `docs/ribbon-speed-notes.md`. Not
-  decided.
 - **Ribbon end effector.** The gripper is ruled out (see 2026-11-30). Still
   open: what replaces it. A straight socket on the wrist is the leading
   option; an angled socket showed no gain on paper; a spinner motor has not
@@ -75,6 +69,36 @@ whenever a decision is made, and move items out of "Open" when they close.
   the predicted shape depends strongly on link length (see
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
+
+## 2026-12-02
+
+- **Which arm: a self-printed SO-101 follower with standard 12 V STS3215
+  servos.** This closes "Which arm" and the plan's "Which SO-101 kit". Why:
+  it is the route with the most documentation and community help, and every
+  servo swap looked at carries a catch. The STS3250 mod (Fyrby Additive)
+  changed every printed part; LeRobot refuses servos on one bus with
+  different firmware, and the fix needs Feetech's Windows-only software; the
+  SO-ARM102 runs through a plugin, not LeRobot itself. The faster base servo
+  stays open (see above) for after the stock arm runs. The leader arm is
+  not bought yet.
+- **The stock gripper is built.** It is in the follower print file, its
+  servo is ID 6, and LeRobot's SO-101 setup expects six motors. The Nov 30
+  decision stands: it will not hold the stick.
+- **Where the follower's parts come from.** Nothing ordered yet. Prices are
+  from web searches on Dec 2, not checked at checkout.
+  - Servos: six Feetech STS3215-C018 (12 V, 30 kg cm, 1:345) from WowRobo
+    (shop.wowrobo.com) in one order, so they share a batch and firmware.
+    Listed at $15.99 each, $74.95 for five. To check: stock, shipping, and
+    that each comes with its cable, horns and screws.
+  - Driver board: from WowRobo too if they sell one (no listing found);
+    otherwise the Waveshare bus servo adapter (A) on Amazon, $10.60, which
+    is the board in the SO-ARM100 parts list.
+  - From Amazon: a USB-C data cable (not charge-only; it carries data
+    only), and a 12 V supply of 5 A or more with a 5.5 x 2.1 mm plug.
+  - Clamps: any two small bar or C-clamps. For the ribbon the base will
+    more likely be bolted to plywood.
+  - Printing: PLA+, 0.4 mm nozzle, 0.2 mm layers, 15% infill, after the
+    repo's Lego gauge print confirms the printer's fit.
 
 ## 2026-12-01
 
