@@ -7,7 +7,7 @@ different material: observe, score, decide, act, log, learn.
 
 | Folder | What it is | State (Nov 28, 2026) |
 | --- | --- | --- |
-| `ribbon/` | An SO-101 arm swings a ribbon on a stick; a camera scores it; a search maps which patterns, sizes and speeds hold a shape | Planned. Nothing built, no arm bought. Next step is the hand test |
+| `ribbon/` | An SO-101 arm swings a ribbon on a stick; a camera scores it; a search maps which patterns, sizes and speeds hold a shape | Planned. No arm bought. A digital test of the trailing-chain predictor works (`ribbon/predict.py`), and a video reader measures tip speed (`ribbon/reader.py`, tested on fake clips only). Next step is the hand test |
 | `frost/` | A rig grows window frost on cold glass and learns to steer it between pattern types | Planned. Dometic cooler, a Pi and a Pi camera on hand; parts list written, nothing ordered |
 | `burr/` | Six-piece burr puzzles in MuJoCo, with a grid solver that scores whether a solution is one path (a labyrinth) or a maze | `burr.py` works. The design search for labyrinth puzzles is not built |
 
