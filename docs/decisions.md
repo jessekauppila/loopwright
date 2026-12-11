@@ -69,6 +69,46 @@ whenever a decision is made, and move items out of "Open" when they close.
   the predicted shape depends strongly on link length (see
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
+- **Follower servos: WowRobo or ForgeMotion Labs.** The two logs disagree.
+  A phone chat on Nov 30 chose ForgeMotion's follower electronics kit on
+  Amazon ($184.99 from a price tracker; six 12 V servos, a 12 V supply,
+  board and wiring; US stock). The Dec 2 entry below chose six loose C018
+  servos from WowRobo, with the board and supply bought apart. The Dec 2
+  entry is the later one and is left standing. Jesse to confirm which.
+- **Filament: PLA+ or black PLA-CF.** The Dec 2 parts note gives the
+  SO-ARM100 repo's PLA+ settings. Phone chats on Nov 28 to 30 chose one 1 kg
+  spool of black Bambu PLA-CF for both arms, so the arm disappears under
+  blacklight. PLA-CF is more brittle, which is a reason to trust the gauge
+  print over the published settings. That one spool covers both arms is an
+  estimate. Jesse to confirm which.
+- **Ribbon: a model that the runs keep improving.** Claude's proposal
+  (Dec 6), on Jesse's question: fit the ribbon model to real footage in
+  steps, each kept only if it predicts unseen runs better than the last.
+  Trailing chain, then fitted sink, drag and lag, then a mass chain with
+  drag, then a learned correction, then using the model to choose runs. The
+  arm gets the same treatment from commanded against reported joint
+  positions. It would reword working rule 1 to "the real rig is ground
+  truth; models are fitted to it and judged on runs they have not seen".
+  Not decided, and not yet squared with `ribbon/dynamics.py`.
+
+## 2026-12-11
+
+- **One branch gathers the unmerged work.** `all-work-dec-11` is
+  `ribbon-video-reader` (which already held `setup-env-and-burr-checks` and
+  `ribbon-mount-check`) plus `ribbon-later-music`. Why: the work had spread
+  over four branches, and a phone session had been answering from `main`
+  as it stood on Nov 28.
+- **Music, conducting and video are later sources for the ribbon.** Written
+  up in `docs/ribbon-test-plan.md`. Why: Jesse's idea; it fits the tempo
+  steps already in the hand test, and the leader arm gives a way to record
+  conducting directly. Nothing built.
+- **Print order, from the Nov 30 phone chat:** the repo's gauges first, then
+  one motor holder, then the follower from the base up, then the leader,
+  each part test-fitted before the next. Why: a bad tolerance then costs
+  one small part.
+- **The `decisions-arm-and-hand-test` branch is dropped, not merged.** Why:
+  the Dec 1 and Dec 2 entries cover the same ground in more detail. Where
+  it disagreed with them, the difference is listed under Open.
 
 ## 2026-12-02
 
