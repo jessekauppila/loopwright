@@ -172,6 +172,8 @@ hypotheses for the hand test and the first sweep to confirm.
 | Weather patterns on the globe | Flows on a sphere. The stick tip moves on a sphere around the arm, so these map directly |
 | Dance notation and choreography | Phrasing and sequence: how one pattern leads into the next |
 | Fly casting and whips | A separate family, scored at one instant |
+| Orchestra conducting | Beat patterns for two, three and four, drawn in one plane, with a marked instant on each beat |
+| Video of conductors, casters and whip crackers | Wrist paths taken from ordinary video by pose tracking, then shrunk and slowed to fit the arm |
 
 One-line patterns come first, because one ribbon can only draw one line.
 
@@ -201,6 +203,34 @@ Open questions:
 - [ ] Which camera for scoring: the Pi camera on hand, or a USB camera with a
   higher frame rate?
 - [ ] Ribbon material and width. The hand test should try two or three.
+
+## Later: music, conducting and video as sources
+
+Idea from Dec 11. Nothing here is built or tested. It comes after the first
+sweep and after a ribbon model that predicts real runs.
+
+- **Moving to the beat.** For recorded music, beat times and tempo are found
+  ahead of time and patterns are timed to them. The hand test already steps
+  through tempos, so a song's tempo picks the ribbon length and pattern size.
+- **The ribbon lags the stick.** The visible accent, a snap or the top of a
+  loop, arrives after the arm's move, so the arm has to lead the beat. The
+  ribbon model supplies the lead time.
+- **Conducting.** Beat patterns are mostly planar and suit a stick. Following
+  a recording is choreography. Leading live players, who respond to the arm,
+  is a different loop. Precedents: Honda's ASIMO with the Detroit Symphony
+  (2008), and an ABB YuMi with Andrea Bocelli in Pisa (2017), taught by hand
+  guiding. Both are from memory and not yet checked against a source.
+- **Video as input.** Pose tracking gives a conductor's wrist path from one
+  camera. The baton tip is too thin and blurred to track. From whips and fly
+  casts, take the shape and timing (build, abrupt stop, pause while the loop
+  unrolls), not the speed.
+- **A shortcut.** Conduct with the leader arm. It records joint motion
+  directly, with nothing to convert.
+
+First test: one song, its beats extracted, the best pattern from the sweep
+played at that tempo. Score: the gap in milliseconds between each beat and
+the ribbon's accent on video. Live music is harder, because finding the beat
+as it happens adds delay.
 
 ## Later: the labyrinth search for the burr puzzle
 
