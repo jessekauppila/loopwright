@@ -70,6 +70,21 @@ whenever a decision is made, and move items out of "Open" when they close.
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
 
+## 2026-12-07
+
+- **Ribbon: a physics model is built as a second guess, to be corrected by
+  footage.** Jesse's direction: see what we think the ribbon should do,
+  compare it with what it does, correct the model, and later use the
+  corrected model to design patterns. `ribbon/physics.py` is a chain with
+  weight, gravity and air drag; `ribbon/compare.py` draws it and the
+  trailing chain over a clip and measures the gap. Why: the trailing chain
+  cannot show sag or anything that depends on speed, and those are what the
+  hand test is asking about. This narrows the Nov 27 rule, it does not drop
+  it: no move is tuned in the model and trusted on the rig. The model is
+  scored against the camera like anything else. Its three settings are
+  guesses until fitted; the Dec 1 clips cannot be used to fit them (see
+  `ribbon/README.md`).
+
 ## 2026-12-02
 
 - **Which arm: a self-printed SO-101 follower with standard 12 V STS3215

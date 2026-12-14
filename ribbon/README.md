@@ -29,6 +29,7 @@ Each run writes `runs/<run id>.rrd` (the Rerun recording) and
 
 In the viewer:
 
+- **Yellow line:** the physics ribbon (added Dec 7, see below).
 - **Pink line:** the chain model's ribbon.
 - **Blue line:** the last ribbon-length of the tip's path, the plan's "the
   ribbon is a memory of the path" rule.
@@ -67,7 +68,8 @@ faster than the servo's no-load rating of 270 degrees a second.
 speed and angle plotted beside it. Run `ribbon/fetch_arms.py` once to
 download the arms' real shapes (about 15 MB each, kept out of git in `data/`);
 without it the arm is drawn as plain lines. The tip's path is coloured by how
-fast the joints would let the tip go there: blue slowest, yellow fastest.
+fast the joints would let the tip go there: purple slowest, cyan fastest. The stick is red and the
+physics ribbon yellow. Every view uses the colours in `colours.py`.
 
 ![The squat arm on the dome figure-eight](../docs/squat-dome-view.jpg)
 
@@ -369,8 +371,96 @@ For the hand test this asks for: a red marker on the stick tip (or give
 another colour with `--marker-hue`), a ribbon of a different strong colour,
 a plain dark background, and a fixed camera square to the swing.
 
+## The physics ribbon, and comparing both models with a clip (Dec 7, 2026)
+
+    .venv/bin/python ribbon/predict.py --pattern figure-eight --size 60 --speed 1.5
+    .venv/bin/python ribbon/predict.py --pattern figure-eight --size 60 --speed 3 --weight 40
+    .venv/bin/python ribbon/compare.py runs/fake-figure-eight.mp4 --scale-m 1 --scale-px 300 --length 1
+
+`physics.py` is a second guess at the ribbon, drawn in yellow beside the
+pink trailing chain. It is a chain with weight: gravity pulls it down, and
+the air pushes hard on its face and hardly at all along its length. Unlike
+the trailing chain, it changes with speed, so it can show a ribbon sagging
+when the tip is slow.
+
+It has three settings. None has been measured.
+
+| Setting | Default | Where the number comes from |
+| --- | --- | --- |
+| `--weight`, grams a square metre | 80 | A guess. It can be measured: weigh a known length on a kitchen scale |
+| `--face-drag` | 1.5 | A flat plate square to the wind is about 1.2 to 2. To be fitted from footage |
+| `--skin-drag` | 0.02 | A guess. To be fitted from footage |
+
+It leaves out twist, movement out of the plane, bending stiffness and the
+air the ribbon drags along with it.
+
+**What it shows with the default settings** (computed, nothing measured), on
+a 60 cm figure-eight with a 1 m ribbon:
+
+| Tip speed | How far below the tip the ribbon reaches, as a share of its length |
+| --- | --- |
+| 0.5 m/s | 0.99: it hangs and is dragged about |
+| 1.5 m/s | 0.82 |
+| 3 m/s | 0.41: it streams behind the tip, below the path |
+
+The free tail is the least trustworthy part. Doubling the links moves the
+ribbon by 3 to 10 mm on average, and the smoothing that stops link-sized
+zigzags moves it by 13 to 23 mm.
+
+**The ribbon on the arm.** `mounts.py --view` now draws the physics ribbon
+in yellow on the stick tip of the rendered arm, in three dimensions:
+
+    .venv/bin/python ribbon/mounts.py --view dome --pattern figure-eight --size 150 \
+        --slim 0.5 --fold 40 --lean 0 --curl 1 --flick 1 --speed 2 --loops 4
+
+The tip starts at rest, reaches `--speed` over a second (default: the
+fastest the joints allow on paper) and goes round `--loops` times. The
+ribbon does not know about the table or the arm and passes through both:
+in the run above a 1 m ribbon dips below the table in 39 of 244 frames,
+mostly at the start, when it hangs from a tip 63 cm up. In three
+dimensions the air is taken to push equally on any sideways movement; a
+real ribbon cutting edge-on would feel less.
+
+`compare.py` puts both guesses over a real clip. The reader finds the tip
+and the ribbon in each frame; the tip's track alone drives both models; all
+three lines are drawn on the video (read in green, chain in pink, physics
+in yellow), with the gap from the read line plotted in millimetres. That
+gap is what the models have to be corrected by.
+
+**It has only been run on the fake clip**, which is drawn from the trailing
+chain. There the chain lands 3.4 mm from the read ribbon (a pixel is
+3.3 mm) and the physics ribbon 193 mm, as they should. That proves the
+plumbing, not either model.
+
+The Dec 1 hand-test clips cannot be used for it. In them the ribbon is held
+in the hand with no stick or tip marker, they were filmed at 30 frames a
+second, the ribbon leaves the frame, and two are stored on their side. A
+clip for `compare.py` needs:
+
+- a marker on the stick tip in a colour the ribbon is not (the flagging
+  tape is orange-red, so not red: give the colour with `--marker-hue`);
+- the whole ribbon in frame, against a plain dark background;
+- slow motion (120 or 240 frames a second), camera fixed and square to the
+  swing;
+- the tape measure in the plane of the swing, for the scale;
+- a start with the ribbon hanging still.
+
+## Finding and opening runs (Dec 7, 2026)
+
+    .venv/bin/python ribbon/runs.py                  list every run
+    .venv/bin/python ribbon/runs.py --kind arm       one kind: predict, arm, read or compare
+    .venv/bin/python ribbon/runs.py --open 34 35     open several in one viewer
+    .venv/bin/python ribbon/runs.py --open latest    the newest of each kind
+    .venv/bin/python ribbon/runs.py --note 35 "sags at the top of the loop"
+
+`runs.py` lists what is in `runs/` with a number, the kind of run and its
+main settings and scores. Runs opened together appear in the viewer's left
+panel, grouped by kind; click one to switch to it. A note is your own
+judgment of a run and is kept in its `.json` file.
+
 ## Next
 
-The hand test from the plan: a dowel, two or three ribbons and a phone
-filming in slow motion, to find what tip speed holds a shape. Its footage
-also gives the first real ribbon shapes to set the link length against.
+One clip filmed as above, run through `compare.py`. Then fit the physics
+settings and the chain's link length to it, and see which model is closer
+and where each goes wrong.
+
