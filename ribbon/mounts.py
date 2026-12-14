@@ -29,6 +29,7 @@ import sys
 import numpy as np
 
 import arm
+import colours as colour
 from arm import JOINTS, shoulder_load, skeleton, tip, track
 from patterns import PATTERNS
 
@@ -402,7 +403,32 @@ def table(stick, only=None):
     return rows
 
 
-def view(mount, pattern, size, stick, **dome):
+def timeline(loop, speed, loops, ramp=1.0, fps=60):
+    """When the tip is where: it starts at rest at the loop's first point,
+    reaches `speed` over `ramp` seconds, and goes round `loops` times.
+
+    Returns (times, where), `where` being the place in the loop's list of
+    points at each time, as a number that can fall between two points.
+    """
+    arc = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(loop, axis=0), axis=1))])
+    seconds = loops * arc[-1] / speed + ramp / 2  # the ramp covers half the ground it would at full speed
+    t = np.arange(int(round(seconds * fps)) + 1) / fps
+    x = np.clip(t / ramp, 0.0, 1.0)
+    v = speed * x * x * (3 - 2 * x)
+    travelled = np.concatenate([[0.0], np.cumsum((v[1:] + v[:-1]) / 2 / fps)])
+    return t, v, np.interp(travelled % arc[-1], arc, np.arange(len(loop)))
+
+
+def between(rows, where):
+    """Rows of a table at places that fall between two rows."""
+    lo = np.minimum(np.floor(where).astype(int), len(rows) - 2)
+    share = (where - lo)[:, None]
+    return rows[lo] * (1 - share) + rows[lo + 1] * share
+
+
+def view(mount, pattern, size, stick, speed=None, loops=3, ribbon=1.0, physics=None, **dome):
+    from physics import simulate
+
     import rerun as rr
     import rerun.blueprint as rrb
 
@@ -420,7 +446,7 @@ def view(mount, pattern, size, stick, **dome):
         rrb.Horizontal(
             rrb.Spatial3DView(origin="/", contents=["/arm/**", "/tip/**", "/ribbon/**"], name="Arm (metres)"),
             rrb.Vertical(
-                rrb.TimeSeriesView(origin="/joint_speed", name="Joint speed at the fastest tip speed (deg/s)"),
+                rrb.TimeSeriesView(origin="/joint_speed", name="Joint speed (deg/s)"),
                 rrb.TimeSeriesView(origin="/joint_angle", name="Joint angle (deg)"),
                 rrb.TextDocumentView(origin="/run", name="Run"),
             ),
@@ -440,6 +466,9 @@ def view(mount, pattern, size, stick, **dome):
         if k in r:
             shown[k] = round(r[k], 1)
     shown["max_tip_speed_m_s"] = round(v, 2)
+    shown["tip_speed_shown_m_s"] = round(speed or v, 2)
+    shown["ribbon_m"] = ribbon
+    shown |= {f"ribbon_{k}": val for k, val in (physics or {}).items()}
     shown["ribbon_clearance_cm"] = round(r["ribbon_clearance_cm"], 1)
     shown["loops_per_s"] = round(r["loops_per_s"], 2)
     about = MOUNTS[mount]["about"]
@@ -451,13 +480,15 @@ def view(mount, pattern, size, stick, **dome):
                      "through the bottom. Pattern wrapped on a bowl below the arm, long way front to back")
     doc = [f"# {run_id}", "", about + ".", "",
            f"On paper only: joint geometry from the public {arm.A.label.split(',')[0]} model, servo speed from the no-load rating.",
+           "The yellow ribbon is the physics guess (see physics.py): not measured, and it passes through the table and the arm.", "",
+           "Yellow: physics ribbon. Red: stick. White: tip. Tip path: purple where the joints hold the tip back most, cyan where it is freest. Dark grey: the ribbon hanging still at the start.",
            "", "| | |", "| --- | --- |"] + [f"| {k} | {val} |" for k, val in shown.items()]
     rr.log("run/summary", rr.TextDocument("\n".join(doc), media_type="text/markdown"), static=True)
     # The path, coloured by how fast the tip could go at each point:
-    # blue where the joints hold it back most, yellow where it is freest.
+    # purple where the joints hold it back most, cyan where it is freest.
     limit = fastest(r["turn_per_metre"])
     share = np.clip((limit - limit.min()) / max(np.ptp(limit), 1e-9), 0, 1)[:, None]
-    colours = ((1 - share) * [60, 110, 255] + share * [255, 220, 60]).astype(int)
+    colours = ((1 - share) * np.array(colour.PATH_SLOW) + share * np.array(colour.PATH_FREE)).astype(int)
     pieces = np.stack([r["loop"][:-1], r["loop"][1:]], axis=1)
     rr.log("tip/path", rr.LineStrips3D(pieces, colors=colours, radii=0.003), static=True)
 
@@ -470,35 +501,39 @@ def view(mount, pattern, size, stick, **dome):
         tree.log_to_recording()
         by_name = {j.name: j for j in tree.joints()}
         joints = {ours: by_name[theirs] for ours, theirs in zip(JOINTS, arm.A.urdf_joints)}
-        for ours in ("arm/stick", "tip/path", "tip/point", "ribbon/hanging_at_start"):
+        for ours in ("arm/stick", "tip/path", "tip/point", "ribbon/hanging_at_start", "ribbon/physics"):
             rr.log(ours, rr.CoordinateFrame(tree.root_link().name), static=True)  # our own drawing sits in the base's frame
     else:
         print("  drawing the arm as lines; run ribbon/fetch_arms.py once for the real shape")
     start = skeleton(r["start_pose"], stick, tilt)[-1]
     drop = 1.0 if arm.A.hung else min(1.0, start[2])
-    rr.log("ribbon/hanging_at_start", rr.LineStrips3D([[start, start + drop * arm.A.down]], colors=[70, 130, 255], radii=0.002), static=True)
+    rr.log("ribbon/hanging_at_start", rr.LineStrips3D([[start, start + drop * arm.A.down]], colors=colour.HANGING, radii=0.002), static=True)
     for i, name in enumerate(JOINTS):
         rr.log(f"joint_speed/{name}", rr.SeriesLines(names=name), static=True)
         rr.log(f"joint_angle/{name}", rr.SeriesLines(names=name), static=True)
     limiting = JOINTS.index(r["limiting_joint"])
     rr.log("joint_speed/servo_limit", rr.SeriesLines(names=f"servo limit of {r['limiting_joint']}", colors=[255, 255, 255]), static=True)
 
-    seg = np.linalg.norm(np.diff(r["loop"], axis=0), axis=1)
-    times = np.concatenate([[0.0], np.cumsum(seg / v)])
+    times, tip_speed, where = timeline(r["loop"], speed or v, loops)
+    angles = between(r["angles"], where)
+    tips = np.array([skeleton(q, stick, tilt)[-1] for q in angles])
+    cloth = simulate(tips, 60, ribbon, down=arm.A.down, **(physics or {}))
+    turn = r["turn_per_metre"][np.minimum(where.astype(int), len(r["turn_per_metre"]) - 1)]
     for i, t in enumerate(times):
         rr.set_time("time", duration=float(t))
-        pts = skeleton(r["angles"][i], stick, tilt)
+        pts = skeleton(angles[i], stick, tilt)
         if joints:
             for j, name in enumerate(JOINTS):
-                rr.log(f"arm/joints/{name}", joints[name].compute_transform(float(r["angles"][i][j]), clamp=False))
+                rr.log(f"arm/joints/{name}", joints[name].compute_transform(float(angles[i][j]), clamp=False))
         else:
-            rr.log("arm/body", rr.LineStrips3D([pts[:-1]], colors=[200, 200, 200], radii=0.008))
-        rr.log("arm/stick", rr.LineStrips3D([pts[-2:]], colors=[255, 200, 60], radii=0.003))
-        rr.log("tip/point", rr.Points3D([pts[-1]], colors=[255, 255, 255], radii=0.01))
-        speeds = np.degrees(r["turn_per_metre"][min(i, len(seg) - 1)] * v)
+            rr.log("arm/body", rr.LineStrips3D([pts[:-1]], colors=colour.ARM_LINES, radii=0.008))
+        rr.log("arm/stick", rr.LineStrips3D([pts[-2:]], colors=colour.STICK, radii=0.003))
+        rr.log("tip/point", rr.Points3D([pts[-1]], colors=colour.TIP, radii=0.01))
+        rr.log("ribbon/physics", rr.LineStrips3D([cloth[i]], colors=colour.PHYSICS, radii=0.006))
+        speeds = np.degrees(turn[i] * tip_speed[i])
         for j, name in enumerate(JOINTS):
             rr.log(f"joint_speed/{name}", rr.Scalars(float(speeds[j])))
-            rr.log(f"joint_angle/{name}", rr.Scalars(float(np.degrees(r["angles"][i][j]))))
+            rr.log(f"joint_angle/{name}", rr.Scalars(float(np.degrees(angles[i][j]))))
         rr.log("joint_speed/servo_limit", rr.Scalars(float(np.degrees(arm.A.speed[limiting]))))
     rr.disconnect()
 
@@ -527,6 +562,12 @@ def main():
     ap.add_argument("--compare", action="store_true", help="dome figure-eight on both arms, with and without a fast base")
     ap.add_argument("--hung", action="store_true", help="hang the arm from above, base bolted overhead")
     ap.add_argument("--hang", action="store_true", help="dome figure-eight: arm on a table against arm hung from above")
+    ap.add_argument("--speed", type=float, help="with --view: tip speed to show, m/s (default: the fastest the joints allow)")
+    ap.add_argument("--loops", type=int, default=3, help="with --view: times round the pattern (default 3)")
+    ap.add_argument("--ribbon", type=float, default=1.0, help="with --view: ribbon length, m (default 1.0)")
+    ap.add_argument("--weight", type=float, default=80, help="with --view: ribbon weight, grams a square metre (default 80)")
+    ap.add_argument("--face-drag", type=float, default=1.5, help="with --view: air drag on the ribbon's face (default 1.5)")
+    ap.add_argument("--skin-drag", type=float, default=0.02, help="with --view: air drag along the ribbon (default 0.02)")
     ap.add_argument("--no-view", action="store_true", help="with --view: write the files but do not open the viewer")
     args = ap.parse_args()
     arm.use(args.arm, args.fast_base, args.hung)
@@ -539,7 +580,10 @@ def main():
     elif args.gaits:
         gaits(args.stick, args.size if args.size != 20 else 150)
     elif args.view:
-        path = view(args.view, args.pattern, args.size, args.stick, slim=args.slim, flick=args.flick,
+        path = view(args.view, args.pattern, args.size, args.stick, speed=args.speed, loops=args.loops,
+                    ribbon=args.ribbon, physics={"weight": args.weight, "face_drag": args.face_drag,
+                                                 "skin_drag": args.skin_drag},
+                    slim=args.slim, flick=args.flick,
                     fold=args.fold, curl=args.curl, lean=args.lean)
         if not args.no_view:
             rerun = pathlib.Path(sys.executable).parent / "rerun"
