@@ -27,6 +27,8 @@ import sys
 import cv2
 import numpy as np
 
+import colours as colour
+
 RUNS = pathlib.Path(__file__).resolve().parent.parent / "runs"
 RED = [(0, 10), (170, 180)]  # hue ranges, on OpenCV's 0 to 180 scale
 STEP = 8.0  # pixels between points of the centre line
@@ -259,8 +261,8 @@ def main():
     def on_frame(i, frame, tip, line):
         rr.set_time("time", duration=i / fps)
         rr.log("video/frame", rr.Image(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).compress(jpeg_quality=70))
-        rr.log("video/tip", rr.Points2D([tip] if tip is not None else [], colors=[255, 255, 255], radii=5))
-        rr.log("video/centre_line", rr.LineStrips2D([line] if len(line) > 1 else [], colors=[255, 60, 200], radii=1.5))
+        rr.log("video/tip", rr.Points2D([tip] if tip is not None else [], colors=colour.TIP, radii=5))
+        rr.log("video/centre_line", rr.LineStrips2D([line] if len(line) > 1 else [], colors=colour.READ, radii=1.5))
 
     r = read_video(args.video, mpp, fps, on_frame, **colours)
     for i, (v, length) in enumerate(zip(r["tip_speed"], r["ribbon_length_m"])):
@@ -271,7 +273,7 @@ def main():
             rr.log("plots/ribbon_length", rr.Scalars(float(length)))
     settings = {"video": str(args.video), "fps_used": fps, "fps_in_file": file_fps(args.video),
                 "scale_m": args.scale_m, "scale_px": args.scale_px, **{k: list(v) for k, v in colours.items()}}
-    doc = [f"# {run_id}", "", "Read from video. The tip is the marker's centre; the line is walked from it.",
+    doc = [f"# {run_id}", "", "Read from video. White: the tip, at the marker's centre. Green: the ribbon's line, walked from it.",
            "", "| | |", "| --- | --- |"]
     doc += [f"| {k} | {v} |" for k, v in {**settings, **r["summary"]}.items()]
     rr.log("run/summary", rr.TextDocument("\n".join(doc), media_type="text/markdown"), static=True)
