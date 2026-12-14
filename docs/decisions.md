@@ -5,9 +5,6 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## Open
 
-- **Which project is built first.** Frost was chosen as the first loop
-  project on Nov 27. The ribbon's much faster loop (seconds per run, not
-  twenty minutes) may move it ahead. Not decided.
 - **Ribbon end effector.** The gripper is ruled out (see 2026-11-30). Still
   open: what replaces it. A straight socket on the wrist is the leading
   option; an angled socket showed no gain on paper; a spinner motor has not
@@ -59,16 +56,23 @@ whenever a decision is made, and move items out of "Open" when they close.
   order.** From a Nov 23 chat, not yet in this repo: an SO-101 unbolted from
   its table learns to inch along, with a gait trained by reinforcement
   learning in MuJoCo and a servo model fitted from real logs (after ETH
-  Zurich's balancing loader). Jesse's aims (Dec 1): a physical-AI job that
-  uses his controls experience, or a return to the arts through one strong
-  piece. Claude's view: the crawl is the more direct bet for both aims, the
-  ribbon the better fit for what Jesse wants to learn and for a gallery
-  piece; both use the same arm. Not decided.
+  Zurich's balancing loader). Claude's view (Dec 1): the crawl is the more
+  direct demonstration of learned control on real hardware, the ribbon the
+  better fit for what Jesse wants to learn and for a gallery piece; both use
+  the same arm. Not decided.
 - **Repo name.** `loopwright` "for now".
 - **Ribbon: how many links the chain model uses.** The digital test showed
   the predicted shape depends strongly on link length (see
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
+
+## 2026-12-14
+
+- **The ribbon is built first, and the repo's front page is about it.** This
+  closes "Which project is built first". Frost and burr are parked, not
+  dropped. Why: the ribbon's loop takes seconds a run where frost takes
+  twenty minutes, and it is where the work has gone since Nov 28. (Jesse's
+  call.)
 
 ## 2026-12-07
 
@@ -151,19 +155,19 @@ whenever a decision is made, and move items out of "Open" when they close.
   default, and a different strong colour from the ribbon. Why: it is what
   the reader tracks.
 
-- **Stack choices that follow what robotics job postings ask for.** From a
-  small sample of 2026 postings (about a dozen, not verified as open):
+- **Stack choices that follow what robot-learning teams use.** From a
+  small sample of what teams named in 2026 (about a dozen, not verified):
   - If the crawling arm is built, it trains in MuJoCo with a PyTorch-based
     reinforcement learning library, and its servo model is fitted from real
-    logs. Why: sim-to-real postings ask for exactly this. Isaac Lab is the
+    logs. Why: it is how sim-to-real teams describe their work. Isaac Lab is the
     other simulator they name, but it needs an NVIDIA graphics card.
   - Every dataset is published in LeRobot format on the Hugging Face Hub.
-    Why: it was the only data format a posting named.
+    Why: it was the only data format any of them named.
   - ROS 2 is added once, as a thin bridge (joint states out, a run command
-    in), not as the base of either project. Why: it was the most common
-    requirement, and neither project needs it. It runs on Linux.
-  - Rerun and OpenCV stay. C++ and whole-body control are left out unless
-    Jesse aims at humanoid controls roles.
+    in), not as the base of either project. Why: it was the tool named most often, and
+    neither project needs it. It runs on Linux.
+  - Rerun and OpenCV stay. C++ and whole-body control are left out;
+    neither project needs them.
 
 - **Ribbon: an industrial arm is a much later stage, for the piece itself.**
   The hobby arm stays the plan for the learning loop. Why: sensing, scoring
