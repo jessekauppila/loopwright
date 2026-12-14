@@ -3,9 +3,11 @@
 An SO-101 arm swings a ribbon on a stick. A camera scores what the ribbon
 does, and a search maps which patterns, sizes and speeds hold a shape.
 
-The plan is in `../docs/ribbon-test-plan.md`. There is no arm and no camera
-yet. What exists is two digital tests: the ribbon predictor, and a paper
-comparison of ways to hold the stick.
+The plan is in `../docs/ribbon-test-plan.md`. There is no arm yet, and
+nothing here has been measured on a real ribbon. What exists: two ribbon
+models, a paper comparison of ways to hold the stick, a video reader, and a
+comparison of both models against a clip. The reader and the comparison have
+run on synthetic clips only.
 
 ## The digital test: the trailing-chain predictor
 
