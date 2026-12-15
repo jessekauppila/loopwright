@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ribbon stick holder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg: #f4f3ef; --panel: #ffffff; --ink: #1d1d1b; --soft: #6b6a66; --line: #d9d7d0; --accent: #c2410c; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --soft: #a3a29c; --line: #34332f; --accent: #fb923c; } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; display: flex; flex-direction: column; }
+  header { padding: 12px 18px 8px; }
+  h1 { font-size: 18px; margin: 0 0 2px; }
+  header p { margin: 0; color: var(--soft); }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 2fr 3fr; gap: 12px; padding: 0 18px 18px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  h2 { font-size: 14px; margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  #model { flex: 1; min-height: 0; position: relative; }
+  #model canvas { display: block; }
+  .controls { padding: 10px 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  input[type=range] { flex: 1; accent-color: var(--accent); }
+  output { font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right; }
+  .note { color: var(--soft); font-size: 13px; margin: 0; }
+  .warn { color: var(--accent); }
+  iframe { flex: 1; border: 0; width: 100%; min-height: 0; background: #0d1011; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>Ribbon stick holder on the SO-101 gripper servo</h1>
+  <p>Drawn from the public SO-101 simulation shapes. Not printed or test-fitted; speeds in the recording are estimates on paper.</p>
+</header>
+<main>
+  <section>
+    <h2>The new part</h2>
+    <div id="model"></div>
+    <div class="controls">
+      <div class="row">
+        <label for="jaw">Jaw servo angle</label>
+        <input id="jaw" type="range" min="-12" max="103" value="45" step="1">
+        <output id="jawOut">45°</output>
+      </div>
+      <div class="row">
+        <label><input id="fixed" type="checkbox"> Keep the stock fixed jaw</label>
+      </div>
+      <p class="note" id="status">Orange: the holder. Red: the stick. The stick is in line with the forearm at 45°, the middle of the jaw's travel. Drag to turn the view.</p>
+    </div>
+  </section>
+  <section>
+    <h2>The motion, in Rerun</h2>
+    <iframe id="rerun" title="Rerun recording of the arm swinging the stick"></iframe>
+  </section>
+</main>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+const params = new URLSearchParams(location.search);
+const viewer = params.get("viewer") || "http://127.0.0.1:9090";
+const data = params.get("data") || "rerun+http://localhost:9877/proxy";
+document.getElementById("rerun").src = `${viewer}/?url=${encodeURIComponent(data)}`;
+
+const box = document.getElementById("model");
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(dark ? 0x1f1f1d : 0xffffff);
+const camera = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+camera.up.set(0, 0, 1);            // the forearm line is -z, so the arm hangs down the screen
+camera.position.set(150, -230, 20);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+box.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(5, 0, -55);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x666660, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(200, -300, 250);
+scene.add(sun);
+
+const PIVOT = new THREE.Vector3(20.2, 18.8, -23.4);   // the jaw's axis, in the wrist-roll link's frame
+const AXIS = new THREE.Vector3(0, -1, 0);
+const swing = new THREE.Group();                        // turns the holder and stick about the jaw's axis
+swing.position.copy(PIVOT);
+scene.add(swing);
+
+const loader = new STLLoader();
+function add(file, colour, parent, shift) {
+  return new Promise((done) => loader.load(`models/${file}`, (geometry) => {
+    geometry.computeVertexNormals();
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: colour, roughness: 0.75, metalness: 0.05 }));
+    if (shift) mesh.position.copy(shift);
+    parent.add(mesh);
+    done(mesh);
+  }));
+}
+const back = PIVOT.clone().negate();                   // holder files are placed at jaw angle 0
+const [bodyCut, bodyStock] = await Promise.all([
+  add("body.stl", 0xc9c7c0, scene), add("body-stock.stl", 0xc9c7c0, scene),
+  add("servo.stl", 0x55544f, scene), add("holder-0.stl", 0xea580c, swing, back), add("stick-0.stl", 0xdc2626, swing, back),
+]);
+
+const jaw = document.getElementById("jaw"), out = document.getElementById("jawOut");
+const fixed = document.getElementById("fixed"), status = document.getElementById("status");
+function update() {
+  const deg = Number(jaw.value);
+  swing.setRotationFromAxisAngle(AXIS, THREE.MathUtils.degToRad(deg));
+  out.textContent = `${deg}°`;
+  bodyStock.visible = fixed.checked;
+  bodyCut.visible = !fixed.checked;
+  const hits = fixed.checked && deg < 30;
+  status.className = hits ? "note warn" : "note";
+  status.textContent = hits
+    ? "Below about 30° the stick runs into the stock fixed jaw."
+    : "Orange: the holder. Red: the stick. The stick is in line with the forearm at 45°, the middle of the jaw's travel. Drag to turn the view.";
+}
+jaw.addEventListener("input", update);
+fixed.addEventListener("change", update);
+update();
+
+function resize() {
+  const w = box.clientWidth, h = box.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(box);
+resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

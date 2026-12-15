@@ -5,10 +5,10 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## Open
 
-- **Ribbon end effector.** The gripper is ruled out (see 2026-11-30). Still
-  open: what replaces it. A straight socket on the wrist is the leading
-  option; an angled socket showed no gain on paper; a spinner motor has not
-  been looked at.
+- **Ribbon end effector: decided on paper, not yet proven.** See 2026-12-14.
+  It stays here until the holder is printed, fitted to the servo and has
+  swung a stick. Still untested: the fit on the horn, whether it slides on,
+  the end stops, and whether the clamp holds.
 - **Ribbon: stick direction, pattern surface and camera position.** Two
   candidates from the paper check. (1) Jesse's dome: arm and stick in one
   line, swung over the top, patterns wrapped on the dome, figure-eight
@@ -73,6 +73,56 @@ whenever a decision is made, and move items out of "Open" when they close.
   dropped. Why: the ribbon's loop takes seconds a run where frost takes
   twenty minutes, and it is where the work has gone since Nov 28. (Jesse's
   call.)
+- **Ribbon: the gripper servo swings the stick.** A printed holder takes
+  the place of the moving jaw, so servo 6 becomes one more joint and the arm
+  stays stock to LeRobot: six motors, the usual calibration and
+  teleoperation. This answers "Ribbon end effector" on paper. Why: turned
+  sideways by the wrist roll, the jaw joint shares the base joint's work,
+  which is what limits the figure-eight. On paper the 150 cm figure-eight
+  goes from 2.9 to about 4.0 m/s with torque counted (5.0 hung), and circles
+  and spirals over the top of the dome become possible with the base still;
+  without it they cannot be drawn at all. Adding the jaw to the swing itself
+  gains nothing at steady speed. (`ribbon/jaw.py`; estimates, nothing
+  measured.)
+- **Ribbon: the holder goes on the stock gripper body first.** The fixed jaw
+  is cut off only if it gets in the way. Why: one new printed part and no
+  change to the arm. The cost: on the stock body the stick meets the fixed
+  jaw at about 30 degrees of jaw opening, which leaves room for the sideways
+  motion and a 20 cm circle but not the bigger circles.
+- **Ribbon: the holder has end stops, and the servo's limits come from
+  calibration.** The holder meets the cut gripper body at -12 and 103
+  degrees. LeRobot's calibration writes each joint's recorded range into the
+  servo (read from its source, Dec 14), so swinging the holder stop to stop
+  while calibrating sets the limits. LeRobot also runs the gripper servo at
+  half torque. Our own code keeps to -10 to 100.
+- **Ribbon: how the stick is held.** A slotted printed sleeve in a 10 mm
+  bore, pinched by two M3 screws; a snap ring keeps the sleeve in; a piece
+  of 1.75 mm printer filament through the clamp, sleeve and stick is the
+  retaining pin. Why filament and not steel: it shears in a crash, which is
+  the breakaway ribbon rule 8 asks for. A seat for one small hose clamp is
+  there as a backup.
+- **Printed parts: CadQuery for fillets, OpenSCAD for trimming.** The holder
+  is built in CadQuery on the official SO-101 STEP file, then OpenSCAD trims
+  it against the space the servo and gripper body sweep through and makes
+  the cuts. The official print files match the simulation shapes to within
+  0.1% by volume. Print files are built, not kept in git
+  (`hardware/ribbon-stick-holder/build.sh`).
+
+## 2026-12-09
+
+- **The follower's parts are ordered.** This replaces "Nothing ordered yet"
+  under 2026-12-02.
+  - Servos: seven Feetech STS3215-C018 from WowRobo, order OC5479 (a
+    five-pack and two singles, $106.93 plus $40 shipping). Seven, not six,
+    so there is a spare from the same batch.
+  - WowRobo's answers (Leo Xiao, Dec 9): each servo comes with its cable,
+    horns and M2x6 and M3x6 screws; all seven share a firmware version; they
+    ship within 3 days and take 5 to 7 business days; no duty is due on
+    delivery; they do not sell a driver board.
+  - From Amazon: a serial bus servo driver board, a Mean Well GST60A12-P1J
+    12 V 5 A supply, a two-pack of Anker USB-C cables, an M2/M2.5/M3 socket
+    head screw kit, an M4 button head kit, and iGaging calipers.
+  - Not confirmed: that the driver board is a genuine Waveshare one.
 
 ## 2026-12-07
 

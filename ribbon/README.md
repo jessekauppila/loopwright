@@ -460,6 +460,45 @@ main settings and scores. Runs opened together appear in the viewer's left
 panel, grouped by kind; click one to switch to it. A note is your own
 judgment of a run and is kept in its `.json` file.
 
+## The gripper servo as a swing joint (Dec 14, 2026)
+
+    .venv/bin/python ribbon/jaw.py                 the figure-eight, on a table and hung
+    .venv/bin/python ribbon/jaw.py --circles       circles over the top of the dome, base still
+    .venv/bin/python ribbon/jaw.py --spirals
+    .venv/bin/python ribbon/jaw.py --sequence      a circle, a spiral, then the figure-eight, in Rerun
+    .venv/bin/python ribbon/collide.py             does the stick, clamp or arm hit anything
+
+`jaw.py` adds the gripper servo to the paper arm as a sixth joint, with the
+stick on a holder in place of the moving jaw
+(`../hardware/ribbon-stick-holder/`). The wrist roll chooses which way that
+joint acts. Same paper basis as the mount check: the public SO-101 model and
+the maker's servo figures, a 60 cm 20 g stick, and about 27 g assumed for
+the holder. Nothing measured.
+
+Steady tip speed on the squat figure-eight with servo torque counted:
+
+| Figure length | Jaw held still | Jaw sideways, on a table | Jaw sideways, hung |
+| --- | --- | --- | --- |
+| 150 cm | 2.9 m/s | 4.0 | 5.0 |
+| 60 cm | 1.4 | 2.8 | 3.2 |
+
+- **Sideways is what helps.** The jaw shares the base joint's turn, and the
+  base was the limit. Adding the jaw to the swing itself leaves the steady
+  speed where it was.
+- **Circles and spirals become possible.** Over the top of the dome the jaw
+  moves the tip sideways and the other joints move it front to back, so the
+  base stays still: 20 cm at about 3.0 m/s, 40 cm at 2.8, 60 cm at 2.1. The
+  solver found nothing at 80 cm; whether the arm can do it with the base
+  helping is untried.
+- **`collide.py` is coarse.** It treats each part as its convex hull and
+  skips neighbouring parts. A clear result can be believed; a hit means look
+  closer. The holder against the gripper body and servo is checked in the
+  CAD instead.
+- **Left out:** LeRobot runs the gripper servo at half torque, and the
+  servo's own acceleration limit and the control rate are not modelled.
+- `holder_model.py` builds the arm model the viewer draws, with the holder
+  in place of the jaws, from the holder's print files.
+
 ## Next
 
 One clip filmed as above, run through `compare.py`. Then fit the physics
