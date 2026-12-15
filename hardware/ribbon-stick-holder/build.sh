@@ -43,8 +43,11 @@ if [ -n "$1" ]; then
   scad -o "stl/sleeve-${1}-to-${2:-$1}mm.stl" -D 'part="sleeve"' -D "stick_d=$1" -D "stick_d_butt=${2:-$1}"
 fi
 (cd "$repo/ribbon" && "$py" -c "import holder_model as m; n = m.drop_crumbs(m.STL / 'stick-holder.stl'); print(f'  dropped {n} loose speck(s) from the holder')")
-# Joining the trimmed shape back onto the stock yoke leaves hairline slivers that a slicer flags
-# (triangles with no area, edges shared by more than two faces). Clean every print file and stop if any are left.
+# Trimming against the swept servo and body leaves hairline slivers that a slicer flags (triangles
+# with no area, edges shared by more than two faces). The swept shape is a join of over a hundred
+# turned copies, and carries thousands of them itself; they are carved into whatever it trims.
+# Sweeping in coarser steps does not remove them (tested 2026-12-14: 1, 3 and 6 degree steps, and
+# without rejoining the yoke). So: clean every print file, and stop if any flaw is left.
 (cd "$repo/ribbon" && "$py" -c "
 import sys, holder_model as m
 bad = False
