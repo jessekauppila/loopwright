@@ -40,3 +40,19 @@ at every angle.
 
 Hardware: two M3 x 20 screws and nuts, and a short piece of 1.75 mm filament
 as the retaining pin.
+
+## Ideas for the next version
+
+- **A flat face to print on** (Jesse, 2026-12-14). The stock moving jaw has a
+  flat side and prints lying on it, 22 mm tall. The holder cannot use that
+  face: its clamp points the other way, to centre the stick in the jaw's
+  travel. It prints standing on one ear instead (about 5 cm2 on the bed, 48
+  mm tall, supports under the clamp and between the ears). The idea: bring
+  the underside of the wedge, the clamp's root and the rib down level with
+  the lower ear's outer face, so the whole underside is one flat face.
+  Supports would then be needed only in the gap between the ears. Use
+  chamfers, not rounding, on the edges that touch the bed. Expect a few
+  grams more plastic; check the collision line after.
+- **Trim against a smooth swept shape.** Trimming against a join of turned
+  copies is what leaves the mesh slivers that `build.sh` cleans up.
+- **Fillet the rest.** 54 of the new edges are rounded; 178 are still sharp.
