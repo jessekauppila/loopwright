@@ -36,6 +36,9 @@ echo "print files..."
 scad -o stl/stick-holder.stl -D 'part="holder"'
 scad -o stl/gripper-body-no-fixed-jaw.stl -D 'part="body"'
 for d in 2 3 4 5 6; do scad -o "stl/sleeve-${d}mm.stl" -D 'part="sleeve"' -D "stick_d=$d"; done
+# The first wand is 4 mm (measured 2026-12-14). A second sleeve for it with 0.1 mm of room where the
+# standard one has 0.25, in case the standard one grips loosely. It has a flat on its lip to tell it apart.
+scad -o "stl/sleeve-4mm-snug.stl" -D 'part="sleeve"' -D "stick_d=3.85" -D "sleeve_flat=true"
 if [ -n "$1" ]; then
   scad -o "stl/sleeve-${1}-to-${2:-$1}mm.stl" -D 'part="sleeve"' -D "stick_d=$1" -D "stick_d_butt=${2:-$1}"
 fi

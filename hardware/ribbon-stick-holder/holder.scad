@@ -23,6 +23,7 @@ shaped = false;          // true: use the filleted shape from holder_cq.py (stl/
 slide_mm = 0; slide_what = "holder";  // used by the slide-on probe only
 jaw_deg = 45;            // jaw servo angle shown in the assembly, -10 to 100
 stick_d = 4.0;           // [mm] stick diameter at the clamp's mouth
+sleeve_flat = false;     // true: one flat on the sleeve's lip, to tell two sleeves of the same size apart
 stick_d_butt = 0;        // [mm] stick diameter at its butt end, for a tapered rod; 0 means the same as stick_d
 
 // --- Parameters ---
@@ -280,6 +281,8 @@ module sleeve() {
         for (i = [0 : sleeve_slots - 1]) rotate([0, 0, i * 360 / sleeve_slots + (sleeve_slots == 4 ? 45 : 0)])
             translate([0, -slot_w / 2, i % 2 == 0 ? -eps : slot_bridge])
                 cube([sleeve_od, slot_w, sleeve_lip + sleeve_len - slot_bridge + eps]);
+        // a flat on one side of the lip, as a mark
+        if (sleeve_flat) translate([sleeve_od / 2 + 0.2, -10, -eps]) cube([5, 20, sleeve_lip + 2 * eps]);
         // the retaining pin's hole
         translate([0, 0, sleeve_lip + clamp_end - butt_stop - pin_in]) rotate([90, 0, 0])
             cylinder(d = pin_d, h = sleeve_od + 2, center = true, $fn = 24);

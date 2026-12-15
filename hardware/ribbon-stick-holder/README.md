@@ -33,6 +33,8 @@ at every angle.
 - `stl/stick-holder.stl`: as it loads, one ear of the yoke flat on the bed.
   Tree supports.
 - `stl/sleeve-<d>mm.stl`: upright, lip down, no supports. One per stick.
+  `sleeve-4mm-snug.stl` is a tighter spare for the 4 mm wand, marked by a flat
+  on its lip.
 - `stl/gripper-body-no-fixed-jaw.stl`: only if the stock body's fixed jaw
   gets in the stick's way.
 
