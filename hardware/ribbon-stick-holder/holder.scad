@@ -41,6 +41,7 @@ block_w      = 18;       // [mm] clamp block, across the stick
 block_below  = 8;        // [mm] block below the stick's axis
 block_above  = 16;       // [mm] block above it; the pinch screws sit here
 round_r      = 2.0;      // [mm] rounding on the added edges and ends
+roof_deg     = 40;       // [deg] the bore's roof is peaked at this slope, so it prints without support inside
 slit_w       = 3.0;      // [mm] slit the pinch screws close. To take up the bore's clearance and squeeze the sleeve onto
                          // the stick, the bore's circumference has to shrink by about 2.4 mm; a 1.6 mm slit would close first
 screw_d      = 3.4;      // [mm] M3 clearance
@@ -76,6 +77,7 @@ eps = 0.01;
 stick_polar = -90 - inline_deg;                 // stick direction in the jaw's own frame
 grip_start  = root_start + root_len + relief_w;
 clamp_end   = grip_start + grip_len;
+bore_r      = (bore_d + fit) / 2;
 nose_d      = bore_d + 8;                    // the round part of the clamp, 4 mm of wall round the bore
 screw_z     = bore_d / 2 + (block_above - bore_d / 2) / 2 + 1;
 sleeve_od   = bore_d - fit;
@@ -221,6 +223,11 @@ module clamp_cuts() {
             translate([0, 0, -1]) cylinder(d = nose_d, h = window_w + 2);
         }
         translate([grip_start + lug_len, -block_w, nose_d / 2 - 1.5]) cube([seat_len, 2 * block_w, block_above]);
+        // a peaked roof on the bore (it prints with the slit side up): two flats tangent
+        // to the bore meeting above it, so no part of the roof is flatter than roof_deg
+        translate([butt_stop, 0, 0]) rotate([90, 0, 90]) linear_extrude(clamp_end - butt_stop + 1)
+            polygon([[-bore_r * sin(roof_deg), bore_r * cos(roof_deg)], [bore_r * sin(roof_deg), bore_r * cos(roof_deg)],
+                     [0, bore_r / cos(roof_deg)]]);
         // cross hole through the root, the sleeve and the stick for a retaining pin
         translate([butt_stop + pin_in, 0, 0]) rotate([90, 0, 0]) cylinder(d = pin_d, h = block_w + 2, center = true, $fn = 24);
         // two pinch screws across the slit, each with a nut trap on one side
