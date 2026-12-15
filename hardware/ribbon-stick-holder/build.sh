@@ -43,6 +43,22 @@ if [ -n "$1" ]; then
   scad -o "stl/sleeve-${1}-to-${2:-$1}mm.stl" -D 'part="sleeve"' -D "stick_d=$1" -D "stick_d_butt=${2:-$1}"
 fi
 (cd "$repo/ribbon" && "$py" -c "import holder_model as m; n = m.drop_crumbs(m.STL / 'stick-holder.stl'); print(f'  dropped {n} loose speck(s) from the holder')")
+# Joining the trimmed shape back onto the stock yoke leaves hairline slivers that a slicer flags
+# (triangles with no area, edges shared by more than two faces). Clean every print file and stop if any are left.
+(cd "$repo/ribbon" && "$py" -c "
+import sys, holder_model as m
+bad = False
+for f in sorted(m.STL.glob('*.stl')):
+    if f.name == 'holder-shaped.stl':
+        continue
+    before, after = m.clean_mesh(f)
+    worst = after['no area'] + after['open edges'] + after['edges with more than two faces']
+    fixed = before['no area'] + before['open edges'] + before['edges with more than two faces']
+    if fixed or worst:
+        print(f'  {f.name}: {fixed} mesh flaws found, {worst} left')
+    bad = bad or worst > 0
+print('  mesh check: ' + ('FLAWS LEFT' if bad else 'every print file is clean'))
+sys.exit(1 if bad else 0)")
 echo "page models..."
 scad -o page/models/holder-0.stl -D 'part="placed_holder"' -D 'jaw_deg=0'
 scad -o page/models/stick-0.stl -D 'part="placed_stick"' -D 'jaw_deg=0'
