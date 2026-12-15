@@ -49,3 +49,12 @@ The inputs are clean, so the flaw comes from a later step: the OpenSCAD boolean 
 ```
 
 Expected on a clean file: `zero-area 0 bad edges 0`.
+
+## Resolved (2026-12-14, loopwright session)
+
+Fixed in commit `d407ac0`. The check above now prints `zero-area 0 bad edges 0` on `stl/stick-holder.stl` (sha1 starts 1508d69c4c) and on the copy sliced into `print-shop/output/so101/follower-3.3mf`.
+
+- **Which step made the flaws:** the OpenSCAD boolean, not `drop_crumbs`. `drop_crumbs` only rewrites the file when it drops a loose piece, and it dropped none; the flawed file was OpenSCAD's own output.
+- **Why:** `holder.scad` trims the filleted shape, which already contains the yoke, and then joins the stock yoke back on. The two copies of the yoke's surface nearly coincide, and joining them leaves slivers. The spot near x 10, y -4, z -19 is where an end-stop pad meets the edge of an ear.
+- **What was done:** suggestion 3, and a clean-up in place of suggestion 1. `build.sh` now runs `clean_mesh` in `ribbon/holder_model.py` on every print file (merge corners within 0.001 mm, drop squashed triangles, split their neighbours so the surface stays closed) and stops if any flaw is left. Volume and outer size are unchanged.
+- **Not done:** the nearly-coincident join itself is still there; the clean-up removes what it leaves. Whether Studio's warning triangle is gone has not been confirmed by eye.
