@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ribbon: the research and our tests</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; --bg: #0d1011; --panel: #15191b; --line: #2a3033; --text: #e6e8e9; --dim: #9aa4a8; --mark: #ffc828; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  #notes { width: min(46vw, 640px); overflow-y: auto; padding: 20px 22px 60px; border-right: 1px solid var(--line); }
+  #view { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #view p { margin: 0; padding: 8px 14px; color: var(--dim); border-bottom: 1px solid var(--line); }
+  iframe { flex: 1; border: 0; width: 100%; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 17px; margin: 0 0 2px; }
+  .lede, .who { color: var(--dim); }
+  .who { margin: 0 0 8px; font-size: 13px; }
+  article { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  article.on { border-color: var(--mark); }
+  article p { margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); }
+  th { font-weight: 500; color: var(--dim); width: 38%; }
+  a { color: #7cc7ff; }
+  button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--mark); background: transparent; color: var(--mark); cursor: pointer; }
+  button:hover, article.on button { background: var(--mark); color: #111; }
+  li { margin: 6px 0; }
+  @media (max-width: 900px) { body { flex-direction: column; height: auto; } #notes { width: 100%; border: 0; } iframe { height: 70vh; flex: none; } }
+</style>
+</head>
+<body>
+<section id="notes">
+  <h1>Ribbon: the research, and a test for each piece</h1>
+  <p class="lede"><b>Everything here is on paper.</b> The arm is the public SO-101 model with the maker's servo figures, the stick holder is the second one as drawn, and the ribbon is a physics guess that has not been compared with a real ribbon. Each result says what to expect and what to check on the rig.</p>
+  <p class="lede">In the recordings: yellow is the physics ribbon, blue the memory of the tip's path, green a stand-in for footage, pink a first guess, red the stick.</p>
+<!--CARDS-->
+  <h2 style="margin-top:24px">Also referred to, with no test here</h2>
+  <ul><!--ALSO--></ul>
+</section>
+<section id="view">
+  <p id="which">Choose a test on the left to load its recording.</p>
+  <iframe id="rerun" title="Rerun recording of the chosen test"></iframe>
+</section>
+<script>
+const viewer = "http://127.0.0.1:VIEWER_PORT/?url=" + encodeURIComponent("http://127.0.0.1:FILES_PORT/");
+function load(button) {
+  const card = button.closest("article");
+  document.querySelectorAll("article").forEach((a) => a.classList.toggle("on", a === card));
+  document.getElementById("rerun").src = viewer + encodeURIComponent(button.dataset.rrd);
+  document.getElementById("which").textContent = card.querySelector("h2").textContent + " — " + button.dataset.rrd;
+}
+document.querySelectorAll("button[data-rrd]").forEach((b) => b.addEventListener("click", () => load(b)));
+const first = document.querySelector("button[data-rrd]");
+if (first) load(first);
+</script>
+</body>
+</html>

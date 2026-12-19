@@ -28,7 +28,7 @@ def test_a_stick_pointed_into_the_table_is_caught():
 
 
 def test_a_wrist_folded_back_onto_the_arm_is_caught():
-    back = jaw.pose(0, np.pi / 2, -2.6)  # wrist bent back far past upright (beyond its real limit)
+    back = jaw.pose(0, np.pi / 2, -3.0)  # wrist bent back far past upright (beyond its real limit)
     found = collide.check(np.array([back]), 0.6)
     assert any("upper arm" in pair and gap < 0.005 for pair, (gap, _) in found.items()), found
 

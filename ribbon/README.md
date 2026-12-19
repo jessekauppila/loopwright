@@ -499,6 +499,33 @@ Steady tip speed on the squat figure-eight with servo torque counted:
 - `holder_model.py` builds the arm model the viewer draws, with the holder
   in place of the jaws, from the holder's print files.
 
+## The second holder, and a test for each piece of research (Dec 18, 2026)
+
+    .venv/bin/python ribbon/studies.py             run every test; writes the recordings and docs/research.md
+    .venv/bin/python ribbon/studies.py --show      a page with each recording beside its research
+    .venv/bin/python ribbon/jaw.py --holder v1     any jaw.py command for the first holder
+
+`jaw.py`, `collide.py` and the viewer now describe the second stick holder
+(`../hardware/ribbon-stick-holder-v2/`: a fork, two hose clamps and a pointed
+collet) unless told otherwise. What that changes on paper:
+
+- **The jaw swings 42 degrees each way** from straight, where the first
+  holder allowed -10 to 100 with the stick turned 45 degrees.
+- **With the real wand (30 cm, measured) the figures are smaller and
+  slower** than the 60 cm tables above: the 150 cm figure-eight at about
+  3.0 m/s with the jaw sideways, a 20 cm circle at 1.5 and a 40 cm circle at
+  1.0. A 60 cm circle is out of reach.
+- **The holder's weight is still a guess**: 15 g more than the stock jaw,
+  with the two clamps taken as 6 g each.
+
+`studies.py` takes six findings from the research this project leans on and
+asks the same of our arm, wand and ribbon, with one Rerun recording each.
+The write-up, with every number, is [docs/research.md](../docs/research.md).
+All of it is on paper, and three of the six say so about themselves: the
+model does not show the run-to-run scatter Columbia measured, the two ways
+of scoring agree on a move as simple as ours, and the ribbon it "identifies"
+is a made-up one.
+
 ## Next
 
 One clip filmed as above, run through `compare.py`. Then fit the physics

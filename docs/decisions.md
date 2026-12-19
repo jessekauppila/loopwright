@@ -52,19 +52,42 @@ whenever a decision is made, and move items out of "Open" when they close.
   Madeline Gannon's work. Claude's suggestion: a person's position picks
   among shapes the search has already found, so an action stays a few
   numbers per run. It comes after the search has produced a map.
-- **Whether a crawling arm joins the projects, and where it sits in the
-  order.** From a Nov 23 chat, not yet in this repo: an SO-101 unbolted from
-  its table learns to inch along, with a gait trained by reinforcement
-  learning in MuJoCo and a servo model fitted from real logs (after ETH
-  Zurich's balancing loader). Claude's view (Dec 1): the crawl is the more
-  direct demonstration of learned control on real hardware, the ribbon the
-  better fit for what Jesse wants to learn and for a gallery piece; both use
-  the same arm. Not decided.
 - **Repo name.** `loopwright` "for now".
 - **Ribbon: how many links the chain model uses.** The digital test showed
   the predicted shape depends strongly on link length (see
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
+
+## 2026-12-18
+
+- **The crawling arm is started, in a repo of its own.** This closes "Whether
+  a crawling arm joins the projects". An SO-101 unbolted from its table pulls
+  itself along a smooth floor. Jesse wants it moved along a little, as another
+  project to talk about; the ribbon stays first. It lives in
+  `~/GitHub/crawling-arm`, apart from the one shared repo decided on Nov 28,
+  because it shares the arm with the ribbon and little else. The first step is
+  a MuJoCo test of the gait and the foot. Only one arm's parts are on order,
+  so on hardware the two projects take turns.
+- **Ribbon: the next stick holder uses two hose clamps, not bolts.** Jesse's
+  call, for a firmer grip and an easier print. It keeps end stops, and a
+  collet that clicks in and is swapped for each stick, now with a pointed end
+  that supports more of the stick. The clamps squeeze a one-piece slit nose:
+  a loose cap was drawn first and dropped, as one more thing to lose. Drawn as a straight fork in
+  `hardware/ribbon-stick-holder-v2/`; not printed. What it gives up: swing
+  (90 degrees between stops, was 115) and the filament pin that sheared in a
+  crash, so the breakaway in rule 8 is open again.
+- **Ribbon: the paper model and the viewer use the second holder from now
+  on.** Jesse asked to start using it. `ribbon/jaw.py` describes it unless
+  given `--holder v1`: the jaw swings 42 degrees each way from straight, and
+  the stick is the measured 30 cm wand in the new tests. The first holder is
+  the one that is printed; the second is not, and its weight in the model is a
+  guess (two clamps at 6 g each).
+- **Ribbon: each piece of research gets a test of its own, with a Rerun
+  recording.** `ribbon/studies.py` runs six (Tokyo, Columbia, Carnegie
+  Mellon, the casting paper, the Denso piece, fly rods) and writes
+  `docs/research.md`. They are on paper and say what to check on the rig;
+  they do not replace rule 1. Why: so that what is being tested, and what it
+  rests on, can be seen in one place.
 
 ## 2026-12-14
 

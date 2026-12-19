@@ -1,33 +1,47 @@
-"""The SO-101 model with the ribbon stick holder in place of the gripper's jaws.
+"""The SO-101 model with a ribbon stick holder in place of the gripper's jaws.
 
-    python ribbon/holder_model.py
+    python ribbon/holder_model.py          the second holder (fork, hose clamps, pointed collet)
+    python ribbon/holder_model.py v1       the first holder (bolted clamp)
 
-Takes the print files in hardware/ribbon-stick-holder/stl/ (the holder, and
-the gripper body with its fixed jaw cut off), and writes a copy of the public
-arm model that uses them: data/so101/so101_ribbon.urdf. The viewer in jaw.py
-draws this model when it exists. data/ is not kept in git, so run this again
-after changing the holder.
+Takes the holder's shapes from hardware/, and the gripper body with its fixed
+jaw cut off, and writes a copy of the public arm model that uses them:
+data/so101/so101_ribbon_v2.urdf. The viewer in jaw.py draws this model when it
+exists. data/ is not kept in git, so run this again after changing a holder.
 
-The holder is drawn from the public simulation shapes and has not been printed.
+Both holders are drawn from the public simulation shapes. The first has been
+printed but not fitted; the second has not been printed.
 """
 import collections
 import pathlib
+import sys
 
 import numpy as np
 
 from fetch_arms import urdf_path
 
-STL = pathlib.Path(__file__).resolve().parent.parent / "hardware" / "ribbon-stick-holder" / "stl"
-# print file (millimetres, in the stock part's own frame) -> the stock shape it replaces
-SWAPS = {"stick-holder.stl": "moving_jaw_so101_v1.stl",
-         "gripper-body-no-fixed-jaw.stl": "wrist_roll_follower_so101_v1.stl"}
+HARDWARE = pathlib.Path(__file__).resolve().parent.parent / "hardware"
+STL = HARDWARE / "ribbon-stick-holder" / "stl"
+V2 = HARDWARE / "ribbon-stick-holder-v2" / "ref"
+BODY = STL / "gripper-body-no-fixed-jaw.stl"
+# What stands in for the moving jaw: files in millimetres, in the stock jaw's own frame. For the
+# second holder that is the fork, the collet, and the two hose clamps (cut out of the file that also
+# holds a stick, which the viewer draws itself).
+JAW = {"v1": [STL / "stick-holder.stl"], "v2": [V2 / "fork.stl", V2 / "collet.stl", V2 / "extras.stl"]}
+STOCK_JAW, STOCK_BODY = "moving_jaw_so101_v1.stl", "wrist_roll_follower_so101_v1.stl"
 RECORD = np.dtype([("normal", "<f4", 3), ("corners", "<f4", (3, 3)), ("extra", "<u2")])
 
 
-def _to_metres(source, target):
+def _read(source):
     triangles = np.fromfile(source, dtype=RECORD, offset=84)
     if 84 + 50 * len(triangles) != source.stat().st_size:
         raise ValueError(f"{source} is not a binary STL; export it with --export-format binstl")
+    if source.name == "extras.stl":  # keep the clamps, drop the stick beyond the nose
+        triangles = triangles[triangles["corners"][:, :, 1].min(axis=1) > -68.0]
+    return triangles
+
+
+def _to_metres(sources, target):
+    triangles = np.concatenate([_read(s) for s in sources])
     triangles["corners"] *= 0.001
     with open(target, "wb") as f:
         f.write(b"ribbon stick holder, metres".ljust(80, b" "))
@@ -160,19 +174,21 @@ def clean_mesh(path, grid=1e-3):
     return before, flaws(path)
 
 
-def ribbon_urdf(rebuild=False):
-    """Path to the arm model with the holder, built if needed. None if the parts are missing."""
+def ribbon_urdf(holder="v2", rebuild=False):
+    """Path to the arm model with a holder, built if needed. None if the parts are missing."""
     stock = urdf_path("so101")
-    if not stock.exists() or not all((STL / name).exists() for name in SWAPS):
+    swaps = {STOCK_JAW: JAW[holder], STOCK_BODY: [BODY]}
+    files = [f for group in swaps.values() for f in group]
+    if not stock.exists() or not all(f.exists() for f in files):
         return None
-    out = stock.with_name("so101_ribbon.urdf")
-    newest = max((STL / name).stat().st_mtime for name in SWAPS)
+    out = stock.with_name(f"so101_ribbon_{holder}.urdf")
+    newest = max(f.stat().st_mtime for f in files)
     if out.exists() and out.stat().st_mtime > newest and not rebuild:
         return out
     text = stock.read_text()
-    for ours, theirs in SWAPS.items():
-        name = "ribbon_" + ours.replace("-", "_")
-        _to_metres(STL / ours, stock.parent / "assets" / name)
+    for theirs, ours in swaps.items():
+        name = f"ribbon_{holder}_{theirs}"
+        _to_metres(ours, stock.parent / "assets" / name)
         assert theirs in text, theirs
         text = text.replace("assets/" + theirs, "assets/" + name)
     out.write_text(text)
@@ -180,5 +196,5 @@ def ribbon_urdf(rebuild=False):
 
 
 if __name__ == "__main__":
-    made = ribbon_urdf(rebuild=True)
-    print(f"wrote {made}" if made else "missing the arm model or the holder's print files; nothing written")
+    made = ribbon_urdf(sys.argv[1] if len(sys.argv) > 1 else "v2", rebuild=True)
+    print(f"wrote {made}" if made else "missing the arm model or the holder's shapes; nothing written")

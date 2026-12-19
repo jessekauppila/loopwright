@@ -15,8 +15,9 @@ joint acts: in the plane of the swing, or sideways across it.
     python ribbon/jaw.py --view spiral --size 80
     python ribbon/jaw.py --sequence           a circle, then a spiral, then the figure-eight, in one recording
 
-The jaw joint's place, axis and travel are from the public SO-101 model. The
-weight of the holder is a guess. Nothing here was measured, and the same
+The jaw joint's place and axis are from the public SO-101 model; its travel
+and where the stick sits are from the holder's drawing (HOLDERS below; the
+second holder unless --holder v1). The weight of the holder is a guess. Nothing here was measured, and the same
 things are left out as in dynamics.py: the servos' own motors and gears,
 friction, the stick's bend and the ribbon's pull.
 """
@@ -40,13 +41,32 @@ NAMES = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_rol
 # The "gripper" joint of so101_new_calib.urdf, in the wrist-roll link's frame.
 JAW_FRAME = _frame([0.0202, 0.0188, -0.0234], [1.5708, 0.0, 0.0])
 JAW_AXIS = np.array([0.0, 0.0, 1.0])
-JAW_LIMITS = (-0.174533, 1.74533)
-INLINE = np.radians(45)  # jaw angle at which the holder puts the stick in line with the forearm
 JAW_MASS, JAW_COM = 0.012, np.array([-0.00157495, -0.0300244, 0.0192755])
-HOLDER_MASS = 0.015  # a guess: what the holder, screws and sleeve add to the stock jaw's 12 g
-# Where the holder (hardware/ribbon-stick-holder) puts the stick, in the jaw's frame:
-STICK_BUTT = 0.036    # the stick's butt end is this far out from the jaw's axis
-STICK_PLANE = 0.0189  # and the stick lies in the gripper's middle plane, this far along the axis
+# The two stick holders, each in place of the moving jaw. All in the jaw's frame, metres and radians.
+#   limits: the jaw travel to keep to in software.  inline: the jaw angle that puts the stick in line with the forearm.
+#   butt: how far out from the jaw's axis the stick's butt end is.  side: how far the stick sits off the axis, across it.
+#   added: what the holder and its hardware weigh beyond the stock jaw's 12 g. A guess for both.
+#   clamp: a box round the part that holds the stick, for the collision check: from, to, half-width, half-height.
+HOLDERS = {
+    # hardware/ribbon-stick-holder: bolted clamp, stick turned 45 degrees. Printed Dec 2026, not yet fitted.
+    "v1": {"folder": "ribbon-stick-holder", "limits": (-0.174533, 1.74533), "inline": np.radians(45), "butt": 0.036,
+           "side": 0.0, "added": 0.015, "clamp": (0.032, 0.076, 0.009, 0.014)},
+    # hardware/ribbon-stick-holder-v2: fork, two hose clamps, pointed collet. Stops at 45 degrees each way; keep to 42.
+    # Not printed. added: fork 11.6 g and collet 3.3 g from the slicer, two clamps guessed at 6 g each, less the jaw.
+    "v2": {"folder": "ribbon-stick-holder-v2", "limits": (-np.radians(42), np.radians(42)), "inline": 0.0, "butt": 0.028,
+           "side": -0.001, "added": 0.015, "clamp": (0.028, 0.068, 0.014, 0.010)},
+}
+STICK_PLANE = 0.0189  # the stick lies in the gripper's middle plane, this far along the jaw's axis
+
+
+def use_holder(name):
+    """Choose which stick holder the model describes."""
+    global HOLDER, JAW_LIMITS, INLINE, STICK_BUTT, STICK_SIDE, HOLDER_MASS
+    h = HOLDERS[name]
+    HOLDER, JAW_LIMITS, INLINE, STICK_BUTT, STICK_SIDE, HOLDER_MASS = name, h["limits"], h["inline"], h["butt"], h["side"], h["added"]
+
+
+use_holder("v2")
 
 SHARES = (0.25, 0.5, 0.75, 1.0)
 
@@ -60,6 +80,11 @@ def _arm():
 def stick_dir():
     """The stick's direction in the jaw's own frame."""
     return (JAW_FRAME[:3, :3] @ _turn(JAW_AXIS, INLINE)[:3, :3]).T @ _arm().tool
+
+
+def stick_start():
+    """Where the stick's butt end is, in the jaw's own frame."""
+    return STICK_BUTT * stick_dir() + STICK_PLANE * JAW_AXIS + STICK_SIDE * np.array([1.0, 0.0, 0.0])
 
 
 def speeds():
@@ -78,7 +103,7 @@ def jaw_frame(q):
 def stick_ends(q, stick):
     """The stick's butt end and tip for joint angles q."""
     m = jaw_frame(q)
-    start = m[:3, 3] + m[:3, :3] @ (STICK_BUTT * stick_dir() + STICK_PLANE * JAW_AXIS)
+    start = m[:3, 3] + m[:3, :3] @ stick_start()
     return start, start + stick * (m[:3, :3] @ stick_dir())
 
 
@@ -96,10 +121,10 @@ def jacobian(q, stick, h=1e-6):
     return np.array(cols).T
 
 
-def pose(lift, elbow, wrist, base=0.0, roll=0.0, jaw=INLINE):
+def pose(lift, elbow, wrist, base=0.0, roll=0.0, jaw=None):
     q = np.zeros(6)
     q[:5] = _arm().pose(lift, elbow, wrist, base)
-    q[4], q[5] = roll, jaw
+    q[4], q[5] = roll, INLINE if jaw is None else jaw
     return q
 
 
@@ -268,7 +293,7 @@ def rounds(stick, sizes=(20, 40, 60, 80, 100), turns=1):
     print(f"SO-101, {what} over the top of the dome, base joint still, jaw turned sideways, stick {stick * 100:g} cm")
     print("Without the jaw joint the arm cannot draw these at all: the base joint would have to turn right round.")
     print("steady: one tip speed all the way round, from joint speed alone.   torque ok to: the same with servo torque counted.")
-    print("jaw range: the jaw angles used; the stock gripper body allows 30 to 100, the cut one -10 to 100.\n")
+    print(f"jaw range: the jaw angles used; holder {HOLDER} allows {np.degrees(JAW_LIMITS[0]):.0f} to {np.degrees(JAW_LIMITS[1]):.0f}.\n")
     print(f"{'':<7}{'size cm':>8}{'steady m/s':>12}  {'limited by':<14}{'torque ok to':>13}  {'runs out first':<15}"
           f"{'turns a second':>15}{'jaw range deg':>16}   travel deg: shoulder elbow wrist jaw")
     rows = []
@@ -315,7 +340,7 @@ def build(stick, stick_mass=0.02):
         out.append(f'<body name="{name}" pos="{" ".join(map(str, frame[:3, 3]))}" quat="{" ".join(map(str, quat))}">'
                    f'<joint name="{name}" type="hinge" axis="{" ".join(map(str, axis))}"/>'
                    f'<inertial pos="{" ".join(map(str, com))}" mass="{mass}" diaginertia="{i} {i} {i}"/>')
-    out.append(f'<body name="stick"><geom type="capsule" fromto="{" ".join(map(str, STICK_BUTT * stick_dir() + STICK_PLANE * JAW_AXIS))} {" ".join(map(str, (STICK_BUTT + stick) * stick_dir() + STICK_PLANE * JAW_AXIS))}" size="0.002" mass="{stick_mass}"/></body>')
+    out.append(f'<body name="stick"><geom type="capsule" fromto="{" ".join(map(str, stick_start()))} {" ".join(map(str, stick_start() + stick * stick_dir()))}" size="0.002" mass="{stick_mass}"/></body>')
     out.append("</body>" * 6 + "</worldbody></mujoco>")
     model = mujoco.MjModel.from_xml_string("".join(out))
     return model, mujoco.MjData(model)
@@ -398,7 +423,7 @@ def best_sideways(stick, size, **gait_settings):
 def table(stick, sizes=(150, 100, 60), **gait_settings):
     before = (arm.A.name, arm.A.fast_base, arm.A.hung)
     along, square = rolls()
-    print(f"SO-101, dome figure-eight, slim 0.5, arm folded 40 degrees, stick {stick * 100:g} cm (20 g), holder {HOLDER_MASS * 1000:g} g (a guess)")
+    print(f"SO-101, dome figure-eight, slim 0.5, arm folded 40 degrees, stick {stick * 100:g} cm (20 g), holder {HOLDER} adds {HOLDER_MASS * 1000:g} g (a guess)")
     print(f"jaw travel {np.degrees(JAW_LIMITS[0]):.0f} to {np.degrees(JAW_LIMITS[1]):.0f} deg; the stick is in line with the forearm at {np.degrees(INLINE):.0f}")
     print(f"wrist roll {np.degrees(along):.0f} deg puts the jaw in the swing, {np.degrees(square):.0f} deg turns it sideways")
     print("steady: one tip speed all the way round, from joint speed alone.   torque ok to: the same with servo torque counted.")
@@ -428,10 +453,15 @@ def table(stick, sizes=(150, 100, 60), **gait_settings):
     return rows
 
 
-def _record(run_id, about, shown, times, angles, stick, ribbon, paths):
+def _record(run_id, about, shown, times, angles, stick, ribbon, paths, lines=None, scores=None, marks=None, weight=80.0):
     """Write a Rerun recording of a motion: joint angles at each time.
 
     paths: list of (points, colours) for the tip's planned path, drawn still.
+    lines: other things to draw moving, {name: ((T, n, 3) points, colour)}.
+    scores: numbers to plot against time in place of the joint angles, {name: (T,) values}.
+    marks: still points to draw, {name: (point, colour)}.
+    weight: the physics ribbon's weight, grams per square metre.
+    Returns (path, the physics ribbon at each time).
     """
     import rerun as rr
     import rerun.blueprint as rrb
@@ -445,10 +475,10 @@ def _record(run_id, about, shown, times, angles, stick, ribbon, paths):
     path = RUNS / f"{run_id}.rrd"
     blueprint = rrb.Blueprint(
         rrb.Horizontal(
-            rrb.Spatial3DView(origin="/", contents=["/arm/**", "/tip/**", "/ribbon/**"], name="Arm (metres)"),
+            rrb.Spatial3DView(origin="/", contents=["/arm/**", "/tip/**", "/ribbon/**", "/mark/**"], name="Arm (metres)"),
             rrb.Vertical(
                 rrb.TimeSeriesView(origin="/joint_speed", name="Joint speed (deg/s)"),
-                rrb.TimeSeriesView(origin="/joint_angle", name="Joint angle (deg)"),
+                rrb.TimeSeriesView(origin="/score", name="Score") if scores else rrb.TimeSeriesView(origin="/joint_angle", name="Joint angle (deg)"),
                 rrb.TextDocumentView(origin="/run", name="Run"),
             ),
             column_shares=[3, 2],
@@ -459,9 +489,9 @@ def _record(run_id, about, shown, times, angles, stick, ribbon, paths):
     rr.save(path, default_blueprint=blueprint)
     rr.log("/", rr.ViewCoordinates.RIGHT_HAND_Z_DOWN if A.hung else rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
 
-    with_holder = ribbon_urdf()
+    with_holder = ribbon_urdf(HOLDER)
     model = with_holder or urdf_path(A.name)
-    drawn = ("The arm is drawn with the stick holder in place of the jaws (hardware/ribbon-stick-holder); it has not been printed."
+    drawn = (f"The arm is drawn with the stick holder in place of the jaws (hardware/{HOLDERS[HOLDER]['folder']}); it has not been fitted to an arm."
              if with_holder else
              "The arm is drawn with its stock gripper; the stick starts where the holder would hold it.")
     doc = [f"# {run_id}", "", about, "",
@@ -480,6 +510,7 @@ def _record(run_id, about, shown, times, angles, stick, ribbon, paths):
         by_name = {j.name: j for j in tree.joints()}
         joints = [by_name[n] for n in A.urdf_joints + ["gripper"]]
         ours = ["arm/stick", "arm/body", "tip/point", "ribbon/hanging_at_start", "ribbon/physics"]
+        ours += [f"ribbon/{name}" for name in (lines or {})] + [f"mark/{name}" for name in (marks or {})]
         for entity in ours + [f"tip/path/{i}" for i in range(len(paths))]:
             rr.log(entity, rr.CoordinateFrame(tree.root_link().name), static=True)
     else:
@@ -494,7 +525,12 @@ def _record(run_id, about, shown, times, angles, stick, ribbon, paths):
 
     speed_limit, _ = speeds()
     rate = np.degrees(np.gradient(angles, times, axis=0))
-    cloth = simulate(tips, 60, ribbon, down=A.down)
+    cloth = simulate(tips, 60, ribbon, weight=weight, down=A.down)
+    for name, (point, mark_colour) in (marks or {}).items():
+        rr.log(f"mark/{name}", rr.Points3D([point], colors=mark_colour, radii=0.02, labels=name), static=True)
+    slug = {name: "".join(c if c.isalnum() else "_" for c in name) for name in (scores or {})}
+    for name in slug:
+        rr.log(f"score/{slug[name]}", rr.SeriesLines(names=name), static=True)
     for i, t in enumerate(times):
         rr.set_time("time", duration=float(t))
         if joints:
@@ -506,13 +542,17 @@ def _record(run_id, about, shown, times, angles, stick, ribbon, paths):
         rr.log("arm/stick", rr.LineStrips3D([list(stick_ends(angles[i], stick))], colors=colour.STICK, radii=0.003))
         rr.log("tip/point", rr.Points3D([tips[i]], colors=colour.TIP, radii=0.01))
         rr.log("ribbon/physics", rr.LineStrips3D([cloth[i]], colors=colour.PHYSICS, radii=0.006))
+        for name, (frames, line_colour) in (lines or {}).items():
+            rr.log(f"ribbon/{name}", rr.LineStrips3D([frames[i]], colors=line_colour, radii=0.004))
+        for name, values in (scores or {}).items():
+            rr.log(f"score/{slug[name]}", rr.Scalars(float(values[i])))
         for j, name in enumerate(NAMES):
             rr.log(f"joint_speed/{name}", rr.Scalars(float(abs(rate[i][j]))))
             rr.log(f"joint_angle/{name}", rr.Scalars(float(np.degrees(angles[i][j]))))
         rr.log("joint_speed/servo_limit", rr.Scalars(float(np.degrees(speed_limit[5]))))
     rr.disconnect()
     (RUNS / f"{run_id}.json").write_text(json.dumps({"run_id": run_id, "kind": "jaw check, on paper", "results": shown}, indent=2))
-    return path
+    return path, cloth
 
 
 def view(mode, stick, size, share=0.5, speed=None, loops=3, ribbon=1.0, **gait_settings):
@@ -544,7 +584,7 @@ def view(mode, stick, size, share=0.5, speed=None, loops=3, ribbon=1.0, **gait_s
     mix = np.clip((limit - limit.min()) / max(np.ptp(limit), 1e-9), 0, 1)[:, None]
     colours = ((1 - mix) * np.array(colour.PATH_SLOW) + mix * np.array(colour.PATH_FREE)).astype(int)
     times, _, where = timeline(r["loop"], shown_speed, loops)
-    path = _record(run_id, about + ".", shown, times, between(q, where), stick, ribbon, [(r["loop"], colours)])
+    path, _ = _record(run_id, about + ".", shown, times, between(q, where), stick, ribbon, [(r["loop"], colours)])
     print(f"run {run_id}\n  shown at {shown_speed:.2f} m/s; torque allows {r['torque_ok_to_m_s']:.2f}, joint speed {r['steady_m_s']:.2f}\n  recording: {path}")
     return path
 
@@ -571,12 +611,18 @@ def eased(a, b, seconds=1.2, fps=60):
     return a + (b - a) * (x * x * (3 - 2 * x))
 
 
-def sequence(stick, ribbon=1.0, circle=40, spiral=60, eight=150):
-    """One recording: a circle over the top, then a spiral, then the figure-eight."""
+def sequence(stick, ribbon=1.0, circle=None, spiral=None, eight=150, run_id=None, notes=""):
+    """One recording: a circle over the top, then a spiral, then the figure-eight.
+
+    The circle and spiral default to sizes the stick can reach (a 60 cm stick: 40 and 60 cm).
+    Each is shown at 1.5 m/s (2.5 for the figure-eight), or at nine tenths of what torque allows if that is less.
+    Returns (path, the table of results shown in the recording).
+    """
     import collide
 
     A = _arm()
     _, square = rolls()
+    circle, spiral = circle or round(200 * stick / 3), spiral or round(100 * stick)
     rest = top_pose(stick, 40, square)
     round_q = {}
     for name, size, turns in (("circle", circle, 1), ("spiral", spiral, 4)):
@@ -589,10 +635,11 @@ def sequence(stick, ribbon=1.0, circle=40, spiral=60, eight=150):
             (f"figure-eight, {eight:g} cm, jaw sharing the base's turn", motion("sideways", stick, eight), 2.5, 3)]
     frames, paths, rows, last = [], [], [], rest
     for name, q, speed, loops in acts:
+        r = report(q, stick)
+        speed = round(min(speed, 0.9 * r["torque_ok_to_m_s"]), 2)
         frames += [eased(last, q[0]), paced(q, stick, speed, loops)]
         last = q[0]
         paths.append((np.array([tip(a, stick) for a in q]), colour.PATH_FREE))
-        r = report(q, stick)
         rows.append(f"{name}: shown at {speed:g} m/s; torque allows {r['torque_ok_to_m_s']:.1f}")
     frames.append(eased(last, rest))
     angles = np.vstack(frames)
@@ -602,7 +649,7 @@ def sequence(stick, ribbon=1.0, circle=40, spiral=60, eight=150):
     near = collide.check(angles[::2], stick)
     worst = "nothing within 3 cm" if not near else "; ".join(f"{a} / {b} {gap * 100:.1f} cm" for (a, b), (gap, _) in near.items())
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_id = f"jaw-{stamp}-{'hung-' if A.hung else ''}sequence-circle-spiral-figure-eight-stick{stick * 100:g}cm"
+    run_id = run_id or f"jaw-{stamp}-{'hung-' if A.hung else ''}sequence-circle-spiral-figure-eight-stick{stick * 100:g}cm"
     shown = {"arm": A.label, "stick_m": stick, "ribbon_m": ribbon, "seconds": round(float(times[-1]), 1),
              "within_joint_limits": inside, "jaw_range_deg": f"{np.degrees(angles[:, 5].min()):.0f} to {np.degrees(angles[:, 5].max()):.0f}",
              "collision_check": worst}
@@ -610,9 +657,9 @@ def sequence(stick, ribbon=1.0, circle=40, spiral=60, eight=150):
     about = ("A circle over the top, then a spiral, then the figure-eight, with a short eased move between each. "
              "In the circle and spiral the base joint is still: the jaw moves the tip sideways and the other joints front to back. "
              "The moves between the figures are plain joint moves and were not planned as ribbon moves.")
-    path = _record(run_id, about, shown, times, angles, stick, ribbon, paths)
+    path, _ = _record(run_id, notes + about, shown, times, angles, stick, ribbon, paths)
     print(f"run {run_id}\n  {times[-1]:.0f} s; " + "; ".join(rows) + f"\n  joint limits kept: {inside}; collision check: {worst}\n  recording: {path}")
-    return path
+    return path, shown
 
 
 def main():
@@ -629,11 +676,13 @@ def main():
     ap.add_argument("--speed", type=float, help="with --view: tip speed to show, m/s (default: what torque allows)")
     ap.add_argument("--loops", type=int, default=3, help="with --view: times round the figure (default 3)")
     ap.add_argument("--ribbon", type=float, default=1.0, help="with --view: ribbon length, m (default 1.0)")
+    ap.add_argument("--holder", choices=list(HOLDERS), default="v2", help="which stick holder (default v2: fork and hose clamps)")
     ap.add_argument("--no-view", action="store_true", help="with --view: write the files but do not open the viewer")
     args = ap.parse_args()
     arm.use("so101", hung=args.hung)
+    use_holder(args.holder)
     if args.sequence:
-        path = sequence(args.stick, ribbon=args.ribbon)
+        path, _ = sequence(args.stick, ribbon=args.ribbon)
         if not args.no_view:
             rerun = pathlib.Path(sys.executable).parent / "rerun"
             subprocess.Popen([str(rerun), "--port", "auto", "--bind", "127.0.0.1", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

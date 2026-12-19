@@ -69,7 +69,7 @@ scad -o page/models/body.stl -D 'part="placed_body"'
 scad -o page/models/body-stock.stl -D 'part="placed_body"' -D 'jaw_cut_z=200'
 scad -o page/models/servo.stl -D 'part="placed_servo"'
 echo "arm model for the viewer..."
-(cd "$repo/ribbon" && "$py" holder_model.py)
+(cd "$repo/ribbon" && "$py" holder_model.py v1)
 echo "collisions with the servo and cut body (overlap in cubic mm; 0 means clear):"
 line=" "
 for d in -12 -10 0 25 45 65 85 100 103; do

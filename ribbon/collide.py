@@ -15,7 +15,7 @@ What it does and does not cover:
   means "look closer", and a clear result can be believed.
 - Parts next to each other in the chain are skipped, because their hulls
   always overlap. Whether the holder clears the gripper body and its servo is
-  checked in the CAD instead (hardware/ribbon-stick-holder/holder.scad).
+  checked in the CAD instead (each holder's build.sh under hardware/).
 - The ribbon is not included, nor the table's edge, cables or the camera.
 """
 import argparse
@@ -33,8 +33,7 @@ PLAIN = {"base_link": "base", "shoulder_link": "shoulder", "upper_arm_link": "up
          "wrist_link": "wrist", "gripper_link": "gripper body", "moving_jaw_so101_v1_link": "holder yoke",
          "world": "mounting surface"}
 # The clamp block of the holder, in the jaw's frame along the stick: from 32 to
-# 83 mm out from the jaw's axis, 18 mm wide, and tall enough to cover the rib under it (see holder.scad).
-CLAMP_FROM, CLAMP_TO, CLAMP_HALF = 0.032, 0.076, (0.009, 0.014)
+# The box round the part that holds the stick comes from jaw.HOLDERS.
 STICK_RADIUS = 0.003
 
 
@@ -47,13 +46,14 @@ def build(stick):
     holder = spec.body("moving_jaw_so101_v1_link")
     along = jaw.stick_dir()
     across = np.cross(jaw.JAW_AXIS, along)
-    offset = jaw.STICK_PLANE * jaw.JAW_AXIS
-    start, end = jaw.STICK_BUTT * along + offset, (jaw.STICK_BUTT + stick) * along + offset
+    start = jaw.stick_start()
+    end, offset = start + stick * along, start - jaw.STICK_BUTT * along
+    clamp_from, clamp_to, *clamp_half = jaw.HOLDERS[jaw.HOLDER]["clamp"]
     holder.add_geom(name="stick", type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*start, *end], size=[STICK_RADIUS, 0, 0])
     quat = np.zeros(4)
     mujoco.mju_mat2Quat(quat, np.column_stack([along, across, jaw.JAW_AXIS]).flatten())
-    holder.add_geom(name="clamp", type=mujoco.mjtGeom.mjGEOM_BOX, pos=(CLAMP_FROM + CLAMP_TO) / 2 * along + offset,
-                    quat=quat, size=[(CLAMP_TO - CLAMP_FROM) / 2, *CLAMP_HALF])
+    holder.add_geom(name="clamp", type=mujoco.mjtGeom.mjGEOM_BOX, pos=(clamp_from + clamp_to) / 2 * along + offset,
+                    quat=quat, size=[(clamp_to - clamp_from) / 2, *clamp_half])
     spec.worldbody.add_geom(name="surface", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[2, 2, 0.01])
     model = spec.compile()
     return model, mujoco.MjData(model)
