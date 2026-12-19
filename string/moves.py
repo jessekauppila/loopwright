@@ -1,8 +1,9 @@
-"""Three moves a string figure needs, played by one arm against two wall pegs, and what is measured while it plays them.
+"""Four moves a string figure needs, played by one arm against two wall pegs, and what is measured while it plays them.
 
     carry   take the hanging loop off the wall, hold it in the air, put it back
     hold    pull the loop into Position 1 (round two wall pegs and two tool pegs) at 2 N, and keep it there
     letgo   the same, then let go while it is still taut, leaving the loop on the wall
+    dropone the same, then drop the loop off one peg, keep it on the other, and pull it taut again (sleeves only)
 """
 import mujoco
 import numpy as np
@@ -11,7 +12,8 @@ import bench
 from bench import JOINTS, STALL, WALL_HALF, WALL_Z
 from ik import Reach
 
-MOVES = ("carry", "hold", "letgo")
+MOVES = ("carry", "hold", "letgo", "dropone")
+OPENS = ("jaws", "spread", "sleeves")     # tools whose pegs the gripper servo moves apart
 TAUT = 2.0                  # N, the pull that counts as Position 1. A guess at what a person uses
 SPREAD = 0.085              # how far the jaws open. Like the forks, wider than the wall's pegs, to pass them
 BACK, IN = 0.20, 0.30       # the pegs' distance in front of the base: clear of the wall, and between its pegs
@@ -31,14 +33,16 @@ class Player:
         self.tool, self.m = tool, bench.build(tool, **world)
         self.d, self.reach = mujoco.MjData(self.m), Reach(self.m)
         self.act = [self.m.actuator(j).id for j in JOINTS]
-        self.slide = self.m.actuator("slide").id if tool in ("retract", "pusher") else None
+        self.slide = [self.m.actuator(i).id for i in range(self.m.nu) if self.m.actuator(i).name.startswith("slide")]
         self.mine = [i for i in range(self.m.ngeom) if self.m.geom(i).name.startswith(("tool", "bar"))]
         self.walls = [i for i in range(self.m.ngeom) if self.m.geom(i).name.startswith(("wall", "board"))]
         self.tilt = 0.1
         self.frames, self.log = [] if frames else None, []
         self.pull, self.hardest, self.closest = 0.0, 0.0, 1.0
-        self.narrow, self.wide = (-0.12, self.jaw_for(SPREAD)) if tool == "jaws" else (0.0, 0.0)
-        self.at = np.array([BACK, INSIDE, 0.0 if tool == "jaws" else np.pi / 2, self.narrow, 0.0])
+        self.narrow, self.wide = {"jaws": lambda: (-0.12, self.jaw_for(SPREAD)), "fork": lambda: (0.0, 0.0)}.get(
+            "fork" if tool not in OPENS else tool, lambda: (0.0, (SPREAD / 2 - bench.SPREAD_MIN) / bench.SPREAD_RATE))()
+        self.at = np.array([BACK, INSIDE, 0.0 if tool in OPENS else np.pi / 2, self.narrow, 0.0])
+        self.only = None                            # push just this peg's collar
         self.d.qpos[self.reach.q] = self.order(self.at)
         self.send(self.at)
         self.d.ctrl[:] = self.target
@@ -61,8 +65,8 @@ class Player:
     def send(self, place):
         self.target = np.zeros(self.m.nu)
         self.target[self.act] = self.order(place)
-        if self.slide is not None:
-            self.target[self.slide] = place[4]
+        for i, a in enumerate(self.slide):
+            self.target[a] = place[4] if self.only in (None, i) else 0.0
 
     def wait(self, seconds):
         for _ in range(round(seconds / TICK)):
@@ -110,13 +114,13 @@ class Player:
     def enter(self):
         self.wait(0.5)
         self.go(x=IN)
-        self.go(jaw=self.wide) if self.tool == "jaws" else self.go(roll=0.0)
+        self.go(jaw=self.wide) if self.tool in OPENS else self.go(roll=0.0)
 
     def release(self):
         """What each tool does to drop the loop, then backing away."""
-        if self.tool == "jaws":
+        if self.tool in OPENS:
             self.go(jaw=self.narrow)
-        if self.slide is not None:
+        elif self.slide:
             self.go(slide=bench.STROKE)
         self.tilt = 0.6                             # low down the arm cannot back away and stay level
         self.go(x=IN - CLEAR)
@@ -125,6 +129,8 @@ class Player:
 
 def play(tool, move, frames=False, **world):
     """One run. Returns its scores and the Player, which holds the log and any frames."""
+    if move == "dropone" and tool != "sleeves":
+        raise ValueError(f"{tool} cannot drop one peg's loop and keep the other's")
     p = Player(tool, frames, **world)
     out = {"tool": tool, "move": move, **world}
     p.enter()
@@ -158,6 +164,14 @@ def play(tool, move, frames=False, **world):
             p.release()
             out["ok"] = out["held_first"] and p.on("wall")
             out["yank"] = round(p.hardest, 2)          # the hardest the string pulled while being let go
+        if move == "dropone":
+            out["held_first"], p.hardest, p.only = out["ok"], 0.0, 0
+            p.go(slide=bench.STROKE)
+            out["yank"] = round(p.hardest, 2)
+            p.go(z=p.at[1] - 0.02)                  # take up the slack at once, or the kept side bounces off its peg
+            out["taut_again"] = p.go(until=TAUT, z=LOW)
+            p.wait(0.5)
+            out["ok"] = out["held_first"] and out["taut_again"] and bench.touching(p.m, p.d) == {"wall0", "wall1", "tool1"}
     out["stretch_pct"] = round((bench.string_length(p.d) / bench.LOOP - 1) * 100, 1)
     out["clearance_mm"] = round(p.closest * 1000, 1)
     out["ok"] = bool(out["ok"] and p.closest > 0)     # parts that would have hit each other do not count as a success

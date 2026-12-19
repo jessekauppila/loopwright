@@ -10,14 +10,14 @@ It reads the arm from a clone of TheRobotStudio's SO-ARM100 in
 `~/GitHub/SO-ARM100`; set `SO_ARM100` if yours is elsewhere.
 
     .venv/bin/python string/view.py jaws carry      watch one move in Rerun
-    .venv/bin/python string/compare.py              324 runs, every tool and move
+    .venv/bin/python string/compare.py              450 runs, every tool and move
     .venv/bin/python -m pytest string
 
 | File | What it does |
 | --- | --- |
-| `bench.py` | The arm, the wall, the string and four tools |
+| `bench.py` | The arm, the wall, the string and six tools |
 | `ik.py` | Joint angles that put the pegs where they are wanted |
-| `moves.py` | Three moves, and what is measured |
+| `moves.py` | Four moves, and what is measured |
 | `compare.py`, `view.py` | The comparison, and Rerun recordings |
 
 ## What it showed (Dec 19, 2026)
@@ -31,7 +31,18 @@ the wall where the arm thinks it is or 5 mm off two ways.
 | Plain fork | 18 | 18 | 4 | 5.5 N |
 | Fork, pegs draw back | 18 | 18 | 18 | 5.2 N |
 | Fork, plate pushes the loop off | 18 | 18 | 18 | 3.0 N |
+| **Spreading pegs** | 18 | 18 | 18 | 3.0 N |
+| Spreading pegs, a collar on each | 18 | 18 | 18 | 2.9 N |
 
+- **Spreading pegs came out best with no extra motor.** Two pegs that stay
+  parallel and slide apart, driven by the gripper servo. They carry the slack
+  loop that the stock jaws lose, and let go by closing. A fixed fork cannot
+  pinch a crossing and then open inside the figure, which is how a person
+  takes a cradle. That pinch has not been simulated.
+- **Dropping one loop and keeping the other worked 13 times in 18** (3, 4 and
+  6 of 6 from slippery to rough), with a collar pushed along one peg. It needs
+  two more motors. The kept side goes slack and can bounce off its peg; having
+  the arm take up the slack at once raised it from 8.
 - **Holding is easy; letting go is the problem.** A taut string grips a peg
   and is dragged along by it. The partner would feel the pull double.
 - **Push the loop off; do not draw the pegs out.** Both worked every time, but
@@ -54,7 +65,8 @@ the wall where the arm thinks it is or 5 mm off two ways.
 - **String crossing string,** so no real figure yet. The string also passes
   through the arm's own plastic.
 - The forks need the gripper's fixed jaw cut off; the recordings still draw it.
-- The moving peg or plate needs a seventh motor as simulated.
+- The fork's moving pegs or plate need a seventh motor as simulated. The
+  layouts in `hardware/string-hand/` drive the plate with the gripper servo.
 
 ## Next
 

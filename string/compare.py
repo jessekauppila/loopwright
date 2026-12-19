@@ -1,6 +1,6 @@
 """Every tool through every move, while friction, the string's stretch and the arm's aim are varied.
 
-    python string/compare.py            324 runs on ten cores; writes runs/<run id>.json and prints the table
+    python string/compare.py            450 runs on ten cores; writes runs/<run id>.json and prints the table
 """
 import datetime
 import itertools
@@ -11,7 +11,8 @@ from multiprocessing import Pool
 from moves import MOVES, play
 
 RUNS = pathlib.Path(__file__).resolve().parent.parent / "runs"
-VARIANTS = {"jaws": ("jaws", 0.0), "jaws, lipped": ("jaws", 0.002), "fork": ("fork", 0.0), "fork, lipped": ("fork", 0.002), "retracting fork": ("retract", 0.0), "pusher fork": ("pusher", 0.0)}
+VARIANTS = {"jaws": ("jaws", 0.0), "jaws, lipped": ("jaws", 0.002), "fork": ("fork", 0.0), "fork, lipped": ("fork", 0.002), "retracting fork": ("retract", 0.0), "pusher fork": ("pusher", 0.0),
+            "spreading pegs": ("spread", 0.0), "spreading pegs with collars": ("sleeves", 0.0)}
 FRICTION = (0.15, 0.3, 0.5)
 STRETCH = ("stiff", "stretchy")
 AIM = ((0.0, 0.0), (0.005, -0.005), (-0.005, 0.005))        # metres the wall is off from where the arm thinks it is
@@ -44,7 +45,7 @@ def table(rows):
 
 
 if __name__ == "__main__":
-    jobs = list(itertools.product(VARIANTS, MOVES, FRICTION, STRETCH, AIM))
+    jobs = [j for j in itertools.product(VARIANTS, MOVES, FRICTION, STRETCH, AIM) if j[1] != "dropone" or VARIANTS[j[0]][0] == "sleeves"]
     with Pool(10) as pool:
         rows = pool.map(job, jobs, chunksize=2)
     run = f"string-compare-{datetime.datetime.now():%Y%m%d-%H%M%S}"

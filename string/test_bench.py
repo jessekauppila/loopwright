@@ -73,3 +73,19 @@ def test_pushing_the_loop_off_pulls_less_than_drawing_the_pegs_back():
 
 def test_the_jaws_still_hold_when_the_aim_is_5_mm_out():
     assert play("jaws", "hold", wall_shift=(0.005, -0.005))[0]["ok"]
+
+
+def test_spreading_pegs_carry_a_slippery_loop_that_the_stock_jaws_lose():
+    assert play("spread", "carry", mu=0.15)[0]["ok"]
+    assert not play("jaws", "carry", mu=0.15)[0]["ok"]
+
+
+def test_spreading_pegs_let_go_by_closing():
+    out, _ = play("spread", "letgo")
+    assert out["ok"] and out["yank"] < 1.2 * out["pull_start"]
+
+
+def test_a_collar_drops_one_loop_and_keeps_the_other():
+    assert play("sleeves", "dropone")[0]["ok"]
+    with pytest.raises(ValueError, match="cannot drop one"):
+        play("spread", "dropone")

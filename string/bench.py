@@ -25,10 +25,11 @@ WALL_Z, WALL_HALF = 0.33, 0.020
 WALL_LIP = 0.002            # how far the ball on a peg's tip stands proud
 STALL = 3.35                # N m, the servo limit in the public model
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
-TOOLS = ("jaws", "fork", "retract", "pusher")
+TOOLS = ("jaws", "fork", "retract", "pusher", "spread", "sleeves")
 FORK_HALF = 0.040           # half the gap between a fork's pegs: 80 mm apart passes the wall's pegs with about 1 cm each side
 PEG_LENGTH = 0.050          # longer than the two sets of pegs overlap, or the crossbar hits the wall's
 STROKE = PEG_LENGTH + 0.007  # how far the pegs or the plate slide: the pegs' round tips have to end up behind the plate
+SPREAD_MIN, SPREAD_RATE = 0.005, 0.0217     # spreading pegs: half their gap when shut, and how much it grows per radian of the gripper servo
 STRETCH = {"stiff": 0.99, "stretchy": 0.9}
 
 
@@ -36,7 +37,7 @@ def build(tool="fork", mu=0.3, stretch="stiff", wall_shift=(0.0, 0.0), lip=0.0):
     """wall_shift: how far (y, z) the wall really is from where the arm thinks it is. lip: on the tool's pegs."""
     if tool not in TOOLS:
         raise ValueError(f"tool must be one of {TOOLS}, not {tool!r}")
-    if tool in ("retract", "pusher") and lip:
+    if tool in ("retract", "pusher", "sleeves") and lip:
         raise ValueError("these pegs cannot have a lip: the plate has to slide past their tips")
     root = ET.parse(SO101).getroot()
     root.find("compiler").set("meshdir", str(SO101.parent / "assets"))
@@ -58,6 +59,24 @@ def build(tool="fork", mu=0.3, stretch="stiff", wall_shift=(0.0, 0.0), lip=0.0):
     if tool == "jaws":                              # a peg on each jaw's tip, drawn back along the finger so the string cannot fall off behind
         peg(grip, "tool0", (-0.016, 0, -0.060), (-0.0109, 0, -0.125), ball=lip)
         peg(jaw, "tool1", (0.0, -0.055, 0.0189), (-0.0085, -0.103, 0.0189), ball=lip)
+    elif tool in ("spread", "sleeves"):             # both pegs stay level and slide apart on a rail; the gripper servo drives them through a rack
+        for b in (grip, jaw):
+            for g in [g for g in b.findall("geom") if "jaw" in (g.get("mesh") or "")]:
+                b.remove(g)
+        grey, root_z, eq = ".45 .5 .6 1", -0.078, root.find("equality")
+        eq = ET.SubElement(root, "equality") if eq is None else eq
+        ET.SubElement(grip, "geom", type="box", size=".052 .009 .012", pos="0 0 -.062", contype="0", conaffinity="0", mass="0.045", rgba=grey)
+        for i, s in enumerate((-1, 1)):
+            b = ET.SubElement(grip, "body", name=f"carriage{i}", pos=f"{s * SPREAD_MIN} 0 0")
+            ET.SubElement(b, "joint", name=f"carriage{i}", type="slide", axis=f"{s} 0 0", damping="1", armature="0.01")
+            ET.SubElement(eq, "joint", joint1=f"carriage{i}", joint2="gripper", polycoef=f"0 {SPREAD_RATE} 0 0 0", solref=f"{4 * STEP} 1")
+            peg(b, f"tool{i}", (0, 0, root_z), (0, 0, root_z - PEG_LENGTH), ball=lip, mass="0.012")
+            if tool == "sleeves":                   # a small motor on each carriage pushes a collar along its peg
+                ET.SubElement(b, "geom", type="box", size=".006 .011 .012", pos=f"{s * .008} .02 -.062", contype="0", conaffinity="0", mass="0.014", rgba=".2 .2 .2 1")
+                c = ET.SubElement(b, "body", name=f"collar{i}")
+                ET.SubElement(c, "joint", name=f"slide{i}", type="slide", axis="0 0 -1", range=f"0 {STROKE}", damping="2", armature="0.01")
+                ET.SubElement(root.find("actuator"), "position", name=f"slide{i}", joint=f"slide{i}", kp="800", kv="15", ctrlrange=f"0 {STROKE}", forcerange="-10 10")
+                peg(c, f"bar{i}", (0, -.006, root_z + .008), (0, .006, root_z + .008), r=0.008, rgba=".2 .7 .4 1", mass="0.004")
     else:                                           # hardware/string-fork in the second ribbon holder, which takes the moving jaw's place
         for g in [g for g in jaw.findall("geom") if g.get("mesh")]:
             jaw.remove(g)
