@@ -1,5 +1,5 @@
 {
- "run": "string-pair-20261219-105146",
+ "run": "string-pair-20261219-111551",
  "rows": [
   {
    "mu": 0.2,
@@ -11,64 +11,6 @@
    "held": {
     "into": [
      "far0",
-     "far1",
-     "near1"
-    ],
-    "pinch": [
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.94,
-   "pull": 0.03,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.18,
-    "wrist_flex": 0.05,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 20.4
-  },
-  {
-   "mu": 0.2,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": [
-     "far1",
      "near1"
     ],
     "pinch": [
@@ -102,7 +44,7 @@
     ]
    },
    "snug": 0.88,
-   "pull": 0.04,
+   "pull": 0.03,
    "figure": "lost",
    "ok": false,
    "holding_load": {
@@ -114,7 +56,64 @@
     "gripper": 0.0
    },
    "peak_load": 1.0,
-   "closest_mm": 17.5
+   "closest_mm": 21.9
+  },
+  {
+   "mu": 0.2,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": [
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "pinch": [
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.9,
+   "pull": 2.72,
+   "figure": "open loop",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.1,
+    "shoulder_lift": 0.74,
+    "elbow_flex": 0.31,
+    "wrist_flex": 0.64,
+    "wrist_roll": 0.02,
+    "gripper": 0.11
+   },
+   "peak_load": 1.0,
+   "closest_mm": 19.1
   },
   {
    "mu": 0.2,
@@ -172,7 +171,7 @@
     "gripper": 0.0
    },
    "peak_load": 1.0,
-   "closest_mm": 17.2
+   "closest_mm": 18.1
   },
   {
    "mu": 0.2,
@@ -185,23 +184,147 @@
     "into": [
      "far0",
      "far1",
-     "near0"
+     "near1"
     ],
     "pinch": [
      "far0",
-     "far1"
+     "far1",
+     "near0",
+     "near1"
     ],
     "out": [
      "far0",
-     "far1"
+     "far1",
+     "near0",
+     "near1"
     ],
     "down": [
      "far0",
-     "far1"
+     "far1",
+     "near0",
+     "near1"
     ],
     "under": [
      "far0",
-     "far1"
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.93,
+   "pull": 2.37,
+   "figure": "2 crossings",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.14,
+    "shoulder_lift": 0.56,
+    "elbow_flex": 0.36,
+    "wrist_flex": 0.49,
+    "wrist_roll": 0.04,
+    "gripper": 0.08
+   },
+   "peak_load": 1.0,
+   "closest_mm": 17.3
+  },
+  {
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "far1",
+     "near1"
+    ],
+    "pinch": [
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.89,
+   "pull": 1.51,
+   "figure": "open loop",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.04,
+    "shoulder_lift": 0.43,
+    "elbow_flex": 0.23,
+    "wrist_flex": 0.36,
+    "wrist_roll": 0.01,
+    "gripper": 0.06
+   },
+   "peak_load": 0.62,
+   "closest_mm": 22.0
+  },
+  {
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "pinch": [
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "near0",
+     "near1"
     ],
     "up": [
      "far0",
@@ -217,7 +340,7 @@
     ]
    },
    "snug": 0.89,
-   "pull": 0.05,
+   "pull": 0.04,
    "figure": "lost",
    "ok": false,
    "holding_load": {
@@ -229,10 +352,333 @@
     "gripper": 0.0
    },
    "peak_load": 1.0,
-   "closest_mm": 18.8
+   "closest_mm": 22.9
   },
   {
    "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.88,
+   "pull": 2.08,
+   "figure": "2 crossings",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.12,
+    "shoulder_lift": 0.59,
+    "elbow_flex": 0.37,
+    "wrist_flex": 0.52,
+    "wrist_roll": 0.03,
+    "gripper": 0.07
+   },
+   "peak_load": 1.0,
+   "closest_mm": 16.9
+  },
+  {
+   "mu": 0.3,
+   "off": [
+    0,
+    0,
+    0
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "far1",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.94,
+   "pull": 2.45,
+   "figure": "soldier's bed",
+   "ok": true,
+   "holding_load": {
+    "shoulder_pan": 0.12,
+    "shoulder_lift": 0.66,
+    "elbow_flex": 0.34,
+    "wrist_flex": 0.57,
+    "wrist_roll": 0.05,
+    "gripper": 0.08
+   },
+   "peak_load": 1.0,
+   "closest_mm": 18.5
+  },
+  {
+   "mu": 0.3,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.89,
+   "pull": 2.39,
+   "figure": "soldier's bed",
+   "ok": true,
+   "holding_load": {
+    "shoulder_pan": 0.09,
+    "shoulder_lift": 0.6,
+    "elbow_flex": 0.31,
+    "wrist_flex": 0.52,
+    "wrist_roll": 0.04,
+    "gripper": 0.08
+   },
+   "peak_load": 0.99,
+   "closest_mm": 13.9
+  },
+  {
+   "mu": 0.3,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "far1",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.97,
+   "pull": 2.17,
+   "figure": "2 crossings",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.13,
+    "shoulder_lift": 0.65,
+    "elbow_flex": 0.39,
+    "wrist_flex": 0.57,
+    "wrist_roll": 0.03,
+    "gripper": 0.08
+   },
+   "peak_load": 1.0,
+   "closest_mm": 11.2
+  },
+  {
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "far1",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.94,
+   "pull": 2.55,
+   "figure": "open loop",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.18,
+    "shoulder_lift": 0.7,
+    "elbow_flex": 0.43,
+    "wrist_flex": 0.61,
+    "wrist_roll": 0.05,
+    "gripper": 0.06
+   },
+   "peak_load": 1.0,
+   "closest_mm": 15.2
+  },
+  {
+   "mu": 0.3,
    "off": [
     0.0,
     0.004,
@@ -274,7 +720,7 @@
     ]
    },
    "snug": 0.88,
-   "pull": 0.03,
+   "pull": 0.07,
    "figure": "lost",
    "ok": false,
    "holding_load": {
@@ -286,10 +732,10 @@
     "gripper": 0.0
    },
    "peak_load": 1.0,
-   "closest_mm": 20.5
+   "closest_mm": 21.1
   },
   {
-   "mu": 0.2,
+   "mu": 0.3,
    "off": [
     -0.0,
     -0.0,
@@ -299,51 +745,6 @@
     "into": [
      "far0",
      "far1",
-     "near0"
-    ],
-    "pinch": [
-     "far1"
-    ],
-    "out": [],
-    "down": [],
-    "under": [],
-    "up": [
-     "far0",
-     "far1",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.93,
-   "pull": 0.03,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.18,
-    "wrist_flex": 0.05,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 24.3
-  },
-  {
-   "mu": 0.2,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": [
-     "far0",
      "near1"
     ],
     "pinch": [
@@ -353,26 +754,19 @@
      "near1"
     ],
     "out": [
-     "far0",
-     "far1",
      "near0",
      "near1"
     ],
     "down": [
-     "far0",
-     "far1",
      "near0",
      "near1"
     ],
     "under": [
-     "far0",
-     "far1",
      "near0",
      "near1"
     ],
     "up": [
      "far0",
-     "far1",
      "near0",
      "near1"
     ],
@@ -383,31 +777,32 @@
      "near1"
     ]
    },
-   "snug": 0.83,
-   "pull": 0.02,
+   "snug": 0.92,
+   "pull": 0.06,
    "figure": "lost",
    "ok": false,
    "holding_load": {
     "shoulder_pan": 0.0,
     "shoulder_lift": 0.04,
     "elbow_flex": 0.18,
-    "wrist_flex": 0.05,
+    "wrist_flex": 0.06,
     "wrist_roll": 0.0,
     "gripper": 0.0
    },
    "peak_load": 1.0,
-   "closest_mm": 18.3
+   "closest_mm": 21.2
   },
   {
    "mu": 0.3,
    "off": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.004
    ],
    "held": {
     "into": [
      "far0",
+     "far1",
      "near1"
     ],
     "pinch": [
@@ -448,392 +843,19 @@
     ]
    },
    "snug": 1.0,
-   "pull": 2.09,
-   "figure": "soldier's bed",
-   "ok": true,
+   "pull": 2.08,
+   "figure": "2 crossings",
+   "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.06,
+    "shoulder_pan": 0.11,
     "shoulder_lift": 0.64,
-    "elbow_flex": 0.35,
+    "elbow_flex": 0.39,
     "wrist_flex": 0.56,
     "wrist_roll": 0.03,
     "gripper": 0.08
    },
    "peak_load": 1.0,
-   "closest_mm": 12.0
-  },
-  {
-   "mu": 0.3,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "near1"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.9,
-   "pull": 0.03,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.19,
-    "wrist_flex": 0.06,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 11.8
-  },
-  {
-   "mu": 0.3,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.9,
-   "pull": 2.6,
-   "figure": "2 crossings",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.14,
-    "shoulder_lift": 0.72,
-    "elbow_flex": 0.46,
-    "wrist_flex": 0.63,
-    "wrist_roll": 0.03,
-    "gripper": 0.09
-   },
-   "peak_load": 1.0,
-   "closest_mm": 8.6
-  },
-  {
-   "mu": 0.3,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near1"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.92,
-   "pull": 1.55,
-   "figure": "open loop",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.12,
-    "shoulder_lift": 0.43,
-    "elbow_flex": 0.35,
-    "wrist_flex": 0.38,
-    "wrist_roll": 0.05,
-    "gripper": 0.03
-   },
-   "peak_load": 1.0,
-   "closest_mm": 10.7
-  },
-  {
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near1"
-    ],
-    "pinch": [
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.92,
-   "pull": 0.07,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.18,
-    "wrist_flex": 0.06,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 19.4
-  },
-  {
-   "mu": 0.3,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "near1"
-    ],
-    "pinch": [
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.97,
-   "pull": 0.04,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.18,
-    "wrist_flex": 0.05,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 18.8
-  },
-  {
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near1"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.9,
-   "pull": 0.04,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.06,
-    "elbow_flex": 0.17,
-    "wrist_flex": 0.06,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 10.9
+   "closest_mm": 15.4
   },
   {
    "mu": 0.5,
@@ -845,65 +867,6 @@
    "held": {
     "into": [
      "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "pinch": [
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.8,
-   "pull": 0.04,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.05,
-    "elbow_flex": 0.19,
-    "wrist_flex": 0.06,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 18.7
-  },
-  {
-   "mu": 0.5,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
      "near1"
     ],
     "pinch": [
@@ -943,399 +906,28 @@
      "near1"
     ]
    },
-   "snug": 0.86,
-   "pull": 1.65,
+   "snug": 0.82,
+   "pull": 2.05,
    "figure": "open loop",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.04,
-    "shoulder_lift": 0.52,
+    "shoulder_pan": 0.09,
+    "shoulder_lift": 0.62,
     "elbow_flex": 0.33,
-    "wrist_flex": 0.44,
-    "wrist_roll": 0.03,
-    "gripper": 0.05
+    "wrist_flex": 0.53,
+    "wrist_roll": 0.04,
+    "gripper": 0.07
    },
-   "peak_load": 0.77,
-   "closest_mm": 10.4
+   "peak_load": 0.89,
+   "closest_mm": 12.5
   },
   {
    "mu": 0.5,
    "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "pinch": [
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near1"
-    ]
-   },
-   "snug": 0.98,
-   "pull": 0.01,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.18,
-    "wrist_flex": 0.06,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 16.2
-  },
-  {
-   "mu": 0.5,
-   "off": [
-    -0.0,
     -0.004,
+    -0.0,
     -0.0
    ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near0"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0"
-    ],
-    "out": [
-     "far0",
-     "far1"
-    ],
-    "down": [
-     "far0",
-     "far1"
-    ],
-    "under": [
-     "far0",
-     "far1"
-    ],
-    "up": [
-     "far0",
-     "far1",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.95,
-   "pull": 0.05,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.18,
-    "wrist_flex": 0.06,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 18.1
-  },
-  {
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near1"
-    ]
-   },
-   "snug": 0.84,
-   "pull": 0.06,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.19,
-    "wrist_flex": 0.06,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 19.5
-  },
-  {
-   "mu": 0.5,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near0"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [],
-    "down": [],
-    "under": [],
-    "up": [
-     "far0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 1.03,
-   "pull": 0.06,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.18,
-    "wrist_flex": 0.06,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 24.0
-  },
-  {
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "down": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "under": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "up": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.93,
-   "pull": 2.15,
-   "figure": "2 crossings",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.13,
-    "shoulder_lift": 0.72,
-    "elbow_flex": 0.45,
-    "wrist_flex": 0.64,
-    "wrist_roll": 0.03,
-    "gripper": 0.1
-   },
-   "peak_load": 1.0,
-   "closest_mm": 7.6
-  },
-  {
-   "mu": 0.2,
-   "lip": 0.0,
-   "held": {
-    "into": [
-     "far0",
-     "far1",
-     "near1"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [],
-    "down": [],
-    "under": [],
-    "up": [
-     "far0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.55,
-   "pull": 0.0,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.03,
-    "elbow_flex": 0.16,
-    "wrist_flex": 0.04,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 24.6
-  },
-  {
-   "mu": 0.3,
-   "lip": 0.0,
-   "held": {
-    "into": [
-     "far0",
-     "near1"
-    ],
-    "pinch": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ],
-    "out": [
-     "near0",
-     "near1"
-    ],
-    "down": [],
-    "under": [],
-    "up": [
-     "far0",
-     "near1"
-    ],
-    "open": [
-     "far0",
-     "far1",
-     "near0",
-     "near1"
-    ]
-   },
-   "snug": 0.52,
-   "pull": 0.0,
-   "figure": "lost",
-   "ok": false,
-   "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.03,
-    "elbow_flex": 0.16,
-    "wrist_flex": 0.04,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
-   },
-   "peak_load": 1.0,
-   "closest_mm": 24.4
-  },
-  {
-   "mu": 0.5,
-   "lip": 0.0,
    "held": {
     "into": [
      "far0",
@@ -1379,19 +971,463 @@
     ]
    },
    "snug": 0.99,
-   "pull": 0.02,
+   "pull": 1.34,
+   "figure": "soldier's bed",
+   "ok": true,
+   "holding_load": {
+    "shoulder_pan": 0.01,
+    "shoulder_lift": 0.29,
+    "elbow_flex": 0.2,
+    "wrist_flex": 0.24,
+    "wrist_roll": 0.01,
+    "gripper": 0.03
+   },
+   "peak_load": 0.7,
+   "closest_mm": 12.6
+  },
+  {
+   "mu": 0.5,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near1"
+    ]
+   },
+   "snug": 0.94,
+   "pull": 0.08,
+   "figure": "lost",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.05,
+    "elbow_flex": 0.19,
+    "wrist_flex": 0.06,
+    "wrist_roll": 0.0,
+    "gripper": 0.0
+   },
+   "peak_load": 1.0,
+   "closest_mm": 17.3
+  },
+  {
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "far1",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near1"
+    ]
+   },
+   "snug": 0.96,
+   "pull": 2.72,
+   "figure": "open loop",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.17,
+    "shoulder_lift": 0.8,
+    "elbow_flex": 0.45,
+    "wrist_flex": 0.69,
+    "wrist_roll": 0.05,
+    "gripper": 0.07
+   },
+   "peak_load": 1.0,
+   "closest_mm": 6.8
+  },
+  {
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": [
+     "far1",
+     "near1"
+    ],
+    "pinch": [
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near1"
+    ]
+   },
+   "snug": 1.03,
+   "pull": 0.06,
+   "figure": "lost",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.05,
+    "elbow_flex": 0.19,
+    "wrist_flex": 0.06,
+    "wrist_roll": 0.0,
+    "gripper": 0.0
+   },
+   "peak_load": 1.0,
+   "closest_mm": 21.7
+  },
+  {
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "far1",
+     "near1"
+    ],
+    "pinch": [
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near1"
+    ]
+   },
+   "snug": 0.94,
+   "pull": 0.04,
+   "figure": "lost",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.05,
+    "elbow_flex": 0.19,
+    "wrist_flex": 0.06,
+    "wrist_roll": 0.0,
+    "gripper": 0.0
+   },
+   "peak_load": 1.0,
+   "closest_mm": 17.9
+  },
+  {
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": [
+     "far0",
+     "near0",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.76,
+   "pull": 2.63,
+   "figure": "2 crossings",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.15,
+    "shoulder_lift": 0.82,
+    "elbow_flex": 0.49,
+    "wrist_flex": 0.72,
+    "wrist_roll": 0.04,
+    "gripper": 0.11
+   },
+   "peak_load": 1.0,
+   "closest_mm": 8.6
+  },
+  {
+   "mu": 0.2,
+   "lip": 0.0,
+   "held": {
+    "into": [
+     "far0",
+     "far1",
+     "near1"
+    ],
+    "pinch": [
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [],
+    "down": [],
+    "under": [],
+    "up": [
+     "far0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.59,
+   "pull": 0.0,
+   "figure": "lost",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.03,
+    "elbow_flex": 0.16,
+    "wrist_flex": 0.04,
+    "wrist_roll": 0.0,
+    "gripper": 0.0
+   },
+   "peak_load": 1.0,
+   "closest_mm": 24.6
+  },
+  {
+   "mu": 0.3,
+   "lip": 0.0,
+   "held": {
+    "into": [
+     "far0",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [],
+    "down": [],
+    "under": [],
+    "up": [
+     "far0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.63,
+   "pull": 0.0,
+   "figure": "lost",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.03,
+    "elbow_flex": 0.16,
+    "wrist_flex": 0.04,
+    "wrist_roll": 0.0,
+    "gripper": 0.0
+   },
+   "peak_load": 1.0,
+   "closest_mm": 24.6
+  },
+  {
+   "mu": 0.5,
+   "lip": 0.0,
+   "held": {
+    "into": [
+     "far0",
+     "near1"
+    ],
+    "pinch": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "out": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "down": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "under": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "up": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ],
+    "open": [
+     "far0",
+     "far1",
+     "near0",
+     "near1"
+    ]
+   },
+   "snug": 0.89,
+   "pull": 0.03,
    "figure": "lost",
    "ok": false,
    "holding_load": {
     "shoulder_pan": 0.0,
     "shoulder_lift": 0.04,
     "elbow_flex": 0.18,
-    "wrist_flex": 0.05,
+    "wrist_flex": 0.06,
     "wrist_roll": 0.0,
     "gripper": 0.0
    },
    "peak_load": 1.0,
-   "closest_mm": 6.1
+   "closest_mm": 6.8
   },
   {
    "mu": 0.2,
@@ -1432,20 +1468,20 @@
      "near1"
     ]
    },
-   "snug": 0.86,
-   "pull": 0.05,
-   "figure": "lost",
+   "snug": 0.93,
+   "pull": 2.33,
+   "figure": "open loop",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
-    "elbow_flex": 0.18,
-    "wrist_flex": 0.05,
-    "wrist_roll": 0.0,
-    "gripper": 0.0
+    "shoulder_pan": 0.09,
+    "shoulder_lift": 0.57,
+    "elbow_flex": 0.28,
+    "wrist_flex": 0.49,
+    "wrist_roll": 0.03,
+    "gripper": 0.09
    },
-   "peak_load": 1.0,
-   "closest_mm": 21.6
+   "peak_load": 0.82,
+   "closest_mm": 23.2
   },
   {
    "mu": 0.3,
@@ -1488,24 +1524,23 @@
     "open": [
      "far0",
      "far1",
-     "near0",
-     "near1"
+     "near0"
     ]
    },
-   "snug": 0.81,
-   "pull": 0.09,
+   "snug": 0.1,
+   "pull": 0.05,
    "figure": "lost",
    "ok": false,
    "holding_load": {
     "shoulder_pan": 0.0,
     "shoulder_lift": 0.04,
     "elbow_flex": 0.18,
-    "wrist_flex": 0.06,
+    "wrist_flex": 0.05,
     "wrist_roll": 0.0,
     "gripper": 0.0
    },
    "peak_load": 1.0,
-   "closest_mm": 15.9
+   "closest_mm": 21.6
   },
   {
    "mu": 0.5,
@@ -1514,24 +1549,29 @@
     "into": [
      "far0",
      "far1",
-     "near0",
      "near1"
     ],
     "pinch": [
+     "far0",
      "far1",
      "near0",
      "near1"
     ],
     "out": [
+     "far0",
+     "far1",
      "near0",
      "near1"
     ],
     "down": [
+     "far0",
+     "far1",
      "near0",
      "near1"
     ],
     "under": [
      "far0",
+     "far1",
      "near0",
      "near1"
     ],
@@ -1544,24 +1584,23 @@
     "open": [
      "far0",
      "far1",
-     "near0",
-     "near1"
+     "near0"
     ]
    },
-   "snug": 0.93,
-   "pull": 0.06,
+   "snug": 0.09,
+   "pull": 0.08,
    "figure": "lost",
    "ok": false,
    "holding_load": {
     "shoulder_pan": 0.0,
     "shoulder_lift": 0.04,
     "elbow_flex": 0.18,
-    "wrist_flex": 0.06,
+    "wrist_flex": 0.05,
     "wrist_roll": 0.0,
     "gripper": 0.0
    },
    "peak_load": 1.0,
-   "closest_mm": 19.1
+   "closest_mm": 15.4
   }
  ]
 }

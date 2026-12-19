@@ -22,15 +22,16 @@ from bench import JOINTS, SO101, SPREAD_MIN, SPREAD_RATE, STALL
 from cradle import H, PAST, POST, capsule, ease, soft, take
 
 DISTANCE, HEIGHT = 0.34, 0.21     # from each arm's base to the middle of the cradle
+ASIDE = 0.002                       # and how far that ball sits outward of the peg, so the two can shut
 LIP = 0.003                         # how far the ball on each peg's tip stands proud
 PEG = 0.056                         # peg showing. 40 mm was tried, for more arm room, and lost the figure
 ROOT = -0.067                       # where the pegs leave their carriages, in the gripper's frame: from hardware/string-hand
-MOVE = take(start=-30, under=20, end=40, deeper=0.0075, above=(-0.055, 0.060))
+MOVE = take(start=-30, under=20, end=40, deeper=0.0075, above=(-0.055, 0.060), shut=0.0052)
 TICK = 0.02
 RUNS = pathlib.Path(__file__).resolve().parent.parent / "runs"
 
 
-def arm_xml(mu, lip):
+def arm_xml(mu, lip, aside=0.0):
     root = ET.parse(SO101).getroot()
     root.find("compiler").set("meshdir", str(SO101.parent / "assets"))
     for g in root.iter("geom"):
@@ -45,14 +46,18 @@ def arm_xml(mu, lip):
     add(grip, '<geom name="rail" type="box" size=".062 .009 .008" pos="0 0 -.046" contype="0" conaffinity="0" mass=".045" rgba=".45 .5 .6 1"/>')
     add(grip, capsule("base", (-.055, 0, ROOT + .006), (.055, 0, ROOT + .006), .006, ".45 .5 .6 1", soft(mu), .01))
     for i, s in enumerate((-1, 1)):
-        ball = f'<geom name="peg{i}_lip" type="sphere" size="{POST + lip}" pos="0 0 {ROOT - PEG}" rgba=".95 .4 .1 1" mass=".001" contype="2" conaffinity="1" {soft(mu)}/>' if lip else ""
+        ball = f'<geom name="peg{i}_lip" type="sphere" size="{POST + lip}" pos="{s * aside} 0 {ROOT - PEG}" rgba=".95 .4 .1 1" mass=".001" contype="2" conaffinity="1" {soft(mu)}/>' if lip else ""
         add(grip, f'<body name="carriage{i}" pos="{s * SPREAD_MIN} 0 0"><joint name="carriage{i}" type="slide" axis="{s} 0 0" damping="1" armature=".01"/>'
                   + capsule(f"peg{i}", (0, 0, ROOT), (0, 0, ROOT - PEG), POST, ".95 .4 .1 1", soft(mu), .025) + ball + "</body>")
         add(eq, f'<joint joint1="carriage{i}" joint2="gripper" polycoef="0 {SPREAD_RATE} 0 0 0" solref="{4 * H} 1"/>')
     return ET.tostring(root, encoding="unicode")
 
 
-def build(mu=0.3, lip=LIP, catch=True, off=(0.0, 0.0, 0.0)):
+def build(**world):
+    return scene(**world).compile()
+
+
+def scene(mu=0.3, lip=LIP, catch=True, aside=ASIDE, off=(0.0, 0.0, 0.0)):
     """off: how far the cradle really is from where both arms think it is."""
     hands, act = cradle.hands_xml(mu, 0)
     world = mujoco.MjSpec.from_string(f'''<mujoco><option timestep="{H}" integrator="implicitfast" cone="elliptic" impratio="10"/><size memory="512M"/>
@@ -60,8 +65,8 @@ def build(mu=0.3, lip=LIP, catch=True, off=(0.0, 0.0, 0.0)):
       <worldbody><light pos="0 -.5 1.2"/><light pos=".4 .5 1"/>{hands}{cradle.string_xml(mu, catch)}</worldbody>{cradle.CENTRED}<actuator>{act}</actuator></mujoco>''')
     for name, s in (("near", -1), ("far", 1)):
         place = world.worldbody.add_frame(pos=[-off[0], s * DISTANCE - off[1], -HEIGHT - off[2]], quat=[np.cos(s * np.pi / 4), 0, 0, -np.sin(s * np.pi / 4)])
-        world.attach(mujoco.MjSpec.from_string(arm_xml(mu, lip)), prefix=name + "_", frame=place)
-    return world.compile()
+        world.attach(mujoco.MjSpec.from_string(arm_xml(mu, lip, aside)), prefix=name + "_", frame=place)
+    return world
 
 
 class Reach:

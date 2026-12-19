@@ -1,8 +1,10 @@
 # String hand: layouts
 
 Three rough layouts for a tool that replaces the SO-101's jaws. Plain blocks,
-drawn on the real gripper body and servo. Nothing is a finished part, and no
-layout has been picked yet.
+drawn on the real gripper body and servo. Nothing is a finished part. The
+spreading pegs are the one being taken further.
+
+![Spreading pegs with real gear teeth and lips](previews/spreading-pegs.png)
 
 ![Spreading pegs shut and open; with collars, one loop dropped; push plate](previews/layouts.png)
 
@@ -17,17 +19,22 @@ layout has been picked yet.
 
 The weight replaces that of both stock jaws.
 
-**Needed for a real cradle** (`string/pair.py`, two arms in simulation): a lip
-about 3 mm proud on each peg's tip, not drawn yet. A collar or plate would then
-have to pass over it. The rail's width, 124 mm, cleared the person's hands by
+**Needed for a real cradle** (`string/pair.py`, two arms in simulation): a
+14 mm bead on each peg's tip, set 2 mm outward so the pair can shut. A collar
+or plate cannot pass it, so this and dropping one loop do not go together yet. The rail's width, 124 mm, cleared the person's hands by
 12 mm.
 
 **Checked** (`./check.sh`): no moving part hits the gripper body, the servo or
 its own layout's other parts, shut, half way and open. The gripper servo turns
 99 degrees, inside its stock range of 110.
 
-**Not checked:** strength, the rest of the arm, the cable, gear teeth, how the
-hobby servos grip the collar rods, and the MGN7 sizes, which are from memory.
+**Not checked:** strength, the rest of the arm, the cable, whether printed
+teeth this small run well, and how the hobby servos grip the collar rods. The
+MGN7 sizes match a bearing shop's listing, not the maker's drawing.
+
+**Gears:** module 1, from `cq_gears` (Apache-2.0, commit e73874c), with 0.15 mm of
+backlash, a guess. 43 teeth a turn on the servo, a 14-tooth idler, two racks.
+They mesh without overlapping, shut, half way and open.
 
 In every layout the gripper body is printed again without its fixed jaw. The
 mount holds the rail at one end only, so it needs stiffening first.

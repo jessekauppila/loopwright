@@ -21,6 +21,7 @@ It reads the arm from a clone of TheRobotStudio's SO-ARM100 in
 | `compare.py`, `view.py` | The comparison, and Rerun recordings |
 | `cradle.py` | A real cat's cradle, taken by floating pegs |
 | `pair.py` | The same, taken by two SO-101s |
+| `stand.py` | The bench it would need, and whether the arms hit it |
 
 ## What it showed (Dec 19, 2026)
 
@@ -78,25 +79,44 @@ is or 4 mm off, six ways.
 
 | Who takes it | Soldier's Bed |
 | --- | --- |
-| Floating pegs, from 40 degrees down to 60 up | 13 |
-| the same, without lips on the pegs | 5 |
+| Floating pegs, from 40 degrees down to 60 up | 14 |
+| the same, without lips on the pegs | 3 |
 | the same, with string passing through string | 6 |
-| Floating pegs, 50 down to 80 up | 8 |
-| Floating pegs, 30 down to 40 up: all an SO-101 can reach | 6 |
-| **Two SO-101s, 30 down to 40 up** | **1** |
+| Floating pegs, 50 down to 80 up | 4 |
+| Floating pegs, 30 down to 40 up: all an SO-101 can reach | 8 |
+| **Two SO-101s, 30 down to 40 up** | **3** |
 
-- **It can be done, and is nowhere near reliable.** The arms' one success was
-  with the aim perfect and middling friction. It is a fixed motion, played
-  blind. The result is touchy: small changes to the start move these counts by
+- **It can be done, and is nowhere near reliable.** It is a fixed motion,
+  played blind. The result is touchy: small changes to the start move these counts by
   a few either way.
 - **The arm's reach is the first limit.** It cannot point the pegs steeply down
   and then steeply up in the same place. Tilting the pegs on the hand did not
   help; nor did shorter pegs, which gave room but lost the figure.
-- **The pegs need lips for this,** 3 mm, though they did not help with a plain
-  loop above.
+- **The pegs need lips for this,** though they did not help with a plain loop
+  above: a 14 mm bead on each 8 mm peg, set 2 mm outward so that the pair can
+  still shut. An earlier run had the two beads overlapping; it scored 1.
 - **The last pull is too hard:** the wrist reached its torque limit and the
   shoulder held at 64% of stall. Stop at less than 2 N.
 - Guessed: the person's hands pull apart at 4 N, give way, and stay centred.
+
+## The bench for it
+
+![The bench, and what its camera sees](../docs/string-stand.jpg)
+
+Rough blocks, from `string/stand.py`: a board of 1.0 by 0.5 m, an arm at each
+end with its base 340 mm from the middle, the cradle 210 mm above the board,
+and the person's two hands as sliding plates with three posts each, pulled
+apart at 4 N (a 400 g weight over a pulley would do it). The arms miss
+everything; the nearest is a hand's plate, by 5 mm.
+
+**Camera: straight above, lens about 450 mm over the cradle.** It saw 91% of
+the string on average and never under 84%. A second one tilted 30 degrees saw
+88%, and the two together would give depth. One on the wrist saw 82%, level
+from the side 71%. Counted by line of sight only: not resolution, lighting, or
+a person's hands in the way.
+
+With a real person, one arm stands between them and the cradle. That has not
+been worked out.
 
 ## Do not trust it for
 

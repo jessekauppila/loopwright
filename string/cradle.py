@@ -81,14 +81,14 @@ def hands_xml(mu, pull, lift=0.0):
     return out, act
 
 
-def pegs_xml(mu, lip):
+def pegs_xml(mu, lip, aside=0.0):
     """Two floating takers: y, z, pitch and gap, each driven stiffly. Side -1 works from -y."""
     out, act, eq = "", "", ""
     for n, s in (("near", -1), ("far", 1)):
         turn = "1 0 0 0" if s < 0 else "0 0 0 1"                           # the far one is the near one turned round
         bits = ""
         for i, k in enumerate((-1, 1)):
-            ball = f'<geom name="{n}{i}_lip" type="sphere" size="{POST + lip}" pos="0 {PAST} 0" rgba=".95 .4 .1 1" mass=".001" contype="2" conaffinity="1" {soft(mu)}/>' if lip else ""
+            ball = f'<geom name="{n}{i}_lip" type="sphere" size="{POST + lip}" pos="{k * aside} {PAST} 0" rgba=".95 .4 .1 1" mass=".001" contype="2" conaffinity="1" {soft(mu)}/>' if lip else ""
             bits += (f'<body name="{n}{i}" gravcomp="1"><joint name="{n}gap{i}" type="slide" axis="{k} 0 0" damping="1" armature=".05"/>'
                      + capsule(f"{n}{i}", (0, PAST - PEG, 0), (0, PAST, 0), POST, ".95 .4 .1 1", soft(mu)) + ball + "</body>")
             act += f'<position name="{n}gap{i}" joint="{n}gap{i}" kp="3000" kv="40"/>'
@@ -99,9 +99,9 @@ def pegs_xml(mu, lip):
     return out, act
 
 
-def build(mu=0.3, pull=4.0, lip=0.003, catch=True):
+def build(mu=0.3, pull=4.0, lip=0.003, catch=True, aside=0.002):
     hands, a1 = hands_xml(mu, pull)
-    pegs, a2 = pegs_xml(mu, lip)
+    pegs, a2 = pegs_xml(mu, lip, aside)
     return mujoco.MjModel.from_xml_string(f'''<mujoco><option timestep="{H}" integrator="implicitfast" cone="elliptic" impratio="10"/><size memory="256M"/>
       <visual><global offwidth="1400" offheight="900"/></visual>
       <worldbody><light pos="0 -.3 1"/><light pos=".3 .4 .8"/>{hands}{pegs}{string_xml(mu, catch)}</worldbody>{CENTRED}<actuator>{a1}{a2}</actuator></mujoco>''')
@@ -111,17 +111,18 @@ def build(mu=0.3, pull=4.0, lip=0.003, catch=True):
 X = (-0.0227, 0.033)                # where its crossing is
 
 
-def take(start=-40, under=20, end=60, deeper=0.004, above=(-0.065, 0.085)):
+def take(start=-40, under=20, end=60, deeper=0.004, above=(-0.065, 0.085), shut=0.0052):
     """Keyframes. start, under, end: how far the pegs point up when they pinch, pass below the side string, and finish.
-    deeper: how much lower than the crossing they pinch. above: where they come in from."""
+    deeper: how much lower than the crossing they pinch. above: where they come in from.
+    shut: half the distance between the pegs when closed."""
     return [
         ("above", 0.0, *above, start, 0.028),
         ("into", 0.8, X[0], X[1] - deeper, start, 0.028),
-        ("pinch", 0.5, X[0], X[1] - deeper, start, 0.005),
-        ("out", 1.2, -0.085, 0.045, start + 5, 0.005),
-        ("down", 1.0, -0.090, -0.035, (start + under) / 2, 0.005),
-        ("under", 1.0, -0.040, -0.035, under, 0.005),
-        ("up", 1.2, -0.015, 0.030, end, 0.005),
+        ("pinch", 0.5, X[0], X[1] - deeper, start, shut),
+        ("out", 1.2, -0.085, 0.045, start + 5, shut),
+        ("down", 1.0, -0.090, -0.035, (start + under) / 2, shut),
+        ("under", 1.0, -0.040, -0.035, under, shut),
+        ("up", 1.2, -0.015, 0.030, end, shut),
         ("open", 1.0, -0.020, 0.030, end, 0.040)]
 
 

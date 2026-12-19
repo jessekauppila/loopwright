@@ -1,5 +1,5 @@
 {
- "run": "string-cradle-20261219-105910",
+ "run": "string-cradle-20261219-111845",
  "rows": [
   {
    "case": "steep, 50 down to 80 up",
@@ -10,7 +10,7 @@
     0.0
    ],
    "held": {
-    "into": 4,
+    "into": 2,
     "pinch": 4,
     "out": 4,
     "down": 4,
@@ -18,7 +18,7 @@
     "up": 4,
     "open": 4
    },
-   "figure": "soldier's bed"
+   "figure": "4 crossings"
   },
   {
    "case": "steep, 50 down to 80 up",
@@ -29,7 +29,7 @@
     -0.0
    ],
    "held": {
-    "into": 2,
+    "into": 1,
     "pinch": 4,
     "out": 4,
     "down": 4,
@@ -37,7 +37,7 @@
     "up": 4,
     "open": 4
    },
-   "figure": "soldier's bed"
+   "figure": "lost"
   },
   {
    "case": "steep, 50 down to 80 up",
@@ -56,7 +56,7 @@
     "up": 4,
     "open": 4
    },
-   "figure": "3 crossings"
+   "figure": "4 crossings"
   },
   {
    "case": "steep, 50 down to 80 up",
@@ -68,11 +68,11 @@
    ],
    "held": {
     "into": 3,
-    "pinch": 2,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
     "open": 4
    },
    "figure": "open loop"
@@ -86,7 +86,7 @@
     0.0
    ],
    "held": {
-    "into": 4,
+    "into": 1,
     "pinch": 2,
     "out": 2,
     "down": 2,
@@ -105,7 +105,1450 @@
     -0.004
    ],
    "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
     "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "9 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 2
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 3
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 2
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 1,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 3,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 2,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 3,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 3,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 3
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 3,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 3,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 3,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 3,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 2,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 1,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 2,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 2,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 3,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 3,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 1,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 1,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 2,
+    "open": 3
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 2,
+    "under": 2,
+    "up": 2,
+    "open": 3
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 2
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
     "pinch": 2,
     "out": 2,
     "down": 2,
@@ -113,11 +1556,192 @@
     "up": 2,
     "open": 4
    },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 0,
+    "up": 1,
+    "open": 4
+   },
    "figure": "open loop"
   },
   {
-   "case": "steep, 50 down to 80 up",
+   "case": "middle, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 1,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 3
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "middle, string passes through string",
    "mu": 0.2,
+   "catch": false,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 1,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 3,
+    "open": 4
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, string passes through string",
+   "mu": 0.2,
+   "catch": false,
    "off": [
     0.0,
     0.0,
@@ -130,412 +1754,14 @@
     "down": 4,
     "under": 4,
     "up": 4,
-    "open": 4
-   },
-   "figure": "4 crossings"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "2 crossings"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.3,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
     "open": 3
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.3,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 1,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "4 crossings"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.3,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "2 crossings"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "2 crossings"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.3,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "4 crossings"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.5,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 2
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.5,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "4 crossings"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.5,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
    },
    "figure": "lost"
   },
   {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.5,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 2
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "steep, 50 down to 80 up",
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "4 crossings"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.2,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 1,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.2,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.2,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 1,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 1,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.2,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.2,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 2,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.2,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 0,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.2,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
+   "case": "middle, string passes through string",
    "mu": 0.3,
+   "catch": false,
    "off": [
     0.0,
     0.0,
@@ -548,13 +1774,14 @@
     "down": 4,
     "under": 4,
     "up": 4,
-    "open": 4
+    "open": 0
    },
-   "figure": "soldier's bed"
+   "figure": "lost"
   },
   {
-   "case": "middle, 40 down to 60 up",
+   "case": "middle, string passes through string",
    "mu": 0.3,
+   "catch": false,
    "off": [
     -0.004,
     -0.0,
@@ -565,1197 +1792,10 @@
     "pinch": 4,
     "out": 4,
     "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.3,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 2,
-    "out": 2,
-    "down": 2,
     "under": 2,
     "up": 3,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.3,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 2,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.3,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 0,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 3
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.5,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.5,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 4,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 2,
-    "open": 3
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.5,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 2,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.5,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 0,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, 40 down to 60 up",
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 3
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.2,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.2,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "2 crossings"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.2,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 0,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.2,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.2,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.2,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 2,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.2,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.3,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.3,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 3
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.3,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.3,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 3,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.3,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "4 crossings"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 3
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.5,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.5,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
     "open": 2
    },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.5,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 4,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 3,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 2,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 3,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.5,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 2,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "flat, 30 down to 40 up",
-   "mu": 0.5,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 3
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.2,
-   "lip": 0.0,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 3,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.2,
-   "lip": 0.0,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 4,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.2,
-   "lip": 0.0,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 4,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.2,
-   "lip": 0.0,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 3,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.2,
-   "lip": 0.0,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 2,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.2,
-   "lip": 0.0,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 1,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.2,
-   "lip": 0.0,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.3,
-   "lip": 0.0,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 1,
-    "pinch": 4,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.3,
-   "lip": 0.0,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 2,
-    "down": 2,
-    "under": 0,
-    "up": 3,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.3,
-   "lip": 0.0,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 2,
-    "down": 0,
-    "under": 0,
-    "up": 1,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.3,
-   "lip": 0.0,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 3,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.3,
-   "lip": 0.0,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 3,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 1,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.3,
-   "lip": 0.0,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 1,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.3,
-   "lip": 0.0,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "lost"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.5,
-   "lip": 0.0,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 3
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.5,
-   "lip": 0.0,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.5,
-   "lip": 0.0,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 2
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.5,
-   "lip": 0.0,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.5,
-   "lip": 0.0,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.5,
-   "lip": 0.0,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 1,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, no lips",
-   "mu": 0.5,
-   "lip": 0.0,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 3
-   },
-   "figure": "2 crossings"
-  },
-  {
-   "case": "middle, string passes through string",
-   "mu": 0.2,
-   "catch": false,
-   "off": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 2,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 1,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, string passes through string",
-   "mu": 0.2,
-   "catch": false,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 1,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, string passes through string",
-   "mu": 0.2,
-   "catch": false,
-   "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 1,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, string passes through string",
-   "mu": 0.2,
-   "catch": false,
-   "off": [
-    -0.0,
-    -0.004,
-    -0.0
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 2,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, string passes through string",
-   "mu": 0.2,
-   "catch": false,
-   "off": [
-    0.0,
-    0.004,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 2,
-    "out": 2,
-    "down": 2,
-    "under": 2,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, string passes through string",
-   "mu": 0.2,
-   "catch": false,
-   "off": [
-    -0.0,
-    -0.0,
-    -0.004
-   ],
-   "held": {
-    "into": 4,
-    "pinch": 0,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 2,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, string passes through string",
-   "mu": 0.2,
-   "catch": false,
-   "off": [
-    0.0,
-    0.0,
-    0.004
-   ],
-   "held": {
-    "into": 1,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
    "figure": "lost"
   },
   {
@@ -1763,32 +1803,12 @@
    "mu": 0.3,
    "catch": false,
    "off": [
-    0.0,
+    0.004,
     0.0,
     0.0
    ],
    "held": {
-    "into": 2,
-    "pinch": 4,
-    "out": 4,
-    "down": 4,
-    "under": 4,
-    "up": 4,
-    "open": 4
-   },
-   "figure": "soldier's bed"
-  },
-  {
-   "case": "middle, string passes through string",
-   "mu": 0.3,
-   "catch": false,
-   "off": [
-    -0.004,
-    -0.0,
-    -0.0
-   ],
-   "held": {
-    "into": 2,
+    "into": 3,
     "pinch": 4,
     "out": 4,
     "down": 4,
@@ -1803,33 +1823,13 @@
    "mu": 0.3,
    "catch": false,
    "off": [
-    0.004,
-    0.0,
-    0.0
-   ],
-   "held": {
-    "into": 3,
-    "pinch": 0,
-    "out": 0,
-    "down": 0,
-    "under": 0,
-    "up": 0,
-    "open": 4
-   },
-   "figure": "open loop"
-  },
-  {
-   "case": "middle, string passes through string",
-   "mu": 0.3,
-   "catch": false,
-   "off": [
     -0.0,
     -0.004,
     -0.0
    ],
    "held": {
     "into": 3,
-    "pinch": 3,
+    "pinch": 2,
     "out": 2,
     "down": 2,
     "under": 2,
@@ -1848,8 +1848,8 @@
     0.0
    ],
    "held": {
-    "into": 3,
-    "pinch": 3,
+    "into": 2,
+    "pinch": 2,
     "out": 2,
     "down": 2,
     "under": 2,
@@ -1868,7 +1868,7 @@
     -0.004
    ],
    "held": {
-    "into": 3,
+    "into": 4,
     "pinch": 0,
     "out": 0,
     "down": 0,
@@ -1893,10 +1893,10 @@
     "out": 4,
     "down": 4,
     "under": 4,
-    "up": 4,
-    "open": 4
+    "up": 2,
+    "open": 3
    },
-   "figure": "soldier's bed"
+   "figure": "lost"
   },
   {
    "case": "middle, string passes through string",
@@ -1908,13 +1908,13 @@
     0.0
    ],
    "held": {
-    "into": 2,
+    "into": 3,
     "pinch": 4,
     "out": 4,
     "down": 4,
     "under": 4,
     "up": 4,
-    "open": 1
+    "open": 0
    },
    "figure": "lost"
   },
@@ -1949,14 +1949,14 @@
    ],
    "held": {
     "into": 4,
-    "pinch": 3,
-    "out": 2,
-    "down": 2,
-    "under": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
     "up": 4,
-    "open": 4
+    "open": 0
    },
-   "figure": "open loop"
+   "figure": "lost"
   },
   {
    "case": "middle, string passes through string",
@@ -1969,14 +1969,14 @@
    ],
    "held": {
     "into": 3,
-    "pinch": 3,
+    "pinch": 2,
     "out": 2,
     "down": 2,
-    "under": 4,
+    "under": 2,
     "up": 4,
     "open": 4
    },
-   "figure": "lost"
+   "figure": "soldier's bed"
   },
   {
    "case": "middle, string passes through string",
@@ -1992,11 +1992,11 @@
     "pinch": 2,
     "out": 2,
     "down": 2,
-    "under": 4,
-    "up": 2,
-    "open": 1
+    "under": 2,
+    "up": 4,
+    "open": 4
    },
-   "figure": "lost"
+   "figure": "soldier's bed"
   },
   {
    "case": "middle, string passes through string",
@@ -2009,7 +2009,7 @@
    ],
    "held": {
     "into": 3,
-    "pinch": 0,
+    "pinch": 1,
     "out": 0,
     "down": 0,
     "under": 0,
@@ -2034,7 +2034,7 @@
     "down": 4,
     "under": 4,
     "up": 4,
-    "open": 0
+    "open": 1
    },
    "figure": "lost"
   }
