@@ -19,6 +19,8 @@ It reads the arm from a clone of TheRobotStudio's SO-ARM100 in
 | `ik.py` | Joint angles that put the pegs where they are wanted |
 | `moves.py` | Four moves, and what is measured |
 | `compare.py`, `view.py` | The comparison, and Rerun recordings |
+| `cradle.py` | A real cat's cradle, taken by floating pegs |
+| `pair.py` | The same, taken by two SO-101s |
 
 ## What it showed (Dec 19, 2026)
 
@@ -57,13 +59,52 @@ the wall where the arm thinks it is or 5 mm off two ways.
 - **Holding takes 33 to 46% of stall torque** at the elbow, under LeRobot's
   50% cap but not by much. Whether servos overheat was not worked out.
 
+## Two arms take a cat's cradle (Dec 19, 2026)
+
+![Pinch, pull out, scoop under, open, and Soldier's Bed](../docs/string-pair.jpg)
+
+    .venv/bin/python string/pair.py                 play it and open it in Rerun
+    .venv/bin/python string/pair.py --sweep         27 runs with the arms
+    .venv/bin/python string/cradle.py               105 runs with floating pegs
+
+A cradle has a crossing on each side, so taking one needs two hands. Six posts
+stand in for the person. Each pair of pegs pinches its crossing, pulls it out
+over the side string, scoops under, comes up through the middle and opens; the
+person lets go. Done right it makes Soldier's Bed: an X between two straight
+sides. That X is what is scored.
+
+Each row is 21 runs: three frictions, and the cradle where the arms think it
+is or 4 mm off, six ways.
+
+| Who takes it | Soldier's Bed |
+| --- | --- |
+| Floating pegs, from 40 degrees down to 60 up | 13 |
+| the same, without lips on the pegs | 5 |
+| the same, with string passing through string | 6 |
+| Floating pegs, 50 down to 80 up | 8 |
+| Floating pegs, 30 down to 40 up: all an SO-101 can reach | 6 |
+| **Two SO-101s, 30 down to 40 up** | **1** |
+
+- **It can be done, and is nowhere near reliable.** The arms' one success was
+  with the aim perfect and middling friction. It is a fixed motion, played
+  blind. The result is touchy: small changes to the start move these counts by
+  a few either way.
+- **The arm's reach is the first limit.** It cannot point the pegs steeply down
+  and then steeply up in the same place. Tilting the pegs on the hand did not
+  help; nor did shorter pegs, which gave room but lost the figure.
+- **The pegs need lips for this,** 3 mm, though they did not help with a plain
+  loop above.
+- **The last pull is too hard:** the wrist reached its torque limit and the
+  shoulder held at 64% of stall. Stop at less than 2 N.
+- Guessed: the person's hands pull apart at 4 N, give way, and stay centred.
+
 ## Do not trust it for
 
 - **How the string moves when slack.** It is modelled at 20 g a metre, perhaps
   ten times real cord, because the solver turned lighter string to elastic.
 - **Friction.** 0.15 to 0.5 are guesses, and the plain fork's result depends on them.
-- **String crossing string,** so no real figure yet. The string also passes
-  through the arm's own plastic.
+- **String through plastic.** The string passes through the arm's own parts.
+  In this bench it also passes through itself; in `cradle.py` it does not.
 - The forks need the gripper's fixed jaw cut off; the recordings still draw it.
 - The fork's moving pegs or plate need a seventh motor as simulated. The
   layouts in `hardware/string-hand/` drive the plate with the gripper servo.

@@ -17,6 +17,11 @@ layout has been picked yet.
 
 The weight replaces that of both stock jaws.
 
+**Needed for a real cradle** (`string/pair.py`, two arms in simulation): a lip
+about 3 mm proud on each peg's tip, not drawn yet. A collar or plate would then
+have to pass over it. The rail's width, 124 mm, cleared the person's hands by
+12 mm.
+
 **Checked** (`./check.sh`): no moving part hits the gripper body, the servo or
 its own layout's other parts, shut, half way and open. The gripper servo turns
 99 degrees, inside its stock range of 110.
