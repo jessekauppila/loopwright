@@ -58,6 +58,17 @@ whenever a decision is made, and move items out of "Open" when they close.
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
 
+## 2026-12-19
+
+- **String figures join the projects, starting with the tool.** Jesse's call.
+  A simulated bench and a printable two-peg fork come before the cameras and
+  the game. Why: the fork fits a hand grip and the arm, so trying it by hand
+  tests the robot's real tool. The ribbon keeps first call on the arm.
+- **String: the fork pushes its loop off with a plate.** On paper a plain fork
+  let go of a taut loop 4 times in 18; the plate did 18 in 18 with the least
+  pull. The stock jaws, closing, did as well, and stay the fallback. To be
+  confirmed by hand. (Claude's choice; `string/README.md`.)
+
 ## 2026-12-18
 
 - **The crawling arm is started, in a repo of its own.** This closes "Whether

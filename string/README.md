@@ -1,0 +1,62 @@
+# String
+
+What can an SO-101 hold a loop of string with, and let go of it with? A
+simulated arm, two wall pegs standing in for a person's hand, and a closed
+loop. Nothing here has been tried with real string or a real arm.
+
+![Position 1 with the stock jaws, and with a fork](../docs/string-bench.jpg)
+
+It reads the arm from a clone of TheRobotStudio's SO-ARM100 in
+`~/GitHub/SO-ARM100`; set `SO_ARM100` if yours is elsewhere.
+
+    .venv/bin/python string/view.py jaws carry      watch one move in Rerun
+    .venv/bin/python string/compare.py              324 runs, every tool and move
+    .venv/bin/python -m pytest string
+
+| File | What it does |
+| --- | --- |
+| `bench.py` | The arm, the wall, the string and four tools |
+| `ik.py` | Joint angles that put the pegs where they are wanted |
+| `moves.py` | Three moves, and what is measured |
+| `compare.py`, `view.py` | The comparison, and Rerun recordings |
+
+## What it showed (Dec 19, 2026)
+
+Each tool and move ran 18 times: three frictions, two stretches of string, and
+the wall where the arm thinks it is or 5 mm off two ways.
+
+| Tool | Take the loop, put it back | Hold at 2 N | Let go while taut | Hardest pull while letting go |
+| --- | --- | --- | --- | --- |
+| Pegs on the stock jaws | 8 | 18 | 18 | 3.0 N |
+| Plain fork | 18 | 18 | 4 | 5.5 N |
+| Fork, pegs draw back | 18 | 18 | 18 | 5.2 N |
+| Fork, plate pushes the loop off | 18 | 18 | 18 | 3.0 N |
+
+- **Holding is easy; letting go is the problem.** A taut string grips a peg
+  and is dragged along by it. The partner would feel the pull double.
+- **Push the loop off; do not draw the pegs out.** Both worked every time, but
+  pushing barely raises the pull.
+- **The stock jaws let go just as gently,** by closing, with no extra motor.
+  Their weak spot is carrying a slack loop: it slid off when slippery, and one
+  aim error made them touch the wall's pegs (by 0.7 mm).
+- **A lip on the pegs made nothing better** and letting go worse.
+- **A fixed fork goes in on its side, then rolls.** Wide enough to hand a loop
+  back, it is too wide to enter a hanging one straight.
+- **The arm's level reach is small:** about 0.24 to 0.36 m high when drawn back.
+- **Holding takes 33 to 46% of stall torque** at the elbow, under LeRobot's
+  50% cap but not by much. Whether servos overheat was not worked out.
+
+## Do not trust it for
+
+- **How the string moves when slack.** It is modelled at 20 g a metre, perhaps
+  ten times real cord, because the solver turned lighter string to elastic.
+- **Friction.** 0.15 to 0.5 are guesses, and the plain fork's result depends on them.
+- **String crossing string,** so no real figure yet. The string also passes
+  through the arm's own plastic.
+- The forks need the gripper's fixed jaw cut off; the recordings still draw it.
+- The moving peg or plate needs a seventh motor as simulated.
+
+## Next
+
+Print `hardware/string-fork/` and play the robot's part by hand. Does a taut
+loop stick to a plain fork, and does the plate free it?

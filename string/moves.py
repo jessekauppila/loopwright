@@ -16,7 +16,7 @@ TAUT = 2.0                  # N, the pull that counts as Position 1. A guess at 
 SPREAD = 0.085              # how far the jaws open. Like the forks, wider than the wall's pegs, to pass them
 BACK, IN = 0.20, 0.30       # the pegs' distance in front of the base: clear of the wall, and between its pegs
 INSIDE, ABOVE, LOW = WALL_Z - 0.068, WALL_Z + 0.025, WALL_Z - 0.19
-CLEAR = 0.060               # how far to back away. A taut string is dragged along by the pegs, so this is well past their tips
+CLEAR = 0.090               # how far to back away. A taut string is dragged along by the pegs, so this is well past their tips
 TICK = 0.02
 
 
@@ -102,7 +102,7 @@ class Player:
     def on(self, what):
         """Is the string on both of these pegs ('wall' or 'tool'), and off the other two?"""
         seen = set()
-        for _ in range(10):                         # a resting string touches and lifts; look for a fifth of a second
+        for _ in range(25):                         # a resting string touches and lifts; look for half a second
             self.wait(TICK)
             seen |= bench.touching(self.m, self.d)
         return seen == {f"{what}0", f"{what}1"}

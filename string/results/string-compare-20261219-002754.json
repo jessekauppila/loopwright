@@ -1,0 +1,9941 @@
+{
+ "run": "string-compare-20261219-002754",
+ "rows": [
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": 6.6,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.0,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.0,
+   "clearance_mm": 6.6,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 6.6,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": false,
+   "stretch_pct": -1.1,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 6.6,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 6.6,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": false,
+   "stretch_pct": -1.1,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 6.6,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.87,
+   "pull_end": 2.58,
+   "load": {
+    "shoulder_pan": 0.024,
+    "shoulder_lift": 0.271,
+    "elbow_flex": 0.323,
+    "wrist_flex": 0.206,
+    "wrist_roll": 0.027,
+    "gripper": 0.06
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 18.0,
+   "peak_load": 0.37
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.5,
+   "pull_end": 2.4,
+   "load": {
+    "shoulder_pan": 0.035,
+    "shoulder_lift": 0.243,
+    "elbow_flex": 0.281,
+    "wrist_flex": 0.185,
+    "wrist_roll": 0.026,
+    "gripper": 0.054
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.6,
+   "clearance_mm": 14.1,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.0,
+   "pull_start": 2.79,
+   "pull_end": 2.52,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.267,
+    "elbow_flex": 0.322,
+    "wrist_flex": 0.206,
+    "wrist_roll": 0.029,
+    "gripper": 0.061
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 22.3,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.2,
+   "pull_start": 2.04,
+   "pull_end": 1.88,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.199,
+    "elbow_flex": 0.224,
+    "wrist_flex": 0.149,
+    "wrist_roll": 0.034,
+    "gripper": 0.039
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 15.1,
+   "clearance_mm": 18.0,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 15.0,
+   "pull_start": 2.04,
+   "pull_end": 2.02,
+   "load": {
+    "shoulder_pan": 0.014,
+    "shoulder_lift": 0.221,
+    "elbow_flex": 0.253,
+    "wrist_flex": 0.164,
+    "wrist_roll": 0.039,
+    "gripper": 0.041
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 16.8,
+   "clearance_mm": 14.1,
+   "peak_load": 0.29
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.6,
+   "pull_start": 2.14,
+   "pull_end": 2.01,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.194,
+    "elbow_flex": 0.218,
+    "wrist_flex": 0.147,
+    "wrist_roll": 0.027,
+    "gripper": 0.039
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 22.3,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.3,
+   "pull_start": 2.64,
+   "pull_end": 2.47,
+   "load": {
+    "shoulder_pan": 0.019,
+    "shoulder_lift": 0.239,
+    "elbow_flex": 0.275,
+    "wrist_flex": 0.183,
+    "wrist_roll": 0.025,
+    "gripper": 0.06
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.6,
+   "clearance_mm": 18.0,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.63,
+   "pull_end": 2.27,
+   "load": {
+    "shoulder_pan": 0.03,
+    "shoulder_lift": 0.253,
+    "elbow_flex": 0.292,
+    "wrist_flex": 0.192,
+    "wrist_roll": 0.032,
+    "gripper": 0.054
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.7,
+   "clearance_mm": 14.1,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.9,
+   "pull_start": 3.08,
+   "pull_end": 2.76,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.28,
+    "elbow_flex": 0.335,
+    "wrist_flex": 0.215,
+    "wrist_roll": 0.031,
+    "gripper": 0.069
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 22.3,
+   "peak_load": 0.42
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.09,
+   "pull_end": 1.78,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.179,
+    "elbow_flex": 0.193,
+    "wrist_flex": 0.136,
+    "wrist_roll": 0.031,
+    "gripper": 0.04
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.7,
+   "clearance_mm": 18.0,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.09,
+   "pull_end": 1.79,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.178,
+    "elbow_flex": 0.189,
+    "wrist_flex": 0.135,
+    "wrist_roll": 0.032,
+    "gripper": 0.039
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.7,
+   "clearance_mm": 14.1,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.08,
+   "pull_end": 1.78,
+   "load": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.179,
+    "elbow_flex": 0.194,
+    "wrist_flex": 0.137,
+    "wrist_roll": 0.03,
+    "gripper": 0.041
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.6,
+   "clearance_mm": 22.3,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.3,
+   "pull_start": 2.63,
+   "pull_end": 2.45,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.233,
+    "elbow_flex": 0.264,
+    "wrist_flex": 0.178,
+    "wrist_roll": 0.025,
+    "gripper": 0.06
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.6,
+   "clearance_mm": 18.0,
+   "peak_load": 0.4
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.7,
+   "pull_start": 2.47,
+   "pull_end": 2.15,
+   "load": {
+    "shoulder_pan": 0.028,
+    "shoulder_lift": 0.241,
+    "elbow_flex": 0.274,
+    "wrist_flex": 0.183,
+    "wrist_roll": 0.031,
+    "gripper": 0.053
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.6,
+   "clearance_mm": 14.1,
+   "peak_load": 0.37
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.55,
+   "pull_end": 2.29,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.209,
+    "elbow_flex": 0.233,
+    "wrist_flex": 0.162,
+    "wrist_roll": 0.024,
+    "gripper": 0.06
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.5,
+   "clearance_mm": 22.3,
+   "peak_load": 0.36
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.7,
+   "pull_start": 2.02,
+   "pull_end": 1.77,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.178,
+    "elbow_flex": 0.189,
+    "wrist_flex": 0.136,
+    "wrist_roll": 0.03,
+    "gripper": 0.039
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.2,
+   "clearance_mm": 18.0,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.2,
+   "pull_start": 2.03,
+   "pull_end": 1.85,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.179,
+    "elbow_flex": 0.189,
+    "wrist_flex": 0.136,
+    "wrist_roll": 0.031,
+    "gripper": 0.041
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.5,
+   "clearance_mm": 14.1,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.03,
+   "pull_end": 1.65,
+   "load": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.181,
+    "elbow_flex": 0.193,
+    "wrist_flex": 0.138,
+    "wrist_roll": 0.029,
+    "gripper": 0.039
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.3,
+   "clearance_mm": 22.3,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.87,
+   "pull_end": 2.83,
+   "load": {
+    "shoulder_pan": 0.024,
+    "shoulder_lift": 0.282,
+    "elbow_flex": 0.339,
+    "wrist_flex": 0.215,
+    "wrist_roll": 0.028,
+    "gripper": 0.063
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.82,
+   "stretch_pct": -1.2,
+   "clearance_mm": 18.0,
+   "peak_load": 0.37
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.5,
+   "pull_end": 2.43,
+   "load": {
+    "shoulder_pan": 0.033,
+    "shoulder_lift": 0.265,
+    "elbow_flex": 0.311,
+    "wrist_flex": 0.201,
+    "wrist_roll": 0.032,
+    "gripper": 0.055
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.43,
+   "stretch_pct": -1.2,
+   "clearance_mm": 14.1,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.0,
+   "pull_start": 2.79,
+   "pull_end": 2.76,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.278,
+    "elbow_flex": 0.338,
+    "wrist_flex": 0.214,
+    "wrist_roll": 0.031,
+    "gripper": 0.064
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.75,
+   "stretch_pct": -1.2,
+   "clearance_mm": 22.3,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.2,
+   "pull_start": 2.04,
+   "pull_end": 2.02,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.203,
+    "elbow_flex": 0.23,
+    "wrist_flex": 0.153,
+    "wrist_roll": 0.034,
+    "gripper": 0.04
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.01,
+   "stretch_pct": -1.0,
+   "clearance_mm": 18.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 15.0,
+   "pull_start": 2.04,
+   "pull_end": 2.03,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.223,
+    "elbow_flex": 0.256,
+    "wrist_flex": 0.166,
+    "wrist_roll": 0.04,
+    "gripper": 0.042
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.06,
+   "stretch_pct": -1.0,
+   "clearance_mm": 14.1,
+   "peak_load": 0.77
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.6,
+   "pull_start": 2.14,
+   "pull_end": 2.14,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.2,
+    "elbow_flex": 0.226,
+    "wrist_flex": 0.151,
+    "wrist_roll": 0.03,
+    "gripper": 0.04
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.15,
+   "stretch_pct": -1.0,
+   "clearance_mm": 22.3,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.3,
+   "pull_start": 2.64,
+   "pull_end": 2.67,
+   "load": {
+    "shoulder_pan": 0.016,
+    "shoulder_lift": 0.261,
+    "elbow_flex": 0.305,
+    "wrist_flex": 0.199,
+    "wrist_roll": 0.031,
+    "gripper": 0.063
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.68,
+   "stretch_pct": -1.2,
+   "clearance_mm": 18.0,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.63,
+   "pull_end": 2.56,
+   "load": {
+    "shoulder_pan": 0.028,
+    "shoulder_lift": 0.269,
+    "elbow_flex": 0.314,
+    "wrist_flex": 0.204,
+    "wrist_roll": 0.036,
+    "gripper": 0.056
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.54,
+   "stretch_pct": -1.2,
+   "clearance_mm": 14.1,
+   "peak_load": 0.7
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.9,
+   "pull_start": 3.08,
+   "pull_end": 3.06,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.293,
+    "elbow_flex": 0.353,
+    "wrist_flex": 0.224,
+    "wrist_roll": 0.033,
+    "gripper": 0.074
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 3.04,
+   "stretch_pct": -1.2,
+   "clearance_mm": 22.3,
+   "peak_load": 0.42
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.09,
+   "pull_end": 2.08,
+   "load": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.199,
+    "elbow_flex": 0.218,
+    "wrist_flex": 0.15,
+    "wrist_roll": 0.028,
+    "gripper": 0.037
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.05,
+   "stretch_pct": -1.0,
+   "clearance_mm": 18.0,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.09,
+   "pull_end": 2.02,
+   "load": {
+    "shoulder_pan": 0.016,
+    "shoulder_lift": 0.195,
+    "elbow_flex": 0.212,
+    "wrist_flex": 0.147,
+    "wrist_roll": 0.029,
+    "gripper": 0.036
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 1.98,
+   "stretch_pct": -1.0,
+   "clearance_mm": 14.1,
+   "peak_load": 0.54
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.08,
+   "pull_end": 2.09,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.2,
+    "elbow_flex": 0.22,
+    "wrist_flex": 0.151,
+    "wrist_roll": 0.027,
+    "gripper": 0.037
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.09,
+   "stretch_pct": -1.0,
+   "clearance_mm": 22.3,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.3,
+   "pull_start": 2.63,
+   "pull_end": 2.66,
+   "load": {
+    "shoulder_pan": 0.015,
+    "shoulder_lift": 0.256,
+    "elbow_flex": 0.295,
+    "wrist_flex": 0.195,
+    "wrist_roll": 0.031,
+    "gripper": 0.064
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.66,
+   "stretch_pct": -1.2,
+   "clearance_mm": 18.0,
+   "peak_load": 0.4
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.7,
+   "pull_start": 2.47,
+   "pull_end": 2.4,
+   "load": {
+    "shoulder_pan": 0.028,
+    "shoulder_lift": 0.256,
+    "elbow_flex": 0.293,
+    "wrist_flex": 0.193,
+    "wrist_roll": 0.034,
+    "gripper": 0.056
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.39,
+   "stretch_pct": -1.2,
+   "clearance_mm": 14.1,
+   "peak_load": 0.37
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.55,
+   "pull_end": 2.54,
+   "load": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.222,
+    "elbow_flex": 0.25,
+    "wrist_flex": 0.171,
+    "wrist_roll": 0.026,
+    "gripper": 0.064
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.52,
+   "stretch_pct": -1.2,
+   "clearance_mm": 22.3,
+   "peak_load": 0.36
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.7,
+   "pull_start": 2.02,
+   "pull_end": 2.01,
+   "load": {
+    "shoulder_pan": 0.006,
+    "shoulder_lift": 0.197,
+    "elbow_flex": 0.213,
+    "wrist_flex": 0.149,
+    "wrist_roll": 0.028,
+    "gripper": 0.036
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.01,
+   "stretch_pct": -1.0,
+   "clearance_mm": 18.0,
+   "peak_load": 0.71
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.2,
+   "pull_start": 2.03,
+   "pull_end": 2.02,
+   "load": {
+    "shoulder_pan": 0.017,
+    "shoulder_lift": 0.2,
+    "elbow_flex": 0.214,
+    "wrist_flex": 0.15,
+    "wrist_roll": 0.028,
+    "gripper": 0.038
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.02,
+   "stretch_pct": -1.0,
+   "clearance_mm": 14.1,
+   "peak_load": 0.62
+  },
+  {
+   "variant": "jaws",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.03,
+   "pull_end": 2.02,
+   "load": {
+    "shoulder_pan": 0.005,
+    "shoulder_lift": 0.196,
+    "elbow_flex": 0.213,
+    "wrist_flex": 0.149,
+    "wrist_roll": 0.028,
+    "gripper": 0.036
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.02,
+   "stretch_pct": -1.0,
+   "clearance_mm": 22.3,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": 6.3,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.0,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": false,
+   "returned": false,
+   "ok": false,
+   "stretch_pct": -1.0,
+   "clearance_mm": 6.3,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 6.3,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": false,
+   "stretch_pct": -1.1,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 6.3,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": false,
+   "stretch_pct": -1.2,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 6.3,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.9,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": false,
+   "stretch_pct": -1.1,
+   "clearance_mm": -0.7,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 6.3,
+   "peak_load": 0.19
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.86,
+   "pull_end": 2.58,
+   "load": {
+    "shoulder_pan": 0.024,
+    "shoulder_lift": 0.271,
+    "elbow_flex": 0.323,
+    "wrist_flex": 0.206,
+    "wrist_roll": 0.027,
+    "gripper": 0.06
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 16.0,
+   "peak_load": 0.37
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.47,
+   "pull_end": 2.4,
+   "load": {
+    "shoulder_pan": 0.036,
+    "shoulder_lift": 0.241,
+    "elbow_flex": 0.279,
+    "wrist_flex": 0.184,
+    "wrist_roll": 0.025,
+    "gripper": 0.054
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.6,
+   "clearance_mm": 12.1,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.0,
+   "pull_start": 2.8,
+   "pull_end": 2.54,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.269,
+    "elbow_flex": 0.325,
+    "wrist_flex": 0.207,
+    "wrist_roll": 0.029,
+    "gripper": 0.061
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 20.3,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.2,
+   "pull_start": 2.04,
+   "pull_end": 1.88,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.198,
+    "elbow_flex": 0.223,
+    "wrist_flex": 0.149,
+    "wrist_roll": 0.034,
+    "gripper": 0.039
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 15.1,
+   "clearance_mm": 16.0,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.9,
+   "pull_start": 2.01,
+   "pull_end": 1.98,
+   "load": {
+    "shoulder_pan": 0.014,
+    "shoulder_lift": 0.217,
+    "elbow_flex": 0.248,
+    "wrist_flex": 0.162,
+    "wrist_roll": 0.039,
+    "gripper": 0.041
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 16.6,
+   "clearance_mm": 12.1,
+   "peak_load": 0.29
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.6,
+   "pull_start": 2.13,
+   "pull_end": 2.02,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.195,
+    "elbow_flex": 0.218,
+    "wrist_flex": 0.147,
+    "wrist_roll": 0.027,
+    "gripper": 0.039
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 20.3,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.3,
+   "pull_start": 2.61,
+   "pull_end": 2.45,
+   "load": {
+    "shoulder_pan": 0.019,
+    "shoulder_lift": 0.238,
+    "elbow_flex": 0.273,
+    "wrist_flex": 0.182,
+    "wrist_roll": 0.025,
+    "gripper": 0.059
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.6,
+   "clearance_mm": 16.0,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.65,
+   "pull_end": 2.26,
+   "load": {
+    "shoulder_pan": 0.03,
+    "shoulder_lift": 0.252,
+    "elbow_flex": 0.292,
+    "wrist_flex": 0.192,
+    "wrist_roll": 0.032,
+    "gripper": 0.053
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.7,
+   "clearance_mm": 12.1,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.9,
+   "pull_start": 3.06,
+   "pull_end": 2.75,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.278,
+    "elbow_flex": 0.333,
+    "wrist_flex": 0.214,
+    "wrist_roll": 0.031,
+    "gripper": 0.069
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 20.3,
+   "peak_load": 0.42
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.1,
+   "pull_end": 1.79,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.18,
+    "elbow_flex": 0.194,
+    "wrist_flex": 0.137,
+    "wrist_roll": 0.031,
+    "gripper": 0.04
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.7,
+   "clearance_mm": 16.0,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.11,
+   "pull_end": 1.81,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.18,
+    "elbow_flex": 0.193,
+    "wrist_flex": 0.136,
+    "wrist_roll": 0.032,
+    "gripper": 0.04
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.9,
+   "clearance_mm": 12.1,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.08,
+   "pull_end": 1.79,
+   "load": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.18,
+    "elbow_flex": 0.195,
+    "wrist_flex": 0.137,
+    "wrist_roll": 0.03,
+    "gripper": 0.041
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.6,
+   "clearance_mm": 20.3,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.3,
+   "pull_start": 2.64,
+   "pull_end": 2.46,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.232,
+    "elbow_flex": 0.264,
+    "wrist_flex": 0.178,
+    "wrist_roll": 0.025,
+    "gripper": 0.06
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.6,
+   "clearance_mm": 16.0,
+   "peak_load": 0.39
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.7,
+   "pull_start": 2.47,
+   "pull_end": 2.16,
+   "load": {
+    "shoulder_pan": 0.028,
+    "shoulder_lift": 0.242,
+    "elbow_flex": 0.275,
+    "wrist_flex": 0.183,
+    "wrist_roll": 0.031,
+    "gripper": 0.053
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.6,
+   "clearance_mm": 12.1,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.54,
+   "pull_end": 2.28,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.208,
+    "elbow_flex": 0.232,
+    "wrist_flex": 0.161,
+    "wrist_roll": 0.024,
+    "gripper": 0.06
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 0.5,
+   "clearance_mm": 20.3,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.7,
+   "pull_start": 2.06,
+   "pull_end": 1.8,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.182,
+    "elbow_flex": 0.194,
+    "wrist_flex": 0.138,
+    "wrist_roll": 0.031,
+    "gripper": 0.04
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.4,
+   "clearance_mm": 16.0,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.2,
+   "pull_start": 2.03,
+   "pull_end": 1.85,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.179,
+    "elbow_flex": 0.189,
+    "wrist_flex": 0.136,
+    "wrist_roll": 0.031,
+    "gripper": 0.041
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.5,
+   "clearance_mm": 12.1,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.03,
+   "pull_end": 1.66,
+   "load": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.182,
+    "elbow_flex": 0.194,
+    "wrist_flex": 0.139,
+    "wrist_roll": 0.029,
+    "gripper": 0.039
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "stretch_pct": 13.3,
+   "clearance_mm": 20.3,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.86,
+   "pull_end": 2.83,
+   "load": {
+    "shoulder_pan": 0.024,
+    "shoulder_lift": 0.282,
+    "elbow_flex": 0.339,
+    "wrist_flex": 0.215,
+    "wrist_roll": 0.028,
+    "gripper": 0.063
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.82,
+   "stretch_pct": -1.2,
+   "clearance_mm": 16.0,
+   "peak_load": 0.37
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.47,
+   "pull_end": 2.44,
+   "load": {
+    "shoulder_pan": 0.033,
+    "shoulder_lift": 0.263,
+    "elbow_flex": 0.309,
+    "wrist_flex": 0.2,
+    "wrist_roll": 0.031,
+    "gripper": 0.056
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.44,
+   "stretch_pct": -1.2,
+   "clearance_mm": 12.1,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.0,
+   "pull_start": 2.8,
+   "pull_end": 2.78,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.28,
+    "elbow_flex": 0.34,
+    "wrist_flex": 0.216,
+    "wrist_roll": 0.031,
+    "gripper": 0.065
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.77,
+   "stretch_pct": -1.2,
+   "clearance_mm": 20.3,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.2,
+   "pull_start": 2.04,
+   "pull_end": 2.02,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.203,
+    "elbow_flex": 0.23,
+    "wrist_flex": 0.153,
+    "wrist_roll": 0.034,
+    "gripper": 0.04
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 2.01,
+   "stretch_pct": 6.3,
+   "clearance_mm": 16.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.9,
+   "pull_start": 2.01,
+   "pull_end": 2.0,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.219,
+    "elbow_flex": 0.251,
+    "wrist_flex": 0.163,
+    "wrist_roll": 0.039,
+    "gripper": 0.041
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 2.02,
+   "stretch_pct": 7.7,
+   "clearance_mm": 12.1,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.6,
+   "pull_start": 2.13,
+   "pull_end": 2.13,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.2,
+    "elbow_flex": 0.226,
+    "wrist_flex": 0.151,
+    "wrist_roll": 0.03,
+    "gripper": 0.04
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 2.14,
+   "stretch_pct": 5.9,
+   "clearance_mm": 20.3,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.3,
+   "pull_start": 2.61,
+   "pull_end": 2.65,
+   "load": {
+    "shoulder_pan": 0.016,
+    "shoulder_lift": 0.26,
+    "elbow_flex": 0.304,
+    "wrist_flex": 0.198,
+    "wrist_roll": 0.031,
+    "gripper": 0.063
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.65,
+   "stretch_pct": -1.2,
+   "clearance_mm": 16.0,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.65,
+   "pull_end": 2.57,
+   "load": {
+    "shoulder_pan": 0.028,
+    "shoulder_lift": 0.269,
+    "elbow_flex": 0.314,
+    "wrist_flex": 0.203,
+    "wrist_roll": 0.037,
+    "gripper": 0.055
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.55,
+   "stretch_pct": -1.2,
+   "clearance_mm": 12.1,
+   "peak_load": 0.7
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.9,
+   "pull_start": 3.06,
+   "pull_end": 3.04,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.291,
+    "elbow_flex": 0.351,
+    "wrist_flex": 0.223,
+    "wrist_roll": 0.033,
+    "gripper": 0.073
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 3.02,
+   "stretch_pct": -1.2,
+   "clearance_mm": 20.3,
+   "peak_load": 0.42
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.1,
+   "pull_end": 2.08,
+   "load": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.2,
+    "elbow_flex": 0.219,
+    "wrist_flex": 0.151,
+    "wrist_roll": 0.029,
+    "gripper": 0.037
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.06,
+   "stretch_pct": -1.0,
+   "clearance_mm": 16.0,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.11,
+   "pull_end": 2.03,
+   "load": {
+    "shoulder_pan": 0.016,
+    "shoulder_lift": 0.198,
+    "elbow_flex": 0.215,
+    "wrist_flex": 0.149,
+    "wrist_roll": 0.03,
+    "gripper": 0.036
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 1.99,
+   "stretch_pct": -1.0,
+   "clearance_mm": 12.1,
+   "peak_load": 0.6
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.08,
+   "pull_end": 2.09,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.2,
+    "elbow_flex": 0.221,
+    "wrist_flex": 0.152,
+    "wrist_roll": 0.027,
+    "gripper": 0.037
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.09,
+   "stretch_pct": -1.0,
+   "clearance_mm": 20.3,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.3,
+   "pull_start": 2.64,
+   "pull_end": 2.67,
+   "load": {
+    "shoulder_pan": 0.015,
+    "shoulder_lift": 0.255,
+    "elbow_flex": 0.294,
+    "wrist_flex": 0.194,
+    "wrist_roll": 0.031,
+    "gripper": 0.064
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.66,
+   "stretch_pct": -1.2,
+   "clearance_mm": 16.0,
+   "peak_load": 0.39
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.7,
+   "pull_start": 2.47,
+   "pull_end": 2.4,
+   "load": {
+    "shoulder_pan": 0.028,
+    "shoulder_lift": 0.256,
+    "elbow_flex": 0.294,
+    "wrist_flex": 0.194,
+    "wrist_roll": 0.034,
+    "gripper": 0.056
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.39,
+   "stretch_pct": -1.2,
+   "clearance_mm": 12.1,
+   "peak_load": 0.38
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.54,
+   "pull_end": 2.53,
+   "load": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.221,
+    "elbow_flex": 0.249,
+    "wrist_flex": 0.17,
+    "wrist_roll": 0.026,
+    "gripper": 0.064
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.52,
+   "stretch_pct": -1.2,
+   "clearance_mm": 20.3,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.7,
+   "pull_start": 2.06,
+   "pull_end": 2.05,
+   "load": {
+    "shoulder_pan": 0.006,
+    "shoulder_lift": 0.201,
+    "elbow_flex": 0.218,
+    "wrist_flex": 0.152,
+    "wrist_roll": 0.028,
+    "gripper": 0.037
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.05,
+   "stretch_pct": -1.0,
+   "clearance_mm": 16.0,
+   "peak_load": 0.27
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.2,
+   "pull_start": 2.03,
+   "pull_end": 2.02,
+   "load": {
+    "shoulder_pan": 0.017,
+    "shoulder_lift": 0.2,
+    "elbow_flex": 0.215,
+    "wrist_flex": 0.15,
+    "wrist_roll": 0.028,
+    "gripper": 0.038
+   },
+   "load_before": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.053,
+    "elbow_flex": 0.132,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.001,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.02,
+   "stretch_pct": -1.0,
+   "clearance_mm": 12.1,
+   "peak_load": 0.62
+  },
+  {
+   "variant": "jaws, lipped",
+   "tool": "jaws",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.03,
+   "pull_end": 2.02,
+   "load": {
+    "shoulder_pan": 0.006,
+    "shoulder_lift": 0.197,
+    "elbow_flex": 0.214,
+    "wrist_flex": 0.15,
+    "wrist_roll": 0.028,
+    "gripper": 0.037
+   },
+   "load_before": {
+    "shoulder_pan": 0.007,
+    "shoulder_lift": 0.054,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.002,
+    "gripper": 0.007
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.02,
+   "stretch_pct": -1.0,
+   "clearance_mm": 20.3,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 7.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 5.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 7.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 5.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 7.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 5.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 7.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 5.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 7.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 5.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 7.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 5.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.73,
+   "pull_end": 2.72,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.357,
+    "elbow_flex": 0.414,
+    "wrist_flex": 0.302,
+    "wrist_roll": 0.031,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.45
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.9,
+   "pull_start": 2.94,
+   "pull_end": 2.94,
+   "load": {
+    "shoulder_pan": 0.019,
+    "shoulder_lift": 0.387,
+    "elbow_flex": 0.459,
+    "wrist_flex": 0.329,
+    "wrist_roll": 0.035,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 1.0,
+   "clearance_mm": 8.4,
+   "peak_load": 0.49
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.9,
+   "pull_start": 2.86,
+   "pull_end": 3.01,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.351,
+    "elbow_flex": 0.404,
+    "wrist_flex": 0.297,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 1.0,
+   "clearance_mm": 9.0,
+   "peak_load": 0.46
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.0,
+   "pull_start": 2.11,
+   "pull_end": 2.13,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.276,
+    "elbow_flex": 0.297,
+    "wrist_flex": 0.228,
+    "wrist_roll": 0.025,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 15.0,
+   "clearance_mm": 8.7,
+   "peak_load": 0.33
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.09,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.01,
+    "shoulder_lift": 0.271,
+    "elbow_flex": 0.29,
+    "wrist_flex": 0.223,
+    "wrist_roll": 0.025,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 8.4,
+   "peak_load": 0.32
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.5,
+   "pull_start": 2.06,
+   "pull_end": 1.99,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.268,
+    "elbow_flex": 0.286,
+    "wrist_flex": 0.221,
+    "wrist_roll": 0.024,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 9.0,
+   "peak_load": 0.33
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.75,
+   "pull_end": 2.69,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.355,
+    "elbow_flex": 0.412,
+    "wrist_flex": 0.3,
+    "wrist_roll": 0.03,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.47
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.75,
+   "pull_end": 2.73,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.358,
+    "elbow_flex": 0.417,
+    "wrist_flex": 0.303,
+    "wrist_roll": 0.033,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.4,
+   "peak_load": 0.46
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.65,
+   "pull_end": 2.8,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.329,
+    "elbow_flex": 0.373,
+    "wrist_flex": 0.277,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 9.0,
+   "peak_load": 0.46
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.9,
+   "pull_start": 2.1,
+   "pull_end": 1.98,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.26,
+    "elbow_flex": 0.274,
+    "wrist_flex": 0.214,
+    "wrist_roll": 0.025,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.3,
+   "clearance_mm": 8.7,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.1,
+   "pull_end": 1.99,
+   "load": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.256,
+    "elbow_flex": 0.269,
+    "wrist_flex": 0.21,
+    "wrist_roll": 0.026,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.031,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.5,
+   "clearance_mm": 8.4,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.1,
+   "pull_end": 1.8,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.262,
+    "elbow_flex": 0.277,
+    "wrist_flex": 0.216,
+    "wrist_roll": 0.024,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.2,
+   "clearance_mm": 9.0,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.69,
+   "pull_end": 2.69,
+   "load": {
+    "shoulder_pan": 0.005,
+    "shoulder_lift": 0.349,
+    "elbow_flex": 0.404,
+    "wrist_flex": 0.295,
+    "wrist_roll": 0.026,
+    "gripper": 0.003
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.49
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.72,
+   "pull_end": 2.79,
+   "load": {
+    "shoulder_pan": 0.021,
+    "shoulder_lift": 0.356,
+    "elbow_flex": 0.413,
+    "wrist_flex": 0.3,
+    "wrist_roll": 0.03,
+    "gripper": 0.01
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.4,
+   "peak_load": 0.48
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.7,
+   "pull_end": 2.81,
+   "load": {
+    "shoulder_pan": 0.009,
+    "shoulder_lift": 0.323,
+    "elbow_flex": 0.364,
+    "wrist_flex": 0.272,
+    "wrist_roll": 0.021,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 9.0,
+   "peak_load": 0.47
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.06,
+   "pull_end": 1.95,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.252,
+    "elbow_flex": 0.263,
+    "wrist_flex": 0.207,
+    "wrist_roll": 0.024,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 13.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.06,
+   "pull_end": 1.95,
+   "load": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.249,
+    "elbow_flex": 0.259,
+    "wrist_flex": 0.204,
+    "wrist_roll": 0.025,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.0,
+   "clearance_mm": 8.4,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.06,
+   "pull_end": 1.77,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.256,
+    "elbow_flex": 0.268,
+    "wrist_flex": 0.21,
+    "wrist_roll": 0.023,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 13.8,
+   "clearance_mm": 9.0,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.73,
+   "pull_end": 2.75,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.359,
+    "elbow_flex": 0.418,
+    "wrist_flex": 0.304,
+    "wrist_roll": 0.032,
+    "gripper": 0.0
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 4.88,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.9,
+   "pull_start": 2.94,
+   "pull_end": 2.95,
+   "load": {
+    "shoulder_pan": 0.019,
+    "shoulder_lift": 0.387,
+    "elbow_flex": 0.459,
+    "wrist_flex": 0.329,
+    "wrist_roll": 0.035,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 5.15,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.9,
+   "pull_start": 2.86,
+   "pull_end": 2.87,
+   "load": {
+    "shoulder_pan": 0.015,
+    "shoulder_lift": 0.359,
+    "elbow_flex": 0.417,
+    "wrist_flex": 0.305,
+    "wrist_roll": 0.027,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 4.92,
+   "stretch_pct": -1.2,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.0,
+   "pull_start": 2.11,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.278,
+    "elbow_flex": 0.301,
+    "wrist_flex": 0.23,
+    "wrist_roll": 0.026,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.09,
+   "stretch_pct": 24.1,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.09,
+   "pull_end": 2.08,
+   "load": {
+    "shoulder_pan": 0.01,
+    "shoulder_lift": 0.271,
+    "elbow_flex": 0.291,
+    "wrist_flex": 0.224,
+    "wrist_roll": 0.025,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.23,
+   "stretch_pct": 24.1,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.5,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.015,
+    "shoulder_lift": 0.277,
+    "elbow_flex": 0.299,
+    "wrist_flex": 0.229,
+    "wrist_roll": 0.027,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.09,
+   "stretch_pct": 23.8,
+   "clearance_mm": 9.0,
+   "peak_load": 0.82
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.75,
+   "pull_end": 2.77,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.357,
+    "elbow_flex": 0.415,
+    "wrist_flex": 0.303,
+    "wrist_roll": 0.032,
+    "gripper": 0.0
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.35,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.75,
+   "pull_end": 2.75,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.358,
+    "elbow_flex": 0.417,
+    "wrist_flex": 0.302,
+    "wrist_roll": 0.033,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.52,
+   "stretch_pct": -1.0,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.65,
+   "pull_end": 2.64,
+   "load": {
+    "shoulder_pan": 0.016,
+    "shoulder_lift": 0.337,
+    "elbow_flex": 0.384,
+    "wrist_flex": 0.284,
+    "wrist_roll": 0.027,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 5.39,
+   "stretch_pct": -1.1,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.9,
+   "pull_start": 2.1,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.279,
+    "elbow_flex": 0.301,
+    "wrist_flex": 0.23,
+    "wrist_roll": 0.021,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.22,
+   "stretch_pct": 23.7,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.1,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.274,
+    "elbow_flex": 0.294,
+    "wrist_flex": 0.225,
+    "wrist_roll": 0.022,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.031,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.3,
+   "stretch_pct": 24.0,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.1,
+   "pull_end": 2.1,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.276,
+    "elbow_flex": 0.298,
+    "wrist_flex": 0.229,
+    "wrist_roll": 0.021,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.12,
+   "stretch_pct": 23.3,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.69,
+   "pull_end": 2.66,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.35,
+    "elbow_flex": 0.405,
+    "wrist_flex": 0.296,
+    "wrist_roll": 0.027,
+    "gripper": 0.002
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.35,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.72,
+   "pull_end": 2.69,
+   "load": {
+    "shoulder_pan": 0.022,
+    "shoulder_lift": 0.355,
+    "elbow_flex": 0.412,
+    "wrist_flex": 0.3,
+    "wrist_roll": 0.029,
+    "gripper": 0.011
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.24,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.7,
+   "pull_end": 2.75,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.328,
+    "elbow_flex": 0.372,
+    "wrist_flex": 0.277,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.21,
+   "stretch_pct": -1.1,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.27,
+    "elbow_flex": 0.289,
+    "wrist_flex": 0.223,
+    "wrist_roll": 0.021,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.66,
+   "stretch_pct": 24.8,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.267,
+    "elbow_flex": 0.285,
+    "wrist_flex": 0.22,
+    "wrist_roll": 0.022,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.77,
+   "stretch_pct": 25.2,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.06,
+   "pull_end": 2.05,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.268,
+    "elbow_flex": 0.286,
+    "wrist_flex": 0.221,
+    "wrist_roll": 0.021,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.58,
+   "stretch_pct": 24.6,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 6.0,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 6.0,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 6.0,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 6.0,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 6.0,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 6.0,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.8,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.6,
+   "peak_load": 0.25
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.94,
+   "pull_end": 2.87,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.383,
+    "elbow_flex": 0.453,
+    "wrist_flex": 0.326,
+    "wrist_roll": 0.032,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 1.1,
+   "clearance_mm": 6.7,
+   "peak_load": 0.5
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.9,
+   "pull_start": 2.94,
+   "pull_end": 2.94,
+   "load": {
+    "shoulder_pan": 0.019,
+    "shoulder_lift": 0.387,
+    "elbow_flex": 0.459,
+    "wrist_flex": 0.329,
+    "wrist_roll": 0.035,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 1.0,
+   "clearance_mm": 6.4,
+   "peak_load": 0.49
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.9,
+   "pull_start": 2.86,
+   "pull_end": 3.01,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.351,
+    "elbow_flex": 0.404,
+    "wrist_flex": 0.297,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 1.0,
+   "clearance_mm": 7.0,
+   "peak_load": 0.46
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.0,
+   "pull_start": 2.11,
+   "pull_end": 2.13,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.276,
+    "elbow_flex": 0.297,
+    "wrist_flex": 0.228,
+    "wrist_roll": 0.025,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 15.0,
+   "clearance_mm": 6.7,
+   "peak_load": 0.33
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.08,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.01,
+    "shoulder_lift": 0.271,
+    "elbow_flex": 0.29,
+    "wrist_flex": 0.223,
+    "wrist_roll": 0.025,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 6.4,
+   "peak_load": 0.32
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.5,
+   "pull_start": 2.06,
+   "pull_end": 1.99,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.268,
+    "elbow_flex": 0.285,
+    "wrist_flex": 0.221,
+    "wrist_roll": 0.024,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 7.0,
+   "peak_load": 0.33
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.75,
+   "pull_end": 2.7,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.355,
+    "elbow_flex": 0.412,
+    "wrist_flex": 0.3,
+    "wrist_roll": 0.03,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 6.7,
+   "peak_load": 0.47
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.75,
+   "pull_end": 2.73,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.358,
+    "elbow_flex": 0.417,
+    "wrist_flex": 0.303,
+    "wrist_roll": 0.033,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 6.4,
+   "peak_load": 0.46
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.65,
+   "pull_end": 2.8,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.328,
+    "elbow_flex": 0.372,
+    "wrist_flex": 0.277,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 7.0,
+   "peak_load": 0.46
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.9,
+   "pull_start": 2.1,
+   "pull_end": 1.98,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.259,
+    "elbow_flex": 0.273,
+    "wrist_flex": 0.213,
+    "wrist_roll": 0.025,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.3,
+   "clearance_mm": 6.7,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.1,
+   "pull_end": 1.98,
+   "load": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.256,
+    "elbow_flex": 0.269,
+    "wrist_flex": 0.21,
+    "wrist_roll": 0.026,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.031,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.5,
+   "clearance_mm": 6.4,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.1,
+   "pull_end": 1.8,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.262,
+    "elbow_flex": 0.277,
+    "wrist_flex": 0.216,
+    "wrist_roll": 0.024,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.2,
+   "clearance_mm": 7.0,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.7,
+   "pull_end": 2.68,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.35,
+    "elbow_flex": 0.405,
+    "wrist_flex": 0.296,
+    "wrist_roll": 0.027,
+    "gripper": 0.002
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 6.7,
+   "peak_load": 0.49
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.71,
+   "pull_end": 2.78,
+   "load": {
+    "shoulder_pan": 0.021,
+    "shoulder_lift": 0.355,
+    "elbow_flex": 0.412,
+    "wrist_flex": 0.3,
+    "wrist_roll": 0.029,
+    "gripper": 0.01
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 6.4,
+   "peak_load": 0.48
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.69,
+   "pull_end": 2.81,
+   "load": {
+    "shoulder_pan": 0.009,
+    "shoulder_lift": 0.323,
+    "elbow_flex": 0.365,
+    "wrist_flex": 0.272,
+    "wrist_roll": 0.021,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 7.0,
+   "peak_load": 0.47
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.06,
+   "pull_end": 1.94,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.253,
+    "elbow_flex": 0.263,
+    "wrist_flex": 0.207,
+    "wrist_roll": 0.024,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 13.9,
+   "clearance_mm": 6.7,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.03,
+   "pull_end": 1.93,
+   "load": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.246,
+    "elbow_flex": 0.254,
+    "wrist_flex": 0.201,
+    "wrist_roll": 0.025,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 13.8,
+   "clearance_mm": 6.4,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.06,
+   "pull_end": 1.76,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.256,
+    "elbow_flex": 0.268,
+    "wrist_flex": 0.21,
+    "wrist_roll": 0.023,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 13.8,
+   "clearance_mm": 7.0,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.94,
+   "pull_end": 2.96,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.387,
+    "elbow_flex": 0.459,
+    "wrist_flex": 0.329,
+    "wrist_roll": 0.035,
+    "gripper": 0.0
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.39,
+   "stretch_pct": 11.8,
+   "clearance_mm": 6.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.9,
+   "pull_start": 2.94,
+   "pull_end": 2.95,
+   "load": {
+    "shoulder_pan": 0.019,
+    "shoulder_lift": 0.387,
+    "elbow_flex": 0.459,
+    "wrist_flex": 0.329,
+    "wrist_roll": 0.035,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.39,
+   "stretch_pct": 12.6,
+   "clearance_mm": 6.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.9,
+   "pull_start": 2.86,
+   "pull_end": 2.87,
+   "load": {
+    "shoulder_pan": 0.015,
+    "shoulder_lift": 0.359,
+    "elbow_flex": 0.417,
+    "wrist_flex": 0.304,
+    "wrist_roll": 0.027,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.49,
+   "stretch_pct": 12.3,
+   "clearance_mm": 7.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.0,
+   "pull_start": 2.11,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.278,
+    "elbow_flex": 0.301,
+    "wrist_flex": 0.23,
+    "wrist_roll": 0.026,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.09,
+   "stretch_pct": 24.1,
+   "clearance_mm": 6.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.08,
+   "pull_end": 2.08,
+   "load": {
+    "shoulder_pan": 0.01,
+    "shoulder_lift": 0.271,
+    "elbow_flex": 0.291,
+    "wrist_flex": 0.224,
+    "wrist_roll": 0.025,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.23,
+   "stretch_pct": 24.1,
+   "clearance_mm": 6.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.5,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.015,
+    "shoulder_lift": 0.277,
+    "elbow_flex": 0.299,
+    "wrist_flex": 0.229,
+    "wrist_roll": 0.027,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.09,
+   "stretch_pct": 23.8,
+   "clearance_mm": 7.0,
+   "peak_load": 0.82
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.75,
+   "pull_end": 2.77,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.357,
+    "elbow_flex": 0.416,
+    "wrist_flex": 0.303,
+    "wrist_roll": 0.032,
+    "gripper": 0.0
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.35,
+   "stretch_pct": 11.6,
+   "clearance_mm": 6.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.75,
+   "pull_end": 2.75,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.358,
+    "elbow_flex": 0.417,
+    "wrist_flex": 0.303,
+    "wrist_roll": 0.033,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.51,
+   "stretch_pct": 12.2,
+   "clearance_mm": 6.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.65,
+   "pull_end": 2.65,
+   "load": {
+    "shoulder_pan": 0.016,
+    "shoulder_lift": 0.336,
+    "elbow_flex": 0.384,
+    "wrist_flex": 0.284,
+    "wrist_roll": 0.027,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.78,
+   "stretch_pct": 11.2,
+   "clearance_mm": 7.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.9,
+   "pull_start": 2.1,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.278,
+    "elbow_flex": 0.301,
+    "wrist_flex": 0.23,
+    "wrist_roll": 0.021,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.23,
+   "stretch_pct": 23.8,
+   "clearance_mm": 6.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.1,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.274,
+    "elbow_flex": 0.294,
+    "wrist_flex": 0.226,
+    "wrist_roll": 0.022,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.031,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.3,
+   "stretch_pct": 24.0,
+   "clearance_mm": 6.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.1,
+   "pull_end": 2.1,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.276,
+    "elbow_flex": 0.298,
+    "wrist_flex": 0.229,
+    "wrist_roll": 0.021,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.12,
+   "stretch_pct": 23.3,
+   "clearance_mm": 7.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.7,
+   "pull_end": 2.65,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.352,
+    "elbow_flex": 0.407,
+    "wrist_flex": 0.297,
+    "wrist_roll": 0.028,
+    "gripper": 0.002
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.015,
+    "elbow_flex": 0.125,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.43,
+   "stretch_pct": 12.2,
+   "clearance_mm": 6.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.71,
+   "pull_end": 2.69,
+   "load": {
+    "shoulder_pan": 0.022,
+    "shoulder_lift": 0.354,
+    "elbow_flex": 0.411,
+    "wrist_flex": 0.299,
+    "wrist_roll": 0.029,
+    "gripper": 0.011
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.22,
+   "stretch_pct": 11.7,
+   "clearance_mm": 6.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.69,
+   "pull_end": 2.74,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.329,
+    "elbow_flex": 0.373,
+    "wrist_flex": 0.277,
+    "wrist_roll": 0.024,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 5.24,
+   "stretch_pct": 12.1,
+   "clearance_mm": 7.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.27,
+    "elbow_flex": 0.289,
+    "wrist_flex": 0.223,
+    "wrist_roll": 0.021,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.66,
+   "stretch_pct": 24.9,
+   "clearance_mm": 6.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.03,
+   "pull_end": 2.03,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.264,
+    "elbow_flex": 0.281,
+    "wrist_flex": 0.217,
+    "wrist_roll": 0.021,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.74,
+   "stretch_pct": 25.1,
+   "clearance_mm": 6.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "fork, lipped",
+   "tool": "fork",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.002,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.06,
+   "pull_end": 2.05,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.268,
+    "elbow_flex": 0.286,
+    "wrist_flex": 0.221,
+    "wrist_roll": 0.021,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.016,
+    "elbow_flex": 0.126,
+    "wrist_flex": 0.032,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": false,
+   "held_first": true,
+   "yank": 3.58,
+   "stretch_pct": 24.6,
+   "clearance_mm": 7.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 7.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 7.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 7.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 7.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 7.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 7.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.95,
+   "pull_end": 2.86,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.381,
+    "elbow_flex": 0.449,
+    "wrist_flex": 0.324,
+    "wrist_roll": 0.032,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 1.1,
+   "clearance_mm": 8.7,
+   "peak_load": 0.49
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.73,
+   "pull_end": 2.72,
+   "load": {
+    "shoulder_pan": 0.017,
+    "shoulder_lift": 0.357,
+    "elbow_flex": 0.415,
+    "wrist_flex": 0.302,
+    "wrist_roll": 0.033,
+    "gripper": 0.008
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.4,
+   "peak_load": 0.44
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.64,
+   "pull_end": 2.8,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.326,
+    "elbow_flex": 0.369,
+    "wrist_flex": 0.275,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 9.0,
+   "peak_load": 0.42
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.0,
+   "pull_start": 2.11,
+   "pull_end": 2.13,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.273,
+    "elbow_flex": 0.293,
+    "wrist_flex": 0.225,
+    "wrist_roll": 0.025,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 15.0,
+   "clearance_mm": 8.7,
+   "peak_load": 0.33
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.09,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.01,
+    "shoulder_lift": 0.268,
+    "elbow_flex": 0.286,
+    "wrist_flex": 0.221,
+    "wrist_roll": 0.025,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 8.4,
+   "peak_load": 0.32
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.5,
+   "pull_start": 2.06,
+   "pull_end": 2.0,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.265,
+    "elbow_flex": 0.281,
+    "wrist_flex": 0.219,
+    "wrist_roll": 0.024,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 9.0,
+   "peak_load": 0.33
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.75,
+   "pull_end": 2.7,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.353,
+    "elbow_flex": 0.409,
+    "wrist_flex": 0.298,
+    "wrist_roll": 0.03,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.019,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.035,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.47
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.75,
+   "pull_end": 2.73,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.357,
+    "elbow_flex": 0.414,
+    "wrist_flex": 0.301,
+    "wrist_roll": 0.033,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.017,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.4,
+   "peak_load": 0.46
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.65,
+   "pull_end": 2.8,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.327,
+    "elbow_flex": 0.369,
+    "wrist_flex": 0.275,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 9.0,
+   "peak_load": 0.45
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.9,
+   "pull_start": 2.1,
+   "pull_end": 1.98,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.257,
+    "elbow_flex": 0.27,
+    "wrist_flex": 0.211,
+    "wrist_roll": 0.025,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.3,
+   "clearance_mm": 8.7,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.1,
+   "pull_end": 1.99,
+   "load": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.254,
+    "elbow_flex": 0.265,
+    "wrist_flex": 0.208,
+    "wrist_roll": 0.025,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.017,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.5,
+   "clearance_mm": 8.4,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.1,
+   "pull_end": 1.81,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.26,
+    "elbow_flex": 0.273,
+    "wrist_flex": 0.214,
+    "wrist_roll": 0.024,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.2,
+   "clearance_mm": 9.0,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.69,
+   "pull_end": 2.69,
+   "load": {
+    "shoulder_pan": 0.005,
+    "shoulder_lift": 0.348,
+    "elbow_flex": 0.401,
+    "wrist_flex": 0.294,
+    "wrist_roll": 0.026,
+    "gripper": 0.003
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.48
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.73,
+   "pull_end": 2.79,
+   "load": {
+    "shoulder_pan": 0.021,
+    "shoulder_lift": 0.353,
+    "elbow_flex": 0.41,
+    "wrist_flex": 0.298,
+    "wrist_roll": 0.029,
+    "gripper": 0.01
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.4,
+   "peak_load": 0.48
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.71,
+   "pull_end": 2.81,
+   "load": {
+    "shoulder_pan": 0.009,
+    "shoulder_lift": 0.32,
+    "elbow_flex": 0.361,
+    "wrist_flex": 0.27,
+    "wrist_roll": 0.02,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 9.0,
+   "peak_load": 0.47
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.06,
+   "pull_end": 1.95,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.25,
+    "elbow_flex": 0.259,
+    "wrist_flex": 0.204,
+    "wrist_roll": 0.024,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 13.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.06,
+   "pull_end": 1.95,
+   "load": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.247,
+    "elbow_flex": 0.255,
+    "wrist_flex": 0.202,
+    "wrist_roll": 0.025,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.0,
+   "clearance_mm": 8.4,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.06,
+   "pull_end": 1.76,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.253,
+    "elbow_flex": 0.264,
+    "wrist_flex": 0.208,
+    "wrist_roll": 0.023,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 13.8,
+   "clearance_mm": 9.0,
+   "peak_load": 0.33
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.95,
+   "pull_end": 2.97,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.385,
+    "elbow_flex": 0.455,
+    "wrist_flex": 0.327,
+    "wrist_roll": 0.034,
+    "gripper": 0.0
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 4.06,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.7,
+   "peak_load": 0.8
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.73,
+   "pull_end": 2.73,
+   "load": {
+    "shoulder_pan": 0.017,
+    "shoulder_lift": 0.357,
+    "elbow_flex": 0.415,
+    "wrist_flex": 0.301,
+    "wrist_roll": 0.033,
+    "gripper": 0.008
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 3.8,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.64,
+   "pull_end": 2.65,
+   "load": {
+    "shoulder_pan": 0.016,
+    "shoulder_lift": 0.334,
+    "elbow_flex": 0.38,
+    "wrist_flex": 0.282,
+    "wrist_roll": 0.026,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 3.76,
+   "stretch_pct": -1.2,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.0,
+   "pull_start": 2.11,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.276,
+    "elbow_flex": 0.298,
+    "wrist_flex": 0.228,
+    "wrist_roll": 0.026,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.21,
+   "stretch_pct": -1.0,
+   "clearance_mm": 8.7,
+   "peak_load": 0.33
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.09,
+   "pull_end": 2.08,
+   "load": {
+    "shoulder_pan": 0.01,
+    "shoulder_lift": 0.269,
+    "elbow_flex": 0.287,
+    "wrist_flex": 0.221,
+    "wrist_roll": 0.025,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.19,
+   "stretch_pct": -1.0,
+   "clearance_mm": 8.4,
+   "peak_load": 0.63
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.5,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.015,
+    "shoulder_lift": 0.275,
+    "elbow_flex": 0.295,
+    "wrist_flex": 0.227,
+    "wrist_roll": 0.027,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.15,
+   "stretch_pct": -1.0,
+   "clearance_mm": 9.0,
+   "peak_load": 0.59
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.75,
+   "pull_end": 2.78,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.355,
+    "elbow_flex": 0.412,
+    "wrist_flex": 0.301,
+    "wrist_roll": 0.031,
+    "gripper": 0.0
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.019,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.035,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 4.51,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.7,
+   "peak_load": 0.75
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.75,
+   "pull_end": 2.75,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.356,
+    "elbow_flex": 0.414,
+    "wrist_flex": 0.301,
+    "wrist_roll": 0.032,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.017,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 4.6,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.65,
+   "pull_end": 2.65,
+   "load": {
+    "shoulder_pan": 0.016,
+    "shoulder_lift": 0.334,
+    "elbow_flex": 0.381,
+    "wrist_flex": 0.282,
+    "wrist_roll": 0.027,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 4.49,
+   "stretch_pct": -1.2,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.9,
+   "pull_start": 2.1,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.276,
+    "elbow_flex": 0.297,
+    "wrist_flex": 0.228,
+    "wrist_roll": 0.021,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.13,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.22,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.1,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.271,
+    "elbow_flex": 0.291,
+    "wrist_flex": 0.223,
+    "wrist_roll": 0.022,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.017,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.19,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.4,
+   "peak_load": 0.51
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.1,
+   "pull_end": 2.1,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.274,
+    "elbow_flex": 0.294,
+    "wrist_flex": 0.226,
+    "wrist_roll": 0.021,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.29,
+   "stretch_pct": -1.1,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.69,
+   "pull_end": 2.66,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.349,
+    "elbow_flex": 0.403,
+    "wrist_flex": 0.295,
+    "wrist_roll": 0.027,
+    "gripper": 0.002
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 4.83,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.7,
+   "peak_load": 0.73
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.73,
+   "pull_end": 2.7,
+   "load": {
+    "shoulder_pan": 0.022,
+    "shoulder_lift": 0.352,
+    "elbow_flex": 0.408,
+    "wrist_flex": 0.298,
+    "wrist_roll": 0.029,
+    "gripper": 0.011
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 5.17,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.71,
+   "pull_end": 2.76,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.326,
+    "elbow_flex": 0.368,
+    "wrist_flex": 0.274,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 5.22,
+   "stretch_pct": -1.1,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.267,
+    "elbow_flex": 0.285,
+    "wrist_flex": 0.22,
+    "wrist_roll": 0.021,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.28,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.265,
+    "elbow_flex": 0.282,
+    "wrist_flex": 0.218,
+    "wrist_roll": 0.021,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.22,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "retracting fork",
+   "tool": "retract",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.06,
+   "pull_end": 2.05,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.266,
+    "elbow_flex": 0.283,
+    "wrist_flex": 0.219,
+    "wrist_roll": 0.021,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.018,
+    "elbow_flex": 0.129,
+    "wrist_flex": 0.034,
+    "wrist_roll": 0.006,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.35,
+   "stretch_pct": -1.1,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 7.5,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 7.5,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 7.5,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 7.5,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 7.5,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.2,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.1,
+   "clearance_mm": 7.5,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 5.8,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "carry",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taken": true,
+   "returned": true,
+   "ok": true,
+   "stretch_pct": -1.0,
+   "clearance_mm": 3.6,
+   "peak_load": 0.26
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.73,
+   "pull_end": 2.74,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.353,
+    "elbow_flex": 0.408,
+    "wrist_flex": 0.298,
+    "wrist_roll": 0.03,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.45
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.73,
+   "pull_end": 2.73,
+   "load": {
+    "shoulder_pan": 0.017,
+    "shoulder_lift": 0.355,
+    "elbow_flex": 0.411,
+    "wrist_flex": 0.3,
+    "wrist_roll": 0.033,
+    "gripper": 0.008
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.036,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.4,
+   "peak_load": 0.44
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.65,
+   "pull_end": 2.81,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.324,
+    "elbow_flex": 0.365,
+    "wrist_flex": 0.273,
+    "wrist_roll": 0.022,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 9.0,
+   "peak_load": 0.42
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.0,
+   "pull_start": 2.11,
+   "pull_end": 2.13,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.27,
+    "elbow_flex": 0.289,
+    "wrist_flex": 0.223,
+    "wrist_roll": 0.025,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 15.0,
+   "clearance_mm": 8.7,
+   "peak_load": 0.32
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.09,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.01,
+    "shoulder_lift": 0.265,
+    "elbow_flex": 0.282,
+    "wrist_flex": 0.218,
+    "wrist_roll": 0.025,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.036,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 8.4,
+   "peak_load": 0.32
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.5,
+   "pull_start": 2.06,
+   "pull_end": 2.0,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.263,
+    "elbow_flex": 0.277,
+    "wrist_flex": 0.216,
+    "wrist_roll": 0.023,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.7,
+   "clearance_mm": 9.0,
+   "peak_load": 0.32
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.75,
+   "pull_end": 2.71,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.352,
+    "elbow_flex": 0.406,
+    "wrist_flex": 0.297,
+    "wrist_roll": 0.029,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.47
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.76,
+   "pull_end": 2.74,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.354,
+    "elbow_flex": 0.41,
+    "wrist_flex": 0.299,
+    "wrist_roll": 0.032,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.02,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.036,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.4,
+   "peak_load": 0.46
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.66,
+   "pull_end": 2.81,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.324,
+    "elbow_flex": 0.366,
+    "wrist_flex": 0.273,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 9.0,
+   "peak_load": 0.45
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.9,
+   "pull_start": 2.1,
+   "pull_end": 1.98,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.254,
+    "elbow_flex": 0.265,
+    "wrist_flex": 0.209,
+    "wrist_roll": 0.025,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.3,
+   "clearance_mm": 8.7,
+   "peak_load": 0.35
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.1,
+   "pull_end": 1.99,
+   "load": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.251,
+    "elbow_flex": 0.261,
+    "wrist_flex": 0.205,
+    "wrist_roll": 0.025,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.02,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.036,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.5,
+   "clearance_mm": 8.4,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.1,
+   "pull_end": 1.8,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.257,
+    "elbow_flex": 0.269,
+    "wrist_flex": 0.211,
+    "wrist_roll": 0.024,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.2,
+   "clearance_mm": 9.0,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.69,
+   "pull_end": 2.7,
+   "load": {
+    "shoulder_pan": 0.005,
+    "shoulder_lift": 0.345,
+    "elbow_flex": 0.396,
+    "wrist_flex": 0.291,
+    "wrist_roll": 0.026,
+    "gripper": 0.003
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 8.7,
+   "peak_load": 0.48
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.55,
+   "pull_end": 2.58,
+   "load": {
+    "shoulder_pan": 0.019,
+    "shoulder_lift": 0.324,
+    "elbow_flex": 0.366,
+    "wrist_flex": 0.272,
+    "wrist_roll": 0.027,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.7,
+   "clearance_mm": 8.4,
+   "peak_load": 0.43
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.71,
+   "pull_end": 2.82,
+   "load": {
+    "shoulder_pan": 0.009,
+    "shoulder_lift": 0.318,
+    "elbow_flex": 0.357,
+    "wrist_flex": 0.268,
+    "wrist_roll": 0.02,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 0.9,
+   "clearance_mm": 9.0,
+   "peak_load": 0.46
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.06,
+   "pull_end": 1.95,
+   "load": {
+    "shoulder_pan": 0.003,
+    "shoulder_lift": 0.247,
+    "elbow_flex": 0.254,
+    "wrist_flex": 0.202,
+    "wrist_roll": 0.024,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.0,
+   "clearance_mm": 8.7,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.06,
+   "pull_end": 1.95,
+   "load": {
+    "shoulder_pan": 0.008,
+    "shoulder_lift": 0.244,
+    "elbow_flex": 0.251,
+    "wrist_flex": 0.199,
+    "wrist_roll": 0.024,
+    "gripper": 0.004
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 14.0,
+   "clearance_mm": 8.4,
+   "peak_load": 0.34
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "hold",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.06,
+   "pull_end": 1.76,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.25,
+    "elbow_flex": 0.259,
+    "wrist_flex": 0.205,
+    "wrist_roll": 0.023,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "stretch_pct": 13.8,
+   "clearance_mm": 9.0,
+   "peak_load": 0.33
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.73,
+   "pull_end": 2.75,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.356,
+    "elbow_flex": 0.412,
+    "wrist_flex": 0.301,
+    "wrist_roll": 0.032,
+    "gripper": 0.0
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.97,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.7,
+   "peak_load": 0.52
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.73,
+   "pull_end": 2.74,
+   "load": {
+    "shoulder_pan": 0.017,
+    "shoulder_lift": 0.354,
+    "elbow_flex": 0.411,
+    "wrist_flex": 0.299,
+    "wrist_roll": 0.033,
+    "gripper": 0.008
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.036,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.94,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.65,
+   "pull_end": 2.66,
+   "load": {
+    "shoulder_pan": 0.015,
+    "shoulder_lift": 0.331,
+    "elbow_flex": 0.376,
+    "wrist_flex": 0.279,
+    "wrist_roll": 0.026,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.9,
+   "stretch_pct": -1.2,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.0,
+   "pull_start": 2.11,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.273,
+    "elbow_flex": 0.293,
+    "wrist_flex": 0.226,
+    "wrist_roll": 0.026,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.11,
+   "stretch_pct": -1.0,
+   "clearance_mm": 8.7,
+   "peak_load": 0.32
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.09,
+   "pull_end": 2.08,
+   "load": {
+    "shoulder_pan": 0.01,
+    "shoulder_lift": 0.266,
+    "elbow_flex": 0.283,
+    "wrist_flex": 0.219,
+    "wrist_roll": 0.025,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.036,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.1,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.4,
+   "peak_load": 0.59
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.15,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.5,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.015,
+    "shoulder_lift": 0.272,
+    "elbow_flex": 0.29,
+    "wrist_flex": 0.225,
+    "wrist_roll": 0.026,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.06,
+   "stretch_pct": -1.0,
+   "clearance_mm": 9.0,
+   "peak_load": 0.61
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.75,
+   "pull_end": 2.78,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.355,
+    "elbow_flex": 0.41,
+    "wrist_flex": 0.3,
+    "wrist_roll": 0.031,
+    "gripper": 0.0
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 3.04,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.7,
+   "peak_load": 0.55
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.76,
+   "pull_end": 2.76,
+   "load": {
+    "shoulder_pan": 0.018,
+    "shoulder_lift": 0.353,
+    "elbow_flex": 0.41,
+    "wrist_flex": 0.299,
+    "wrist_roll": 0.032,
+    "gripper": 0.009
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.02,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.036,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.97,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.66,
+   "pull_end": 2.65,
+   "load": {
+    "shoulder_pan": 0.016,
+    "shoulder_lift": 0.332,
+    "elbow_flex": 0.377,
+    "wrist_flex": 0.28,
+    "wrist_roll": 0.026,
+    "gripper": 0.007
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.9,
+   "stretch_pct": -1.2,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.9,
+   "pull_start": 2.1,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.002,
+    "shoulder_lift": 0.273,
+    "elbow_flex": 0.293,
+    "wrist_flex": 0.225,
+    "wrist_roll": 0.021,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.12,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.4,
+   "pull_start": 2.1,
+   "pull_end": 2.11,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.268,
+    "elbow_flex": 0.286,
+    "wrist_flex": 0.221,
+    "wrist_roll": 0.022,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.02,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.036,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.11,
+   "stretch_pct": -1.1,
+   "clearance_mm": 8.4,
+   "peak_load": 0.47
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.3,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.3,
+   "pull_start": 2.1,
+   "pull_end": 2.1,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.271,
+    "elbow_flex": 0.29,
+    "wrist_flex": 0.224,
+    "wrist_roll": 0.021,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.11,
+   "stretch_pct": -1.1,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.4,
+   "pull_start": 2.69,
+   "pull_end": 2.67,
+   "load": {
+    "shoulder_pan": 0.004,
+    "shoulder_lift": 0.346,
+    "elbow_flex": 0.398,
+    "wrist_flex": 0.292,
+    "wrist_roll": 0.027,
+    "gripper": 0.002
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 3.0,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.7,
+   "peak_load": 0.54
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 11.8,
+   "pull_start": 2.55,
+   "pull_end": 2.53,
+   "load": {
+    "shoulder_pan": 0.02,
+    "shoulder_lift": 0.323,
+    "elbow_flex": 0.365,
+    "wrist_flex": 0.271,
+    "wrist_roll": 0.027,
+    "gripper": 0.01
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.133,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.85,
+   "stretch_pct": -1.2,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stiff",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 10.8,
+   "pull_start": 2.71,
+   "pull_end": 2.77,
+   "load": {
+    "shoulder_pan": 0.012,
+    "shoulder_lift": 0.323,
+    "elbow_flex": 0.365,
+    "wrist_flex": 0.273,
+    "wrist_roll": 0.023,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.95,
+   "stretch_pct": -1.2,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.0,
+    0.0
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.8,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.265,
+    "elbow_flex": 0.28,
+    "wrist_flex": 0.218,
+    "wrist_roll": 0.021,
+    "gripper": 0.001
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.06,
+   "stretch_pct": -1.0,
+   "clearance_mm": 8.7,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    0.005,
+    -0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 14.3,
+   "pull_start": 2.06,
+   "pull_end": 2.06,
+   "load": {
+    "shoulder_pan": 0.013,
+    "shoulder_lift": 0.262,
+    "elbow_flex": 0.277,
+    "wrist_flex": 0.215,
+    "wrist_roll": 0.021,
+    "gripper": 0.006
+   },
+   "load_before": {
+    "shoulder_pan": 0.001,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.06,
+   "stretch_pct": -1.0,
+   "clearance_mm": 8.4,
+   "peak_load": 1.0
+  },
+  {
+   "variant": "pusher fork",
+   "tool": "pusher",
+   "move": "letgo",
+   "mu": 0.5,
+   "stretch": "stretchy",
+   "wall_shift": [
+    -0.005,
+    0.005
+   ],
+   "lip": 0.0,
+   "taut": true,
+   "pegs_apart_cm": 13.2,
+   "pull_start": 2.06,
+   "pull_end": 2.05,
+   "load": {
+    "shoulder_pan": 0.011,
+    "shoulder_lift": 0.263,
+    "elbow_flex": 0.278,
+    "wrist_flex": 0.217,
+    "wrist_roll": 0.02,
+    "gripper": 0.005
+   },
+   "load_before": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.021,
+    "elbow_flex": 0.134,
+    "wrist_flex": 0.037,
+    "wrist_roll": 0.005,
+    "gripper": 0.0
+   },
+   "ok": true,
+   "held_first": true,
+   "yank": 2.06,
+   "stretch_pct": -1.1,
+   "clearance_mm": 9.0,
+   "peak_load": 1.0
+  }
+ ]
+}
