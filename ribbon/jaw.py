@@ -322,9 +322,17 @@ def rounds(stick, sizes=(20, 40, 60, 80, 100), turns=1):
     return rows
 
 
-def build(stick, stick_mass=0.02):
+def stick_mass(stick):
+    """What a stick of this length is taken to weigh, kg: 20 g up to 60 cm, then 33 g a metre. A guess.
+    A 4 mm solid fibreglass rod is about 24 g a metre; 33 puts a 2.7 m fly rod at 90 g."""
+    return max(0.02, 0.033 * stick)
+
+
+def build(stick, mass=None):
     """A MuJoCo model of the arm with the stick on the jaw joint."""
     import mujoco
+
+    stick_kg = stick_mass(stick) if mass is None else mass
 
     A = _arm()
     out = [f'<mujoco><option gravity="{" ".join(map(str, 9.81 * A.down))}"/><worldbody>']
@@ -340,7 +348,7 @@ def build(stick, stick_mass=0.02):
         out.append(f'<body name="{name}" pos="{" ".join(map(str, frame[:3, 3]))}" quat="{" ".join(map(str, quat))}">'
                    f'<joint name="{name}" type="hinge" axis="{" ".join(map(str, axis))}"/>'
                    f'<inertial pos="{" ".join(map(str, com))}" mass="{mass}" diaginertia="{i} {i} {i}"/>')
-    out.append(f'<body name="stick"><geom type="capsule" fromto="{" ".join(map(str, stick_start()))} {" ".join(map(str, stick_start() + stick * stick_dir()))}" size="0.002" mass="{stick_mass}"/></body>')
+    out.append(f'<body name="stick"><geom type="capsule" fromto="{" ".join(map(str, stick_start()))} {" ".join(map(str, stick_start() + stick * stick_dir()))}" size="0.002" mass="{stick_kg}"/></body>')
     out.append("</body>" * 6 + "</worldbody></mujoco>")
     model = mujoco.MjModel.from_xml_string("".join(out))
     return model, mujoco.MjData(model)
@@ -423,7 +431,7 @@ def best_sideways(stick, size, **gait_settings):
 def table(stick, sizes=(150, 100, 60), **gait_settings):
     before = (arm.A.name, arm.A.fast_base, arm.A.hung)
     along, square = rolls()
-    print(f"SO-101, dome figure-eight, slim 0.5, arm folded 40 degrees, stick {stick * 100:g} cm (20 g), holder {HOLDER} adds {HOLDER_MASS * 1000:g} g (a guess)")
+    print(f"SO-101, dome figure-eight, slim 0.5, arm folded 40 degrees, stick {stick * 100:g} cm ({stick_mass(stick) * 1000:.0f} g), holder {HOLDER} adds {HOLDER_MASS * 1000:g} g (a guess)")
     print(f"jaw travel {np.degrees(JAW_LIMITS[0]):.0f} to {np.degrees(JAW_LIMITS[1]):.0f} deg; the stick is in line with the forearm at {np.degrees(INLINE):.0f}")
     print(f"wrist roll {np.degrees(along):.0f} deg puts the jaw in the swing, {np.degrees(square):.0f} deg turns it sideways")
     print("steady: one tip speed all the way round, from joint speed alone.   torque ok to: the same with servo torque counted.")
@@ -473,9 +481,16 @@ def _record(run_id, about, shown, times, angles, stick, ribbon, paths, lines=Non
     A = _arm()
     RUNS.mkdir(exist_ok=True)
     path = RUNS / f"{run_id}.rrd"
+    # Start the camera where it takes in the base, the whole pattern and the ribbon hanging from it.
+    seen = np.array([tip(a, stick) for a in angles[::10]])
+    seen = np.vstack([seen, seen + 0.5 * ribbon * A.down, np.zeros((1, 3))])
+    middle = (seen.min(axis=0) + seen.max(axis=0)) / 2
+    away = np.array([0.6, -1.0, 0.0]) - 0.8 * A.down
+    eye = middle + away / np.linalg.norm(away) * 1.7 * np.linalg.norm(np.ptp(seen, axis=0))
     blueprint = rrb.Blueprint(
         rrb.Horizontal(
-            rrb.Spatial3DView(origin="/", contents=["/arm/**", "/tip/**", "/ribbon/**", "/mark/**"], name="Arm (metres)"),
+            rrb.Spatial3DView(origin="/", contents=["/arm/**", "/tip/**", "/ribbon/**", "/mark/**"], name="Arm (metres)",
+                               eye_controls=rrb.EyeControls3D(position=eye, look_target=middle, eye_up=-A.down)),
             rrb.Vertical(
                 rrb.TimeSeriesView(origin="/joint_speed", name="Joint speed (deg/s)"),
                 rrb.TimeSeriesView(origin="/score", name="Score") if scores else rrb.TimeSeriesView(origin="/joint_angle", name="Joint angle (deg)"),
@@ -496,7 +511,7 @@ def _record(run_id, about, shown, times, angles, stick, ribbon, paths, lines=Non
              "The arm is drawn with its stock gripper; the stick starts where the holder would hold it.")
     doc = [f"# {run_id}", "", about, "",
            "On paper only: joint geometry from the public SO-101 model, servo figures from the maker.", drawn,
-           "The yellow ribbon is the physics guess (see physics.py): not measured, and it passes through the table and the arm.",
+           "The yellow ribbon is the physics guess (see physics.py): not measured, and it passes through the arm and whatever the arm is bolted to.",
            "", "| | |", "| --- | --- |"] + [f"| {k} | {val} |" for k, val in shown.items()]
     rr.log("run/summary", rr.TextDocument("\n".join(doc), media_type="text/markdown"), static=True)
     for i, (points, colours) in enumerate(paths):

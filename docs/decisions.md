@@ -47,7 +47,9 @@ whenever a decision is made, and move items out of "Open" when they close.
   leaves tip speed unchanged, cuts the swing's peak servo torque to about a
   third, and lets a stopped ribbon fall clear of the arm. Against it: it
   needs a stiff overhead frame, and the pattern becomes a bowl below the arm.
-  To be judged by eye in the hand test, rod held both ways up.
+  To be judged by eye in the hand test, rod held both ways up. On paper
+  (Dec 18, `docs/research.md`) a hung arm also lets a single swing or cast
+  use a full metre of ribbon, where a table limits it to about half.
 - **Ribbon: whether the piece reacts to people.** Jesse's idea (Dec 1), after
   Madeline Gannon's work. Claude's suggestion: a person's position picks
   among shapes the search has already found, so an action stays a few
@@ -60,6 +62,20 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## 2026-12-18
 
+- **Ribbon: the research tests run with longer sticks and with the arm hung
+  upside down, as well as the measured wand on a table.** Jesse's call. Why:
+  the research used longer sticks (Columbia 50 cm, Denso and gymnasts 60 cm,
+  a fly rod 2.7 m), and a hung arm has no table under the ribbon. What it
+  shows on paper is in `docs/research.md`. It does not settle "arm on a
+  table or hung" or the stick's length: both still wait on a real ribbon.
+  A fly-casting test was added the same day (back stroke, pause, forward
+  stroke; scored by how far ahead of the tip the ribbon's end gets).
+- **Ribbon: on paper a stick longer than 60 cm weighs 33 g a metre.** Up to
+  60 cm it stays at the 20 g used so far. Why: a 1 m or longer stick cannot
+  fairly be taken to weigh what a 60 cm one does, and 33 g a metre puts a
+  9 ft fly rod at 90 g. A guess: no long stick has been weighed. The stick
+  in the model still does not bend, which stops being fair from about 60 cm
+  (see the stick length test in `docs/research.md`).
 - **The crawling arm is started, in a repo of its own.** This closes "Whether
   a crawling arm joins the projects". An SO-101 unbolted from its table pulls
   itself along a smooth floor. Jesse wants it moved along a little, as another

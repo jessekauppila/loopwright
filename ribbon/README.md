@@ -526,6 +526,45 @@ model does not show the run-to-run scatter Columbia measured, the two ways
 of scoring agree on a move as simple as ours, and the ribbon it "identifies"
 is a made-up one.
 
+## Longer sticks, a hung arm and a fly cast (Dec 18, 2026)
+
+    .venv/bin/python ribbon/studies.py --list      the tests, and the set-ups each is run in
+    .venv/bin/python ribbon/studies.py flycast     run one test in all its set-ups
+
+Most tests in `studies.py` now run in several set-ups: the measured 30 cm
+wand and a longer stick, with the arm on a table and hung upside down. There
+are seven tests and 23 recordings. The page from `--show` has a list of
+tests down the left, one test at a time in the middle with a button for each
+set-up, and a first page with every result in one table. The arrow keys move
+between tests and set-ups, and each view has its own address.
+
+What the model says (all on paper, with a stick that does not bend):
+
+- **A 60 cm stick draws the figure-eight faster**: about 4.0 m/s against 3.0
+  on a table, 5.0 against 3.1 hung. The physics ribbon then sits closer to
+  the tip's path (8% of its length apart against 13%).
+- **Hanging the arm lets a single swing use the whole metre of ribbon.** On
+  a table a metre of ribbon lies on the table before the swing, so those
+  tests use half a metre there.
+- **A fly cast: the pause between the back and forward strokes matters, and
+  not smoothly.** Across the six set-ups the best pause lays the ribbon's end 31
+  to 88% of the ribbon's length ahead of the tip and the worst 14 to 56%,
+  and pauses a tenth of a second apart can differ by about 40 points. The ribbon's end moves 1.2 to
+  1.8 times as fast as the stick's tip. A 1 m stick does worse than a
+  30 or 60 cm one with these ribbons.
+- **Bend starts to matter at about 60 cm.** As 4 mm fibreglass a 60 cm stick
+  wobbles about 5 times a second and a 1 m stick about 2, which is the
+  timing a fly rod has against its stroke. From there the stiff stick in the
+  model stops being a fair picture.
+- **A whole 9 ft fly rod is too much.** Holding it level takes about two
+  thirds of the shoulder servo's torque, and the fastest casting stroke the
+  servos allow is 2 s, against a caster's 0.45.
+
+Two changes to the model came with this. A stick longer than 60 cm now
+weighs more (33 g a metre, a guess; 20 g below that, as before). And the
+research tests now count that a servo has less torque the faster it turns,
+as `jaw.py` already did, so two whip actions that passed before no longer do.
+
 ## Next
 
 One clip filmed as above, run through `compare.py`. Then fit the physics

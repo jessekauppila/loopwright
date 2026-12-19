@@ -66,3 +66,14 @@ def test_a_circle_over_the_top_needs_no_base_turn():
     assert np.allclose(q[0], q[-1], atol=0.02)             # the joints come back to where they started
     r = jaw.report(q, 0.6)
     assert r["ok"] and r["steady_m_s"] > 2.0
+
+
+def test_a_longer_stick_weighs_more_in_the_torque_model():
+    import mujoco
+
+    assert jaw.stick_mass(0.3) == jaw.stick_mass(0.6) == 0.02
+    assert jaw.stick_mass(2.7) == pytest.approx(0.09, abs=0.002)
+    for stick in (0.3, 1.0):
+        model, _ = jaw.build(stick)
+        body = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "stick")
+        assert model.body_mass[body] == pytest.approx(jaw.stick_mass(stick))
