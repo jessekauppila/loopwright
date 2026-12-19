@@ -27,3 +27,7 @@ burr/burr.xml
 Thumbs.db
 .vscode/
 .idea/
+
+# Built print files and viewer models: rebuild with hardware/ribbon-stick-holder/build.sh
+hardware/**/stl/
+hardware/**/page/models/

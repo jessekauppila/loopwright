@@ -5,22 +5,276 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## Open
 
-- **Which project is built first.** Frost was chosen as the first loop
-  project on Nov 27. The ribbon's much faster loop (seconds per run, not
-  twenty minutes) may move it ahead. Not decided.
-- **Which SO-101 kit, and whether to get the leader arm with it.** The
-  follower alone covers the ribbon's first five phases; the leader is wanted
-  for hand-led demonstrations.
-- **Ribbon end effector.** Stick in the gripper, an angled socket on the
-  wrist, or a small spinner motor at the wrist.
-- **UV wavelength.** 365 nm gives the stronger glow for the rig; a public
-  piece may call for something else.
-- **Frost order.** Buy the glass test parts first, or everything at once.
-  Which Pi model and camera are on hand is still unconfirmed.
+- **Ribbon end effector: decided on paper, not yet proven.** See 2026-12-14.
+  It stays here until the holder is printed, fitted to the servo and has
+  swung a stick. Still untested: the fit on the horn, whether it slides on,
+  the end stops, and whether the clamp holds.
+- **Ribbon: stick direction, pattern surface and camera position.** Two
+  candidates from the paper check. (1) Jesse's dome: arm and stick in one
+  line, swung over the top, patterns wrapped on the dome, figure-eight
+  crossing above the base; about 2 to 3 m/s for figures 1 m or more across.
+  (2) A level stick pointing at the camera with small flat patterns; faster
+  on paper, less believable. Where the camera goes for the dome is not
+  worked out. Nothing tried on a real arm.
+- **Ribbon: what tip speed is needed.** Unknown until the hand test. The
+  Tokyo ribbon shapes were drawn at about 1.5 to 3.7 m/s (derived, see
+  `docs/ribbon-speed-notes.md`), which is the range the dome figure-eight
+  reaches on paper. First hand result (Dec 1, Jesse's judgment by eye, no
+  measurement): a 24 in flagging-tape ribbon stays aloft at 40 loops a
+  minute, roughly 1.3 m/s if the circle is 2 ft across. Jesse wants longer
+  ribbons for more intricate shapes; how the needed speed grows with length
+  is the next thing to test.
+- **Ribbon: a faster servo on the base joint.** The ST3215-HS (106 RPM
+  against 45) would lift the steady speed from about 2.9 to about 4.5 m/s on
+  paper with a 20 g stick. Same size and bus as the standard servo; shaft
+  fit and LeRobot support are unconfirmed, and no one was found doing it.
+  Robonine replied (Dec 2) about the SO-ARM102: their LeRobot plugin checks
+  the servo model on ID 1, so its mapping must be edited and the base
+  recalibrated; they did not confirm the fit (mount, horn, rear shaft); the
+  standard STS3215 showed more backlash than their STS3235 in their tests
+  (0.77 against 0.44 degrees); they have no joint speeds measured under
+  load. Not decided.
+- **Ribbon: how bendy the stick should be.** A fly rod's bend adds about a
+  fifth to tip speed, and only when timed. Start stiff and predictable, or
+  thin and lively: not decided.
+- **Ribbon: whether the later, industrial version is built on Loupe's
+  stack.** Jesse is interested (Dec 1): a Comau arm on B&R drives at Loupe in
+  Portland, with the piece doubling as a showcase for their software beside
+  Python, Rerun and OpenCV. Nothing has been asked of Loupe yet. Not known:
+  which arm, whether a laptop can set variables and read joint positions,
+  the cell's limits and guarding, and what Loupe would want in return.
+- **Ribbon: arm on a table or hung from above.** On paper (Dec 1) hanging
+  leaves tip speed unchanged, cuts the swing's peak servo torque to about a
+  third, and lets a stopped ribbon fall clear of the arm. Against it: it
+  needs a stiff overhead frame, and the pattern becomes a bowl below the arm.
+  To be judged by eye in the hand test, rod held both ways up.
+- **Ribbon: whether the piece reacts to people.** Jesse's idea (Dec 1), after
+  Madeline Gannon's work. Claude's suggestion: a person's position picks
+  among shapes the search has already found, so an action stays a few
+  numbers per run. It comes after the search has produced a map.
+- **Whether a crawling arm joins the projects, and where it sits in the
+  order.** From a Nov 23 chat, not yet in this repo: an SO-101 unbolted from
+  its table learns to inch along, with a gait trained by reinforcement
+  learning in MuJoCo and a servo model fitted from real logs (after ETH
+  Zurich's balancing loader). Claude's view (Dec 1): the crawl is the more
+  direct demonstration of learned control on real hardware, the ribbon the
+  better fit for what Jesse wants to learn and for a gallery piece; both use
+  the same arm. Not decided.
 - **Repo name.** `loopwright` "for now".
+- **Ribbon: how many links the chain model uses.** The digital test showed
+  the predicted shape depends strongly on link length (see
+  `ribbon/README.md`). 200 links is a placeholder default. The value should
+  be fitted to real ribbon footage from the hand test.
+
+## 2026-12-14
+
+- **The ribbon is built first, and the repo's front page is about it.** This
+  closes "Which project is built first". Frost and burr are parked, not
+  dropped. Why: the ribbon's loop takes seconds a run where frost takes
+  twenty minutes, and it is where the work has gone since Nov 28. (Jesse's
+  call.)
+- **Ribbon: the gripper servo swings the stick.** A printed holder takes
+  the place of the moving jaw, so servo 6 becomes one more joint and the arm
+  stays stock to LeRobot: six motors, the usual calibration and
+  teleoperation. This answers "Ribbon end effector" on paper. Why: turned
+  sideways by the wrist roll, the jaw joint shares the base joint's work,
+  which is what limits the figure-eight. On paper the 150 cm figure-eight
+  goes from 2.9 to about 4.0 m/s with torque counted (5.0 hung), and circles
+  and spirals over the top of the dome become possible with the base still;
+  without it they cannot be drawn at all. Adding the jaw to the swing itself
+  gains nothing at steady speed. (`ribbon/jaw.py`; estimates, nothing
+  measured.)
+- **Ribbon: the holder goes on the stock gripper body first.** The fixed jaw
+  is cut off only if it gets in the way. Why: one new printed part and no
+  change to the arm. The cost: on the stock body the stick meets the fixed
+  jaw at about 30 degrees of jaw opening, which leaves room for the sideways
+  motion and a 20 cm circle but not the bigger circles.
+- **Ribbon: the holder has end stops, and the servo's limits come from
+  calibration.** The holder meets the cut gripper body at -12 and 103
+  degrees. LeRobot's calibration writes each joint's recorded range into the
+  servo (read from its source, Dec 14), so swinging the holder stop to stop
+  while calibrating sets the limits. LeRobot also runs the gripper servo at
+  half torque. Our own code keeps to -10 to 100.
+- **Ribbon: how the stick is held.** A slotted printed sleeve in a 10 mm
+  bore, pinched by two M3 screws; a snap ring keeps the sleeve in; a piece
+  of 1.75 mm printer filament through the clamp, sleeve and stick is the
+  retaining pin. Why filament and not steel: it shears in a crash, which is
+  the breakaway ribbon rule 8 asks for. A seat for one small hose clamp is
+  there as a backup.
+- **Printed parts: CadQuery for fillets, OpenSCAD for trimming.** The holder
+  is built in CadQuery on the official SO-101 STEP file, then OpenSCAD trims
+  it against the space the servo and gripper body sweep through and makes
+  the cuts. The official print files match the simulation shapes to within
+  0.1% by volume. Print files are built, not kept in git
+  (`hardware/ribbon-stick-holder/build.sh`).
+
+## 2026-12-09
+
+- **The follower's parts are ordered.** This replaces "Nothing ordered yet"
+  under 2026-12-02.
+  - Servos: seven Feetech STS3215-C018 from WowRobo, order OC5479 (a
+    five-pack and two singles, $106.93 plus $40 shipping). Seven, not six,
+    so there is a spare from the same batch.
+  - WowRobo's answers (Leo Xiao, Dec 9): each servo comes with its cable,
+    horns and M2x6 and M3x6 screws; all seven share a firmware version; they
+    ship within 3 days and take 5 to 7 business days; no duty is due on
+    delivery; they do not sell a driver board.
+  - From Amazon: a serial bus servo driver board, a Mean Well GST60A12-P1J
+    12 V 5 A supply, a two-pack of Anker USB-C cables, an M2/M2.5/M3 socket
+    head screw kit, an M4 button head kit, and iGaging calipers.
+  - Not confirmed: that the driver board is a genuine Waveshare one.
+
+## 2026-12-07
+
+- **Ribbon: a physics model is built as a second guess, to be corrected by
+  footage.** Jesse's direction: see what we think the ribbon should do,
+  compare it with what it does, correct the model, and later use the
+  corrected model to design patterns. `ribbon/physics.py` is a chain with
+  weight, gravity and air drag; `ribbon/compare.py` draws it and the
+  trailing chain over a clip and measures the gap. Why: the trailing chain
+  cannot show sag or anything that depends on speed, and those are what the
+  hand test is asking about. This narrows the Nov 27 rule, it does not drop
+  it: no move is tuned in the model and trusted on the rig. The model is
+  scored against the camera like anything else. Its three settings are
+  guesses until fitted; the Dec 1 clips cannot be used to fit them (see
+  `ribbon/README.md`).
+
+## 2026-12-02
+
+- **Which arm: a self-printed SO-101 follower with standard 12 V STS3215
+  servos.** This closes "Which arm" and the plan's "Which SO-101 kit". Why:
+  it is the route with the most documentation and community help, and every
+  servo swap looked at carries a catch. The STS3250 mod (Fyrby Additive)
+  changed every printed part; LeRobot refuses servos on one bus with
+  different firmware, and the fix needs Feetech's Windows-only software; the
+  SO-ARM102 runs through a plugin, not LeRobot itself. The faster base servo
+  stays open (see above) for after the stock arm runs. The leader arm is
+  not bought yet.
+- **The stock gripper is built.** It is in the follower print file, its
+  servo is ID 6, and LeRobot's SO-101 setup expects six motors. The Nov 30
+  decision stands: it will not hold the stick.
+- **Where the follower's parts come from.** Nothing ordered yet. Prices are
+  from web searches on Dec 2, not checked at checkout.
+  - Servos: six Feetech STS3215-C018 (12 V, 30 kg cm, 1:345) from WowRobo
+    (shop.wowrobo.com) in one order, so they share a batch and firmware.
+    Listed at $15.99 each, $74.95 for five. To check: stock, shipping, and
+    that each comes with its cable, horns and screws.
+  - Driver board: from WowRobo too if they sell one (no listing found);
+    otherwise the Waveshare bus servo adapter (A) on Amazon, $10.60, which
+    is the board in the SO-ARM100 parts list.
+  - From Amazon: a USB-C data cable (not charge-only; it carries data
+    only), and a 12 V supply of 5 A or more with a 5.5 x 2.1 mm plug.
+  - Clamps: any two small bar or C-clamps. For the ribbon the base will
+    more likely be bolted to plywood.
+  - Printing: PLA+, 0.4 mm nozzle, 0.2 mm layers, 15% infill, after the
+    repo's Lego gauge print confirms the printer's fit.
+
+## 2026-12-01
+
+- **Ribbon: arm runs approach the limits step by step, as a flight test
+  does.** Jesse's rule. Runs go from gentle to harsh, one setting changed at
+  a time, with servo load, temperature and position error watched and stop
+  limits agreed before each batch. A branch of the grid ends when a limit is
+  reached; no run jumps straight to a corner of the grid. Why: to find the
+  arm's limits without damaging it. The limit values wait for a real arm.
+- **Ribbon: the tip path may be bent so the ribbon looks right.** Jesse's
+  idea: if the ribbon sags, shift or stretch the pattern so the shape still
+  appears aloft. The score judges the ribbon seen, not the path drawn. How
+  to do it (extra settings for the search, or a sink term in the predictor
+  fitted from footage) is not decided.
+
+- **Ribbon: the hand-test kit, as Jesse listed it.** Ordered from Amazon: a
+  filtered 365 nm UV flashlight, a 1 ft USB blacklight bar (385 to 400 nm),
+  four 2 m ribbon wands, fluorescent flagging tape, UV-blocking glasses and
+  a Manfrotto PIXI tripod with phone clamp. To buy in Draper: an ultralight
+  ice fishing rod (24 to 28 in) as the stick, trail marking ribbon, small
+  ball-bearing swivels, neon satin and sheer organza ribbon, neon crepe
+  streamer, black felt and painter's tape. Materials are checked in the
+  shop under the UV flashlight. Held until after the hand test: a Waveform
+  realUV 365 nm flood ($95), Glo-Line and a competition gymnastics ribbon.
+  Why: the hand test is also the chance to compare ribbon materials, and
+  the costly light waits until the test shows what is needed.
+
+- **Ribbon: a video reader is built before the hand test, with OpenCV.**
+  `ribbon/reader.py` finds the stick tip from a coloured marker, walks the
+  ribbon's centre line, and measures tip speed. Why: the hand test asks at
+  what tip speed a shape holds, and speed cannot be read off a video by
+  eye. The same code is the start of phase 4's scoring. It has been tested
+  on fake videos only.
+- **Ribbon: the hand test uses a coloured marker on the stick tip.** Red by
+  default, and a different strong colour from the ribbon. Why: it is what
+  the reader tracks.
+
+- **Stack choices that follow what robot-learning teams use.** From a
+  small sample of what teams named in 2026 (about a dozen, not verified):
+  - If the crawling arm is built, it trains in MuJoCo with a PyTorch-based
+    reinforcement learning library, and its servo model is fitted from real
+    logs. Why: it is how sim-to-real teams describe their work. Isaac Lab is the
+    other simulator they name, but it needs an NVIDIA graphics card.
+  - Every dataset is published in LeRobot format on the Hugging Face Hub.
+    Why: it was the only data format any of them named.
+  - ROS 2 is added once, as a thin bridge (joint states out, a run command
+    in), not as the base of either project. Why: it was the tool named most often, and
+    neither project needs it. It runs on Linux.
+  - Rerun and OpenCV stay. C++ and whole-body control are left out;
+    neither project needs them.
+
+- **Ribbon: an industrial arm is a much later stage, for the piece itself.**
+  The hobby arm stays the plan for the learning loop. Why: sensing, scoring
+  and the search are the same on any arm, and a small arm Jesse can stand
+  beside runs far more often than one in a guarded cell. Jesse may get
+  access to a cell at Loupe (Portland) or at Autodesk; which robots those
+  cells hold is not known, and that will pick the brand (Comau, KUKA, ABB or
+  another).
+
+## 2026-11-30
+
+- **Ribbon: try a fly rod tip section as the stick.** Why: it is built to
+  throw a light line with a flick, it is tapered, replacements cost about
+  $25, and Jesse fly fishes. Its length and wobble rate are to be measured
+  in the hand test. The carbon-or-fibreglass question stays open behind it.
+- **Ribbon: paper checks run on both arms.** `ribbon/arms/` holds the SO-101
+  and the SO-ARM102, each from its public model, so any check can be run on
+  either with `--arm`.
+
+- **Ribbon: the stick will not be held in the gripper.** A different end
+  effector comes first. Why: Jesse does not expect the gripper to hold a
+  swinging stick. This replaces the plan's "held in the gripper at first".
+- **Ribbon: stick length is a variable to test, starting at 60 cm.** Why:
+  length trades tip speed against weight and flex, and the paper check
+  cannot weigh those.
+- **Ribbon: patterns may be drawn on a dome, not only in a flat plane.**
+  Why: the stick is much longer than the arm, so the tip naturally moves on
+  a sphere around the shoulder, and Jesse wants the arm to paint that
+  sphere. This loosens the Nov 27 rule that patterns stay in one plane
+  facing the camera; one camera may no longer be enough.
+- **Ribbon: the arm works squat, not stretched out.** On the dome, the arm
+  stays folded over the base and the elbow and wrist tip the stick; it is
+  not held in one line with the stick. Why: Jesse judged the stretched arm
+  awkward and too cantilevered, and on paper the squat arm halves the
+  shoulder's holding load for almost no loss of speed.
+- **Ribbon: mounts are compared on paper before any arm is bought**, with
+  `ribbon/mounts.py`. Why: it costs nothing and already rules out the
+  straight-up pose. Its numbers are estimates from the public SO-101 model
+  and the servo's no-load speed.
 
 ## 2026-11-28
 
+- **Ribbon: the first software is a digital test of the trailing-chain
+  predictor**, built before the hand test and before any arm or camera. Give
+  it a tip path, get the predicted ribbon, look at it in Rerun. Why: it can
+  be tested alone, and it is the predictor the fidelity score will need.
+  This does not settle which project is built first.
+- **Ribbon: digital runs follow the same record-keeping as real ones.** Each
+  gets a run ID, a Rerun recording and a settings-and-scores file in `runs/`,
+  outside git.
+- **One Python environment for the whole repo: Python 3.12 in `.venv`, made
+  with `uv`, with `requirements.txt` at the root.** Why: 3.12 is already
+  installed, and it is a version the later stack (Rerun, OpenCV, LeRobot) is
+  likely to support, where the machine's default 3.14 is a riskier bet.
+  `requirements.txt` is left unpinned for now; the versions that passed the
+  burr checks are in `burr/README.md`. (Claude's choice during setup; change
+  it if LeRobot turns out to need something else.)
 - **One shared repo for all the loop projects**, with a folder per project
   and a shared `docs/`. Why: the projects share a stack and a method, and one
   repo can be opened from the phone as well as the computer, which removes

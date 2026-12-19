@@ -5,9 +5,9 @@ different material: observe, score, decide, act, log, learn.
 
 ## Projects
 
-| Folder | What it is | State (Nov 28, 2026) |
+| Folder | What it is | State (Dec 14, 2026) |
 | --- | --- | --- |
-| `ribbon/` | An SO-101 arm swings a ribbon on a stick; a camera scores it; a search maps which patterns, sizes and speeds hold a shape | Planned. Nothing built, no arm bought. Next step is the hand test |
+| `ribbon/` | An SO-101 arm swings a ribbon on a stick; a camera scores it; a search maps which patterns, sizes and speeds hold a shape | First to be built. No arm bought; the arm is decided (a self-printed SO-101 follower). Two ribbon models, the mount check, a video reader and a model-against-clip comparison work, on synthetic clips only. One hand test filmed (Dec 1), not usable by the reader. Next step is a clip filmed to the reader's needs |
 | `frost/` | A rig grows window frost on cold glass and learns to steer it between pattern types | Planned. Dometic cooler, a Pi and a Pi camera on hand; parts list written, nothing ordered |
 | `burr/` | Six-piece burr puzzles in MuJoCo, with a grid solver that scores whether a solution is one path (a labyrinth) or a maze | `burr.py` works. The design search for labyrinth puzzles is not built |
 
