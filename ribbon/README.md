@@ -603,6 +603,11 @@ and a letter page with the same pattern at 45% size. Glue one to something
 flat. Measure from the left edge of the left tags to the right edge of the
 right ones (nominally 56 cm and 25.2 cm) and give that as `--width-cm`.
 
+Four separate stickers on a board work too: print `tags-stickers-letter.pdf`
+(16 cm tags), stick them square at the corners in the order printed on them,
+measure, and give all three sizes, black edge to black edge:
+`--width-cm 66 --height-cm 51 --tag-cm 16`.
+
 Film it held still for three seconds where the ribbon will swing, flat to
 that plane, put it down, then swing. `--from` starts the reading after the
 sheet is gone. The reader and `compare.py` then work in metres on that plane,

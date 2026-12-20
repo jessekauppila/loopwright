@@ -66,6 +66,11 @@ whenever a decision is made, and move items out of "Open" when they close.
   the plane of the swing before each take. Why: the camera and rig will move
   from place to place, a wall behind is at the wrong distance, and the sheet
   also corrects a camera that is not square. Jesse's call to use tags now.
+- **Ribbon: the Mac runs the arm, a Raspberry Pi is only the camera.**
+  Proposed, not yet decided. Why: the arm's timing stays on one wired machine,
+  and the older Pis on hand have too little memory for LeRobot. The two clocks
+  are lined up by a sharp nod at the start of each run, seen in both the motor
+  log and the video. Neither the nod nor the matching is built.
 - **Ribbon: other people's clips are shown in their own sites' players or
   linked to, never copied.** Why: it costs nothing, and the clips stay their
   makers' to show or take down. Jesse agreed the plan.

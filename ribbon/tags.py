@@ -8,6 +8,9 @@ flat to that plane, then put it down and swing. The reader finds the tags and
 works out where every pixel lies on that plane, in metres. That also takes out
 a camera that is not quite square to it. The camera must not move afterwards.
 
+Four separate stickers on a board do as well: give the height and the size of
+a tag too (--height-cm, --tag-cm), since you chose where they went.
+
 Printers change sizes, so measure the printed sheet: --width-cm is from the
 left edge of the left tags to the right edge of the right ones.
 
@@ -26,14 +29,36 @@ TAGS = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
 TAG, ACROSS, DOWN = 14.0, 42.0, 27.0
 WIDTH = ACROSS + TAG
 SHEETS = {"poster-18x24in": (60.96, 45.72, 1.0), "letter": (27.94, 21.59, 0.45)}  # paper, and the size of the pattern on it
+STICKER = 16.0  # a tag on its own letter-size sticker, cm
 STILL_S, LOOK_S = 0.5, 20.0  # how long the sheet must be still, and how far into the clip to look
 
 
-def corners(width_m):
-    """Where the 16 tag corners are on the sheet, metres from its middle, y down: (4, 4, 2)."""
-    middle = np.array([[-1, -1], [1, -1], [-1, 1], [1, 1]]) * [ACROSS / 2, DOWN / 2]
-    square = np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]) * TAG / 2
-    return (middle[:, None] + square[None]) * width_m / WIDTH
+def corners(size):
+    """Where the 16 tag corners are on the sheet, metres from its middle, y down: (4, 4, 2).
+
+    size: the width across the tags of the printed sheet, or (width, height,
+    tag) for stickers on a board; all outside edge to outside edge, metres."""
+    wide, high, tag = size if np.ndim(size) else np.array([WIDTH, DOWN + TAG, TAG]) * size / WIDTH
+    middle = np.array([[-1, -1], [1, -1], [-1, 1], [1, 1]]) * [(wide - tag) / 2, (high - tag) / 2]
+    square = np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]) * tag / 2
+    return middle[:, None] + square[None]
+
+
+def measured(args):
+    """The size asked for on the command line, metres."""
+    if not (args.height_cm or args.tag_cm):
+        return args.width_cm / 100
+    if not (args.height_cm and args.tag_cm and args.width_cm):
+        raise SystemExit("For separate stickers give all three: --width-cm, --height-cm and --tag-cm")
+    if args.width_cm < 2 * args.tag_cm or args.height_cm < 2 * args.tag_cm:
+        raise SystemExit("The width and height are across both tags, outside edge to outside edge")
+    return args.width_cm / 100, args.height_cm / 100, args.tag_cm / 100
+
+
+def add_sizes(ap):
+    ap.add_argument("--width-cm", type=float, help="the sheet of tags in the clip sets the scale: left edge of the left tags to right edge of the right")
+    ap.add_argument("--height-cm", type=float, help="for separate stickers: top edge of the top tags to bottom edge of the bottom ones")
+    ap.add_argument("--tag-cm", type=float, help="for separate stickers: one tag, edge to edge")
 
 
 def sheet(kind, dpi=300):
@@ -53,6 +78,21 @@ def sheet(kind, dpi=300):
         (w, h), _ = cv2.getTextSize(line, cv2.FONT_HERSHEY_SIMPLEX, scale, max(1, round(scale * 1.5)))
         cv2.putText(page, line, (round((wide * px - w) / 2), round(high * px / 2 + (k - 0.3) * h * 2.2)),
                     cv2.FONT_HERSHEY_SIMPLEX, scale, 0, max(1, round(scale * 1.5)), cv2.LINE_AA)
+    return page
+
+
+def sticker(i, dpi=300):
+    """One tag on a letter page, with a square to cut round: its white border must stay."""
+    px = dpi / 2.54
+    page = np.full((round(27.94 * px), round(21.59 * px)), 255, np.uint8)
+    side, cut = round(STICKER * px), round((STICKER + 5) * px)
+    x, y = (page.shape[1] - side) // 2, round(3.5 * px)
+    page[y:y + side, x:x + side] = cv2.resize(cv2.aruco.generateImageMarker(TAGS, i, 6), (side, side), interpolation=cv2.INTER_NEAREST)
+    edge = (cut - side) // 2
+    cv2.rectangle(page, (x - edge, y - edge), (x + side + edge, y + side + edge), 0, 2)
+    where = ["top left", "top right", "bottom left", "bottom right"][i]
+    for k, line in enumerate((f"Tag {i}: goes {where}, this way up.", f"Black square should measure {STICKER:.1f} cm. Cut on the thin line; keep the white border.")):
+        cv2.putText(page, line, (x - edge, y + side + edge + round((1.2 + k) * px)), cv2.FONT_HERSHEY_SIMPLEX, 1.5, 0, 3, cv2.LINE_AA)
     return page
 
 
@@ -87,9 +127,9 @@ def from_plane(points, scale):
     return to_plane(points, np.linalg.inv(scale)) if np.ndim(scale) == 2 else np.asarray(points, float) / scale
 
 
-def map_from(seen, width_m):
+def map_from(seen, size):
     """The map from pixels to metres on the sheet's plane, and how far to trust it."""
-    real = corners(width_m)
+    real = corners(size)
     plane, _ = cv2.findHomography(seen.reshape(-1, 2), real.reshape(-1, 2))
     if plane is None:
         raise ValueError("the tags were found but do not make a flat sheet")
@@ -110,7 +150,7 @@ def map_from(seen, width_m):
     }
 
 
-def scale_from(frames, fps, width_m):
+def scale_from(frames, fps, size):
     """The map from pixels to metres, from the stillest half second of the sheet.
 
     frames: pairs of (frame number, picture). Returns (map, report)."""
@@ -134,8 +174,8 @@ def scale_from(frames, fps, width_m):
     if best is None:
         raise ValueError(f"all four tags were never seen together for half a second (seen in {len(seen)} of the frames looked at)")
     moved, start, mean = best
-    plane, report = map_from(mean, width_m)
-    return plane, {**report, "held_at_s": float(start), "moved_px": moved, "width_cm": width_m * 100}
+    plane, report = map_from(mean, size)
+    return plane, {**report, "held_at_s": float(start), "moved_px": moved, "size_cm": (np.array(size) * 100).tolist()}
 
 
 def some_frames(path, fps, seconds=LOOK_S):
@@ -151,8 +191,8 @@ def some_frames(path, fps, seconds=LOOK_S):
     video.release()
 
 
-def scale_of(path, fps, width_m):
-    return scale_from(some_frames(path, fps), fps, width_m)
+def scale_of(path, fps, size):
+    return scale_from(some_frames(path, fps), fps, size)
 
 
 def words(report):
@@ -163,7 +203,7 @@ def words(report):
     if report["moved_px"] > 3:
         out.append(f"  CHECK: the sheet moved {report['moved_px']:.0f} pixels while it was read. Hold it stiller.")
     if report["corner_error_mm"] > 3:
-        out.append(f"  CHECK: the corners are {report['corner_error_mm']:.0f} mm out from a flat sheet. Is it bent?")
+        out.append(f"  CHECK: the corners are {report['corner_error_mm']:.0f} mm out from a flat sheet. Is the board bent, or a sticker or a measurement out?")
     if report["tag_px"] < 30:
         out.append(f"  CHECK: the tags are only {report['tag_px']:.0f} pixels across. Use the bigger sheet or come closer.")
     return "\n".join(out)
@@ -173,7 +213,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("video", nargs="?")
     ap.add_argument("--print", action="store_true", help="write the sheets to print")
-    ap.add_argument("--width-cm", type=float, help="measured on the print: left edge of the left tags to right edge of the right")
+    add_sizes(ap)
     ap.add_argument("--fps", type=float, help="real frames a second when filmed")
     args = ap.parse_args()
     if args.print:
@@ -183,9 +223,13 @@ def main():
             path = RUNS / f"tags-{kind}.pdf"
             Image.fromarray(sheet(kind)).convert("1", dither=Image.Dither.NONE).save(path, resolution=300)
             print(f"wrote {path}")
+        pages = [Image.fromarray(sticker(i)).convert("1", dither=Image.Dither.NONE) for i in range(4)]
+        path = RUNS / "tags-stickers-letter.pdf"
+        pages[0].save(path, resolution=300, save_all=True, append_images=pages[1:])
+        print(f"wrote {path}")
     elif args.video and args.width_cm:
         from reader import file_fps
-        _, report = scale_of(args.video, args.fps or file_fps(args.video), args.width_cm / 100)
+        _, report = scale_of(args.video, args.fps or file_fps(args.video), measured(args))
         print(words(report))
     else:
         ap.error("give --print, or a clip and --width-cm")

@@ -94,3 +94,20 @@ def test_a_clip_filmed_from_the_side_reads_true_speeds_with_the_sheet(tmp_path):
     assert np.abs(one_scale - 2.0).max() > 0.3                         # what the tags put right
     out = compare.compare(reader.video_frames(path, int(round(start * FPS))), FPS, plane, 1.0)
     assert out["scores"]["chain_gap_mm_mean"] < 15
+
+
+def test_separate_stickers_on_a_board_measure_true():
+    size, see = (0.66, 0.51, 0.16), camera(15)
+    seen = tags.to_plane(tags.corners(size), see)
+    plane, report = tags.map_from(seen, size)
+    got = tags.to_plane(tags.to_plane(np.array([[-0.5, 0.2], [0.5, -0.2]]), see), plane)
+    assert np.linalg.norm(got[0] - got[1]) == pytest.approx(np.hypot(1.0, 0.4), rel=1e-3)
+    assert report["corner_error_mm"] < 0.01
+    assert tags.map_from(seen, (0.66, 0.48, 0.16))[1]["corner_error_mm"] > 3      # a wrong measurement shows
+
+
+def test_each_sticker_is_its_own_tag_at_the_right_size():
+    for i in range(4):
+        squares, ids, _ = tags.detector().detectMarkers(tags.sticker(i, dpi=100))
+        assert ids.ravel().tolist() == [i]
+        assert np.linalg.norm(squares[0][0][0] - squares[0][0][1]) / 100 * 2.54 == pytest.approx(tags.STICKER, abs=0.06)

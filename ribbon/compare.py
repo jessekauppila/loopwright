@@ -146,7 +146,7 @@ def main():
     ap.add_argument("--fps", type=float, help="real frames a second when filmed (slow motion: 120 or 240)")
     ap.add_argument("--scale-m", type=float, help="a known length in the shot, metres")
     ap.add_argument("--scale-px", type=float, help="the pixels that length spans")
-    ap.add_argument("--width-cm", type=float, help="instead: take the scale from the sheet of tags in the clip (see tags.py)")
+    tags.add_sizes(ap)
     ap.add_argument("--length", type=float, help="ribbon length, m (default: the middle length the reader saw)")
     ap.add_argument("--from", dest="start", type=float, default=0.0, help="start this many real seconds in")
     ap.add_argument("--seconds", type=float, help="how many real seconds to use (default: to the end)")
@@ -166,7 +166,7 @@ def main():
     sheet = None
     if args.width_cm and not (args.scale_m or args.scale_px):
         try:
-            mpp, sheet = tags.scale_of(args.video, fps, args.width_cm / 100)
+            mpp, sheet = tags.scale_of(args.video, fps, tags.measured(args))
         except ValueError as why:
             raise SystemExit(f"No scale: {why}")
         print(tags.words(sheet))

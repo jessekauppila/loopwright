@@ -232,7 +232,7 @@ def main():
     ap.add_argument("--fps", type=float, help="real frames a second when filmed (slow motion: 120 or 240)")
     ap.add_argument("--scale-m", type=float, help="a known length in the shot, metres")
     ap.add_argument("--scale-px", type=float, help="the pixels that length spans")
-    ap.add_argument("--width-cm", type=float, help="take the scale from the sheet of tags in the clip: its measured width across the tags")
+    tags.add_sizes(ap)
     ap.add_argument("--from", dest="start", type=float, default=0.0, help="start reading this many real seconds in")
     ap.add_argument("--marker-hue", type=int, nargs=2, metavar=("LO", "HI"),
                     help="hue of the tip marker, 0 to 180 (default: red)")
@@ -249,7 +249,7 @@ def main():
     sheet = None
     if args.width_cm:
         try:
-            mpp, sheet = tags.scale_of(args.video, fps, args.width_cm / 100)
+            mpp, sheet = tags.scale_of(args.video, fps, tags.measured(args))
         except ValueError as why:
             raise SystemExit(f"No scale: {why}")
         print(tags.words(sheet))
