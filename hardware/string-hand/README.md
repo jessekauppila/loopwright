@@ -1,5 +1,25 @@
 # String hand: layouts
 
+## The one to build: pegs sideways
+
+![Open, from four sides](previews/sideways-open.png)
+
+`sideways.py` draws the hand that works in simulation (`string/roll.py`). The
+rail lies along the gripper and the pegs stick out of its side. The gripper
+servo turns a sector, whose rack slides the inner carriage; a 14-tooth pinion
+in the middle of the rail makes the outer one mirror it. 99 degrees of servo
+opens the pegs from 10 to 85 mm. No extra motor. About 125 g, estimated.
+
+**Checked** (`./check.sh`, 75 checks with the older layouts): no part hits the
+gripper body, the servo, or each other, shut, half way and open; nor the wrist
+at any roll. The frame meets the gripper body on purpose, where the fixed jaw
+was: they print as one. The teeth that pass the wrist are 1 mm short.
+
+**Not checked:** strength and bending (the rail hangs 124 mm from one end),
+whether teeth this small print and run well, screws, and the servo's cable.
+
+## Earlier layouts, pegs in line
+
 Three rough layouts for a tool that replaces the SO-101's jaws. Plain blocks,
 drawn on the real gripper body and servo. Nothing is a finished part. The
 spreading pegs are the one being taken further.
@@ -18,10 +38,6 @@ spreading pegs are the one being taken further.
 | Must be bought | MGN7 rail, two carriages | the same, two servos | dowel |
 
 The weight replaces that of both stock jaws.
-
-**Must be redrawn:** the layout that works (`string/roll.py`) has the rail lying
-along the gripper, its middle 110 mm out, and the pegs sticking out sideways.
-The drawings here have the pegs in line with the gripper.
 
 **Needed for a real cradle** (found with the earlier layout, `string/pair.py`): a
 14 mm bead on each peg's tip, set 2 mm outward so the pair can shut. A collar

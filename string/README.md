@@ -84,7 +84,7 @@ counts (14, 3, 6, 4, 8 and 3 of 21) were of the wrong thing.
 
 | Who takes it, scored properly | Soldier's Bed |
 | --- | --- |
-| **Two SO-101s rolling their wrists, aim up to 2 mm off each way** | **46 of 48** |
+| **Two SO-101s rolling their wrists, aim up to 2 mm off each way** | **45 of 48** |
 | the same, aim 4 mm off one way at a time, three frictions | 17 of 21 |
 | the same, without lips on the pegs | 0 of 3 |
 | the same, with string passing through string | 1 of 3 |
@@ -94,7 +94,8 @@ counts (14, 3, 6, 4, 8 and 3 of 21) were of the wrong thing.
 | Floating pegs, 40 down to 60 up | 0 of 21 |
 | Floating pegs, 30 down to 40 up | 2 of 21 |
 
-The 46 of 48 used fresh tries, not those the move was tuned on. `pair.py` was
+The 45 of 48 has the hand as drawn, and used fresh tries, not those the move was
+tuned on; with a guessed bracket it was 46 of 48. `pair.py` was
 scored before the palms (below) were added.
 
 - **Each arm must catch both strands of its crossing.** With fewer than four
@@ -112,8 +113,7 @@ scored before the palms (below) were added.
 - **Where it is fragile:** the cradle 4 mm toward the near arm's side (0 of 3).
   Errors along the string do no harm. That is what a camera has to measure.
 - **Not settled:** the arms clear the hands by as little as 2 mm; a servo
-  still reaches its torque limit in the final pull; the bracket between gripper
-  and rail is a guessed block. The steep tests above ran without palms.
+  still reaches its torque limit in the final pull. The steep tests above ran without palms.
 - Guessed: the person's hands pull apart at 4 N, give way, and stay centred.
 
 ### Handing it to a model
@@ -125,27 +125,23 @@ on the same tries.
 
 ## The bench for it
 
-**Out of date:** this is for the earlier layout, arms at the sides. `stand.py`
-has to be redone with the arms at the ends, 420 mm from the middle along the
-string and 80 mm across, the cradle 100 mm above their bases. The camera result
-should be checked again too.
+![The bench, and what its camera sees from below](../docs/string-stand.jpg)
 
-![The bench, and what its camera sees](../docs/string-stand.jpg)
+Rough blocks, from `string/stand.py`: a board of 1.1 by 0.6 m; an arm near each
+end on a 60 mm block, 420 mm from the middle along the string and 80 mm across;
+the cradle 100 mm above the arms' bases; the person's two hands as sliding
+plates with three posts each, pulled apart at 4 N (a 400 g weight over a pulley
+would do it). The arms miss everything; the nearest is a hand's plate, by 3 mm.
 
-Rough blocks, from `string/stand.py`: a board of 1.0 by 0.5 m, an arm at each
-end with its base 340 mm from the middle, the cradle 210 mm above the board,
-and the person's two hands as sliding plates with three posts each, pulled
-apart at 4 N (a 400 g weight over a pulley would do it). The arms miss
-everything; the nearest is a hand's plate, by 5 mm.
+**Camera: underneath, lens 250 mm below the cradle,** looking up through an
+opening in the board. It saw 90% of the string on average, never under 86%, and
+all of both crossings before the pinch. From above the hands are in the way:
+84% of the string, and 54% of the crossings. Counted by line of sight only: not
+resolution or lighting, and before the plates were there, which hide the string
+at both ends.
 
-**Camera: straight above, lens about 450 mm over the cradle.** It saw 91% of
-the string on average and never under 84%. A second one tilted 30 degrees saw
-88%, and the two together would give depth. One on the wrist saw 82%, level
-from the side 71%. Counted by line of sight only: not resolution, lighting, or
-a person's hands in the way.
-
-With a real person, the arms now stand where the person's forearms would come
-in. That has not been worked out.
+With a real person, the arms stand where the person's forearms would come in.
+That has not been worked out.
 
 ## Do not trust it for
 

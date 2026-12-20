@@ -24,7 +24,12 @@ from cradle import H, PAST, PEG, POST, capsule, soft, take
 PLACE = (0.42, -0.08, 0.10)         # the near arm's base: how far past the cradle's middle along the string, across it, and how far below it
 ALONG = 0.11                        # middle of the pegs, along the gripper from its frame
 OUT = 0.10                          # the steered point, sideways from the gripper's axis
-SIDE = 1                            # which side of the gripper the pegs stick out of: 1 or -1
+# The hand as drawn in hardware/string-hand/sideways.py, in its frame, millimetres: (x, y, z) ranges, and grams.
+# The first carriage is the one further from the gripper. Carriages are drawn shut.
+FRAME = {"mount": (((-55, -36), (-28, -17.6), (-15, 15)), 5), "across": (((-55, -11.2), (-38, -24.6), (-15, 9)), 12), "column": (((-29.2, -11.2), (-38, -24.6), (-38, 9)), 9),
+         "beam": (((-29.2, -11.2), (-148.6, -24.6), (-38, -31)), 15), "rail": (((-23.7, -16.7), (-148.6, -24.6), (-42.8, -38)), 27), "sector": (((-10, 23), (-22.5, 10), (-30, -25)), 5)}
+DRIVE = (({"block": ((-29.2, -11.2), (-109.6, -87.3), (-52, -39.5)), "rack": ((-9.5, -4), (-108.6, -42.6), (-58, -46))},
+          {"block": ((-29.2, 30), (-85.9, -63.6), (-52, -39.5)), "riser": ((21, 30), (-77.4, -63.6), (-52, -25)), "bar": ((21, 30), (-77.4, 7), (-30, -25)), "rack": ((10, 16), (-130.6, -64.6), (-58, -46))}))
 MOVE = take(start=-57, under=20, end=45, above=(-0.052, 0.073))
 MOVE[6:] = [("up", 1.2, -0.030, 0.030, 45, 0.0052), ("open", 1.0, -0.035, 0.030, 45, 0.040)]     # finish further back, clear of the hands
 MOVE = [(n, t, y, z - 0.002, pitch, gap) for n, t, y, z, pitch, gap in MOVE]        # 2 mm lower: in the middle of what works (runs/, Dec 19)
@@ -41,19 +46,31 @@ def arm_xml(mu, lip, aside=0.0):
     for g in [g for g in jaw.findall("geom") if "jaw" in (g.get("mesh") or "")]:
         jaw.remove(g)
     eq, add = root.find("equality"), lambda parent, xml: parent.append(ET.fromstring(xml))
-    back, tip, mid = SIDE * (OUT + PAST - PEG), SIDE * (OUT + PAST), -ALONG           # where the pegs leave their carriages, and end
-    add(grip, f'<geom name="rail" type="box" size=".009 .008 .062" pos="0 {back - SIDE * .021} {mid}" contype="0" conaffinity="0" mass=".045" rgba=".45 .5 .6 1"/>')
-    add(grip, capsule("base", (0, back - SIDE * .006, mid - .055), (0, back - SIDE * .006, mid + .055), .006, ".45 .5 .6 1", soft(mu), .01))
-    add(grip, f'<geom name="bracket" type="box" size=".012 .020 .010" pos="0 {SIDE * .018} -.058" contype="0" conaffinity="0" mass=".03" rgba=".45 .5 .6 1"/>')     # a first guess: not drawn yet
+    back, tip, mid = OUT + PAST - PEG, OUT + PAST, -ALONG           # where the pegs leave their carriages, and end
+
+    def part(name, span, grams=0.0, origin=0.0):                    # from the drawing's frame to the gripper's
+        lo, hi = np.array(span, float).T
+        c, h = (lo + hi) / 2000, (hi - lo) / 2000
+        return (f'<geom name="{name}" type="box" size="{h[0]} {h[2]} {h[1]}" pos="{c[0] + .0202} {-c[2]} {c[1] - .0234 - origin}" '
+                f'contype="0" conaffinity="0" mass="{max(grams, .01) / 1000}" rgba=".45 .5 .6 1"/>')
+    for name, (span, grams) in FRAME.items():
+        add(grip, part(f"hand_{name}", span, grams))
+    add(grip, capsule("base", (0, back - .006, mid - .055), (0, back - .006, mid + .055), .006, ".45 .5 .6 0", soft(mu), .001))    # keeps the string off the carriages
     for i, s in enumerate((-1, 1)):
         ball = f'<geom name="peg{i}_lip" type="sphere" size="{POST + lip}" pos="0 {tip} {-s * aside}" rgba=".95 .4 .1 1" mass=".001" contype="2" conaffinity="1" {soft(mu)}/>' if lip else ""
-        add(grip, f'<body name="carriage{i}" pos="0 0 {mid - s * SPREAD_MIN}"><joint name="carriage{i}" type="slide" axis="0 0 {-s}" damping="1" armature=".01"/>'
-                  + capsule(f"peg{i}", (0, back, 0), (0, tip, 0), POST, ".95 .4 .1 1", soft(mu), .025) + ball + "</body>")
+        z = mid - s * SPREAD_MIN
+        drive = "".join(part(f"hand_{k}{i}", v, origin=z) for k, v in DRIVE[0 if s > 0 else 1].items())
+        add(grip, f'<body name="carriage{i}" pos="0 0 {z}"><joint name="carriage{i}" type="slide" axis="0 0 {-s}" damping="1" armature=".01"/>'
+                  + capsule(f"peg{i}", (0, back, 0), (0, tip, 0), POST, ".95 .4 .1 1", soft(mu), .025) + ball + drive + "</body>")
         add(eq, f'<joint joint1="carriage{i}" joint2="gripper" polycoef="0 {SPREAD_RATE} 0 0 0" solref="{4 * H} 1"/>')
     return ET.tostring(root, encoding="unicode")
 
 
-def build(mu=0.3, lip=0.003, catch=True, aside=0.002, off=(0.0, 0.0, 0.0), place=PLACE):
+def build(**world):
+    return scene(**world).compile()
+
+
+def scene(mu=0.3, lip=0.003, catch=True, aside=0.002, off=(0.0, 0.0, 0.0), place=PLACE):
     hands, act = cradle.hands_xml(mu, 0)
     world = mujoco.MjSpec.from_string(f'''<mujoco><option timestep="{H}" integrator="implicitfast" cone="elliptic" impratio="10"/><size memory="32M"/>
       <visual><global offwidth="1400" offheight="900"/><headlight ambient=".4 .4 .4"/></visual>
@@ -62,7 +79,7 @@ def build(mu=0.3, lip=0.003, catch=True, aside=0.002, off=(0.0, 0.0, 0.0), place
     for name, s in (("near", 1), ("far", -1)):                      # the far arm is the near one turned half round
         frame = world.worldbody.add_frame(pos=[-s * x - off[0], s * y - off[1], -z - off[2]], quat=[1, 0, 0, 0] if s > 0 else [0, 0, 0, 1])
         world.attach(mujoco.MjSpec.from_string(arm_xml(mu, lip, aside)), prefix=name + "_", frame=frame)
-    return world.compile()
+    return world
 
 
 class Reach:
@@ -80,8 +97,8 @@ class Reach:
         mujoco.mj_kinematics(self.m, self.d)
         b = self.d.body("gripper")
         X = b.xmat.reshape(3, 3)
-        turn = (np.arctan2(SIDE * X[2, 1], SIDE * X[1, 1]) - pitch + np.pi) % (2 * np.pi) - np.pi
-        return np.r_[(b.xpos - ALONG * X[:, 2] + SIDE * OUT * X[:, 1] - want) * 10, turn, X[2, 2]]
+        turn = (np.arctan2(X[2, 1], X[1, 1]) - pitch + np.pi) % (2 * np.pi) - np.pi
+        return np.r_[(b.xpos - ALONG * X[:, 2] + OUT * X[:, 1] - want) * 10, turn, X[2, 2]]
 
     def solve(self, y, z, pitch):
         want, p = np.array([self.place[0], y - self.place[1], z + self.place[2]]), np.radians(pitch)
@@ -118,8 +135,8 @@ class Roll(pair.Pair):
         self.act = np.array([[self.m.actuator(f"{n}_{j}").id for j in JOINTS] for n in ("near", "far")])
         self.q = np.array([[self.m.joint(f"{n}_{j}").qposadr[0] for j in JOINTS] for n in ("near", "far")])
         self.start()
-        # the whole arm this time, except the carriages and pegs, which are meant to come close, and the jaw that is cut off
-        own = lambda n: [g for g in range(self.m.ngeom) if (b := self.m.body(self.m.geom_bodyid[g]).name).startswith(n) and "carriage" not in b
+        # the whole arm and hand this time, except the pegs, which are meant to come close, and the jaw that is cut off
+        own = lambda n: [g for g in range(self.m.ngeom) if (b := self.m.body(self.m.geom_bodyid[g]).name).startswith(n) and ("carriage" not in b or "hand_" in self.m.geom(g).name)
                          and self.m.geom_group[g] != 3 and "follower" not in (self.m.mesh(self.m.geom_dataid[g]).name if self.m.geom_dataid[g] >= 0 else "")]
         self.bulk = own("near"), own("far")
         self.posts = [g for g in range(self.m.ngeom) if self.m.geom(g).name.startswith("post")]

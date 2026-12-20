@@ -71,8 +71,10 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **String: the spreading pegs replace the fork as the arm's tool, and stick
   out sideways.** Two arms stand at the ends of the cradle and roll their
   wrists. Why: a real Soldier's Bed needs a swing of about 100 degrees, which
-  the arm cannot make from the side. 46 of 48 in simulation, against 0 of 21.
+  the arm cannot make from the side. 45 of 48 in simulation, against 0 of 21.
   (Claude's choice.)
+- **String: the camera goes underneath, looking up.** With the arms at the
+  ends, the hands hide the crossings from above. (Claude's choice.)
 - **String: the figure is scored by its four crossings.** A single X had been
   counted as Soldier's Bed, which was wrong; those counts are withdrawn.
 - **String: get it working first, then try Gemini 4 Hydrogen.** Jesse's call.
