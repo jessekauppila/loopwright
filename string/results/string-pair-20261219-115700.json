@@ -1,5 +1,5 @@
 {
- "run": "string-pair-20261219-111551",
+ "run": "string-pair-20261219-115700",
  "rows": [
   {
    "mu": 0.2,
@@ -43,8 +43,12 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
    "snug": 0.88,
-   "pull": 0.03,
+   "pull": 0.06,
    "figure": "lost",
    "ok": false,
    "holding_load": {
@@ -100,19 +104,23 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
    "snug": 0.9,
-   "pull": 2.72,
+   "pull": 1.73,
    "figure": "open loop",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.1,
-    "shoulder_lift": 0.74,
-    "elbow_flex": 0.31,
-    "wrist_flex": 0.64,
-    "wrist_roll": 0.02,
-    "gripper": 0.11
+    "shoulder_pan": 0.05,
+    "shoulder_lift": 0.45,
+    "elbow_flex": 0.24,
+    "wrist_flex": 0.38,
+    "wrist_roll": 0.01,
+    "gripper": 0.06
    },
-   "peak_load": 1.0,
+   "peak_load": 0.64,
    "closest_mm": 19.1
   },
   {
@@ -158,8 +166,12 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
    "snug": 0.91,
-   "pull": 0.04,
+   "pull": 0.03,
    "figure": "lost",
    "ok": false,
    "holding_load": {
@@ -223,8 +235,12 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
    "snug": 0.93,
-   "pull": 2.37,
+   "pull": 2.31,
    "figure": "2 crossings",
    "ok": false,
    "holding_load": {
@@ -233,7 +249,7 @@
     "elbow_flex": 0.36,
     "wrist_flex": 0.49,
     "wrist_roll": 0.04,
-    "gripper": 0.08
+    "gripper": 0.07
    },
    "peak_load": 1.0,
    "closest_mm": 17.3
@@ -280,19 +296,23 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
    "snug": 0.89,
-   "pull": 1.51,
+   "pull": 1.89,
    "figure": "open loop",
    "ok": false,
    "holding_load": {
     "shoulder_pan": 0.04,
-    "shoulder_lift": 0.43,
+    "shoulder_lift": 0.44,
     "elbow_flex": 0.23,
-    "wrist_flex": 0.36,
+    "wrist_flex": 0.37,
     "wrist_roll": 0.01,
     "gripper": 0.06
    },
-   "peak_load": 0.62,
+   "peak_load": 0.64,
    "closest_mm": 22.0
   },
   {
@@ -338,6 +358,10 @@
      "near0",
      "near1"
     ]
+   },
+   "strands": {
+    "out": 1,
+    "under": 1
    },
    "snug": 0.89,
    "pull": 0.04,
@@ -403,17 +427,21 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
    "snug": 0.88,
-   "pull": 2.08,
+   "pull": 2.26,
    "figure": "2 crossings",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.12,
-    "shoulder_lift": 0.59,
+    "shoulder_pan": 0.1,
+    "shoulder_lift": 0.58,
     "elbow_flex": 0.37,
-    "wrist_flex": 0.52,
-    "wrist_roll": 0.03,
-    "gripper": 0.07
+    "wrist_flex": 0.5,
+    "wrist_roll": 0.02,
+    "gripper": 0.08
    },
    "peak_load": 1.0,
    "closest_mm": 16.9
@@ -468,19 +496,23 @@
      "near1"
     ]
    },
-   "snug": 0.94,
-   "pull": 2.45,
-   "figure": "soldier's bed",
-   "ok": true,
-   "holding_load": {
-    "shoulder_pan": 0.12,
-    "shoulder_lift": 0.66,
-    "elbow_flex": 0.34,
-    "wrist_flex": 0.57,
-    "wrist_roll": 0.05,
-    "gripper": 0.08
+   "strands": {
+    "out": 2,
+    "under": 2
    },
-   "peak_load": 1.0,
+   "snug": 0.94,
+   "pull": 2.0,
+   "figure": "single X",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.07,
+    "shoulder_lift": 0.49,
+    "elbow_flex": 0.28,
+    "wrist_flex": 0.42,
+    "wrist_roll": 0.03,
+    "gripper": 0.07
+   },
+   "peak_load": 0.73,
    "closest_mm": 18.5
   },
   {
@@ -532,19 +564,23 @@
      "near1"
     ]
    },
-   "snug": 0.89,
-   "pull": 2.39,
-   "figure": "soldier's bed",
-   "ok": true,
-   "holding_load": {
-    "shoulder_pan": 0.09,
-    "shoulder_lift": 0.6,
-    "elbow_flex": 0.31,
-    "wrist_flex": 0.52,
-    "wrist_roll": 0.04,
-    "gripper": 0.08
+   "strands": {
+    "out": 2,
+    "under": 2
    },
-   "peak_load": 0.99,
+   "snug": 0.89,
+   "pull": 1.64,
+   "figure": "single X",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.05,
+    "shoulder_lift": 0.49,
+    "elbow_flex": 0.28,
+    "wrist_flex": 0.43,
+    "wrist_roll": 0.03,
+    "gripper": 0.06
+   },
+   "peak_load": 0.75,
    "closest_mm": 13.9
   },
   {
@@ -597,15 +633,19 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
    "snug": 0.97,
    "pull": 2.17,
    "figure": "2 crossings",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.13,
-    "shoulder_lift": 0.65,
+    "shoulder_pan": 0.12,
+    "shoulder_lift": 0.63,
     "elbow_flex": 0.39,
-    "wrist_flex": 0.57,
+    "wrist_flex": 0.56,
     "wrist_roll": 0.03,
     "gripper": 0.08
    },
@@ -662,19 +702,23 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
    "snug": 0.94,
-   "pull": 2.55,
+   "pull": 1.6,
    "figure": "open loop",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.18,
-    "shoulder_lift": 0.7,
-    "elbow_flex": 0.43,
-    "wrist_flex": 0.61,
-    "wrist_roll": 0.05,
-    "gripper": 0.06
+    "shoulder_pan": 0.1,
+    "shoulder_lift": 0.47,
+    "elbow_flex": 0.32,
+    "wrist_flex": 0.41,
+    "wrist_roll": 0.02,
+    "gripper": 0.04
    },
-   "peak_load": 1.0,
+   "peak_load": 0.77,
    "closest_mm": 15.2
   },
   {
@@ -719,13 +763,17 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
    "snug": 0.88,
-   "pull": 0.07,
+   "pull": 0.06,
    "figure": "lost",
    "ok": false,
    "holding_load": {
     "shoulder_pan": 0.0,
-    "shoulder_lift": 0.04,
+    "shoulder_lift": 0.05,
     "elbow_flex": 0.18,
     "wrist_flex": 0.06,
     "wrist_roll": 0.0,
@@ -777,8 +825,12 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
    "snug": 0.92,
-   "pull": 0.06,
+   "pull": 0.05,
    "figure": "lost",
    "ok": false,
    "holding_load": {
@@ -842,12 +894,16 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
    "snug": 1.0,
-   "pull": 2.08,
+   "pull": 2.05,
    "figure": "2 crossings",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.11,
+    "shoulder_pan": 0.12,
     "shoulder_lift": 0.64,
     "elbow_flex": 0.39,
     "wrist_flex": 0.56,
@@ -906,19 +962,23 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
    "snug": 0.82,
-   "pull": 2.05,
+   "pull": 2.28,
    "figure": "open loop",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.09,
-    "shoulder_lift": 0.62,
-    "elbow_flex": 0.33,
-    "wrist_flex": 0.53,
+    "shoulder_pan": 0.08,
+    "shoulder_lift": 0.64,
+    "elbow_flex": 0.37,
+    "wrist_flex": 0.55,
     "wrist_roll": 0.04,
-    "gripper": 0.07
+    "gripper": 0.06
    },
-   "peak_load": 0.89,
+   "peak_load": 1.0,
    "closest_mm": 12.5
   },
   {
@@ -970,19 +1030,23 @@
      "near1"
     ]
    },
-   "snug": 0.99,
-   "pull": 1.34,
-   "figure": "soldier's bed",
-   "ok": true,
-   "holding_load": {
-    "shoulder_pan": 0.01,
-    "shoulder_lift": 0.29,
-    "elbow_flex": 0.2,
-    "wrist_flex": 0.24,
-    "wrist_roll": 0.01,
-    "gripper": 0.03
+   "strands": {
+    "out": 2,
+    "under": 2
    },
-   "peak_load": 0.7,
+   "snug": 0.99,
+   "pull": 2.48,
+   "figure": "single X",
+   "ok": false,
+   "holding_load": {
+    "shoulder_pan": 0.09,
+    "shoulder_lift": 0.62,
+    "elbow_flex": 0.32,
+    "wrist_flex": 0.54,
+    "wrist_roll": 0.03,
+    "gripper": 0.08
+   },
+   "peak_load": 1.0,
    "closest_mm": 12.6
   },
   {
@@ -1027,6 +1091,10 @@
      "far1",
      "near1"
     ]
+   },
+   "strands": {
+    "out": 1,
+    "under": 1
    },
    "snug": 0.94,
    "pull": 0.08,
@@ -1092,17 +1160,21 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
    "snug": 0.96,
-   "pull": 2.72,
+   "pull": 2.53,
    "figure": "open loop",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.17,
-    "shoulder_lift": 0.8,
-    "elbow_flex": 0.45,
-    "wrist_flex": 0.69,
-    "wrist_roll": 0.05,
-    "gripper": 0.07
+    "shoulder_pan": 0.13,
+    "shoulder_lift": 0.72,
+    "elbow_flex": 0.42,
+    "wrist_flex": 0.63,
+    "wrist_roll": 0.03,
+    "gripper": 0.08
    },
    "peak_load": 1.0,
    "closest_mm": 6.8
@@ -1147,8 +1219,12 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
    "snug": 1.03,
-   "pull": 0.06,
+   "pull": 0.09,
    "figure": "lost",
    "ok": false,
    "holding_load": {
@@ -1203,8 +1279,12 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
    "snug": 0.94,
-   "pull": 0.04,
+   "pull": 0.06,
    "figure": "lost",
    "ok": false,
    "holding_load": {
@@ -1268,17 +1348,21 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
    "snug": 0.76,
-   "pull": 2.63,
+   "pull": 1.6,
    "figure": "2 crossings",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.15,
-    "shoulder_lift": 0.82,
-    "elbow_flex": 0.49,
-    "wrist_flex": 0.72,
-    "wrist_roll": 0.04,
-    "gripper": 0.11
+    "shoulder_pan": 0.1,
+    "shoulder_lift": 0.65,
+    "elbow_flex": 0.39,
+    "wrist_flex": 0.57,
+    "wrist_roll": 0.02,
+    "gripper": 0.09
    },
    "peak_load": 1.0,
    "closest_mm": 8.6
@@ -1310,6 +1394,10 @@
      "near0",
      "near1"
     ]
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
    },
    "snug": 0.59,
    "pull": 0.0,
@@ -1353,6 +1441,10 @@
      "near0",
      "near1"
     ]
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
    },
    "snug": 0.63,
    "pull": 0.0,
@@ -1414,15 +1506,19 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
    "snug": 0.89,
-   "pull": 0.03,
+   "pull": 0.04,
    "figure": "lost",
    "ok": false,
    "holding_load": {
     "shoulder_pan": 0.0,
     "shoulder_lift": 0.04,
-    "elbow_flex": 0.18,
-    "wrist_flex": 0.06,
+    "elbow_flex": 0.19,
+    "wrist_flex": 0.05,
     "wrist_roll": 0.0,
     "gripper": 0.0
    },
@@ -1468,15 +1564,19 @@
      "near1"
     ]
    },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
    "snug": 0.93,
-   "pull": 2.33,
+   "pull": 2.22,
    "figure": "open loop",
    "ok": false,
    "holding_load": {
-    "shoulder_pan": 0.09,
-    "shoulder_lift": 0.57,
-    "elbow_flex": 0.28,
-    "wrist_flex": 0.49,
+    "shoulder_pan": 0.11,
+    "shoulder_lift": 0.61,
+    "elbow_flex": 0.29,
+    "wrist_flex": 0.52,
     "wrist_roll": 0.03,
     "gripper": 0.09
    },
@@ -1526,6 +1626,10 @@
      "far1",
      "near0"
     ]
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
    },
    "snug": 0.1,
    "pull": 0.05,
@@ -1587,8 +1691,12 @@
      "near0"
     ]
    },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
    "snug": 0.09,
-   "pull": 0.08,
+   "pull": 0.04,
    "figure": "lost",
    "ok": false,
    "holding_load": {

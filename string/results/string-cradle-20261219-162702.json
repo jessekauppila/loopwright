@@ -1,0 +1,2945 @@
+{
+ "run": "string-cradle-20261219-162702",
+ "rows": [
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.2,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.2,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.3,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.3,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "5 crossings"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.5,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.5,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "4 crossings"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "11 crossings"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 down to 45 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.2,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 0,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.2,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 2,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 3
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "12 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "8 crossings"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 2
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "steep, 50 down to 80 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 0,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 2
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 2,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 2,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 1,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 0,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "middle, 40 down to 60 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "2 crossings"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 3,
+    "open": 4
+   },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
+   "figure": "open loop"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 2,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 3,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.2,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 2
+   },
+   "strands": {
+    "out": 4,
+    "under": 3
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 3,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 2,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.3,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 2
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 2
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "single X"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 2,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 3,
+    "open": 4
+   },
+   "strands": {
+    "out": 1,
+    "under": 1
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 1,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "flat, 30 down to 40 up",
+   "mu": 0.5,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "soldier's bed"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 3,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.2,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 2,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 1,
+    "pinch": 4,
+    "out": 4,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 1
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 2,
+    "down": 2,
+    "under": 2,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 2,
+    "under": 2
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.3,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 0,
+    "down": 0,
+    "under": 0,
+    "up": 3,
+    "open": 4
+   },
+   "strands": {
+    "out": 0,
+    "under": 0
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, no lips",
+   "mu": 0.5,
+   "lip": 0.0,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 3,
+    "under": 3
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.2,
+   "catch": false,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.3,
+   "catch": false,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.3,
+   "catch": false,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.3,
+   "catch": false,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.3,
+   "catch": false,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.3,
+   "catch": false,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.3,
+   "catch": false,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 3,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.3,
+   "catch": false,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.5,
+   "catch": false,
+   "off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.5,
+   "catch": false,
+   "off": [
+    -0.004,
+    -0.0,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.5,
+   "catch": false,
+   "off": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.5,
+   "catch": false,
+   "off": [
+    -0.0,
+    -0.004,
+    -0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.5,
+   "catch": false,
+   "off": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 3
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.5,
+   "catch": false,
+   "off": [
+    -0.0,
+    -0.0,
+    -0.004
+   ],
+   "held": {
+    "into": 4,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  },
+  {
+   "case": "57 to 45, string passes through string",
+   "mu": 0.5,
+   "catch": false,
+   "off": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "held": {
+    "into": 2,
+    "pinch": 4,
+    "out": 4,
+    "down": 4,
+    "under": 4,
+    "up": 4,
+    "open": 4
+   },
+   "strands": {
+    "out": 4,
+    "under": 4
+   },
+   "figure": "lost"
+  }
+ ]
+}

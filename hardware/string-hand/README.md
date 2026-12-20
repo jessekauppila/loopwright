@@ -19,7 +19,11 @@ spreading pegs are the one being taken further.
 
 The weight replaces that of both stock jaws.
 
-**Needed for a real cradle** (`string/pair.py`, two arms in simulation): a
+**Must be redrawn:** the layout that works (`string/roll.py`) has the rail lying
+along the gripper, its middle 110 mm out, and the pegs sticking out sideways.
+The drawings here have the pegs in line with the gripper.
+
+**Needed for a real cradle** (found with the earlier layout, `string/pair.py`): a
 14 mm bead on each peg's tip, set 2 mm outward so the pair can shut. A collar
 or plate cannot pass it, so this and dropping one loop do not go together yet. The rail's width, 124 mm, cleared the person's hands by
 12 mm.

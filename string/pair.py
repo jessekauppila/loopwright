@@ -1,4 +1,7 @@
-"""Two SO-101s with spreading pegs take a cat's cradle from a person's hands (six posts) and make Soldier's Bed.
+"""Two SO-101s with spreading pegs take a cat's cradle from a person's hands (six posts) and try for Soldier's Bed.
+
+Each arm works from the side, pegs in line with its gripper. That cannot swing far enough to make the real figure: roll.py is
+the layout that does, and builds on the classes here.
 
     python string/pair.py               play it once and open it in Rerun
     python string/pair.py --sweep       vary friction and aim, and switch the lips and string contact off
@@ -60,7 +63,7 @@ def build(**world):
 def scene(mu=0.3, lip=LIP, catch=True, aside=ASIDE, off=(0.0, 0.0, 0.0)):
     """off: how far the cradle really is from where both arms think it is."""
     hands, act = cradle.hands_xml(mu, 0)
-    world = mujoco.MjSpec.from_string(f'''<mujoco><option timestep="{H}" integrator="implicitfast" cone="elliptic" impratio="10"/><size memory="512M"/>
+    world = mujoco.MjSpec.from_string(f'''<mujoco><option timestep="{H}" integrator="implicitfast" cone="elliptic" impratio="10"/><size memory="32M"/>
       <visual><global offwidth="1400" offheight="900"/><headlight ambient=".4 .4 .4"/></visual>
       <worldbody><light pos="0 -.5 1.2"/><light pos=".4 .5 1"/>{hands}{cradle.string_xml(mu, catch)}</worldbody>{cradle.CENTRED}<actuator>{act}</actuator></mujoco>''')
     for name, s in (("near", -1), ("far", 1)):
@@ -122,8 +125,10 @@ class Reach:
 class Pair(cradle.Game):
     """cradle.Game with arms in place of floating pegs."""
 
-    def __init__(self, record=False, pull=4.0, move=MOVE, **world):
-        self.move, self.m = move, build(**world)
+    PEG_NAME = "{}_peg{}"
+
+    def __init__(self, record=False, pull=4.0, move=MOVE, quick=False, **world):
+        self.move, self.quick, self.m = move, quick, build(**world)
         self.d, self.reach = mujoco.MjData(self.m), Reach()
         self.pull, self.frames, self.log, self.load, self.gap = pull, [] if record else None, [], [], 1.0
         self.act = np.array([[self.m.actuator(f"{n}_{j}").id for j in JOINTS] for n in ("near", "far")])
@@ -158,7 +163,7 @@ class Pair(cradle.Game):
                 mujoco.mj_step(self.m, self.d, 4)
             self.log.append((self.d.time, float(np.median(self.tension()))))
             self.load.append(np.abs(self.d.actuator_force[self.act]) / STALL)
-            if k % 5 == 0:
+            if k % 5 == 0 and not self.quick:     # the slowest part, and it changes nothing
                 near = min(mujoco.mj_geomDistance(self.m, self.d, g, h, .1, None) for a_, b_ in ((self.bulk[0], self.bulk[1]), (self.bulk[0] + self.bulk[1], self.posts)) for g in a_ for h in b_)
                 self.gap = min(self.gap, near)
             if self.frames is not None:
@@ -176,21 +181,29 @@ class Pair(cradle.Game):
         return np.array([self.d.geom(f"{n}_peg{i}").xpos for n in ("near", "far") for i in (0, 1)])
 
 
-def play(record=False, **world):
-    """The whole exchange. Returns its scores and the Pair."""
-    g = Pair(record, **world)
-    out = {**{k: v for k, v in world.items() if k != "move"}, "held": {}}
+def play(record=False, snug=1.0, speed=0.05, stop=False, game=None, **world):
+    """The whole exchange. Returns its scores and the Pair.
+
+    snug: how hard the arms pull before the person lets go. speed: how fast they then back away, in m/s.
+    stop: give up as soon as an arm has dropped one of its two strands, to save time. stop="out" never goes
+    further than pulling the crossing out, which is enough to judge the pinch.
+    """
+    g = (game or Pair)(record, **world)
+    out = {**{k: v for k, v in world.items() if k not in ("move", "quick")}, "held": {}, "strands": {}}
     g.run(0.6)
     for name, seconds, *to in g.move[1:]:
         g.run(seconds, to)
         out["held"][name] = sorted(set(cradle.PEGS) & set(g.holding()))
-    out["snug"] = round(g.snug(1.0), 2)
+        if name in ("out", "under"):
+            out["strands"][name] = len(g.strands())
+            if stop == name or stop and out["strands"][name] < 4:
+                return {**out, "figure": f"strand dropped by {name}" if out["strands"][name] < 4 else "not finished", "ok": False}, g
+    out["snug"] = round(g.snug(snug), 2)
     g.let_go()
-    g.run(0.3)
-    out["pull"] = round(g.snug(1.5, far=0.13), 2)
+    out["pull"] = round(g.snug(1.5, far=0.13, speed=speed), 2)
     g.run(1.0)
     out["figure"], out["ok"] = g.figure(), None
-    out["ok"] = out["figure"] == "soldier's bed" and all(len(out["held"][k]) == 4 for k in ("out", "under", "up"))
+    out["ok"] = out["figure"] == "soldier's bed" and set(out["strands"].values()) == {4}
     load = np.array(g.load)
     out["holding_load"] = {j: round(float(v), 2) for j, v in zip(JOINTS, load[-25:].mean(0).max(0))}
     out["peak_load"] = round(float(load.max()), 2)

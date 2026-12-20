@@ -20,7 +20,9 @@ It reads the arm from a clone of TheRobotStudio's SO-ARM100 in
 | `moves.py` | Four moves, and what is measured |
 | `compare.py`, `view.py` | The comparison, and Rerun recordings |
 | `cradle.py` | A real cat's cradle, taken by floating pegs |
-| `pair.py` | The same, taken by two SO-101s |
+| `roll.py` | The same, taken by two SO-101s: the layout that works |
+| `pair.py` | An earlier layout that does not, and the code they share |
+| `plan.py` | Scores a move written as JSON, whoever wrote it |
 | `stand.py` | The bench it would need, and whether the arms hit it |
 
 ## What it showed (Dec 19, 2026)
@@ -62,44 +64,71 @@ the wall where the arm thinks it is or 5 mm off two ways.
 
 ## Two arms take a cat's cradle (Dec 19, 2026)
 
-![Pinch, pull out, scoop under, open, and Soldier's Bed](../docs/string-pair.jpg)
+![Come in, pinch, pull out, scoop under, open, and Soldier's Bed](../docs/string-roll.jpg)
 
-    .venv/bin/python string/pair.py                 play it and open it in Rerun
-    .venv/bin/python string/pair.py --sweep         27 runs with the arms
-    .venv/bin/python string/cradle.py               105 runs with floating pegs
+    .venv/bin/python string/roll.py                 play it and save a Rerun recording
+    .venv/bin/python string/roll.py --sweep         27 runs with the arms
+    .venv/bin/python string/plan.py                 score a plan on 24 tries
+    .venv/bin/python string/cradle.py               126 runs with floating pegs
 
 A cradle has a crossing on each side, so taking one needs two hands. Six posts
 stand in for the person. Each pair of pegs pinches its crossing, pulls it out
 over the side string, scoops under, comes up through the middle and opens; the
-person lets go. Done right it makes Soldier's Bed: an X between two straight
-sides. That X is what is scored.
+person lets go.
 
-Each row is 21 runs: three frictions, and the cradle where the arms think it
-is or 4 mm off, six ways.
+**Correction.** Until the afternoon of Dec 19 this page counted a single X as
+Soldier's Bed. It is not: [the figure](https://www.alysion.org/figures/catcradle.htm)
+has two straight sides and two *doubled* diagonals, so four crossings. A single
+X is what is left when both arms drop one of their two strands. The earlier
+counts (14, 3, 6, 4, 8 and 3 of 21) were of the wrong thing.
 
-| Who takes it | Soldier's Bed |
+| Who takes it, scored properly | Soldier's Bed |
 | --- | --- |
-| Floating pegs, from 40 degrees down to 60 up | 14 |
-| the same, without lips on the pegs | 3 |
-| the same, with string passing through string | 6 |
-| Floating pegs, 50 down to 80 up | 4 |
-| Floating pegs, 30 down to 40 up: all an SO-101 can reach | 8 |
-| **Two SO-101s, 30 down to 40 up** | **3** |
+| **Two SO-101s rolling their wrists, aim up to 2 mm off each way** | **46 of 48** |
+| the same, aim 4 mm off one way at a time, three frictions | 17 of 21 |
+| the same, without lips on the pegs | 0 of 3 |
+| the same, with string passing through string | 1 of 3 |
+| Two SO-101s reaching in from the sides (`pair.py`) | 0 of 21 |
+| Floating pegs, 57 degrees down to 45 up, aim 4 mm off | 15 of 21 |
+| Floating pegs, 50 down to 80 up | 9 of 21 |
+| Floating pegs, 40 down to 60 up | 0 of 21 |
+| Floating pegs, 30 down to 40 up | 2 of 21 |
 
-- **It can be done, and is nowhere near reliable.** It is a fixed motion,
-  played blind. The result is touchy: small changes to the start move these counts by
-  a few either way.
-- **The arm's reach is the first limit.** It cannot point the pegs steeply down
-  and then steeply up in the same place. Tilting the pegs on the hand did not
-  help; nor did shorter pegs, which gave room but lost the figure.
-- **The pegs need lips for this,** though they did not help with a plain loop
-  above: a 14 mm bead on each 8 mm peg, set 2 mm outward so that the pair can
-  still shut. An earlier run had the two beads overlapping; it scored 1.
-- **The last pull is too hard:** the wrist reached its torque limit and the
-  shoulder held at 64% of stall. Stop at less than 2 N.
+The 46 of 48 used fresh tries, not those the move was tuned on. `pair.py` was
+scored before the palms (below) were added.
+
+- **Each arm must catch both strands of its crossing.** With fewer than four
+  strands between them the figure never came out.
+- **That takes a steep pinch:** 55 to 65 degrees down caught all four in 40 of
+  40 tries, 45 in 4 of 20. The finish has to point 40 up or more.
+- **So the arms had to move.** From the side, an SO-101 cannot swing its tool
+  that far, with the pegs mounted at any tilt. Standing at the ends of the
+  cradle, gripper along the string and pegs out sideways, the swing is its
+  wrist rolling, and every joint has room to spare.
+- **A finger needs a palm.** On bare posts the middle-finger loop could be
+  dragged off the bottom; that explained all 5 failures in 24. A 20 mm ball at
+  the root of each middle post stopped it. The real bench needs one too.
+- **The pegs need lips:** a 14 mm bead on each 8 mm peg, set 2 mm outward.
+- **Where it is fragile:** the cradle 4 mm toward the near arm's side (0 of 3).
+  Errors along the string do no harm. That is what a camera has to measure.
+- **Not settled:** the arms clear the hands by as little as 2 mm; a servo
+  still reaches its torque limit in the final pull; the bracket between gripper
+  and rail is a guessed block. The steep tests above ran without palms.
 - Guessed: the person's hands pull apart at 4 N, give way, and stay centred.
 
+### Handing it to a model
+
+`plan.py` takes a move as JSON, checks that the arm can reach it, plays it 24
+times and prints how often it worked, how it failed and the nearest miss.
+`--example` prints our own plan in that form. Whoever writes the plan is judged
+on the same tries.
+
 ## The bench for it
+
+**Out of date:** this is for the earlier layout, arms at the sides. `stand.py`
+has to be redone with the arms at the ends, 420 mm from the middle along the
+string and 80 mm across, the cradle 100 mm above their bases. The camera result
+should be checked again too.
 
 ![The bench, and what its camera sees](../docs/string-stand.jpg)
 
@@ -115,8 +144,8 @@ the string on average and never under 84%. A second one tilted 30 degrees saw
 from the side 71%. Counted by line of sight only: not resolution, lighting, or
 a person's hands in the way.
 
-With a real person, one arm stands between them and the cradle. That has not
-been worked out.
+With a real person, the arms now stand where the person's forearms would come
+in. That has not been worked out.
 
 ## Do not trust it for
 

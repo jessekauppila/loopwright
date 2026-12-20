@@ -23,11 +23,13 @@ R, POST = 0.001, 0.004              # string and post radius
 W, DEEP, FINGER = 0.090, 0.050, 0.075   # posts at x = +-W, y = +-DEEP; middle fingers at x = -+FINGER
 LOW, MID, TOP = 0.0, 0.030, 0.036   # heights: the side strings, and the two middle-finger loops
 SEG = 0.008
+PALM = 0.010                        # a ball at the root of each middle finger, where the palm is: without it the loop can be dragged off below
 PEG = 0.056                         # peg showing in front of its carriage
 PAST = 0.018                        # how far the peg's tip reaches past the point that is steered
 KG_M = 0.02
 CENTRED = '<tendon><fixed name="centred" stiffness="300" damping="5" springlength="0"><joint joint="handL" coef="1"/><joint joint="handR" coef="-1"/></fixed></tendon>'
 PEGS = ("near0", "near1", "far0", "far1")
+STRANDS = {"near": ((.18, .32), (.55, .72)), "far": ((.04, .18), (.68, .82))}     # where the crossings are, as shares of the loop
 
 
 def path():
@@ -76,6 +78,8 @@ def hands_xml(mu, pull, lift=0.0):
     for n, s in (("L", -1), ("R", 1)):
         posts = "".join(capsule(f"post{n}{i}", (x, y, lift - .03), (x, y, lift + .07), POST, ".3 .6 .9 1", soft(mu))
                         for i, (x, y) in enumerate(((s * W, -DEEP), (s * W, DEEP), (s * FINGER, 0))))
+        if PALM:
+            posts += f'<geom name="post{n}2_palm" type="sphere" size="{PALM}" pos="{s * FINGER} 0 {lift + LOW - .006}" rgba=".3 .6 .9 1" mass=".005" contype="2" conaffinity="1" {soft(mu)}/>'
         out += f'<body name="hand{n}" gravcomp="1"><joint name="hand{n}" type="slide" axis="{s} 0 0" range="-.08 .05" limited="true" damping="20" armature=".3"/>{posts}</body>'
         act += f'<motor name="pull{n}" joint="hand{n}" ctrlrange="0 20"/>'
     return out, act
@@ -102,7 +106,7 @@ def pegs_xml(mu, lip, aside=0.0):
 def build(mu=0.3, pull=4.0, lip=0.003, catch=True, aside=0.002):
     hands, a1 = hands_xml(mu, pull)
     pegs, a2 = pegs_xml(mu, lip, aside)
-    return mujoco.MjModel.from_xml_string(f'''<mujoco><option timestep="{H}" integrator="implicitfast" cone="elliptic" impratio="10"/><size memory="256M"/>
+    return mujoco.MjModel.from_xml_string(f'''<mujoco><option timestep="{H}" integrator="implicitfast" cone="elliptic" impratio="10"/><size memory="64M"/>
       <visual><global offwidth="1400" offheight="900"/></visual>
       <worldbody><light pos="0 -.3 1"/><light pos=".3 .4 .8"/>{hands}{pegs}{string_xml(mu, catch)}</worldbody>{CENTRED}<actuator>{a1}{a2}</actuator></mujoco>''')
 
@@ -126,15 +130,42 @@ def take(start=-40, under=20, end=60, deeper=0.004, above=(-0.065, 0.085), shut=
         ("open", 1.0, -0.020, 0.030, end, 0.040)]
 
 
-TAKE = take()
+TAKE = take(start=-57, end=45)
 
 
 def ease(u):
     return u * u * u * (10 + u * (6 * u - 15))
 
 
+def name(string, pegs):
+    """Names the figure a closed string makes on four pegs, seen from above.
+
+    Soldier's Bed is two straight sides and two doubled diagonals: six strands across the middle, with four crossings.
+    The picture it follows is https://www.alysion.org/figures/cat4bed.gif . If a taker drops one of its two strands, a
+    diagonal comes out single; if both do, what is left is a single X, which looks tidy but is not the figure.
+    Counts crossings within a sixth of the figure's size from its centre, so strands that meet at a peg do not count."""
+    c, box = pegs[:, :2].mean(0), np.ptp(pegs[:, :2], axis=0) / 3
+    a = string[:, :2] - c
+    b = np.roll(a, -1, 0)
+    n, hits = len(a), 0
+    for i in range(n):
+        for j in range(i + 2, n - (i == 0)):
+            u, v, w = b[i] - a[i], b[j] - a[j], a[j] - a[i]
+            det = u[0] * v[1] - u[1] * v[0]
+            if abs(det) > 1e-12:
+                s, t = (w[0] * v[1] - w[1] * v[0]) / det, (w[0] * u[1] - w[1] * u[0]) / det
+                if 0 <= s < 1 and 0 <= t < 1 and (np.abs(a[i] + s * u) < box / 2).all():
+                    hits += 1
+    across = int(((a[:, 1] < 0) != (b[:, 1] < 0)).sum())
+    if (hits, across) == (4, 6):
+        return "soldier's bed"
+    return {0: "open loop", 1: "single X"}.get(hits, f"{hits} crossings")
+
+
 class Game:
     """Plays keyframes on both takers at once. frames: list of (time, string points, body places)."""
+
+    PEG_NAME = "{}{}"
 
     def __init__(self, record=False, pull=4.0, move=TAKE, **world):
         self.m = build(pull=pull, **world)
@@ -194,25 +225,26 @@ class Game:
     def pegs(self):
         return np.array([self.d.geom(n).xpos for n in PEGS])
 
+    def strands(self):
+        """Which of the four crossing strands lie against the pegs of the taker that should carry them, two for each taker.
+        A strand is known by how far along the string it is, which the string's friction hardly changes before the hands let go."""
+        p, n, out = self.d.flexvert_xpos, len(self.d.flexvert_xpos), {}
+        for taker, parts in STRANDS.items():
+            pegs = [self.d.geom(self.PEG_NAME.format(taker, i)) for i in (0, 1)]
+            for a, b in parts:
+                q = p[int(a * n):int(b * n)]
+                gaps = []
+                for g in pegs:
+                    axis, half = g.xmat.reshape(3, 3)[:, 2], self.m.geom_size[g.id][1]
+                    d = q - g.xpos
+                    gaps.append(np.linalg.norm(d - np.outer(np.clip(d @ axis, -half, half), axis), axis=1).min())
+                out[f"{taker} {a}"] = bool(min(gaps) < 0.008)
+        return [k for k, v in out.items() if v]
+
     def figure(self):
-        """Names what the string makes, seen from above: "soldier's bed" is two straight sides with one crossing in the middle.
-        Counts crossings within a third of the way out from the centre, so strands that meet at a peg do not count."""
-        pegs = self.pegs()
         if not set(PEGS) <= set(self.holding()) or np.median(self.tension()) < 0.5:
             return "lost"
-        c, box = pegs[:, :2].mean(0), np.ptp(pegs[:, :2], axis=0) / 3
-        a = self.d.flexvert_xpos[:, :2] - c
-        b = np.roll(a, -1, 0)
-        n, hits = len(a), 0
-        for i in range(n):
-            for j in range(i + 2, n - (i == 0)):
-                u, v, w = b[i] - a[i], b[j] - a[j], a[j] - a[i]
-                det = u[0] * v[1] - u[1] * v[0]
-                if abs(det) > 1e-12:
-                    s, t = (w[0] * v[1] - w[1] * v[0]) / det, (w[0] * u[1] - w[1] * u[0]) / det
-                    if 0 <= s < 1 and 0 <= t < 1 and (np.abs(a[i] + s * u) < box / 2).all():
-                        hits += 1
-        return {0: "open loop", 1: "soldier's bed"}.get(hits, f"{hits} crossings")
+        return name(self.d.flexvert_xpos, self.pegs())
 
     def let_go(self):
         """The person lets go: the posts stop touching the string."""
@@ -225,7 +257,7 @@ class Game:
 
 
 # How steeply the pegs point: at the pinch, under the side string, at the end. The last is what an SO-101 can reach (pair.py).
-ANGLES = {"steep, 50 down to 80 up": take(-50, 40, 80), "middle, 40 down to 60 up": TAKE,
+ANGLES = {"57 down to 45 up": take(-57, 20, 45), "steep, 50 down to 80 up": take(-50, 40, 80), "middle, 40 down to 60 up": take(-40, 20, 60),
           "flat, 30 down to 40 up": take(-30, 20, 40, 0.0075, (-0.055, 0.060))}
 AIMS = [(0.0, 0.0, 0.0)] + [tuple(s * 0.004 * (k == i) for k in range(3)) for i in range(3) for s in (-1, 1)]
 FRICTION = (0.2, 0.3, 0.5)
@@ -239,16 +271,18 @@ def play(move=TAKE, off=(0.0, 0.0, 0.0), **world):
     for n in "LR":
         g.d.actuator(f"pull{n}").ctrl = g.pull
     g.run(0.6)
-    held = {}
+    held, strands = {}, {}
     for name, seconds, *to in move[1:]:
         g.run(seconds, to)
         held[name] = len(set(PEGS) & set(g.holding()))
+        if name in ("out", "under"):
+            strands[name] = len(g.strands())
     g.snug(1.0)
     g.let_go()
     g.run(0.3)
     g.snug(1.5)
     g.run(0.5)
-    return {**world, "off": off, "held": held, "figure": g.figure()}, g
+    return {**world, "off": off, "held": held, "strands": strands, "figure": g.figure()}, g
 
 
 def job(a):
@@ -256,8 +290,8 @@ def job(a):
     return {"case": name, **play(ANGLES[angles], off, mu=mu, **how)[0]}
 
 
-MIDDLE = "middle, 40 down to 60 up"
-CASES = [(k, k, {}) for k in ANGLES] + [("middle, no lips", MIDDLE, {"lip": 0.0}), ("middle, string passes through string", MIDDLE, {"catch": False})]
+BEST = "57 down to 45 up"
+CASES = [(k, k, {}) for k in ANGLES] + [("57 to 45, no lips", BEST, {"lip": 0.0}), ("57 to 45, string passes through string", BEST, {"catch": False})]
 
 
 if __name__ == "__main__":
