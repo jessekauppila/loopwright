@@ -4,92 +4,19 @@ Video, photographs, measurements and instructions for moving a long light
 thing through the air. Collected by web search on Dec 19, 2026, for Jesse to
 rate. Links only; nothing has been downloaded.
 
-**How far each was checked.** "Read" means the page or paper's text was read.
-"Found" means only the search listing was seen. **No video has been watched
-and no photograph looked at**, so camera angle, quality and fit are unknown
-until Jesse opens them.
+**The clips and pictures are in `ribbon/clips.json`**, and are watched and
+rated on the test page: run `.venv/bin/python ribbon/studies.py --show` and
+open "Movement clips". Ratings are kept in `ribbon/clip_ratings.json`. Codes
+such as S5 below are the clips' names in that list. Each clip says how far
+Claude checked it; none has been watched through. "Found" below means only
+the search listing was seen, and "read" that the text was.
 
-**How to rate.** Put 1 to 5 under Rating, for how much you would want to see
-the ribbon do it. Under Why, a few words and the time in the clip of the best
-moment. The words matter more than the number.
-
-## Cloth and silk dance
-
-| # | Source | Checked | Rating | Why, and when in the clip |
-| --- | --- | --- | --- | --- |
-| C1 | [Flying Apsaras, Xu Jie and Zi Huayun](https://www.youtube.com/watch?v=ef3-0bZAsJE): long-silk dance; the listing says by its original dancers | Found | | |
-| C2 | [Flying Apsaras, Fei Tian Dancers](https://www.youtube.com/shorts/ZFWYLWdT3RI) (short) | Found | | |
-| C3 | [Dunhuang Flying Apsaras dance](https://www.youtube.com/watch?v=Yw8Nej1_B74) | Found | | |
-| C4 | [Flying Apsara, Shin Dance](https://vimeo.com/150402507), tagged as ribbon dance | Found | | |
-| C5 | [Danse serpentine, Lumière, about 1897](https://openculture.com/2019/11/watch-the-serpentine-dance-created-by-the-pioneering-dancer-loie-fuller-performed-in-an-1897-film-by-the-lumiere-brothers.html). The dancer is unidentified, not Loie Fuller | Found | | |
-| C6 | [Annabelle Serpentine Dance, Edison, 1895](https://en.wikipedia.org/wiki/Annabelle_Serpentine_Dance). Public domain | Found | | |
-
-## Fly casting, one-handed
-
-| # | Source | Checked | Rating | Why, and when in the clip |
-| --- | --- | --- | --- | --- |
-| F1 | [Good vs. bad casts, slow motion](https://www.youtube.com/watch?v=c4BumkVbijc), 20 min: how the rod tip's path shapes the loop | Page read | | |
-| F2 | [Joan Wulff: the basic cast](https://midcurrent.com/?p=9333) | Found | | |
-| F3 | [Joan Wulff: the reach cast](https://midcurrent.com/videos/joan-wulff-the-reach-cast/) | Found | | |
-| F4 | [Joan Wulff: changing direction](https://midcurrent.com/?p=9338) | Found | | |
-
-## Skagit and spey casting
-
-| # | Source | Checked | Rating | Why, and when in the clip |
-| --- | --- | --- | --- | --- |
-| S1 | [Skagit double spey in super slow motion](https://www.youtube.com/watch?v=R5Esysg9rhs) | Found | | |
-| S2 | [Circle C in slow motion](https://vimeo.com/79640163) | Found | | |
-| S3 | [Continuous-motion Skagit (Ed Ward) against traditional spey](https://www.youtube.com/watch?v=GphEvPvgOxI) | Found | | |
-| S4 | [A Skagit double spey tutorial](https://www.youtube.com/watch?v=K30K5sNnIro) | Found | | |
-
-### The rod-shaking move, on Instagram (found Dec 19)
-
-Seen in Chrome as stills, short frame sequences and captions; not watched
-through. Instagram may ask for a sign-in.
-
-| # | Source | What was seen | Rating | Why, and when in the clip |
-| --- | --- | --- | --- | --- |
-| S5 | [spey_ambassador, "closed loop control"](https://www.instagram.com/p/DaNI_YBsa9j/) | **The best lead.** The rod is held nearly upright and the line hangs below its tip in about five stacked zigzags, down to the water. Six frames in a row keep the zigzags. Still camera, facing the caster | | |
-| S6 | [spey_ambassador, "sweet music of a speycast"](https://www.instagram.com/p/DcYt-8cszR9/) | Side view. The caption calls it the one exercise for casts that touch the water only briefly, and says a rod tip can only go in a line or a circle | | |
-| S7 | [spey_ambassador, from overhead](https://www.instagram.com/spey_ambassador/reel/Dg4ixQTi2lN/) | Bright line against water, seen from above, in sharp corners | | |
-| S8 | [spey_ambassador, from overhead](https://www.instagram.com/spey_ambassador/reel/DgxJIcPtgXe/) | The line in an S from above | | |
-| S9 | [spey_ambassador, coloured line](https://www.instagram.com/spey_ambassador/reel/DgvQLr0iwXw/) | The line is in coloured sections, which would make it easy to trace | | |
-| S10 | [linespeedjedi, Skagit practice, Dec Hogan style](https://www.instagram.com/p/DYk7ZDohSw2/) | Wide side view | | |
-| S11 | [Whitney Gould, snake roll, Speyorama final](https://www.instagram.com/p/BlYn8x4BhC_/) | 143 ft cast, wide view from the bank | | |
-| S12 | [redsflyshop, parts of the cast](https://www.instagram.com/p/Cjynl-IMWXv/) | Slowed-down teaching clip | | |
+Gymnastics is the weakest section: the searches found rules and coaching
+text, but no good routine on video.
 
 Also: [a drawing of the lift](https://www.instagram.com/p/DdbVLigy0zN/) from
 Zack Williams's book "Anchor-Centric Spey Casting", and spey_ambassador's
 [other reels](https://www.instagram.com/spey_ambassador/reels/).
-
-## Whips
-
-| # | Source | Checked | Rating | Why, and when in the clip |
-| --- | --- | --- | --- | --- |
-| W1 | [Cracking a bull whip in slow motion](https://www.youtube.com/watch?v=r7b2r2uhTzA) | Found | | |
-| W2 | [Cattleman's crack](https://youtu.be/F9haoaRzJxM): straight up and over | Link from a page read | | |
-| W3 | [Overhead crack](https://youtu.be/HqXWVN3HuvA): round the body, then reversed | Link from a page read | | |
-| W4 | [Slow helicopter](https://youtu.be/-kTR5du4bsM) | Link from a page read | | |
-| W5 | [Fast figure 8](https://www.youtube.com/watch?v=Cv5s-NdVczU) | Link from a page read | | |
-
-## Gymnastics ribbon
-
-The weakest section: the searches found rules and coaching text, but no
-routine on video.
-
-| # | Source | Checked | Rating | Why, and when in the clip |
-| --- | --- | --- | --- | --- |
-| G1 | [Ribbon for beginners, ClickView](https://www.clickview.net/us/high/videos/81680596/ribbon-beginner): Alexandra Kiroi-Bogatyreva shows spirals and snakes. May need a school login | Found | | |
-
-## Old photographs and drawings
-
-| # | Source | Checked | Rating | Why |
-| --- | --- | --- | --- | --- |
-| P1 | [Gjon Mili, arm and wrist action in fly casting, 1947](https://artsandculture.google.com/asset/fly-bait-casting/dgEL42AYZTKy3w). This link is LIFE's "Fly Bait Casting"; the Museum of Fine Arts, Houston lists a strobe print by that longer title. Whether they are the same picture is not checked | Found | | |
-| P2 | [Gjon Mili, strobe picture of a rope skipper, 1947](https://emuseum.mfah.org/objects/130915/stroboscopic-image-of-rope-skipping-champion-gordon-hathaway) | Found | | |
-| P3 | Muybridge, dancers with flowing cloth, twelve frames each: plates [187](https://www.nga.gov/collection/art-object-page.166681.html), [188](https://www.nga.gov/collection/art-object-page.166682.html), [189](https://www.nga.gov/artworks/166683-plate-number-189-dancing-fancy), [193](https://www.nga.gov/collection/art-object-page.166687.html) | Found | | |
-| P4 | [Muybridge, Woman Dancing, plate 194](https://www.moma.org/collection/works/48458) | Found | | |
-| P5 | [Loie Fuller's dress patent, 1894](https://patents.google.com/patent/US518347A/en): drawings of the cloth and the light wands (aluminium or bamboo) sewn into it | Found | | |
 
 No Muybridge of fly casting, whips or ribbons turned up. Mili is the closer
 match: one picture holding many instants, which is also what our strobe and
@@ -146,7 +73,7 @@ These are Claude's readings, not tested.
 
 ## Next
 
-1. Jesse rates the clips.
+1. Jesse rates the clips, on the test page.
 2. Jesse shakes a light and a heavy ribbon by hand, filmed, to check the
    model's claim that weight makes the folds.
 3. Trace the stick or rod tip through 2 to 3 seconds of the favourite clip,

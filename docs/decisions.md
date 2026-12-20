@@ -60,6 +60,16 @@ whenever a decision is made, and move items out of "Open" when they close.
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
 
+## 2026-12-19
+
+- **Ribbon: other people's clips are shown in their own sites' players or
+  linked to, never copied.** Why: it costs nothing, and the clips stay their
+  makers' to show or take down. Jesse agreed the plan.
+- **Ribbon: the test page can be exported for free hosting.** Proposed, not
+  yet decided: the page on GitHub Pages, recordings on the Hugging Face Hub,
+  shown in Rerun's viewer at app.rerun.io. Checked: that viewer fetches files
+  from the Hub. Nothing is published.
+
 ## 2026-12-18
 
 - **Ribbon: the research tests run with longer sticks and with the arm hung

@@ -4,6 +4,8 @@
     python ribbon/studies.py whip flycast    only these (names are listed by --list)
     python ribbon/studies.py --list
     python ribbon/studies.py --show          open the page that shows each recording beside its research
+    python ribbon/studies.py --export site --recordings https://...   write the page for a website, with its
+                                             recordings read from that address (ratings are left out)
 
 Each test takes one finding from a paper or project and asks the same thing of
 our own arm, stick and ribbon. Most are run in several set-ups: the stick Jesse
@@ -32,6 +34,7 @@ import webbrowser
 import numpy as np
 
 import arm
+import clips
 import colours as colour
 import jaw
 from physics import gap_mm, simulate
@@ -583,9 +586,10 @@ def write_page(done):
 VIEWER, FILES = 9092, 8766   # ports, on this computer only
 
 
-def write_html(done):
-    """The page that --show serves: every test, its set-ups and results, to be read beside the recordings."""
-    data = {"studies": [{"name": name, **{k: s[k] for k in ("title", "short", "who", "links", "found", "test")},
+def write_html(done, out=None, recordings=None):
+    """The page that --show serves: every test, its set-ups and results, to be read beside the recordings.
+    out, recordings: to write it somewhere else, for a website, with the recordings at that address."""
+    data = {"clips": clips.load(), "saves": recordings is None, "studies": [{"name": name, **{k: s[k] for k in ("title", "short", "who", "links", "found", "test")},
                          "setups": list(done.get(name, {}).get("setups", {}).values())} for name, s in STUDIES.items()],
             "also": ALSO}
     if (RUNS / "wild.json").exists():   # the wild patterns, worked out by wild.py
@@ -602,8 +606,14 @@ def write_html(done):
     data["grid"] = json.loads((RUNS / "lengths.json").read_text()) if (RUNS / "lengths.json").exists() else []   # from lengths.py
     page = (ROOT / "ribbon" / "studies_page.html").read_text()
     page = page.replace("/*DATA*/null", json.dumps(data).replace("</", "<\\/"))
-    page = page.replace("VIEWER_PORT", str(VIEWER)).replace("FILES_PORT", str(FILES))
-    (RUNS / "research.html").write_text(page)
+    viewer, files = f"http://127.0.0.1:{VIEWER}/?url=", f"http://127.0.0.1:{FILES}/"
+    if recordings:
+        import rerun
+        # Rerun's own free viewer, at the version that wrote the recordings: the format changes between versions.
+        viewer, files = f"https://app.rerun.io/version/{rerun.__version__}/?url=", recordings.rstrip("/") + "/"
+    page = page.replace("VIEWER_URL", viewer).replace("FILES_URL", files)
+    (out or RUNS / "research.html").write_text(page)
+    return data
 
 
 class Files(http.server.SimpleHTTPRequestHandler):
@@ -614,8 +624,47 @@ class Files(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def answer(self, code, body=b"{}"):
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == "/ratings":
+            return self.answer(200, json.dumps(clips.ratings()).encode())
+        super().do_GET()
+
+    def do_POST(self):
+        # Another website cannot send this content type here without permission, which is never given.
+        here = (self.headers.get("Host") or "").split(":")[0] in ("127.0.0.1", "localhost")
+        if self.path != "/ratings" or not here or self.headers.get("Content-Type") != "application/json":
+            return self.answer(404)
+        try:
+            body = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 20_000)))
+            clips.save(body["clip"], body["answer"])
+        except (ValueError, KeyError, TypeError):
+            return self.answer(400)
+        self.answer(200)
+
     def log_message(self, *args):
         pass
+
+
+def export(folder, recordings):
+    """Write the page for a website, and say which recordings it needs. Uploads nothing."""
+    folder = pathlib.Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    done = json.loads((RUNS / "studies.json").read_text()) if (RUNS / "studies.json").exists() else {}
+    data = write_html(done, folder / "index.html", recordings)
+    need = sorted({r["recording"] for s in data["studies"] for r in s["setups"] if r["recording"]})
+    (folder / "recordings.txt").write_text("\n".join(need) + "\n")
+    size = sum((RUNS / n).stat().st_size for n in need if (RUNS / n).exists())
+    missing = [n for n in need if not (RUNS / n).exists()]
+    print(f"wrote {folder / 'index.html'}. It needs {len(need)} recordings at {recordings} ({size / 1e6:.0f} MB, listed in recordings.txt).")
+    if missing:
+        print("not in runs/: " + ", ".join(missing))
 
 
 def show():
@@ -643,7 +692,13 @@ def main():
     ap.add_argument("names", nargs="*", help="which tests to run (default: all)")
     ap.add_argument("--list", action="store_true", help="list the tests and their set-ups")
     ap.add_argument("--show", action="store_true", help="open the page that shows each recording beside its research")
+    ap.add_argument("--export", metavar="FOLDER", help="write the page for a website into this folder; uploads nothing")
+    ap.add_argument("--recordings", metavar="URL", help="with --export: where the recordings will be")
     args = ap.parse_args()
+    if args.export:
+        if not args.recordings:
+            ap.error("--export needs --recordings, the address the recordings will be at")
+        return export(args.export, args.recordings)
     if args.list:
         for name, s in STUDIES.items():
             print(f"{name:<9}{s['title']}  ({s['who']})\n{'':<9}set-ups: {'; '.join(label(*x) for x in s['setups'])}")

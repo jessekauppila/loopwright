@@ -50,9 +50,25 @@
   #which { margin: 0; padding: 8px 14px; color: var(--dim); border-bottom: 1px solid var(--line); font-size: 13px; }
   #legend { margin: 0; padding: 6px 14px; color: var(--dim); border-top: 1px solid var(--line); font-size: 12px; }
   #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 10px; }
-  iframe { flex: 1; border: 0; width: 100%; }
+  #frames { flex: 1; display: flex; min-height: 0; }
+  iframe { flex: 1; border: 0; width: 100%; min-width: 0; }
+  #clip { display: none; border-right: 1px solid var(--line); background: #000; }
+  #clip { flex: 0 0 max(330px, 36%); }
+  #clip.alone { flex: 1; border-right: 0; }
+  .stars { display: flex; gap: 6px; }
+  .stars button { font: inherit; width: 40px; height: 36px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+  .stars button[aria-pressed=true] { background: var(--mark); border-color: var(--mark); color: #111; font-weight: 600; }
+  .field { display: block; margin: 12px 0; font-size: 13px; color: var(--dim); }
+  .field input[type=text], .field textarea { display: block; width: 100%; margin-top: 4px; padding: 7px 8px; font: 15px/1.4 system-ui, sans-serif; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  .tick { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+  #saved { color: var(--dim); font-size: 13px; min-height: 1.5em; }
+  #saved.bad { color: #ff8a80; }
+  .clips a { display: flex; justify-content: space-between; gap: 10px; padding: 6px 8px; border-radius: 6px; color: var(--text); text-decoration: none; }
+  .clips a:hover { background: var(--panel); }
+  .clips a span:last-child { color: var(--mark); white-space: nowrap; font-size: 13px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   #none { flex: 1; display: none; align-items: center; justify-content: center; color: var(--dim); padding: 30px; text-align: center; }
-  @media (max-width: 1000px) { body { display: block; height: auto; } nav, main { border: 0; } iframe { height: 70vh; } }
+  @media (max-width: 1000px) { body { display: block; height: auto; } nav, main { border: 0; } #frames { flex-direction: column; } iframe, #clip, #clip.alone { height: 70vh; flex: none; } }
 </style>
 </head>
 <body>
@@ -60,36 +76,40 @@
   <h1>Ribbon: research and tests</h1>
   <p class="note">On paper only. Nothing here has touched a real arm or ribbon.</p>
   <div id="rail"></div>
-  <p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> change test · <kbd>←</kbd> <kbd>→</kbd> change set-up</p>
+  <p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> change test · <kbd>←</kbd> <kbd>→</kbd> change set-up or clip</p>
 </nav>
 <main id="card"></main>
 <section id="view">
   <p id="which">Choose a test on the left.</p>
-  <iframe id="rerun" title="Rerun recording of the chosen test"></iframe>
+  <div id="frames">
+    <iframe id="clip" title="The clip, in its own site's player" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="rerun" title="Rerun recording of the chosen test"></iframe>
+  </div>
   <div id="none"></div>
   <p id="legend">In the recordings:<i style="background:#ffc828"></i>physics ribbon<i style="background:#50a0ff"></i>memory of the tip's path<i style="background:#50dc78"></i>stand-in for footage<i style="background:#ff78b4"></i>first guess<i style="background:#ff5050"></i>stick<i style="background:#46e1e6"></i>tip's path (purple where slow)</p>
 </section>
 <script>
 const DATA = /*DATA*/null;
-const viewer = "http://127.0.0.1:VIEWER_PORT/?url=";
-const files = "http://127.0.0.1:FILES_PORT/";
-const pages = [{ name: "all", short: "All results", who: "every test and set-up" }, ...DATA.studies, ...(DATA.grid && DATA.grid.length ? [{ name: "lengths", short: "Stick and ribbon lengths", who: "which go together, on paper" }] : []), { name: "also", short: "Other sources", who: "referred to, with no test" }];
+const viewer = "VIEWER_URL";
+const files = "FILES_URL";
+const pages = [{ name: "all", short: "All results", who: "every test and set-up" }, { name: "clips", short: "Movement clips", who: "people doing it, to rate" }, ...DATA.studies, ...(DATA.grid && DATA.grid.length ? [{ name: "lengths", short: "Stick and ribbon lengths", who: "which go together, on paper" }] : []), { name: "also", short: "Other sources", who: "referred to, with no test" }];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const links = (l) => l.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ");
 let shown = "";   // the recording in the viewer now
 
 function where() {
   const [name, key] = location.hash.slice(1).split("/");
-  const page = pages.find((p) => p.name === name) || pages[1];
+  const page = pages.find((p) => p.name === name) || DATA.studies[0];
   const run = page.setups ? page.setups.find((r) => r.key === key) || page.setups[0] : null;
-  return { page, run };
+  const clip = page.name === "clips" ? DATA.clips.find((c) => c.id === key) || null : null;
+  return { page, run, clip };
 }
 
 function go(name, key) { location.hash = key ? `${name}/${key}` : name; }
 
 function rail(page) {
   document.getElementById("rail").innerHTML = pages.map((p, i) =>
-    `${i === 1 || i === pages.length - 1 || (p.kind && !pages[i - 1].kind) ? "<hr>" : ""}${p.kind && !pages[i - 1].kind ? `<p class="note">Wild patterns</p>` : ""}<a href="#${p.name}" class="${p === page ? "on" : ""}"><span class="n">${p.setups ? i : ""}</span>` +
+    `${p === DATA.studies[0] || i === pages.length - 1 || (p.kind && !pages[i - 1].kind) ? "<hr>" : ""}${p.kind && !pages[i - 1].kind ? `<p class="note">Wild patterns</p>` : ""}<a href="#${p.name}" class="${p === page ? "on" : ""}"><span class="n">${p.setups ? DATA.studies.indexOf(p) + 1 : ""}</span>` +
     `<span>${esc(p.short)}<small>${esc(p.who)}</small></span></a>`).join("");
 }
 
@@ -158,30 +178,119 @@ function card(page, run) {
   el.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(...b.dataset.go.split("/"))));
 }
 
-let last = null;
+// --- the clips: people doing it, beside our copy where there is one ---
+let ratings = {}, copy = 0, queue = Promise.resolve();
+
+const copyOf = (c) => {   // the tests that copy this clip, with their recordings
+  return (c.copies || []).map(({ test, setup }) => {
+    const s = DATA.studies.find((x) => x.name === test), r = s && s.setups.find((x) => x.key === setup);
+    return r && { study: s, run: r };
+  }).filter(Boolean);
+};
+
+function clipView(clip) {
+  const box = document.getElementById("clip"), frame = document.getElementById("rerun"), none = document.getElementById("none"), which = document.getElementById("which");
+  const ours = clip ? copyOf(clip)[copy] : null, recording = ours && ours.run.recording;
+  const want = clip && clip.player ? clip.player : "about:blank";
+  if (box.dataset.src !== want) { box.src = want; box.dataset.src = want; }
+  box.style.display = clip && clip.player ? "block" : "none";
+  box.className = recording ? "" : "alone";
+  if (recording && shown !== recording) { frame.src = viewer + encodeURIComponent(files + recording); shown = recording; }
+  frame.style.display = recording ? "" : "none";
+  none.style.display = clip && (clip.player || recording) ? "none" : "flex";
+  document.getElementById("frames").style.display = clip && (clip.player || recording) ? "" : "none";
+  none.innerHTML = clip ? `<span>This one cannot be shown here.<br><a href="${esc(clip.url)}" target="_blank" rel="noopener">Open it on its own site</a></span>` : "Choose a clip.";
+  which.textContent = !clip ? "Movement clips" : recording ? `${clip.title}, beside our ${ours.study.short}: ${ours.run.label}` : clip.title;
+}
+
+function clipCard(clip) {
+  if (!clip) {
+    const families = [...new Set(DATA.clips.map((c) => c.family))], rated = DATA.clips.filter((c) => (ratings[c.id] || {}).rating).length;
+    return `<h2>Movement clips</h2><p>People moving light things through the air. How much would you want to see the ribbon do it?</p>` +
+      (DATA.saves ? `<p class="who">${rated} of ${DATA.clips.length} rated</p>` : "") +
+      families.map((f) => `<p class="label">${esc(f)}</p><div class="clips">` + DATA.clips.filter((c) => c.family === f).map((c) => {
+        const r = ratings[c.id] || {};
+        return `<a href="#clips/${c.id}"><span>${esc(c.title)}${copyOf(c).length ? ` <small class="who">copied by the arm, on paper</small>` : ""}</span><span>${r.rating ? r.rating + " / 5" : ""}${r.try ? " · try" : ""}</span></a>`;
+      }).join("") + "</div>").join("");
+  }
+  const r = ratings[clip.id] || {}, ours = copyOf(clip), i = DATA.clips.indexOf(clip), prev = DATA.clips[i - 1], next = DATA.clips[i + 1];
+  return `<p class="who"><a href="#clips">All clips</a> · ${esc(clip.family)}</p><h2>${esc(clip.title)}</h2><p>${esc(clip.note)}</p>` +
+    `<p><a href="${esc(clip.url)}" target="_blank" rel="noopener">Open on its own site</a></p><p class="who">Claude's check: ${esc(clip.seen)}.</p>` +
+    (DATA.saves ? `<p class="label" id="rate">How much you want the ribbon to do this</p><div class="stars" role="group" aria-labelledby="rate">` +
+      [1, 2, 3, 4, 5].map((n) => `<button data-star="${n}" aria-pressed="${r.rating === n}">${n}</button>`).join("") + `</div>` +
+      `<label class="field">Why<textarea id="why" rows="3" maxlength="1000">${esc(r.why || "")}</textarea></label>` +
+      `<label class="field">Best moment (minutes and seconds)<input type="text" id="moment" maxlength="100" value="${esc(r.moment || "")}"></label>` +
+      `<label class="tick"><input type="checkbox" id="try" ${r.try ? "checked" : ""}> The arm should try this</label><p id="saved" role="status"></p>` : "") +
+    (ours.length ? `<p class="label">Our copy, on paper</p><div class="chips">` + ours.map((o, k) => `<button data-copy="${k}" class="${k === copy ? "on" : ""}">${esc(o.study.short)}</button>`).join("") +
+      `</div><p class="headline">${esc(ours[copy].run.failed ? "Cannot be done on paper" : ours[copy].run.headline)}</p><p><b>What does not match:</b> ${esc(clip.differs || "not compared yet")}</p>` +
+      `<p><a href="#${ours[copy].study.name}/${ours[copy].run.key}">The whole test</a></p>` : "") +
+    `<div class="pager"><span>${prev ? `<a href="#clips/${prev.id}">← ${esc(prev.title)}</a>` : ""}</span><span>${next ? `<a href="#clips/${next.id}">${esc(next.title)} →</a>` : ""}</span></div>`;
+}
+
+function keep(id, change) {
+  const answer = ratings[id] = { rating: null, why: "", moment: "", try: false, ...ratings[id], ...change };
+  const say = (text, bad) => { const el = document.getElementById("saved"); if (el && where().clip && where().clip.id === id) { el.textContent = text; el.className = bad ? "bad" : ""; } };
+  const body = JSON.stringify({ clip: id, answer });
+  say("Saving");
+  queue = queue.then(() => fetch("/ratings", { method: "POST", headers: { "Content-Type": "application/json" }, body }))
+    .then((r) => { if (!r.ok) throw 0; say("Saved"); }).catch(() => say("Not saved. Is studies.py --show still running?", true));
+}
+
+function wireClip(clip) {
+  const el = document.getElementById("card");
+  el.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => { copy = +b.dataset.copy; render(); }));
+  if (!DATA.saves) return;
+  el.querySelectorAll("[data-star]").forEach((b) => b.addEventListener("click", () => {
+    const n = +b.dataset.star, now = (ratings[clip.id] || {}).rating === n ? null : n;   // the same number again takes it back
+    keep(clip.id, { rating: now });
+    el.querySelectorAll("[data-star]").forEach((x) => x.setAttribute("aria-pressed", +x.dataset.star === now));
+  }));
+  for (const [id, pick] of [["why", "value"], ["moment", "value"], ["try", "checked"]])
+    document.getElementById(id).addEventListener(id === "try" ? "change" : "input", (e) => keep(clip.id, { [id]: e.target[pick] }));
+}
+
+let last = null, lastClip = null;
 function render() {
-  const { page, run } = where();
+  const { page, run, clip } = where(), card_ = document.getElementById("card");
+  if (clip !== lastClip) copy = 0;
   rail(page);
-  card(page, run);
-  view(page, run);
-  if (last !== page) document.getElementById("card").scrollTop = 0;
+  if (page.name === "clips") {
+    card_.innerHTML = clipCard(clip);
+    if (clip) wireClip(clip);
+    clipView(clip);
+  } else {
+    const box = document.getElementById("clip");
+    if (box.dataset.src && box.dataset.src !== "about:blank") { box.src = box.dataset.src = "about:blank"; }   // stop it playing
+    box.style.display = "none";
+    card(page, run);
+    view(page, run);
+    document.getElementById("frames").style.display = document.getElementById("rerun").style.display;
+  }
+  if (last !== page || clip !== lastClip) card_.scrollTop = 0;
   last = page;
+  lastClip = clip;
 }
 
 addEventListener("hashchange", render);
 addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const { page, run } = where(), i = pages.indexOf(page);
+  if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const { page, run, clip } = where(), i = pages.indexOf(page);
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     const to = pages[i + (e.key === "ArrowDown" ? 1 : -1)];
     if (to) go(to.name);
+  } else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && clip) {
+    const to = DATA.clips[DATA.clips.indexOf(clip) + (e.key === "ArrowRight" ? 1 : -1)];
+    if (to) go("clips", to.id);
   } else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && run) {
     const to = page.setups[page.setups.indexOf(run) + (e.key === "ArrowRight" ? 1 : -1)];
     if (to) go(page.name, to.key);
   } else return;
   e.preventDefault();
 });
-render();
+if (DATA.saves) fetch("/ratings").then((r) => r.json()).then((r) => { ratings = r; render(); })
+  .catch(() => { render(); });
+else render();
 </script>
 </body>
 </html>

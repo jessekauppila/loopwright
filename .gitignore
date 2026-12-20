@@ -31,3 +31,6 @@ Thumbs.db
 # Built print files and viewer models: rebuild with hardware/ribbon-stick-holder/build.sh
 hardware/**/stl/
 hardware/**/page/models/
+
+# The test page written for a website: rebuild with ribbon/studies.py --export
+site/

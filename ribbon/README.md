@@ -591,6 +591,27 @@ From the clips in `docs/ribbon-movement-sources.md`. On paper only. Stills go to
   its gears is not counted, and neither is the stick's own wobble, which for a
   60 cm stick is estimated near the same rate.
 
+## Movement clips on the page (Dec 19, 2026)
+
+`studies.py --show` has a "Movement clips" section: people casting, dancing
+and cracking whips, each in its own site's player or as a link, with a 1 to 5
+rating, a reason, the best moment and "the arm should try this". Where a test
+copies a clip, the two are side by side with what does not match. Nothing is
+downloaded.
+
+- `clips.json` is the list, kept by hand. `clips.py` reads it and saves ratings.
+- `clip_ratings.json` is Jesse's ratings. It appears with the first rating and
+  belongs in git. Rebuilding the page does not touch it.
+
+To put the page on a website, with no cost for hosting:
+
+    .venv/bin/python ribbon/studies.py --export site --recordings https://huggingface.co/datasets/OWNER/NAME/resolve/main
+
+This writes `site/index.html` and a list of the recordings to upload, and
+uploads nothing itself. Ratings are left out. The page opens the recordings in
+Rerun's own viewer at app.rerun.io, at the version that made them; a recording
+from an old version will not open in a newer viewer.
+
 ## Next
 
 One clip filmed as above, run through `compare.py`. Then fit the physics
