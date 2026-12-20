@@ -640,6 +640,39 @@ uploads nothing itself. Ratings are left out. The page opens the recordings in
 Rerun's own viewer at app.rerun.io, at the version that made them; a recording
 from an old version will not open in a newer viewer.
 
+## The camera rig: one command films, fetches and reads (Dec 20, 2026)
+
+A Raspberry Pi with a camera films; the Mac runs everything else.
+
+    .venv/bin/python ribbon/take.py --pi pretend --width-cm 56            # no Pi needed
+    .venv/bin/python ribbon/take.py --pi jesse@ribboncam --check
+    .venv/bin/python ribbon/take.py --pi jesse@ribboncam --width-cm 56
+
+It says aloud when to hold the tags up, put them down, let the ribbon hang,
+swing and stop. Then the video comes over, is checked, and goes through
+`reader.py`. `--distance 1.8` fixes the focus, for a camera that can.
+
+**It has run only with the pretend Pi** (`pi/pretend.py`, a drawn swing and a
+clock set wrong on purpose). The camera half of `pi/ribbon_cam.py` is written
+from picamera2's source and has never met a real camera.
+
+- **Setting up the Pi:** Raspberry Pi OS Lite (64-bit), SSH on, then
+  `sudo apt install -y python3-picamera2`. Check `ssh jesse@ribboncam` works
+  by itself. Nothing else is installed: `take.py` copies the program over
+  each time, and it stops when the take is done.
+- **It picks the widest view at 55 frames a second or more.** A quicker mode
+  often sees only the middle of the picture.
+- **Brightness, colour and focus are fixed before filming**, with a shutter of
+  1/1000 s. Too little light gets a slower shutter and a warning.
+- **Every frame has a time on the Mac's clock**, in the take's `.json`. The gap
+  between the clocks is measured before and after each take. That is what a
+  robot run will be lined up with. Whether the two really line up has to be
+  shown with something both can see, such as a sharp nod of the arm.
+- **At 60 frames a second, tight turns read slow.** On a 60 cm figure-eight at
+  a steady 2 m/s the reader's smoothing gives 1.79 at the tightest turns (1.87
+  at 83 frames a second, 1.93 at 120), even with the tip found perfectly. The
+  median is within about 1 percent. For peak speeds, use a phone at 240.
+
 ## Next
 
 One clip filmed as above, run through `compare.py`. Then fit the physics

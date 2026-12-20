@@ -5,6 +5,10 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## Open
 
+- **Ribbon: where the camera goes.** Jesse's idea (Dec 20): fix the Pi and
+  camera under the loft over the space, so it is always in the same place,
+  and mark the floor. Not decided: it depends on the loft's height and on
+  getting the camera about level with the swing, not looking down on it.
 - **Ribbon end effector: decided on paper, not yet proven.** See 2026-12-14.
   It stays here until the holder is printed, fitted to the servo and has
   swung a stick. Still untested: the fit on the horn, whether it slides on,
@@ -59,6 +63,15 @@ whenever a decision is made, and move items out of "Open" when they close.
   the predicted shape depends strongly on link length (see
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
+
+## 2026-12-20
+
+- **Ribbon: the camera rig is built in three stages** (Jesse, Dec 20): a new
+  camera Pi filming hand swings; then the Mac running the arm with the same
+  camera Pi; then a second Pi running the arm. Why: one new thing at a time.
+  The camera program is separate from the arm's, so it does not change when
+  the arm moves from the Mac to a Pi. The first stage is `ribbon/take.py`;
+  run only with a pretend Pi so far.
 
 ## 2026-12-19
 
