@@ -565,6 +565,32 @@ weighs more (33 g a metre, a guess; 20 g below that, as before). And the
 research tests now count that a servo has less torque the faster it turns,
 as `jaw.py` already did, so two whip actions that passed before no longer do.
 
+## Shakes that leave folds (Dec 19, 2026)
+
+    .venv/bin/python ribbon/shake.py              all four moves, in four set-ups
+    .venv/bin/python ribbon/shake.py heavy        only this one
+
+From the clips in `docs/ribbon-movement-sources.md`. On paper only. Stills go to
+`runs/shake-<move>.png`, recordings to the local page.
+
+| Move | Best set-up | Shake | Result |
+| --- | --- | --- | --- |
+| Zigzag | hung, either stick | 10 cm, 4 a second | 2.9 folds, but gentle ripples |
+| Zigzag, 300 g a square metre | hung, 60 cm stick | 20 cm, 5 a second | 3.9 folds, 0.8 times as wide as they are far apart |
+| Corkscrew | hung, either stick | 10 cm, 3 a second | 2.6 folds, gentle |
+| Travelling snake | hung, 60 cm stick | 20 cm, 5 a second, swept at 2 m/s | 3.4 folds, clear waves |
+
+- **The caster's folds are about twice as wide as they are far apart**, read by
+  eye from stills. Nothing the arm can drive here gets there.
+- **Weight makes the folds.** The model's usual ribbon (80 g a square metre)
+  ripples; one as heavy as canvas folds, with the same shake.
+- **Length matters too.** Half a metre of ribbon, all that clears a table, never
+  holds three folds reliably.
+- **The heavy zigzag uses 89% of what the base servo can give**, by the maker's
+  figures. A real servo may not keep up with five shakes a second, the play in
+  its gears is not counted, and neither is the stick's own wobble, which for a
+  60 cm stick is estimated near the same rate.
+
 ## Next
 
 One clip filmed as above, run through `compare.py`. Then fit the physics

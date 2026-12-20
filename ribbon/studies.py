@@ -590,6 +590,8 @@ def write_html(done):
             "also": ALSO}
     if (RUNS / "wild.json").exists():   # the wild patterns, worked out by wild.py
         data["studies"] += json.loads((RUNS / "wild.json").read_text())
+    if (RUNS / "shake.json").exists():   # the shakes, worked out by shake.py
+        data["studies"] += [{k: v for k, v in m.items() if k != "grid"} for m in json.loads((RUNS / "shake.json").read_text())]
     if (RUNS / "long.json").exists():   # the long runs, worked out by longrun.py
         data["studies"].append({"name": "long", "kind": "pattern", "title": "One long run that never stops", "short": "Long run", "links": [],
                                 "who": "Jesse, Dec 19: long runs, to see what happens",
