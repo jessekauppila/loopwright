@@ -1,6 +1,6 @@
 # Ribbon: finding the limits
 
-Draft, Dec 18, 2026. Not yet agreed. It proposes how to find what the rig can
+Draft, Dec 18, 2026, added to on Dec 19. Not yet agreed. It proposes how to find what the rig can
 do: big patterns, wild patterns, whips, fly casts and moves chained together.
 
 Google Gemini read the research and the model code and proposed a first
@@ -41,8 +41,8 @@ Tokyo drew ribbon shapes at about 1.5 to 3.7 m/s (derived).
 | Setting | Low | High | Step | What sets the ends |
 | --- | --- | --- | --- | --- |
 | Speed, share of step 0's top speed | 25% | 100% | 12.5% | Low: the model's ribbon just hangs at 0.5 m/s. High: the servos |
-| Stick | 30 cm | 60 cm | the two | The wand in hand; a gymnast's and Denso's length |
-| Ribbon length | 0.5 m | 1.5 m | 0.25 m | Low: shorter shows little. High: sag, and the floor |
+| Stick | 30 cm | 100 cm | 30, 60, 80, 100 | The wand in hand; past 80 cm the model shows no gain |
+| Ribbon length | 0.5 m | 2 m | 0.5 m | Low: shorter shows little. High: sag, and the floor |
 | Ribbon weight, g a square metre | about 40 | about 160 | two or three ribbons | Weigh each one. Heavier casts further in the model |
 | Ribbon width | 2 cm | 5 cm | 1 cm | The test plan's range. The model cannot show width: it cancels out there, so only the rig can |
 | Circle and spiral size | 10 cm | 60 cm | 10 cm | Low: the ribbon coils on itself. High: the gripper's travel |
@@ -78,6 +78,9 @@ Only chain moves that have already passed alone.
 | A whole shape aloft at once (Jesse, Dec 2) | 1 | The longest, widest ribbon that shows one complete figure | Not built |
 | **Calligraphy stroke** | 2 | Slow, then fast, then slow | On the arm (`ribbon/wild.py`) |
 | **Kolam loop** | 2 | Intricacy: one line with many turns | On the arm (`ribbon/wild.py`) |
+| **Painting a sphere** (Jesse) | 1 | The whole ball, wound like thread | On the arm (`ribbon/wild.py`) |
+| **Six-petal flower** (Jesse, Dec 19) | 2 | Fewer, larger loops, as swings through the top | On the arm (`ribbon/wild.py`) |
+| **Kolam, three large loops** | 2 | The kolam with gentler turns | On the arm (`ribbon/wild.py`) |
 | **Weather spiral** on the dome | 2 | A pattern made for a sphere | On the arm (`ribbon/wild.py`) |
 | Sona and Vanuatu sand drawings | 2 | More one-line figures | Not built |
 | Celtic and Dürer's knots | 2 | A real crossing, over and under, which needs depth | Not built, next after the first batch |
@@ -111,7 +114,70 @@ of its length; the mark is 20%.
 - **At half the maker's servo figures** the figure-eight's top speed drops from
   4.5 to 2.0 m/s in that set-up.
 
-The last four in the table wait until the ribbon model predicts real runs. The ideas for
+### The sphere, larger loops, and lengths (Dec 19)
+
+All on paper. `ribbon/lengths.py` tries 5 sticks, 5 ribbons, table and hung,
+for 5 patterns. The speed is 90% of what the servos allow, or less if that
+would take a servo's average torque over its rated load. It never had to be
+held back for that.
+
+With an 80 cm stick and the arm hung:
+
+| Pattern | Speed | 1 m ribbon | 1.5 m | 2 m | 3 m |
+| --- | --- | --- | --- | --- | --- |
+| Painting a sphere | 4.4 m/s | 13% | 12% | 11% | 12% |
+| Figure-eight, 150 cm | 4.5 m/s | 12% | 11% | 10% | 12% |
+| Six-petal flower | 3.7 m/s | 14% | 13% | 12% | 16% |
+| Kolam, three large loops | 2.3 m/s | 23% | 41% | 45% | 48% |
+| Circle, 91 cm | 1.7 m/s | 26% | 38% | 45% | 48% |
+
+- **Swings through the top of the ball are fast; going round it is slow.** For
+  circles and kolams the base joint is held still and cannot help.
+- **The kolam works as petals.** Six large ones in one slow sweep of the base.
+  Four petals square to each other manage only about 1.4 m/s, because the
+  base has to swing 90 degrees between them.
+- **First choice: 80 cm stick, 1.5 m ribbon, arm hung.** Painting a sphere with
+  servos at half strength, it is 20% apart; a 60 cm stick is 32%. A 100 cm
+  stick gains little (18%). The ribbon stays about 40 cm off the ceiling,
+  against 8 to 14 cm with a 60 cm stick.
+- **It needs height:** the ribbon reaches about 2.1 m below the mounting, 2.3 m
+  with weak servos. With a 1 m ribbon it is about 1.7 m.
+- **On a table** the ribbon limits things: with an 80 cm stick, 1 m clears the
+  table in all five patterns, and 1.5 m does not in three of them.
+- **About 0.6 to 0.8 m of ribbon holds the shape** (within 15 cm of the path),
+  however long the ribbon. The rest trails.
+- **The least certain part is the stick.** The model's does not bend. By the
+  beam estimate in `ribbon-speed-notes.md`, a 4 mm fibreglass rod wobbles at
+  about 4 times a second at 80 cm, against 7 at 60; carbon about 8.
+- Changing the model's numerical settings moved the ribbon 2 to 3 mm.
+
+## Long runs
+
+`ribbon/longrun.py` makes one run that never stops: the figure-eight swells
+and shrinks while the base winds it round the ball and back. It ends where it
+began, so it can repeat. Three minutes is 171 figure-eights. On paper, with an
+80 cm stick and 1.5 m ribbon, it is 11% apart in every minute and the hottest
+servo averages 53% of its rated load (10 kg cm, Waveshare's figure).
+
+The model has no twist, knots, wear or temperature. Those are what long runs
+on the rig are for.
+
+| Step | Length | Speed | Go on when |
+| --- | --- | --- | --- |
+| 1 | 3 minutes, no ribbon | half | No joint lags; temperatures read and logged |
+| 2 | 3 minutes | half, then full | Ribbon not wound on the stick or arm |
+| 3 | 10 minutes | full | Temperatures level off |
+| 4 | 30 minutes | full | The same, and the stick is still tight |
+| 5 | Hours | the best found | Someone in the building; keep-out area closed |
+
+Heat is the main check, but the run should also stop itself for a joint that
+lags or draws more torque than usual (ribbon wound round something), or a lost
+connection. Before and after each run, check the stick, its clamps and the
+mounting screws: a loose 80 cm stick at 4 m/s can hurt someone. An arm that
+hangs also drops when power is cut, so leave room below it. None of this
+checking is written yet.
+
+The last four in the pattern table wait until the ribbon model predicts real runs. The ideas for
 music, conducting and video are written up in the unmerged branch
 `ribbon-later-music`.
 
@@ -144,8 +210,8 @@ Film whips and casts at 240 frames a second. An end moving at 10 m/s travels
   servo's own cut-off first).
 - Rest at least 20 seconds between runs.
 - Keep the gripper joint within 42 degrees each way.
-- Keep-out circle of 2.5 m with a 60 cm stick and a 1.5 m ribbon: arm 0.44 +
-  stick 0.60 + ribbon 1.50.
+- Keep-out circle of 2.7 m with an 80 cm stick and a 1.5 m ribbon: arm 0.44 +
+  stick 0.80 + ribbon 1.50.
 - Safety glasses, and a power switch within reach.
 - No carbon stick for whips: it breaks into splinters.
 
@@ -199,5 +265,5 @@ from 1 to 5. Count how often each matches Jesse.
 1. Weigh the ribbons.
 2. Cast and whip by hand with the wand, filmed at 240 frames a second with a
    red marker on the tip. This gives the first real whip gain and layout.
-3. Look at the first four wild patterns on the local page and rate them by eye.
-   Then try a kolam with fewer, larger loops.
+3. Look at the wild patterns and the long run on the local page and rate them
+   by eye.

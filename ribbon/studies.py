@@ -590,6 +590,14 @@ def write_html(done):
             "also": ALSO}
     if (RUNS / "wild.json").exists():   # the wild patterns, worked out by wild.py
         data["studies"] += json.loads((RUNS / "wild.json").read_text())
+    if (RUNS / "long.json").exists():   # the long runs, worked out by longrun.py
+        data["studies"].append({"name": "long", "kind": "pattern", "title": "One long run that never stops", "short": "Long run", "links": [],
+                                "who": "Jesse, Dec 19: long runs, to see what happens",
+                                "found": "With checks on heat there is little on the rig for a ribbon to break, so it can be left running.",
+                                "test": "The figure-eight goes round for minutes without a break while the base winds it round the ball and back and its size "
+                                        "swells and shrinks. It ends where it began, so it can be repeated for as long as wanted.",
+                                "setups": json.loads((RUNS / "long.json").read_text())})
+    data["grid"] = json.loads((RUNS / "lengths.json").read_text()) if (RUNS / "lengths.json").exists() else []   # from lengths.py
     page = (ROOT / "ribbon" / "studies_page.html").read_text()
     page = page.replace("/*DATA*/null", json.dumps(data).replace("</", "<\\/"))
     page = page.replace("VIEWER_PORT", str(VIEWER)).replace("FILES_PORT", str(FILES))

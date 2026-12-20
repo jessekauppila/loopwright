@@ -38,6 +38,13 @@
   table.all tr.run:hover td { background: var(--panel); }
   a { color: var(--link); }
   li { margin: 8px 0; }
+  table.grid { font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+  table.grid th { width: auto; white-space: nowrap; }
+  table.grid td { padding: 5px 6px; border: 1px solid var(--line); }
+  table.grid td small, table.grid th small { display: block; color: var(--dim); font-size: 11px; font-weight: 400; }
+  table.grid td.good { background: #17402a; }
+  table.grid td.stray { background: #43341a; }
+  table.grid td.hits { background: #4a2022; }
   .pager { display: flex; justify-content: space-between; margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
   #view { display: flex; flex-direction: column; min-width: 0; }
   #which { margin: 0; padding: 8px 14px; color: var(--dim); border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -66,7 +73,7 @@
 const DATA = /*DATA*/null;
 const viewer = "http://127.0.0.1:VIEWER_PORT/?url=";
 const files = "http://127.0.0.1:FILES_PORT/";
-const pages = [{ name: "all", short: "All results", who: "every test and set-up" }, ...DATA.studies, { name: "also", short: "Other sources", who: "referred to, with no test" }];
+const pages = [{ name: "all", short: "All results", who: "every test and set-up" }, ...DATA.studies, ...(DATA.grid && DATA.grid.length ? [{ name: "lengths", short: "Stick and ribbon lengths", who: "which go together, on paper" }] : []), { name: "also", short: "Other sources", who: "referred to, with no test" }];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const links = (l) => l.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ");
 let shown = "";   // the recording in the viewer now
@@ -97,7 +104,26 @@ function view(page, run) {
     which.textContent = `${page.short}: ${run.label}`;
     none.textContent = run.failed ? "No recording: this set-up cannot be done on paper." : "No recording for this test: its result is a table.";
   }
+  if (page.name === "lengths") { shown = ""; which.textContent = page.short; none.textContent = "The grid has no recordings of its own. The patterns above it do."; frame.style.display = "none"; none.style.display = "flex"; }
   if (run) { frame.style.display = run.recording ? "" : "none"; none.style.display = run.recording ? "none" : "flex"; }
+}
+
+const SHAPES = { eight: "Figure-eight", sphere: "Painting a sphere", flower: "Six-petal flower", circle: "Circle", trefoil: "Kolam, three large loops" };
+
+function grid() {
+  const cell = (r, b) => {
+    const table = !r.hung && b.reaches_down_m > -0.02, arm = b.through_arm > 5;
+    const what = [table ? "hits table" : "", arm ? "hits arm" : ""].filter(Boolean).join(", ") || `holds ${b.held_m.toFixed(1)} m`;
+    return `<td class="${table || arm ? "hits" : b.apart <= 20 ? "good" : "stray"}">${Math.round(b.apart)}%<small>${what}</small></td>`;
+  };
+  return Object.keys(SHAPES).map((shape) => [true, false].map((hung) => {
+    const rows = DATA.grid.filter((r) => r.shape === shape && r.hung === hung);
+    const sizes = (rows.find((r) => r.ribbons.length) || { ribbons: [] }).ribbons.map((b) => b.ribbon_m);
+    if (!rows.length) return "";
+    return `<p class="label">${SHAPES[shape]}, ${hung ? "hung upside down" : "on a table"}</p><table class="grid"><tr><th>Stick</th><th>Speed</th>${sizes.map((s) => `<th>${s} m ribbon</th>`).join("")}</tr>` +
+      rows.map((r) => `<tr><th>${Math.round(r.stick_m * 100)} cm</th>` + (r.failed ? `<td colspan="${sizes.length + 1}">Cannot be done: ${esc(r.failed)}</td>` :
+        `<td>${r.speed_m_s.toFixed(1)} m/s<small>${Math.round(r.load * 100)}% load</small></td>` + r.ribbons.map((b) => cell(r, b)).join("")) + "</tr>").join("") + "</table>";
+  }).join("")).join("");
 }
 
 function card(page, run) {
@@ -107,6 +133,10 @@ function card(page, run) {
     html = `<h2>Every test and set-up</h2><p class="who">Choose a row to see its recording. A result is what the model says, to be checked on the rig.</p><table class="all">` +
       DATA.studies.map((s) => s.setups.map((r, k) => `<tr class="run" data-go="${s.name}/${r.key}">${k ? "" : `<td rowspan="${s.setups.length}"><b>${esc(s.short)}</b></td>`}` +
         `<td>${esc(r.label)}</td><td>${esc(r.failed ? "Cannot be done: " + r.failed : r.headline)}</td></tr>`).join("")).join("") + "</table>";
+  } else if (page.name === "lengths") {
+    html = `<h2>Which stick with which ribbon</h2><p>Each figure is how far the model's ribbon is from the stick tip's path, as a share of the ribbon's length. Smaller is better.</p>` +
+      `<p><b>Green</b> is 20% or less. <b>Brown</b> strays further. <b>Red</b> hits the table or the arm. "Holds" is how much ribbon, from the tip, stays within 15 cm of the path. ` +
+      `"Load" is the hottest servo's average torque against the maker's rated load.</p><p>On paper only, and with sticks that do not bend, which is least true of the longest.</p>` + grid();
   } else if (page.name === "also") {
     html = `<h2>Also referred to, with no test here</h2><ul>` +
       DATA.also.map(([t, u, note]) => `<li><b>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}.</b> ${esc(note)}</li>`).join("") + "</ul>";
