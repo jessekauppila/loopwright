@@ -1,5 +1,6 @@
 """Read a ribbon video: where the stick tip is, the ribbon's line, and tip speed.
 
+    python ribbon/reader.py clip.mov --fps 240 --width-cm 56 --from 6
     python ribbon/reader.py clip.mov --fps 240 --scale-m 0.6 --scale-px 410
 
 The tip is found from a coloured marker on the end of the stick (red by
@@ -9,9 +10,11 @@ runs/<run id>.rrd, with the video and what was found drawn over it, and
 runs/<run id>.json.
 
 Two things the video cannot tell the reader, so you must:
-- the scale. Give a known length and the pixels it spans (--scale-m and
-  --scale-px). Without it, speeds are in pixels a second. To find the
+- the scale. Best: hold up the printed sheet of tags first (see tags.py) and
+  give its measured width (--width-cm); --from skips past it. Or give a known
+  length and the pixels it spans (--scale-m and --scale-px); to find the
   pixels, run once without, then hover over the two ends in the viewer.
+  With neither, speeds are in pixels a second.
 - the real frame rate of slow-motion footage (--fps). A phone films at 240
   a second and saves the file to play at 30; the file only says 30.
 
@@ -28,6 +31,7 @@ import cv2
 import numpy as np
 
 import colours as colour
+import tags
 
 RUNS = pathlib.Path(__file__).resolve().parent.parent / "runs"
 RED = [(0, 10), (170, 180)]  # hue ranges, on OpenCV's 0 to 180 scale
@@ -161,7 +165,7 @@ def read_frames(frames, fps, metres_per_pixel=None, on_frame=None, **colours):
     and ribbon_length_m (metres, or pixels if no scale was given), and a
     summary.
     """
-    scale = metres_per_pixel or 1.0
+    scale = 1.0 if metres_per_pixel is None else metres_per_pixel  # or the map from a sheet of tags
     tips, lines = [], []
     for i, frame in enumerate(frames):
         marker, ribbon = masks(frame, **colours)
@@ -173,14 +177,14 @@ def read_frames(frames, fps, metres_per_pixel=None, on_frame=None, **colours):
             on_frame(i, frame, tip, line)
     tips = np.array(tips, float).reshape(-1, 2)
     found = ~np.isnan(tips[:, 0]) if len(tips) else np.zeros(0, bool)
-    speed = speed_of(tips, fps) * scale
-    length = np.array([np.linalg.norm(np.diff(l, axis=0), axis=1).sum() if len(l) > 1 else np.nan
-                       for l in lines]) * scale
+    speed = speed_of(tags.to_plane(tips, scale), fps)
+    length = np.array([np.linalg.norm(np.diff(tags.to_plane(l, scale), axis=0), axis=1).sum() if len(l) > 1 else np.nan
+                       for l in lines])
     known = speed[~np.isnan(speed)]
-    unit = "m" if metres_per_pixel else "px"
+    unit = "px" if metres_per_pixel is None else "m"
     summary = {
         "frames": int(len(tips)), "frames_with_tip": int(found.sum()), "fps": float(fps),
-        "metres_per_pixel": metres_per_pixel, "units": unit,
+        "metres_per_pixel": np.asarray(metres_per_pixel).tolist() if np.ndim(metres_per_pixel) else metres_per_pixel, "units": unit,
         f"tip_speed_median_{unit}_s": float(np.median(known)) if len(known) else None,
         f"tip_speed_fast_{unit}_s": float(np.percentile(known, 95)) if len(known) else None,
         f"ribbon_length_median_{unit}": float(np.nanmedian(length)) if (~np.isnan(length)).any() else None,
@@ -189,13 +193,18 @@ def read_frames(frames, fps, metres_per_pixel=None, on_frame=None, **colours):
             "ribbon_length_m": length, "summary": summary}
 
 
-def video_frames(path):
+def video_frames(path, start_frame=0, count=None):
     video = cv2.VideoCapture(str(path))
-    while True:
-        ok, frame = video.read()
-        if not ok:
+    i = 0
+    while count is None or i < start_frame + count:
+        if not video.grab():
             break
-        yield frame
+        if i >= start_frame:
+            ok, frame = video.retrieve()
+            if not ok:
+                break
+            yield frame
+        i += 1
     video.release()
 
 
@@ -206,11 +215,12 @@ def file_fps(path):
     return fps
 
 
-def read_video(path, metres_per_pixel=None, fps=None, on_frame=None, **colours):
-    """Read a video file. `fps` overrides the file's own rate (see the top of this file)."""
+def read_video(path, metres_per_pixel=None, fps=None, on_frame=None, start=0.0, **colours):
+    """Read a video file, from `start` real seconds in. `fps` overrides the file's own rate (see the top of this file)."""
     if not pathlib.Path(path).exists():
         raise FileNotFoundError(path)
-    return read_frames(video_frames(path), fps or file_fps(path), metres_per_pixel, on_frame, **colours)
+    fps = fps or file_fps(path)
+    return read_frames(video_frames(path, int(round(start * fps))), fps, metres_per_pixel, on_frame, **colours)
 
 
 def main():
@@ -222,6 +232,8 @@ def main():
     ap.add_argument("--fps", type=float, help="real frames a second when filmed (slow motion: 120 or 240)")
     ap.add_argument("--scale-m", type=float, help="a known length in the shot, metres")
     ap.add_argument("--scale-px", type=float, help="the pixels that length spans")
+    ap.add_argument("--width-cm", type=float, help="take the scale from the sheet of tags in the clip: its measured width across the tags")
+    ap.add_argument("--from", dest="start", type=float, default=0.0, help="start reading this many real seconds in")
     ap.add_argument("--marker-hue", type=int, nargs=2, metavar=("LO", "HI"),
                     help="hue of the tip marker, 0 to 180 (default: red)")
     ap.add_argument("--ribbon-hue", type=int, nargs=2, metavar=("LO", "HI"),
@@ -230,9 +242,18 @@ def main():
     args = ap.parse_args()
     if (args.scale_m is None) != (args.scale_px is None):
         ap.error("give both --scale-m and --scale-px, or neither")
+    if args.width_cm and args.scale_m:
+        ap.error("give --width-cm or --scale-m, not both")
     mpp = args.scale_m / args.scale_px if args.scale_m else None
-    unit = "m" if mpp else "px"
     fps = args.fps or file_fps(args.video)
+    sheet = None
+    if args.width_cm:
+        try:
+            mpp, sheet = tags.scale_of(args.video, fps, args.width_cm / 100)
+        except ValueError as why:
+            raise SystemExit(f"No scale: {why}")
+        print(tags.words(sheet))
+    unit = "px" if mpp is None else "m"
     colours = {}
     if args.marker_hue:
         colours["marker_hue"] = [tuple(args.marker_hue)]
@@ -264,7 +285,7 @@ def main():
         rr.log("video/tip", rr.Points2D([tip] if tip is not None else [], colors=colour.TIP, radii=5))
         rr.log("video/centre_line", rr.LineStrips2D([line] if len(line) > 1 else [], colors=colour.READ, radii=1.5))
 
-    r = read_video(args.video, mpp, fps, on_frame, **colours)
+    r = read_video(args.video, mpp, fps, on_frame, args.start, **colours)
     for i, (v, length) in enumerate(zip(r["tip_speed"], r["ribbon_length_m"])):
         rr.set_time("time", duration=i / fps)
         if not np.isnan(v):
@@ -272,7 +293,7 @@ def main():
         if not np.isnan(length):
             rr.log("plots/ribbon_length", rr.Scalars(float(length)))
     settings = {"video": str(args.video), "fps_used": fps, "fps_in_file": file_fps(args.video),
-                "scale_m": args.scale_m, "scale_px": args.scale_px, **{k: list(v) for k, v in colours.items()}}
+                "scale_m": args.scale_m, "scale_px": args.scale_px, "from_s": args.start, "tags": sheet, **{k: list(v) for k, v in colours.items()}}
     doc = [f"# {run_id}", "", "Read from video. White: the tip, at the marker's centre. Green: the ribbon's line, walked from it.",
            "", "| | |", "| --- | --- |"]
     doc += [f"| {k} | {v} |" for k, v in {**settings, **r["summary"]}.items()]
@@ -286,7 +307,7 @@ def main():
     print(f"  tip found in {s['frames_with_tip']} of {s['frames']} frames, at {fps:g} frames a second")
     if s[f"tip_speed_median_{unit}_s"] is not None:
         print(f"  tip speed: median {s[f'tip_speed_median_{unit}_s']:.2f}, fast {s[f'tip_speed_fast_{unit}_s']:.2f} {unit}/s")
-    if not mpp:
+    if mpp is None:
         print("  no scale given, so speeds are in pixels a second")
     print(f"  recording: {path}")
     if not args.no_view:

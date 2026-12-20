@@ -444,7 +444,8 @@ clip for `compare.py` needs:
 - the whole ribbon in frame, against a plain dark background;
 - slow motion (120 or 240 frames a second), camera fixed and square to the
   swing;
-- the tape measure in the plane of the swing, for the scale;
+- the sheet of tags held in the plane of the swing first, for the scale (see
+  "The scale, from a sheet of tags" below);
 - a start with the ribbon hanging still.
 
 ## Finding and opening runs (Dec 7, 2026)
@@ -590,6 +591,28 @@ From the clips in `docs/ribbon-movement-sources.md`. On paper only. Stills go to
   figures. A real servo may not keep up with five shakes a second, the play in
   its gears is not counted, and neither is the stick's own wobble, which for a
   60 cm stick is estimated near the same rate.
+
+## The scale, from a sheet of tags (Dec 19, 2026)
+
+    .venv/bin/python ribbon/tags.py --print
+    .venv/bin/python ribbon/tags.py clip.mov --fps 240 --width-cm 56
+    .venv/bin/python ribbon/reader.py clip.mov --fps 240 --width-cm 56 --from 6
+
+The first line writes two sheets of four ArUco tags: an 18 x 24 inch poster
+and a letter page with the same pattern at 45% size. Glue one to something
+flat. Measure from the left edge of the left tags to the right edge of the
+right ones (nominally 56 cm and 25.2 cm) and give that as `--width-cm`.
+
+Film it held still for three seconds where the ribbon will swing, flat to
+that plane, put it down, then swing. `--from` starts the reading after the
+sheet is gone. The reader and `compare.py` then work in metres on that plane,
+corrected for a camera that is not square to it. The second line only checks
+the sheet, and says if it was turned, moved, bent or too small.
+
+**Tested on drawn clips only.** With the camera 20 degrees off square, the
+tip's speed stayed within 6% of the true 2 m/s; one scale for the whole
+picture did not (over 15% out). Lens bending is not corrected, and the swing
+must stay in the sheet's plane: 5 cm nearer or further in 1.2 m is 4%.
 
 ## Movement clips on the page (Dec 19, 2026)
 

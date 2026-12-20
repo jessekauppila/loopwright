@@ -29,18 +29,19 @@ import numpy as np
 import colours as colour
 from chain import trail
 from physics import simulate
+import tags
 from reader import file_fps, read_frames, video_frames
 
 RUNS = pathlib.Path(__file__).resolve().parent.parent / "runs"
 
 
 def to_metres(px, metres_per_pixel):
-    """Pixels (y down) to metres (y up). The picture's top left corner is (0, 0)."""
-    return np.asarray(px, float) * [metres_per_pixel, -metres_per_pixel]
+    """Pixels (y down) to metres (y up). metres_per_pixel may be the map from a sheet of tags."""
+    return tags.to_plane(px, metres_per_pixel) * [1, -1]
 
 
 def to_pixels(m, metres_per_pixel):
-    return np.asarray(m, float) / [metres_per_pixel, -metres_per_pixel]
+    return tags.from_plane(np.asarray(m, float) * [1, -1], metres_per_pixel)
 
 
 def fill_gaps(track):
@@ -136,15 +137,6 @@ def compare(frames, fps, metres_per_pixel, length=None, chain_links=200, physics
             "gap_chain_mm": gap_chain, "gap_physics_mm": gap_physics, "scores": scores}
 
 
-def clip_frames(path, start_frame=0, count=None):
-    for i, frame in enumerate(video_frames(path)):
-        if i < start_frame:
-            continue
-        if count is not None and i >= start_frame + count:
-            break
-        yield frame
-
-
 def main():
     import rerun as rr
     import rerun.blueprint as rrb
@@ -152,8 +144,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("video")
     ap.add_argument("--fps", type=float, help="real frames a second when filmed (slow motion: 120 or 240)")
-    ap.add_argument("--scale-m", type=float, required=True, help="a known length in the shot, metres")
-    ap.add_argument("--scale-px", type=float, required=True, help="the pixels that length spans")
+    ap.add_argument("--scale-m", type=float, help="a known length in the shot, metres")
+    ap.add_argument("--scale-px", type=float, help="the pixels that length spans")
+    ap.add_argument("--width-cm", type=float, help="instead: take the scale from the sheet of tags in the clip (see tags.py)")
     ap.add_argument("--length", type=float, help="ribbon length, m (default: the middle length the reader saw)")
     ap.add_argument("--from", dest="start", type=float, default=0.0, help="start this many real seconds in")
     ap.add_argument("--seconds", type=float, help="how many real seconds to use (default: to the end)")
@@ -169,8 +162,18 @@ def main():
     args = ap.parse_args()
     if not pathlib.Path(args.video).exists():
         ap.error(f"no such file: {args.video}")
-    mpp = args.scale_m / args.scale_px
     fps = args.fps or file_fps(args.video)
+    sheet = None
+    if args.width_cm and not (args.scale_m or args.scale_px):
+        try:
+            mpp, sheet = tags.scale_of(args.video, fps, args.width_cm / 100)
+        except ValueError as why:
+            raise SystemExit(f"No scale: {why}")
+        print(tags.words(sheet))
+    elif args.scale_m and args.scale_px and not args.width_cm:
+        mpp = args.scale_m / args.scale_px
+    else:
+        ap.error("give --width-cm, or both --scale-m and --scale-px")
     first = int(round(args.start * fps))
     count = int(round(args.seconds * fps)) if args.seconds else None
     colours = {}
@@ -180,7 +183,7 @@ def main():
         colours["ribbon_hue"] = tuple(args.ribbon_hue)
     physics = {"weight": args.weight, "face_drag": args.face_drag, "skin_drag": args.skin_drag}
 
-    r = compare(clip_frames(args.video, first, count), fps, mpp, args.length, args.links, physics, **colours)
+    r = compare(video_frames(args.video, first, count), fps, mpp, args.length, args.links, physics, **colours)
     scores = r["scores"]
 
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -206,7 +209,7 @@ def main():
 
     settings = {"video": str(args.video), "fps_used": fps, "fps_in_file": file_fps(args.video),
                 "from_s": args.start, "seconds": args.seconds, "scale_m": args.scale_m,
-                "scale_px": args.scale_px, "chain_links": args.links,
+                "scale_px": args.scale_px, "tags": sheet, "chain_links": args.links,
                 "physics_weight_g_m2": args.weight, "physics_face_drag": args.face_drag,
                 "physics_skin_drag": args.skin_drag, **{k: list(v) for k, v in colours.items()}}
     doc = [f"# {run_id}", "", "Green: the ribbon read from the video. Pink (trailing chain) and yellow (physics) are predicted from the tip's track alone. White: tip.",
@@ -215,7 +218,7 @@ def main():
     rr.log("run/summary", rr.TextDocument("\n".join(doc), media_type="text/markdown"), static=True)
 
     read = r["read"]
-    for i, frame in enumerate(clip_frames(args.video, first, count)):
+    for i, frame in enumerate(video_frames(args.video, first, count)):
         # Keep the recording a sensible size: nothing wider than 1280 is stored.
         shrink = min(1.0, 1280 / max(frame.shape[:2]))
         if shrink < 1.0:

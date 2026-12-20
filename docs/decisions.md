@@ -62,6 +62,10 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## 2026-12-19
 
+- **Ribbon: a clip's scale comes from a printed sheet of ArUco tags**, held in
+  the plane of the swing before each take. Why: the camera and rig will move
+  from place to place, a wall behind is at the wrong distance, and the sheet
+  also corrects a camera that is not square. Jesse's call to use tags now.
 - **Ribbon: other people's clips are shown in their own sites' players or
   linked to, never copied.** Why: it costs nothing, and the clips stay their
   makers' to show or take down. Jesse agreed the plan.
