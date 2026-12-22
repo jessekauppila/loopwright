@@ -14,6 +14,7 @@ fetch_vendor.py), the plate (make_plate.py), the Peltier module, and the Pi
 calipers: the CPU cooler, the mister, the H-bridge and the 40 mm fan.
 """
 import argparse
+import json
 import math
 import pathlib
 import subprocess
@@ -44,7 +45,60 @@ def rod(x, y0, y1, z, d):
     return cq.Workplane().add(cq.Solid.makeCylinder(d / 2, y1 - y0, cq.Vector(x, y0, z), cq.Vector(0, 1, 0)))
 
 
-def build(p):
+POST_D, POST_FLAT = 8.0, 1.0     # a D-shaped post: 8 mm round with a 1 mm flat, so nothing on it can turn
+# Camera Module 3's M2 holes, in its own drawing's frame, and its lens centre.
+CAM_HOLES = ((2.0, 2.0), (14.5, 2.0), (2.0, 23.0), (14.5, 23.0))
+LENS_XY = (14.4, 12.5)
+
+
+def d_rod(y0, y1, z, d=POST_D, flat=POST_FLAT, x=0.0):
+    """A D-shaped rod along y, its flat on top."""
+    return rod(x, y0, y1, z, d).cut(box(x - d, x + d, y0 - 1, y1 + 1, z + d / 2 - flat, z + d))
+
+
+def camera_standin(cam_y):
+    """Camera Module 3 as three boxes, measured off Raspberry Pi's file: board, lens housing, lens. For the web model."""
+    local = box(0, 23.86, 0, 25, -0.7, 0).union(box(9, 19.8, 7.1, 17.9, -5.55, -0.7)).union(
+        cq.Workplane().add(cq.Solid.makeCylinder(4.25, 4.65, cq.Vector(*LENS_XY, -7.65), cq.Vector(0, 0, 1))))
+    return local.translate((-LENS_XY[0], -LENS_XY[1], 0)).rotate((0, 0, 0), (1, 0, 0), -90).translate((0, cam_y, 0))
+
+
+def camera_post(top, cam_y):
+    """The stick holder's idea, turned to the camera: one D-shaped post standing out of the chamber's top, and a
+    carriage that slides along it. The carriage's collar has a slit; a small hose clamp squeezes it shut on the post.
+    The flat stops it turning, so the picture never rotates; a stop ring behind it marks the distance, so it goes
+    back to the same place after the camera comes off."""
+    zp = top + 10
+    post = d_rod(DEPTH - 18, cam_y + 60, zp)
+    socket = box(-12, 12, DEPTH - 22, DEPTH + 6, top, zp + 9).cut(d_rod(DEPTH - 19, DEPTH + 7, zp, POST_D + 0.3, POST_FLAT - 0.15))
+    socket = socket.cut(box(-0.75, 0.75, DEPTH - 23, DEPTH + 7, zp, zp + 10))             # slit: it clamps too
+    collar_y0, collar_y1 = cam_y - 12, cam_y + 14
+    collar = cq.Workplane().add(cq.Solid.makeCylinder(9, collar_y1 - collar_y0, cq.Vector(0, collar_y0, zp), cq.Vector(0, 1, 0)))
+    collar = collar.cut(d_rod(collar_y0 - 1, collar_y1 + 1, zp, POST_D + 0.3, POST_FLAT - 0.15))
+    collar = collar.cut(box(-0.75, 0.75, collar_y0 - 1, collar_y1 + 1, zp, zp + 10))     # slit along the top
+    band = (cam_y - 4, cam_y + 5)
+    collar = collar.cut(rod(0, band[0], band[1], zp, 30).cut(rod(0, band[0] - 1, band[1] + 1, zp, 16.6)))   # seat for the clamp
+    # Arm down to the pad, and the pad the camera screws to, with stand-offs that clear its back.
+    arm = box(-4, 4, cam_y + 3, cam_y + 11, 12, zp - 7)
+    pad = box(-15.5, 10.5, cam_y + 3, cam_y + 6, -13.5, 13.5)
+    for hx, hy in CAM_HOLES:
+        x, z = hx - LENS_XY[0], -(hy - LENS_XY[1])
+        pad = pad.union(rod(x, cam_y + 0.3, cam_y + 3, z, 4.2)).cut(rod(x, cam_y, cam_y + 7, z, 1.8))   # M2 screws thread in
+    carriage = collar.union(arm).union(pad)
+    stop = cq.Workplane().add(cq.Solid.makeCylinder(8, 6, cq.Vector(0, collar_y1 + 0.5, zp), cq.Vector(0, 1, 0)))
+    stop = stop.cut(d_rod(collar_y1, collar_y1 + 7, zp, POST_D + 0.3, POST_FLAT - 0.15)).cut(box(-0.75, 0.75, collar_y1, collar_y1 + 7, zp - 10, zp))
+    clamp_band = rod(0, band[0] + 0.5, band[1] - 0.5, zp, 20).cut(rod(0, band[0], band[1], zp, 17))
+    clamp_band = clamp_band.union(box(-4, 4, band[0] + 0.5, band[1] - 0.5, zp + 9, zp + 14))
+    return {
+        "camera_post": (post, (0.7, 0.72, 0.75), "8 mm D-shaft, bought (or printed in ASA); its flat stops twisting"),
+        "post_socket": (socket, (0.32, 0.33, 0.36), "printed socket on the chamber's top; slit, so a screw can pinch the post"),
+        "camera_carriage": (carriage, (0.32, 0.33, 0.36), "printed carriage: slit collar, arm, and the pad the camera screws to"),
+        "stop_ring": (stop, (0.85, 0.45, 0.2), "printed stop ring: marks the distance, so it comes back the same"),
+        "hose_clamp": (clamp_band, (0.25, 0.45, 0.7), "small hose clamp, squeezes the collar onto the post"),
+    }
+
+
+def build(p, mount="post"):
     """Every part: name -> (shape, colour, what it is)."""
     h = p / 2
     parts = {}
@@ -134,14 +188,17 @@ def build(p):
     else:
         cam = box(-12, 12, cam_y - 10, cam_y + 2.6, -12, 12)
     parts["camera"] = (cam, (0.25, 0.55, 0.35), "Pi Camera Module 3 (Raspberry Pi's model)")
-    # A frame on four posts, two bars to the middle, and a pad the camera screws to, with a hole for the lens.
-    holder = box(-ix + 2 - 4, ix - 2 + 4, cam_y + 3, cam_y + 6, iz0 + 2 - 4, iz1 - 2 + 4).cut(box(-ix + 6, ix - 6, cam_y, cam_y + 7, iz0 + 6, iz1 - 6))
-    holder = holder.union(box(-ix + 2, ix - 2, cam_y + 3, cam_y + 6, -3, 3)).union(box(-3, 3, cam_y + 3, cam_y + 6, iz0 + 2, iz1 - 2))
-    holder = holder.union(box(-16, 16, cam_y + 3, cam_y + 6, -16, 16))
-    for x in (-ix + 2, ix - 2):
-        for z in (iz0 + 2, iz1 - 2):
-            holder = holder.union(rod(x, DEPTH + 6, cam_y + 6, z, 6))
-    parts["camera_holder"] = (holder, (0.32, 0.33, 0.36), "printed camera holder; posts set the distance")
+    if mount == "frame":
+        # A frame on four posts, two bars to the middle, and a pad the camera screws to. Solid, but the distance is fixed.
+        holder = box(-ix + 2 - 4, ix - 2 + 4, cam_y + 3, cam_y + 6, iz0 + 2 - 4, iz1 - 2 + 4).cut(box(-ix + 6, ix - 6, cam_y, cam_y + 7, iz0 + 6, iz1 - 6))
+        holder = holder.union(box(-ix + 2, ix - 2, cam_y + 3, cam_y + 6, -3, 3)).union(box(-3, 3, cam_y + 3, cam_y + 6, iz0 + 2, iz1 - 2))
+        holder = holder.union(box(-16, 16, cam_y + 3, cam_y + 6, -16, 16))
+        for x in (-ix + 2, ix - 2):
+            for z in (iz0 + 2, iz1 - 2):
+                holder = holder.union(rod(x, DEPTH + 6, cam_y + 6, z, 6))
+        parts["camera_holder"] = (holder, (0.32, 0.33, 0.36), "printed camera frame on four posts; the posts set the distance")
+    else:
+        parts.update(camera_post(iz1 + WALL, cam_y))
     # Electronics bay above the cooler: the Pi 3A+ (from its drawing) and the H-bridge (placeholder).
     ez0 = 45
     bay = box(-75, 75, -170, -10, ez0, ez0 + 60).cut(box(-72, 72, -167, -13, ez0 + 3, ez0 + 61))
@@ -156,6 +213,19 @@ def build(p):
     return parts
 
 
+# For the 3D page: which group each part is in, and where it moves when the rig is pulled apart (mm, x y z).
+GROUPS = {
+    "Cold stack": {"plate": (0, 30, 0), "peltier": (0, 12, 0), "foam": (0, 20, 0), "clamp": (0, 0, 0), "nylon_screws": (0, 55, 0)},
+    "Cooler": {"cooler_base": (0, -15, 0), "heat_pipes": (0, -15, 0), "fins": (0, -40, 0), "fan_120": (0, -40, -50)},
+    "Chamber": {"chamber": (0, 80, 0), "light_strips": (0, 80, 0), "window": (0, 120, 0), "window_ring": (0, 140, 0), "sht45": (-40, 80, 0)},
+    "Mist": {"water_cup": (0, 80, -70), "mister": (0, 80, -55), "fan_40": (0, 80, -70), "desiccant": (40, 80, -70)},
+    "Camera": {"camera": (0, 200, -20), "camera_post": (0, 150, 20), "post_socket": (0, 120, 10), "camera_carriage": (0, 200, 20),
+               "stop_ring": (0, 230, 20), "hose_clamp": (0, 200, 45), "camera_holder": (0, 200, 0)},
+    "Electronics": {"electronics_bay": (0, 0, 60), "pi_3a": (0, 0, 110), "h_bridge": (0, 0, 110)},
+}
+PLACEHOLDER = {"cooler_base", "heat_pipes", "fins", "fan_120", "mister", "fan_40", "h_bridge"}
+
+
 def export(parts, cut=False):
     """STLs and an OpenSCAD file that colours them; with cut, one cut down the middle to show the stack."""
     OUT.mkdir(exist_ok=True)
@@ -167,6 +237,20 @@ def export(parts, cut=False):
         lines.append(f'color([{c}]) import("{path.name}");')
     body = "\n".join(lines)
     (OUT / "cell.scad").write_text(body + "\n")
+    # The whole rig as one coloured model, for a 3D viewer (glTF) and for CAD programs (STEP).
+    def assembly(light):
+        rig = cq.Assembly(name="frost_cell")
+        for name, (shape, colour, _) in parts.items():
+            solids = shape.solids().vals()
+            if light and name == "camera":   # Raspberry Pi's file is 30 MB of detail; the web model gets a stand-in
+                shape = camera_standin(LENS_AT + 7.65)
+            rig.add(shape, name=name, color=cq.Color(*colour[:3], colour[3] if len(colour) > 3 else 1.0))
+        return rig
+    assembly(True).export(str(OUT / "frost_cell.glb"), tolerance=0.2, angularTolerance=0.4)
+    assembly(False).export(str(OUT / "frost_cell.step"))
+    listed = [{"name": n, "label": n.replace("_", " "), "group": g, "what": parts[n][2], "apart": v, "placeholder": n in PLACEHOLDER}
+              for g, members in GROUPS.items() for n, v in members.items() if n in parts]
+    (OUT / "frost_cell_parts.json").write_text(json.dumps(listed, indent=1))
     # A slab through the middle, x from -1 to 12: each part cut on its own so it keeps its colour.
     slab = "translate([-1, -500, -500]) cube([13, 1000, 1000]);"
     cut = [f'color([{", ".join(f"{v:.2f}" for v in colour)}]) intersection() {{ {slab} import("{name}.stl"); }}'
@@ -184,7 +268,8 @@ def render(scad, png, camera, size=(1400, 1100), full=False, fit=False):
 
 
 PRINTED = {"clamp": "ASA: it touches the cooler's warm base", "chamber": "PLA or ASA, black",
-           "window_ring": "PLA, black", "camera_holder": "PLA", "electronics_bay": "PLA"}
+           "window_ring": "PLA, black", "camera_carriage": "PLA or ASA", "post_socket": "PLA or ASA",
+           "stop_ring": "PLA", "electronics_bay": "PLA"}
 
 
 def parts_sheet(parts):
@@ -203,7 +288,7 @@ def parts_sheet(parts):
         d.text((20, 50), f"{bb.xlen:.0f} wide x {bb.zlen:.0f} tall x {bb.ylen:.0f} deep mm", fill=(70, 70, 70), font=small)
         d.text((20, 76), material, fill=(70, 70, 70), font=small)
         tiles.append(tile)
-    sheet = Image.new("RGB", (700 * 3, 560 * 2), "white")
+    sheet = Image.new("RGB", (700 * 3, 560 * math.ceil(len(tiles) / 3)), "white")
     for k, tile in enumerate(tiles):
         sheet.paste(tile, ((k % 3) * 700, (k // 3) * 560))
     sheet.save(OUT / "printed_parts.png")
@@ -212,8 +297,9 @@ def parts_sheet(parts):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--plate", type=float, default=80.0, help="plate's side, mm")
+    ap.add_argument("--camera-mount", choices=("post", "frame"), default="post", help="one D-shaped post with a sliding carriage, or a frame on four posts")
     args = ap.parse_args()
-    parts = build(args.plate)
+    parts = build(args.plate, args.camera_mount)
     export(parts)
     # camera = eye x,y,z, centre x,y,z
     render("cell.scad", "front.png", "300,430,160,0,-30,-25")
