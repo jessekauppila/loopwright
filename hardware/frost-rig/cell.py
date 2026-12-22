@@ -34,7 +34,14 @@ BASE = (40.0, 8.0, 45.0)   # cooler's copper base, x y z: placeholder
 WALL = 3.0
 DEPTH = 50.0         # frost chamber, plate to window
 GAP = 2.0            # air gap between the plate and the printed bezel
-LENS_AT = 95.0       # lens tip, from the plate
+CAM_Y = 0.0          # set by build(): where the camera's board sits
+
+
+def lens_distance(p):
+    """How far the lens tip stands from the plate so the plate fills the picture's height, mm. Camera Module 3
+    standard sees about 41 degrees high (Raspberry Pi's figure, about 0.75 of the distance); it focuses from about
+    100 mm. A 10 mm margin round the plate."""
+    return max(100.0, (p + 10) / 0.75)
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -98,50 +105,86 @@ def camera_post(top, cam_y):
     }
 
 
-def build(p, mount="post"):
-    """Every part: name -> (shape, colour, what it is)."""
+# Arctic Freezer 36, from Arctic's drawing (ACFRE00121A): 126 wide, 159 from the base to the top of the fins,
+# 104 across its two fans; the fins start about 45 mm from the base. The base's size is not on the drawing.
+F36_W, F36_TOP, F36_FINS_FROM, F36_DEEP, FAN_T = 126.0, 159.0, 45.0, 104.0, 25.0
+PITCH = 130.0        # cells side by side: the cooler's 126 mm, and a little air
+T_BIG = 6.35         # 1/4 in, for a plate over several modules, to spread the cold between them
+
+
+def cold_cell(cx, cz, back, span):
+    """One cold cell centred at (cx, cz) on the plate's back: module, cooler, clamp, screws. Upright, so the heat
+    pipes run level, as they do in a PC; the fans blow up, like a chimney."""
+    bx, by, bz = BASE
+    base_back = back - by
+    out = {"peltier": box(cx - TEC / 2, cx + TEC / 2, back, back + TEC_T, cz - TEC / 2, cz + TEC / 2),
+           "cooler_base": box(cx - bx / 2, cx + bx / 2, base_back, back, cz - bz / 2, cz + bz / 2)}
+    fin_y0, fin_y1 = back - F36_TOP, back - F36_FINS_FROM
+    pipes = cq.Workplane()
+    for x in (-15, -5, 5, 15):
+        pipes = pipes.union(rod(cx + x, fin_y0 + 3, base_back, cz, 6))
+    out["heat_pipes"] = pipes
+    fin_h = F36_DEEP - 2 * FAN_T          # the fins' depth along the air
+    fins = cq.Workplane()
+    for k in range(int((fin_y1 - fin_y0) / 2.5)):
+        y = fin_y0 + k * 2.5
+        fins = fins.union(box(cx - F36_W / 2, cx + F36_W / 2, y, y + 0.5, cz - fin_h / 2, cz + fin_h / 2))
+    out["fins"] = fins
+    fans = cq.Workplane()
+    fy = (fin_y0 + fin_y1) / 2
+    for z0 in (cz - fin_h / 2 - FAN_T, cz + fin_h / 2):
+        f = box(cx - 60, cx + 60, fy - 57, fy + 57, z0, z0 + FAN_T)
+        f = f.cut(cq.Workplane().add(cq.Solid.makeCylinder(56, FAN_T + 2, cq.Vector(cx, fy, z0 - 1), cq.Vector(0, 0, 1))))
+        f = f.union(cq.Workplane().add(cq.Solid.makeCylinder(20, FAN_T, cq.Vector(cx, fy, z0), cq.Vector(0, 0, 1))))
+        fans = fans.union(f)
+    out["fans"] = fans
+    # Printed clamp: a frame round the base, as wide as the cell's share of the plate; bars behind catch the base.
+    c = span / 2 - 2
+    clamp = box(cx - c, cx + c, base_back - 3, back, cz - c, cz + c)
+    clamp = clamp.cut(box(cx - bx / 2 - 0.5, cx + bx / 2 + 0.5, base_back - 4, back + 1, cz - bz / 2 - 0.5, cz + bz / 2 + 0.5))
+    clamp = clamp.cut(box(cx - bx / 2 - 0.5, cx + bx / 2 + 0.5, base_back - 4, back + 1, cz - 8, cz + 8))   # heat pipes pass
+    clamp = clamp.cut(box(cx - bx / 2 + 4, cx + bx / 2 - 4, base_back - 4, base_back + 0.01, cz - bz / 2 + 4, cz + bz / 2 - 4))
+    screws = cq.Workplane()
+    d = span / 2 - make_plate.INSET
+    for x, z in ((cx + a, cz + b) for a in (-d, d) for b in (-d, d)):
+        clamp = clamp.cut(rod(x, base_back - 4, back + 1, z, 4.0))   # heat-set inserts
+        screws = screws.union(rod(x, base_back + 2, 0, z, 3)).union(rod(x, 0, 2, z, 5.5))
+    out["clamp"], out["nylon_screws"] = clamp, screws
+    return out
+
+
+def build(p, mount="post", cells=1):
+    """Every part: name -> (shape, colour, what it is). A cells x cells grid of cold cells behind one plate of side p."""
     h = p / 2
     parts = {}
-    holes = make_plate.holes(p)
-    back = -T - TEC_T                       # back of the module
+    t = T if cells == 1 else T_BIG
+    holes = make_plate.holes(p, cells)
+    centres = make_plate.centres(p, cells)
+    span = p / cells                         # each cell's share of the plate
+    back = -t - TEC_T                        # back of the modules
     # The plate, in the plane of the wall's face.
-    plate = box(-h, h, -T, 0, -h, h).edges("|Y").fillet(make_plate.CORNER)
+    plate = box(-h, h, -t, 0, -h, h).edges("|Y").fillet(make_plate.CORNER)
     for x, z in holes:
-        plate = plate.cut(rod(x, -T - 1, 1, z, make_plate.HOLE))
-    parts["plate"] = (plate, (0.08, 0.08, 0.09), "black anodized plate, made by SendCutSend")
-    parts["peltier"] = (box(-TEC / 2, TEC / 2, back, -T, -TEC / 2, TEC / 2), (0.93, 0.93, 0.9), "TEC1-12706")
-    foam = box(-h, h, back, -T, -h, h).cut(box(-TEC / 2 - 1, TEC / 2 + 1, back - 1, 0, -TEC / 2 - 1, TEC / 2 + 1))
+        plate = plate.cut(rod(x, -t - 1, 1, z, make_plate.HOLE))
+    parts["plate"] = (plate, (0.08, 0.08, 0.09), f"black anodized plate, {t:.3g} mm, made by SendCutSend")
+    foam = box(-h, h, back, -t, -h, h)
+    for cx, cz in centres:
+        foam = foam.cut(box(cx - TEC / 2 - 1, cx + TEC / 2 + 1, back - 1, 0, cz - TEC / 2 - 1, cz + TEC / 2 + 1))
     for x, z in holes:
         foam = foam.cut(rod(x, back - 1, 0, z, 6))
     parts["foam"] = (foam, (0.85, 0.75, 0.35), "closed-cell foam, cut to fit")
-    # Cooler, placeholder: copper base, four heat pipes running back, fins with a 120 mm fan under them blowing up.
-    bx, by, bz = BASE
-    base_back = back - by
-    parts["cooler_base"] = (box(-bx / 2, bx / 2, base_back, back, -bz / 2, bz / 2), (0.78, 0.45, 0.25), "cooler base (placeholder)")
-    pipes = cq.Workplane()
-    for x in (-15, -5, 5, 15):
-        pipes = pipes.union(rod(x, base_back - 150, base_back, 0, 6))
-    parts["heat_pipes"] = (pipes, (0.78, 0.45, 0.25), "heat pipes (placeholder)")
-    fins = cq.Workplane()
-    for k in range(42):
-        y = base_back - 25 - k * 3
-        fins = fins.union(box(-60, 60, y - 0.5, y, -25, 25))
-    parts["fins"] = (fins, (0.75, 0.77, 0.8), "fin stack (placeholder: about 120 wide, 125 deep, 50 tall)")
-    fy = (base_back - 25 - 41 * 3 + base_back - 25) / 2
-    fan = box(-60, 60, fy - 60, fy + 60, -52, -27).cut(cq.Workplane().add(cq.Solid.makeCylinder(57, 30, cq.Vector(0, fy, -55), cq.Vector(0, 0, 1))))
-    fan = fan.union(cq.Workplane().add(cq.Solid.makeCylinder(20, 25, cq.Vector(0, fy, -52), cq.Vector(0, 0, 1))))
-    parts["fan_120"] = (fan, (0.2, 0.2, 0.22), "the cooler's 120 mm fan, blowing up through the fins")
-    # Printed clamp: a frame round the cooler's base; nylon screws pull the plate onto it. Bars behind catch the base.
-    clamp = box(-h, h, base_back - 3, back, -h, h).cut(box(-bx / 2 - 0.5, bx / 2 + 0.5, base_back - 4, back + 1, -bz / 2 - 0.5, bz / 2 + 0.5))
-    clamp = clamp.cut(box(-bx / 2 - 0.5, bx / 2 + 0.5, base_back - 4, back + 1, -8, 8))   # the heat pipes pass here
-    clamp = clamp.cut(box(-bx / 2 + 4, bx / 2 - 4, base_back - 4, base_back + 0.01, -bz / 2 + 4, bz / 2 - 4))
-    for x, z in holes:
-        clamp = clamp.cut(rod(x, base_back - 4, back + 1, z, 4.0))   # heat-set inserts
-    parts["clamp"] = (clamp, (0.32, 0.33, 0.36), "printed clamp, PETG")
-    screws = cq.Workplane()
-    for x, z in holes:
-        screws = screws.union(rod(x, base_back + 2, 0, z, 3)).union(rod(x, 0, 2, z, 5.5))
-    parts["nylon_screws"] = (screws, (0.95, 0.95, 0.92), "M3 nylon screws")
+    each = {k: cq.Workplane() for k in ("peltier", "cooler_base", "heat_pipes", "fins", "fans", "clamp", "nylon_screws")}
+    for cx, cz in centres:
+        for k, shape in cold_cell(cx, cz, back, span).items():
+            each[k] = each[k].union(shape)
+    n = len(centres)
+    parts["peltier"] = (each["peltier"], (0.93, 0.93, 0.9), "TEC1-12706" + (f", {n} of them" if n > 1 else ""))
+    parts["cooler_base"] = (each["cooler_base"], (0.78, 0.45, 0.25), "Arctic Freezer 36 base (size to measure)")
+    parts["heat_pipes"] = (each["heat_pipes"], (0.78, 0.45, 0.25), "Freezer 36 heat pipes (drawn simply)")
+    parts["fins"] = (each["fins"], (0.75, 0.77, 0.8), "Freezer 36 fins: 126 wide, ends 159 from the base (Arctic's drawing)")
+    parts["fan_120"] = (each["fans"], (0.2, 0.2, 0.22), "Freezer 36's two 120 mm fans, blowing up through the fins")
+    parts["clamp"] = (each["clamp"], (0.32, 0.33, 0.36), "printed clamp, ASA, one per cell")
+    parts["nylon_screws"] = (each["nylon_screws"], (0.95, 0.95, 0.92), "M3 nylon screws")
     # The chamber: a printed shell round the plate, a mist chamber below, a window in front.
     ix, iz0, iz1 = h + 10, -h - 10, h + 10          # frost chamber's inside
     mz0 = iz0 - WALL - 50                              # mist chamber's floor
@@ -181,7 +224,8 @@ def build(p, mount="post"):
     parts["sht45"] = (sht, (0.15, 0.35, 0.75), "SHT45 humidity sensor (Adafruit's model)")
     # Camera on four posts in front of the window, lens toward the plate.
     lens_x, lens_y = 14.4, 12.5
-    cam_y = LENS_AT + 7.65
+    global CAM_Y
+    CAM_Y = cam_y = lens_distance(p) + 7.65
     if (VENDOR / "Camera_module_3_std_model_simple.stp").exists():
         cam = cq.importers.importStep(str(VENDOR / "Camera_module_3_std_model_simple.stp"))
         cam = cam.translate((-lens_x, -lens_y, 0)).rotate((0, 0, 0), (1, 0, 0), -90).translate((0, cam_y, 0))
@@ -199,17 +243,26 @@ def build(p, mount="post"):
         parts["camera_holder"] = (holder, (0.32, 0.33, 0.36), "printed camera frame on four posts; the posts set the distance")
     else:
         parts.update(camera_post(iz1 + WALL, cam_y))
-    # Electronics bay above the cooler: the Pi 3A+ (from its drawing) and the H-bridge (placeholder).
-    ez0 = 45
-    bay = box(-75, 75, -170, -10, ez0, ez0 + 60).cut(box(-72, 72, -167, -13, ez0 + 3, ez0 + 61))
+    # Electronics bay above the coolers: the Pi 3A+ (from its drawing) and one motor driver per cell (placeholders).
+    # The 12 V supply stays outside, on the floor or behind: it is wired to the mains.
+    top_fans = max(cz for _, cz in centres) + (F36_DEEP - 2 * FAN_T) / 2 + FAN_T
+    ez0 = max(iz1 + WALL, top_fans) + 8
+    bw = max(150.0, p) / 2
+    bay = box(-bw, bw, -180, -10, ez0, ez0 + 60).cut(box(-bw + 3, bw - 3, -177, -13, ez0 + 3, ez0 + 61))
     parts["electronics_bay"] = (bay, (0.3, 0.3, 0.33, 0.6), "printed bay, open on top for now")
-    pi = box(-70, -5, -100, -44, ez0 + 6, ez0 + 7.4)
-    for x, y in ((-66.5, -96.5), (-8.5, -96.5), (-66.5, -47.5), (-8.5, -47.5)):
-        pi = pi.cut(cq.Workplane().add(cq.Solid.makeCylinder(1.375, 3, cq.Vector(x, y, ez0 + 5), cq.Vector(0, 0, 1))))
-    pi = pi.union(box(-62.5, -12.5, -50, -45, ez0 + 7.4, ez0 + 15.9))   # 40-pin header, 8.5 tall
-    pi = pi.union(box(-14, -1, -73, -60, ez0 + 7.4, ez0 + 14.5))        # USB-A, 7.1 tall, past the edge
+    px = -bw + 5
+    pi = box(px, px + 65, -100, -44, ez0 + 6, ez0 + 7.4)
+    for x, y in ((3.5, -96.5), (61.5, -96.5), (3.5, -47.5), (61.5, -47.5)):
+        pi = pi.cut(cq.Workplane().add(cq.Solid.makeCylinder(1.375, 3, cq.Vector(px + x, y, ez0 + 5), cq.Vector(0, 0, 1))))
+    pi = pi.union(box(px + 7.5, px + 57.5, -50, -45, ez0 + 7.4, ez0 + 15.9))   # 40-pin header, 8.5 tall
+    pi = pi.union(box(px + 56, px + 69, -73, -60, ez0 + 7.4, ez0 + 14.5))      # USB-A, 7.1 tall, past the edge
     parts["pi_3a"] = (pi, (0.1, 0.5, 0.2), "Raspberry Pi 3A+ (from its drawing)")
-    parts["h_bridge"] = (box(10, 60, -100, -50, ez0 + 6, ez0 + 31), (0.75, 0.2, 0.2), "BTS7960 H-bridge (placeholder, about 50 x 50)")
+    drivers = cq.Workplane()
+    for k in range(len(centres)):
+        x0 = px + 75 + (k % 4) * 52
+        y0 = -170 + (k // 4) * 60
+        drivers = drivers.union(box(x0, x0 + 45, y0, y0 + 55, ez0 + 3, ez0 + 23))
+    parts["h_bridge"] = (drivers, (0.75, 0.2, 0.2), "Cytron MD13S driver, one per cell (size to measure)")
     return parts
 
 
@@ -223,12 +276,12 @@ GROUPS = {
                "stop_ring": (0, 230, 20), "hose_clamp": (0, 200, 45), "camera_holder": (0, 200, 0)},
     "Electronics": {"electronics_bay": (0, 0, 60), "pi_3a": (0, 0, 110), "h_bridge": (0, 0, 110)},
 }
-PLACEHOLDER = {"cooler_base", "heat_pipes", "fins", "fan_120", "mister", "fan_40", "h_bridge"}
+PLACEHOLDER = {"cooler_base", "heat_pipes", "mister", "fan_40", "h_bridge"}
 
 
 def export(parts, cut=False):
     """STLs and an OpenSCAD file that colours them; with cut, one cut down the middle to show the stack."""
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     lines = []
     for name, (shape, colour, _) in parts.items():
         path = OUT / f"{name}.stl"
@@ -243,7 +296,7 @@ def export(parts, cut=False):
         for name, (shape, colour, _) in parts.items():
             solids = shape.solids().vals()
             if light and name == "camera":   # Raspberry Pi's file is 30 MB of detail; the web model gets a stand-in
-                shape = camera_standin(LENS_AT + 7.65)
+                shape = camera_standin(CAM_Y)
             rig.add(shape, name=name, color=cq.Color(*colour[:3], colour[3] if len(colour) > 3 else 1.0))
         return rig
     assembly(True).export(str(OUT / "frost_cell.glb"), tolerance=0.2, angularTolerance=0.4)
@@ -295,16 +348,21 @@ def parts_sheet(parts):
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--plate", type=float, default=80.0, help="plate's side, mm")
+    ap.add_argument("--cells", type=int, default=1, help="a cells x cells grid of cold cells behind one plate")
+    ap.add_argument("--plate", type=float, help="plate's side, mm: 80 for one cell, else cells x 130")
     ap.add_argument("--camera-mount", choices=("post", "frame"), default="post", help="one D-shaped post with a sliding carriage, or a frame on four posts")
     args = ap.parse_args()
-    parts = build(args.plate, args.camera_mount)
+    plate = args.plate or (80.0 if args.cells == 1 else args.cells * PITCH)
+    OUT = HERE / "out" / (f"{args.cells}x{args.cells}" if args.cells > 1 else "1-cell")
+    parts = build(plate, args.camera_mount, args.cells)
     export(parts)
-    # camera = eye x,y,z, centre x,y,z
-    render("cell.scad", "front.png", "300,430,160,0,-30,-25")
-    render("cell.scad", "back.png", "-380,-560,220,0,-60,-10")
-    render("cell_cut.scad", "cut.png", "560,-30,-10,0,-30,-10", full=True)
+    k = (plate + 160) / 240          # pull the views back for bigger rigs
+    view = lambda *v: ",".join(f"{a * k:.0f}" for a in v[:3]) + "," + ",".join(f"{a * k:.0f}" for a in v[3:])
+    render("cell.scad", "front.png", view(300, 430 + CAM_Y, 160, 0, -30, -25))
+    render("cell.scad", "back.png", view(-380, -560, 220, 0, -60, -10))
+    render("cell_cut.scad", "cut.png", view(560 + CAM_Y, -30, -10, 0, -30 + CAM_Y / 3, -10), full=True)
     parts_sheet(parts)
     for name, (_, _, what) in parts.items():
         print(f"{name:16} {what}")
