@@ -57,3 +57,31 @@ radiates to. The glass test is what checks them; then the model gets fitted.
 
 The crystal types in the table come from the handoff's recollection of
 Nakaya's diagram, not yet checked against Libbrecht.
+
+## A Peltier plate instead of the cooler (Dec 21, 2026)
+
+The cooler test above looks marginal for ferns, so a second rig is on the
+table: a black anodized aluminium plate on one TEC1-12706 Peltier module, on
+a CPU cooler, under a shallow closed box. The Pi sets the plate's temperature
+directly, and running the module backwards melts the frost.
+
+    .venv/bin/python frost/peltier.py                   plate sizes against heatsinks
+    .venv/bin/python frost/peltier.py --dt-max 55       the same with a weaker module
+    .venv/bin/python frost/peltier.py --run --plate-cm 8
+
+Predicted, not measured: 8 cm plate, closed box, room at 20 °C.
+
+| Module | Good tower cooler (0.15 K/W) | Small CPU cooler (0.3) | Cheap kit fins (0.5) |
+| --- | --- | --- | --- |
+| As good as its sheet (dT max 66 K) | −27 °C | −21 °C | −15 °C |
+| A bit worse (55 K) | −17 °C | −12 °C | −7 °C |
+| Much worse (45 K) | | −4 °C | +1 °C |
+
+- **The heatsink and the module's real strength decide it.** Plate size
+  matters less: 6 to 10 cm changes it by 2 to 3 °C.
+- **It is fast:** below −10 °C in 2 to 4 minutes, and melted in under a minute
+  backwards at 2 A. So runs of a few minutes, not half an hour.
+- **Wired straight to 12 V** it runs near its best current, about 4.7 A and
+  56 W, so a first test needs no controller.
+- Cheap modules are known to fall short of their sheet; by how much is what
+  the first test measures. Fit `--dt-max` to it.
