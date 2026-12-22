@@ -68,13 +68,13 @@ a Peltier module, a heat sink, and a printed ASA clamp whose tabs bolt to two
 
 | Layout | What it is |
 | --- | --- |
-| desk | the first test: one module on an Arctic Freezer 36, in a small 80/20 frame |
+| desk | the first test: one module on an Arctic Freezer 36, in a small 80/20 frame, with the chamber from cell.py in front and the camera on a 1010 post and printed bracket, lens 120 mm from the plate |
 | module | the same module on a 40 mm water block |
-| grid | four modules behind one 1/4 in plate; rows share the rail between them |
+| grid | four modules behind one 1/4 in plate, 96 mm apart |
 | row | four modules, each with its own plate, along one pair of rails |
 | scatter | six modules on rails at three heights, slid to uneven places |
 
-Only the clamp's back changes between the tower cooler and the water block.
+Only the clamp's back changes between the tower cooler and the water block. With water, the clamp bolts straight back into rails that sit behind the module, inside its outline, and the uprights stand inside the outer modules: from the front nothing shows past the plates, so a picture frame can sit close round them.
 Water runs from one pump and radiator to a supply and a return pipe behind
 each row, modules in parallel. Placeholders: the water block, pump, radiator,
 and the 80/20 profile (1010 assumed until Jesse confirms his).

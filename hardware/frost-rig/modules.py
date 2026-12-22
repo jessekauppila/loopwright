@@ -9,7 +9,7 @@ printed ASA clamp that holds them together with four nylon screws and bolts
 to two 80/20 rails with T-nuts. The clamp's front, screws and plate are the
 same in every layout; only its back changes with the heat sink.
 
-  desk     the first test: one module on an Arctic Freezer 36, standing in a small 80/20 frame
+  desk     the first test: one module on an Arctic Freezer 36 in a small 80/20 frame, with the chamber and the camera
   module   the reusable module: the same, on a 40 mm water block
   grid     four modules behind one 1/4 in plate: one picture, a gradient across it
   row      four modules, each with its own plate, along one pair of rails: a frieze
@@ -37,7 +37,8 @@ TEC, TEC_T = cell.TEC, cell.TEC_T
 FOOT = 80.0          # a module's footprint on the plate, and the clamp's outside: the 80 mm plate is one module
 HOLE_AT = FOOT / 2 - make_plate.INSET     # nylon screws at +-34, as in plate-80mm.dxf
 BLOCK = (40.0, 12.0)                      # water block: side, thickness
-RAIL_Z = FOOT / 2 + RAIL / 2              # rails' centres, above and below a module's centre
+RAIL_Z = FOOT / 2 + RAIL / 2              # desk: rails' centres above and below the module, beside the tower cooler
+RAIL_IN = FOOT / 2 - RAIL / 2             # water: rails' centres behind the module, inside its outline
 OUT = cell.HERE / "out" / "modules"
 COL = {"plate": (0.08, 0.08, 0.09), "peltier": (0.93, 0.93, 0.9), "foam": (0.85, 0.75, 0.35), "clamp": (0.32, 0.33, 0.36),
        "screws": (0.95, 0.95, 0.92), "block": (0.72, 0.74, 0.78), "copper": (0.78, 0.45, 0.25), "fins": (0.75, 0.77, 0.8),
@@ -72,10 +73,16 @@ def module(cx, cz, t, sink="water"):
     clamp = box(cx - h, cx + h, yc, b, cz - h, cz + h).cut(box(cx - ox, cx + ox, yc - 1, b + 1, cz - oz, cz + oz))
     lip = lambda s: box(cx - ox, cx + ox, yc, yc + 3, *sorted((cz + s * (oz - 5), cz + s * oz)))
     clamp = clamp.union(lip(1)).union(lip(-1))
-    # The tabs sit off-centre, the top one left and the bottom one right, so two rows can share the rail between them.
-    for s, tx in ((1, cx - 20), (-1, cx + 20)):
-        tab = box(tx - 15, tx + 15, yc, yc + 6, cz + h if s > 0 else cz - h - RAIL, cz + h + RAIL if s > 0 else cz - h)
-        clamp = clamp.union(tab).cut(rod(tx, yc - 1, yc + 7, cz + s * RAIL_Z, 6.6))     # 1/4-20 bolt into a T-nut
+    if sink == "water":
+        # Two 1/4-20 bolts straight back through the clamp into T-nuts in rails behind it: nothing sticks out past
+        # the plate. Bolt the clamp to the rails first, then the Peltier and plate go on with the nylon screws.
+        for s, tx in ((1, cx - 27), (-1, cx + 27)):
+            clamp = clamp.cut(rod(tx, yc - 1, b + 1, cz + s * RAIL_IN, 6.6)).cut(rod(tx, b - 7, b + 1, cz + s * RAIL_IN, 12))
+    else:
+        # On the desk the tower cooler fills the back, so tabs reach up and down to rails beside it.
+        for s, tx in ((1, cx - 20), (-1, cx + 20)):
+            tab = box(tx - 15, tx + 15, yc, yc + 6, cz + h if s > 0 else cz - h - RAIL, cz + h + RAIL if s > 0 else cz - h)
+            clamp = clamp.union(tab).cut(rod(tx, yc - 1, yc + 7, cz + s * RAIL_Z, 6.6))
     screws = cq.Workplane()
     for x, z in ((cx + a, cz + c) for a in (-HOLE_AT, HOLE_AT) for c in (-HOLE_AT, HOLE_AT)):
         foam = foam.cut(rod(x, b - 1, 0, z, 6))
@@ -84,7 +91,7 @@ def module(cx, cz, t, sink="water"):
     out.update(foam=foam, clamp=clamp, screws=screws)
     if sink == "water":
         blk = box(cx - BLOCK[0] / 2, cx + BLOCK[0] / 2, b - BLOCK[1], b, cz - BLOCK[0] / 2, cz + BLOCK[0] / 2)
-        for x in (cx - 10, cx + 10):
+        for x in (cx - 8, cx + 8):
             blk = blk.union(rod(x, b - BLOCK[1] - 16, b - BLOCK[1], cz, 8))            # barbs, out the back
         out["block"] = blk
     else:
@@ -101,16 +108,17 @@ def plate(size_x, size_z, t, cx=0.0, cz=0.0, centres=((0.0, 0.0),)):
     return p
 
 
-def frame(rows, x0, x1, yr, z_floor):
-    """Rails for each row (the given z of each module row), two uprights at x0 and x1 behind them, and feet."""
+def frame(rows, x0, x1, yr, z_floor, off=RAIL_Z, front=60):
+    """Rails for each row (the given z of each module row) at +-off, two uprights at x0 and x1 behind them, and feet
+    reaching front mm ahead of the rails."""
     rails = cq.Workplane()
-    zs = sorted({round(z + s * RAIL_Z, 3) for z in rows for s in (-1, 1)})
+    zs = sorted({round(z + s * off, 3) for z in rows for s in (-1, 1)})
     for z in zs:
         rails = rails.union(extrusion("x", x0 - RAIL / 2, x1 + RAIL / 2, yr - RAIL / 2, z))
     top = max(zs) + RAIL
     for x in (x0, x1):
         rails = rails.union(extrusion("z", z_floor, top, x, yr - RAIL * 1.5))
-        rails = rails.union(extrusion("y", yr - 260, yr + 60, x, z_floor - RAIL / 2))       # feet, front to back
+        rails = rails.union(extrusion("y", yr - 260, yr + front, x, z_floor - RAIL / 2))    # feet, front to back
     return rails
 
 
@@ -121,13 +129,14 @@ def water(mods, yr, z_floor, x_mid):
     rows = {}
     for cx, cz, y_barb in mods:
         rows.setdefault(cz, []).append(cx)
-        tubes = tubes.union(rod(cx - 10, y_sup, y_barb, cz, 8)).union(rod(cx + 10, y_ret, y_barb, cz, 8))
+        tubes = tubes.union(rod(cx - 8, y_sup, y_barb, cz, 8)).union(rod(cx + 8, y_ret, y_barb, cz, 8))
     unit_z = z_floor + 90
+    rx = (x_mid - 15, x_mid + 15)                                   # risers, in the middle, hidden behind
     for cz, xs in rows.items():
-        lo, hi = min(xs) - 10, max(xs) + 10
-        for y, xa, xb in ((y_sup, lo - 30, hi), (y_ret, lo, hi + 30)):
+        for y, x_r, d in ((y_sup, rx[0], -8), (y_ret, rx[1], 8)):
+            xa, xb = min(min(xs) + d, x_r), max(max(xs) + d, x_r)
             tubes = tubes.union(cq.Workplane().add(cq.Solid.makeCylinder(4, xb - xa, cq.Vector(xa, y, cz), cq.Vector(1, 0, 0))))
-        for x, y in ((lo - 30, y_sup), (hi + 30, y_ret)):          # risers down to the pump and radiator
+        for x, y in ((rx[0], y_sup), (rx[1], y_ret)):              # risers down to the pump and radiator
             z0, z1 = sorted((unit_z, cz))
             tubes = tubes.union(cq.Workplane().add(cq.Solid.makeCylinder(4, z1 - z0, cq.Vector(x, y, z0), cq.Vector(0, 0, 1))))
     ry = yr - RAIL * 2 - 60
@@ -142,9 +151,8 @@ def layout(name):
     if name in ("desk", "module"):
         places, plates = [(0.0, 0.0)], [(FOOT, FOOT, T1, 0.0, 0.0, ((0.0, 0.0),))]
     elif name == "grid":
-        pitch = 2 * RAIL_Z                        # rows share the rail between them
-        places = [(x, z) for x in (-48.0, 48.0) for z in (-pitch / 2, pitch / 2)]
-        plates = [(2 * 48 + FOOT + 12, pitch + FOOT + 12, T_BIG, 0.0, 0.0, tuple(places))]
+        places = [(x, z) for x in (-48.0, 48.0) for z in (-48.0, 48.0)]
+        plates = [(2 * 48 + FOOT + 12, 2 * 48 + FOOT + 12, T_BIG, 0.0, 0.0, tuple(places))]
     elif name == "row":
         places = [(x, 0.0) for x in (-195.0, -65.0, 65.0, 195.0)]
         plates = [(FOOT, FOOT, T1, x, z, ((x, z),)) for x, z in places]
@@ -169,11 +177,19 @@ def layout(name):
     parts["clamp"] = (kinds["clamp"], COL["clamp"], each("printed ASA clamp: four nylon screws to the plate, two T-nut bolts to the rails"))
     parts["nylon_screws"] = (kinds["screws"], COL["screws"], "M3 nylon screws")
     xs = [x for x, _ in places]
-    clear = FOOT / 2 + 25 if sink == "water" else cell.F36_W / 2 + RAIL / 2 + 4   # uprights clear the cooler's fins
+    # Water: the uprights stand inside the outer modules' outline, so nothing shows past the plates from the front.
+    # Desk: they stand outside the tower cooler's fins.
+    clear = -(FOOT / 2 - RAIL / 2) if sink == "water" else cell.F36_W / 2 + RAIL / 2 + 4
     x0, x1 = min(xs) - clear, max(xs) + clear
     rows = sorted({z for _, z in places})
-    z_floor = min(rows) - RAIL_Z - 200 if sink == "water" else min(rows) - 140
-    parts["frame"] = (frame(rows, x0, x1, yr, z_floor), COL["rail"], "80/20 1010 (assumed): rails for each row, two uprights, feet")
+    z_floor = min(rows) - RAIL_IN - 200 if sink == "water" else min(rows) - 140
+    if sink == "water":
+        parts["frame"] = (frame(rows, x0, x1, yr, z_floor, RAIL_IN), COL["rail"], "80/20 1010 (assumed): rails behind each row, two uprights, feet")
+    else:
+        cam_y = cell.lens_distance(FOOT) + 7.65
+        parts["frame"] = (frame(rows, x0, x1, yr, z_floor, RAIL_Z, front=cam_y + 30 - yr), COL["rail"],
+                          "80/20 1010 (assumed): two rails, two uprights, feet reaching forward to the camera")
+        desk_extras(parts, x0, x1, z_floor, cam_y)
     if sink == "tower":
         parts["cooler_base"] = (kinds["cooler_base"], COL["copper"], "Freezer 36 base (size to measure)")
         parts["heat_pipes"] = (kinds["heat_pipes"], COL["copper"], "Freezer 36 heat pipes")
@@ -188,6 +204,26 @@ def layout(name):
             parts["pump"] = (pump, COL["pump"], "12 V pump (placeholder)")
             parts["radiator"] = (rad, COL["fins"], "radiator and fan, one for every module (placeholder)")
     return parts
+
+
+CHAMBER = ("chamber", "light_strips", "window", "window_ring", "water_cup", "mister", "fan_40", "desiccant", "sht45")
+
+
+def desk_extras(parts, x0, x1, z_floor, cam_y):
+    """The desk test's chamber (cell.py's, round the 80 mm plate) and the camera on an 80/20 post in front of it."""
+    built = cell.build(FOOT)
+    for k in CHAMBER:
+        parts[k] = built[k]
+    parts["camera"] = (cell.camera_standin(cam_y), (0.1, 0.45, 0.2), "Camera Module 3, lens 120 mm from the plate (makers' file, simplified)")
+    # A crossbar between the feet, a post up from it, and a printed bracket from the post's top to the camera's holes.
+    zf = z_floor - RAIL / 2
+    yb = cam_y + 22
+    post = extrusion("x", x0, x1, yb, zf).union(extrusion("z", zf + RAIL / 2, -22, 0, yb))
+    parts["camera_post"] = (post, COL["rail"], "80/20 1010 crossbar and post: square, so the camera can't turn")
+    bracket = box(-RAIL / 2, RAIL / 2, cam_y + 3, yb + RAIL / 2, -22, -16).union(box(-14, 14, cam_y + 0.5, cam_y + 3, -22, 14))
+    bracket = bracket.cut(cq.Workplane().add(cq.Solid.makeCylinder(5.5, 10, cq.Vector(0, cam_y - 5, 0), cq.Vector(0, 1, 0))))
+    bracket = bracket.cut(cq.Workplane().add(cq.Solid.makeCylinder(3.3, 10, cq.Vector(0, yb, -25), cq.Vector(0, 0, 1))))
+    parts["camera_bracket"] = (bracket, COL["clamp"], "printed bracket: one T-nut bolt into the post, camera on M2 screws")
 
 
 def save(name, parts):
@@ -215,9 +251,12 @@ def save(name, parts):
 
 LAYOUTS = ("desk", "module", "grid", "row", "scatter")
 # For the 3D page: each part's group, and where it moves when the rig is pulled apart (mm, x y z).
-GROUP = {"plate": "Module", "nylon_screws": "Module", "foam": "Module", "peltier": "Module", "clamp": "Module", "frame": "Frame"}
+GROUP = {"plate": "Module", "nylon_screws": "Module", "foam": "Module", "peltier": "Module", "clamp": "Module", "frame": "Frame",
+         **{k: "Chamber" for k in CHAMBER}, "camera": "Camera", "camera_post": "Camera", "camera_bracket": "Camera"}
 APART = {"nylon_screws": (0, 90, 0), "plate": (0, 60, 0), "foam": (0, 32, 0), "peltier": (0, 12, 0), "clamp": (0, -20, 0),
-         "water_block": (0, -45, 0), "tubes": (0, -80, 0), "pump": (0, -110, 0), "radiator": (0, -110, 0), "frame": (0, -60, 0)}
+         "water_block": (0, -45, 0), "tubes": (0, -80, 0), "pump": (0, -110, 0), "radiator": (0, -110, 0), "frame": (0, -60, 0),
+         **{k: (0, 60, 0) for k in CHAMBER}, "window": (0, 90, 0), "window_ring": (0, 100, 0),
+         "camera": (0, 140, 0), "camera_bracket": (0, 140, 0), "camera_post": (0, 140, 0)}
 
 
 def main():
