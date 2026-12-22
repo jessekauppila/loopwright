@@ -1,7 +1,7 @@
 # Frost cell: a first assembly model
 
     ~/.venvs/cad/bin/python hardware/frost-rig/fetch_vendor.py   the makers' 3D files, into vendor/ (not in git)
-    ~/.venvs/cad/bin/python hardware/frost-rig/cell.py           STLs and three pictures, into out/ (not in git)
+    ~/.venvs/cad/bin/python hardware/frost-rig/cell.py           STLs, three pictures and a sheet of the printed parts, into out/ (not in git)
 
 The cell stands upright like a window, so it can grow into a wall piece.
 From the front: the camera on posts, an acrylic window, a 50 mm deep black

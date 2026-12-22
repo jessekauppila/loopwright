@@ -174,13 +174,39 @@ def export(parts, cut=False):
     (OUT / "cell_cut.scad").write_text("\n".join(cut) + "\n")
 
 
-def render(scad, png, camera, size=(1400, 1100), full=False):
-    more = ["--render", "--backend=manifold"] if full else []
+def render(scad, png, camera, size=(1400, 1100), full=False, fit=False):
+    more = (["--render", "--backend=manifold"] if full else []) + (["--viewall", "--autocenter"] if fit else [])
     r = subprocess.run([OPENSCAD, *more, "-o", str(OUT / png), f"--imgsize={size[0]},{size[1]}", f"--camera={camera}",
                         "--colorscheme=Tomorrow", "--projection=p", str(OUT / scad)], capture_output=True, text=True)
     bad = [l for l in r.stderr.splitlines() if any(w in l for w in ("ERROR", "NotManifold", "not closed", "Can't open"))]
     if r.returncode or bad:
         raise SystemExit(f"{png}: {bad or r.stderr[-400:]}")
+
+
+PRINTED = {"clamp": "ASA: it touches the cooler's warm base", "chamber": "PLA or ASA, black",
+           "window_ring": "PLA, black", "camera_holder": "PLA", "electronics_bay": "PLA"}
+
+
+def parts_sheet(parts):
+    """Each printed part on its own, in one picture, with its size."""
+    from PIL import Image, ImageDraw, ImageFont
+    tiles = []
+    for name, material in PRINTED.items():
+        (OUT / f"part_{name}.scad").write_text(f'color([0.55, 0.57, 0.62]) import("{name}.stl");\n')
+        bb = parts[name][0].val().BoundingBox()
+        render(f"part_{name}.scad", f"part_{name}.png", "0,0,0,62,0,215,500", (700, 560), fit=True)
+        tile = Image.open(OUT / f"part_{name}.png").convert("RGB")
+        d = ImageDraw.Draw(tile)
+        font = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 26)
+        small = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 20)
+        d.text((20, 16), name.replace("_", " "), fill=(20, 20, 20), font=font)
+        d.text((20, 50), f"{bb.xlen:.0f} wide x {bb.zlen:.0f} tall x {bb.ylen:.0f} deep mm", fill=(70, 70, 70), font=small)
+        d.text((20, 76), material, fill=(70, 70, 70), font=small)
+        tiles.append(tile)
+    sheet = Image.new("RGB", (700 * 3, 560 * 2), "white")
+    for k, tile in enumerate(tiles):
+        sheet.paste(tile, ((k % 3) * 700, (k // 3) * 560))
+    sheet.save(OUT / "printed_parts.png")
 
 
 def main():
@@ -193,6 +219,7 @@ def main():
     render("cell.scad", "front.png", "300,430,160,0,-30,-25")
     render("cell.scad", "back.png", "-380,-560,220,0,-60,-10")
     render("cell_cut.scad", "cut.png", "560,-30,-10,0,-30,-10", full=True)
+    parts_sheet(parts)
     for name, (_, _, what) in parts.items():
         print(f"{name:16} {what}")
     print(f"pictures in {OUT}")
