@@ -57,27 +57,24 @@ degrees, not measured. Each cell can run at its own temperature, which puts a
 gradient across one plate. The camera stands farther back on a bigger plate
 (`lens_distance`).
 
-## The cell and its box (`modules.py`)
+## The frost tile (`modules.py`)
 
-    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py     the cell, the box and the desk test, into out/modules/
+    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py     desk, tile, chamber and wall views, into out/modules/
 
 Decided Dec 22 (see `docs/decisions.md`); the module docstring describes
-every part. One Peltier module on a water block inside a 6 in square of 80/20
-1010. The cold parts hang off a 1/8 in aluminium back plate on four springs
-and press the Peltier onto a 6 in, 1/4 in black plate on the front, which
-stands off the square on printed pads with nylon screws. 1 in XPS foam board
-fills the square. The box hangs on the square by a tongue in the top rail's
-slot and two thumb screws; its bezel hides the plate's edges; LED bars in
-hoods rake light in through slits in swappable cards.
+every part. A tile is a printed, insulated body (200 mm square, fits the X2D)
+holding a 6 in, 1/4 in black plate against a front lip, with the Peltier and
+water block sprung forward from an aluminium back plate and XPS foam behind
+the plate. It hangs on a hardwood French cleat. The chamber (200 mm square,
+40 mm deep) holds to the tile by magnets; its glass sits behind a plain frame
+face, and its hollow side walls hide LED bars behind slit cards.
 
 | View | What it is |
 | --- | --- |
-| cell | the square, back plate, cradle, springs, block, Peltier, foam, black plate |
-| box | bezel, walls, window and ring, slit cards, light hoods, thumb screws, sensor |
-| desk | cell and box on an 80/20 stand, with mist unit, camera, pump and radiator |
+| desk | one tile and chamber on an 80/20 stand, with mist unit, camera, pump and radiator |
+| tile | the tile alone |
+| chamber | the chamber alone |
+| wall | six tiles in two rows on wall cleats, supply and return pipes behind each row |
 
-Printed parts: the cradle, standoff pads, box (about 160 mm, fits the X2D),
-window ring, slit cards, light hoods, mist tray and camera bracket.
-Placeholders: water block, springs, pump, radiator, mist unit, LED bars, and
-the 80/20 profile (1010 assumed until Jesse confirms his). In the model, x
-runs to the viewer's left when seen from the front.
+Placeholders: water block, springs, LED bars, magnets, mist unit, pump and
+radiator. In the model, x runs to the viewer's left when seen from the front.

@@ -54,23 +54,24 @@ whenever a decision is made, and move items out of "Open" when they close.
 - ~~**Frost: the rig is the Dometic cooler**~~ (replaced Dec 22, 2026 by the
   Peltier cartridge below). Every powered part near the meltwater still runs
   on low voltage, and the mains supply stays outside the piece.
-- **Frost: the cell is a Peltier module on a water block inside a 6 in
-  square of 80/20** (Dec 22, 2026). The cold parts hang off a flat plate
-  across the square's back on four springs, which press the Peltier onto a
-  black plate on the front. Why: the block-to-Peltier joint is made once and
-  left alone, the printed parts shrink to one small cradle, and the square
-  is the part that later pieces repeat. The black plate stands off the
-  square on printed pads with nylon screws, since clamped metal would leak
-  in more heat than a module pulls (rough estimate). The cavity is filled
-  with 1 in XPS foam board.
-- **Frost: the box is its own unit** that hangs on the square by a tongue in
-  the top rail's slot and locks with two thumb screws. Its bezel hides the
-  plate's edges, corners and screws; its window ring screws to its rim.
-  Why: it comes off without touching the plate or the cold parts.
-- **Frost: hidden raking light through a slit.** LED bars sit in hoods
-  outside the box and shine through a thin slit in a swappable card just in
-  front of the plate; the bars slide on a knob. Why: light from very low
-  makes frost's relief show, and this lets the angle be found by trying.
+- **Frost: the module is a tile that hangs on a wall like a deep shadow-box
+  frame** (Dec 22, 2026, replacing the 80/20 cell drawn earlier that day).
+  Why: the work is going into a gallery, so the machinery should be out of
+  sight, as in Haacke's Condensation Cube, and each module must stand on its
+  own. The tile is an insulated printed body: the black plate drops in from
+  behind against a thin front lip (no screws in it, no metal touching it),
+  and the Peltier on its water block hangs off an aluminium back plate on
+  springs. 1 in XPS foam board fills the rest. Tiles hang on hardwood French
+  cleats, one long cleat per row, with hoses in the gap behind. 80/20 is
+  kept for the desk stand only.
+- **Frost: the chamber is its own unit, held to the tile by magnets.** Its
+  front is a plain frame face with the glass held from behind by turn
+  buttons, as in a picture frame. Its side walls are hollow and hide the LED
+  bars, which shine through a slit in a card that forms the wall's inner
+  face; cards slide out the top to change the slit.
+- **Frost: the point is the patterns frost makes on its own, steered, not
+  forced.** Michel Winterberg's Melting (2024) is the closest precedent and
+  imposes digital symmetry; this work does not.
 - **Frost: no scattered layout.** Jesse ruled it out on Dec 22. Bigger pieces
   will repeat the cell; how is decided after one cell works.
 - **Frost: 80/20 for structure, DIN rail for the electrics** once there are
