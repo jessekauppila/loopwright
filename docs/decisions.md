@@ -51,8 +51,31 @@ whenever a decision is made, and move items out of "Open" when they close.
   single path.
 - **Burr: BurrTools and the printer come first; MuJoCo is for play and for
   finding twist shortcuts.** Why: a burr is a discrete search problem.
-- **Frost: the rig is the Dometic cooler**, and every powered part runs on
-  5 V. Why: nothing near the meltwater switches mains.
+- ~~**Frost: the rig is the Dometic cooler**~~ (replaced Dec 22, 2026 by the
+  Peltier cartridge below). Every powered part near the meltwater still runs
+  on low voltage, and the mains supply stays outside the piece.
+- **Frost: the cold source is a Peltier module on a water block, in a sprung
+  cartridge** (Dec 22, 2026). Why: the cartridge is one part that works on
+  its own with an 80 mm tile, or pressed against the back of a big plate, so
+  the first test carries straight into the art piece. Water beats a tower
+  cooler per module from about three modules up, and keeps the piece thin.
+- **Frost: a piece is one plate, held only at its border on an 80/20 frame,
+  with cartridges sprung against its back** from rails behind. Why: the
+  plate's face stays clean, cartridges can sit anywhere and move without
+  drilling, and springs keep the pressure even as printed parts creep. The
+  plate stands off the frame on printed pads with nylon screws: clamped
+  metal round the border would leak in more heat than a module pulls
+  (rough estimate).
+- **Frost: the chamber is its own unit** that slides over the 80/20 frame and
+  screws to its side slots, with the LED channels, gutter, mist inlet,
+  humidity sensor and window. Why: it comes off for cleaning or relighting
+  without touching the plate or cartridges.
+- **Frost: 80/20 for structure, DIN rail for the electrics** once there are
+  several drivers. Why: DIN rail is made for mounting power supplies, fuses
+  and terminals, and is too flimsy to carry the plate.
+- **Frost: start with one cartridge**, in a small copy of a piece (a 160 mm
+  plate, the chamber unit, the camera). Why: everything it teaches carries
+  over to the big piece.
 - **Mirrors and light painting are art pieces, not learning steps.** Why:
   they are mostly kinematics and aiming, which I already know.
 - **Do not build a shared toolkit first.** Why: a framework designed before

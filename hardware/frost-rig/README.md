@@ -57,24 +57,30 @@ degrees, not measured. Each cell can run at its own temperature, which puts a
 gradient across one plate. The camera stands farther back on a bigger plate
 (`lens_distance`).
 
-## Modules on 80/20 rails (`modules.py`)
+## The cartridge and the pieces built from it (`modules.py`)
 
-    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py     every layout, an exploded module and a sheet, into out/modules/
+    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py     every layout, an exploded cartridge and a sheet, into out/modules/
 
-The plan since Dec 22: test one module on the desk, then reuse it. A module
-is an 80 mm plate (the existing `plate-80mm.dxf`), four nylon screws, foam,
-a Peltier module, a heat sink, and a printed ASA clamp whose tabs bolt to two
-80/20 rails with T-nuts, so it can sit anywhere along them.
+Decided Dec 22 (see `docs/decisions.md`). A cartridge is a 40 mm water block
+and a Peltier module in a printed ASA frame, foam round the module, and four
+springs on screws between the frame and a carrier that bolts to two 80/20
+rails. The springs press the Peltier's face on whatever is in front of it.
 
 | Layout | What it is |
 | --- | --- |
-| desk | the first test: one module on an Arctic Freezer 36, in a small 80/20 frame, with the chamber from cell.py in front and the camera on a 1010 post and printed bracket, lens 120 mm from the plate |
-| module | the same module on a 40 mm water block |
-| grid | four modules behind one 1/4 in plate, 96 mm apart |
-| row | four modules, each with its own plate, along one pair of rails |
-| scatter | six modules on rails at three heights, slid to uneven places |
+| module | the cartridge alone, with an 80 mm tile (`plate-80mm.dxf`) screwed to its front |
+| desk | the first test: one cartridge behind a 160 mm, 1/4 in plate, chamber unit in front, camera on a 1010 post, pump and 120 mm radiator behind |
+| grid | four cartridges behind one 300 mm plate |
+| scatter | six cartridges behind one 440 x 360 mm plate, at uneven places |
 
-Only the clamp's back changes between the tower cooler and the water block. With water, the clamp bolts straight back into rails that sit behind the module, inside its outline, and the uprights stand inside the outer modules: from the front nothing shows past the plates, so a picture frame can sit close round them.
-Water runs from one pump and radiator to a supply and a return pipe behind
-each row, modules in parallel. Placeholders: the water block, pump, radiator,
-and the 80/20 profile (1010 assumed until Jesse confirms his).
+The plate is held only at its border: nylon 1/4-20 screws into the front
+slots of an 80/20 rectangle, standing off it on 5 mm printed pads, so no warm
+metal touches it. The chamber unit slides over that rectangle and screws into
+its side slots; it carries the LED channels, gutter, mist inlet, SHT45 and
+window. Pieces wider than about 240 mm print the chamber in sections.
+
+Predicted plate temperature (`frost/peltier.py`, one module, estimates):
+160 mm plate, -14 C with a 0.3 K/W loop, -17 C at 0.2 K/W.
+
+Placeholders: water block, pump, radiator, springs, mist unit, and the 80/20
+profile (1010 assumed until Jesse confirms his).
