@@ -1,24 +1,29 @@
-"""The frost tile: a self-contained module that hangs on a wall like a deep shadow-box frame.
+"""The frost module on two rails: a sandwich across two 80/20 rails, with a chamber that wraps round it.
 
     ~/.venvs/cad/bin/python hardware/frost-rig/modules.py            every view, into out/modules/
-    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py --only wall
+    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py --only big
 
-A tile is two units that meet at a plane:
+Decided Dec 22, 2026 (docs/decisions.md). Every printed part fixes to the rails with a ridge in a slot and a screw
+into a T-nut inside the slot; no screw passes through a rail.
 
-  the tile   an insulated printed body. The black plate drops into it from behind and rests against a thin lip at
-             the front, so no screw touches the plate. Behind the plate, a Peltier module on a water block sits in
-             a printed cradle, pushed forward by four springs from an aluminium back plate that screws into the
-             body's back. 1 in XPS foam board fills the rest. A hardwood French cleat on the back hangs it.
-  the chamber  a printed box that sits on the tile's front, held by hidden magnets. Its front is a plain frame
-             face; the glass sits in a recess behind it, held by turn buttons, as in a picture frame. Each side
-             wall is hollow: an LED bar inside shines through a 2 mm slit in a card that forms the wall's inner
-             face, just in front of the plate, so light skims across it. Cards slide out through the top.
+  rails      two 80/20 1010 rails, above and below the plate. The spine. A taller piece adds a rail in the middle.
+  plate      black anodized 6061, 1/4 in, a plain rectangle. It slides in from the side, like a sheet of film into a
+             film holder, along grooves in two printed strips that sit in the rails' front slots; a printed latch
+             closes the open end. Only plastic touches it.
+  module     a Peltier on a water block in a printed cradle, pushed onto the plate's back by four spring screws from
+             a printed back plate that sits in the rails' back slots. 1 in XPS foam fills the space between the rails.
+  chamber    a printed box, open at the back, that slides over the sandwich: ridges on its top and bottom ride in
+             the rails' top and bottom slots, and a thumb screw into a T-nut locks it. Gasket cord where it meets
+             the plate. Double glass, put in from inside and held by snap tabs, with a warming strip at the outer
+             pane's edge. A light housing on each side: an LED bar behind two blades that slide in a track, the
+             gap between them the slit. A mist chamber in the floor; ports underneath.
 
-Views: desk (one tile on a small 80/20 stand, mist unit below, camera in front, pump and radiator behind), tile
-(the tile alone), chamber (the chamber alone), wall (six tiles in two rows on wall cleats, plumbing behind them).
+Views: desk (one module on an 80/20 stand, camera in front, mister, pump and radiator), module (the sandwich alone),
+chamber (the chamber alone), big (18 x 12 in plate, three rails, six modules, one chamber, on a wall), quick (stage 1:
+a Peltier on a CPU cooler under a small offcut, on the desk).
 
-Placeholders: water block (40 x 40 x 12), springs, LED bars, mist unit, pump, radiator, magnets. x runs to the
-viewer's left when seen from the front, y toward the viewer, z up; the black plate's face is at y = 0. mm.
+Placeholders: water block (40 x 40 x 12), springs, LED bars, mister, pump, radiator, CPU cooler. x runs to the
+viewer's left when seen from the front, y toward the viewer, z up; the plate's face is at y = 0. mm.
 """
 import argparse
 import json
@@ -26,35 +31,51 @@ import json
 import cadquery as cq
 
 import cell
-from cell import box, rod
 
-W = 200.0                          # tile and chamber, outside, square
-P, T = 152.4, cell.T_BIG           # black plate: 6 in square, 1/4 in
-OPEN = 70.0                        # half the opening the camera sees through, front lip and frame alike
-LIP = 2.0
-TEC, TEC_T = cell.TEC, cell.TEC_T
-BLOCK, BLOCK_T = 40.0, 12.0
-YBP = -T - 25.4 - 0.25             # back plate's front face: one inch of foam behind the plate
-BACK_T = 3.175
-YT = YBP - BACK_T                  # tile's back
-CLEAT = 38.0                       # 1.5 in hardwood cleats: also the gap behind the tile for hoses
-YW = YT - CLEAT                    # the wall
-DEPTH = 40.0                       # chamber: front lip to the glass
-Y0 = LIP                           # chamber's back face, on the tile's front
-YG = Y0 + DEPTH                    # glass's front
-FACE = 6.0                         # frame face
-SIDE = 16.0                        # hollow side walls
 RAIL = 25.4
+T = 6.35                              # plate
+GAP = 3.0                             # air behind the plate, in front of the rails
+YRF = -T - GAP                        # rails' front face
+YRB = YRF - RAIL                      # rails' back face
+YRC = (YRF + YRB) / 2
+TEC, TEC_T, BLOCK = 40.0, 3.8, 12.0
+BP = 5.0                              # printed back plate
+Y_CH = 4.5                            # chamber's back edge (gasket in front of the strips)
+Y_IN = 40.5                           # front of the chamber's hollow
+Y_G1, Y_G2 = 42.5, 51.5               # inner and outer panes' backs; 3 mm panes, 6 mm gap
+Y_FACE = 55.5                         # frame face, 6 mm; 1 mm behind it for the warming strip
 OUT = cell.HERE / "out" / "modules"
-COL = {"plate": (0.08, 0.08, 0.09), "peltier": (0.93, 0.93, 0.9), "foam": (0.95, 0.6, 0.7), "body": (0.9, 0.9, 0.88),
-       "asa": (0.32, 0.33, 0.36), "steel": (0.7, 0.72, 0.75), "block": (0.72, 0.74, 0.78), "spring": (0.85, 0.6, 0.3),
-       "alu": (0.8, 0.82, 0.85), "wood": (0.72, 0.55, 0.36), "rail": (0.62, 0.64, 0.68), "tube": (0.55, 0.75, 0.95),
+COL = {"plate": (0.08, 0.08, 0.09), "peltier": (0.93, 0.93, 0.9), "foam": (0.95, 0.6, 0.7), "print": (0.87, 0.82, 0.74),
+       "asa": (0.32, 0.33, 0.36), "steel": (0.25, 0.26, 0.28), "block": (0.72, 0.74, 0.78), "spring": (0.85, 0.6, 0.3),
+       "tnut": (0.8, 0.5, 0.2), "rail": (0.62, 0.64, 0.68), "tube": (0.55, 0.75, 0.95), "drain": (0.55, 0.75, 0.6),
        "pump": (0.25, 0.45, 0.7), "fins": (0.75, 0.77, 0.8), "glass": (0.7, 0.85, 0.95, 0.3), "led": (1.0, 0.85, 0.4),
-       "mist": (0.85, 0.9, 1.0), "frame": (0.93, 0.93, 0.91), "card": (0.15, 0.15, 0.16), "magnet": (0.55, 0.55, 0.6),
-       "wall": (0.96, 0.96, 0.95), "cam": (0.1, 0.45, 0.2)}
+       "mist": (0.85, 0.92, 1.0), "frame": (0.93, 0.93, 0.91), "blade": (0.48, 0.42, 0.33), "gasket": (0.15, 0.15, 0.16),
+       "warm": (0.85, 0.3, 0.3), "wall": (0.96, 0.96, 0.95), "cam": (0.1, 0.45, 0.2), "alu": (0.8, 0.82, 0.85)}
+
+
+def B(x0, x1, y0, y1, z0, z1):
+    x0, x1 = sorted((x0, x1)); y0, y1 = sorted((y0, y1)); z0, z1 = sorted((z0, z1))
+    return cell.box(x0, x1, y0, y1, z0, z1)
+
+
+def cyl(r, length, at, axis):
+    return cq.Workplane().add(cq.Solid.makeCylinder(r, length, cq.Vector(*at), cq.Vector(*axis)))
+
+
+def U(shapes):
+    out = None
+    for s in shapes:
+        out = s if out is None else out.union(s)
+    return out
+
+
+def ring(a, b, y0, y1, w):
+    """A rectangular loop, half-sizes a (x) and b (z), w wide, from y0 to y1."""
+    return B(-a, a, y0, y1, -b, b).cut(B(-a + w, a - w, y0 - 1, y1 + 1, -b + w, b - w))
 
 
 def extrusion(axis, a0, a1, c1, c2):
+    """80/20 1010 with a slot in each face. axis x: centred at y=c1, z=c2; axis z: at x=c1, y=c2; axis y: x=c1, z=c2."""
     e = RAIL / 2
     s = cq.Workplane("XY").rect(RAIL, RAIL).extrude(a1 - a0)
     for dx, dy, w, h in ((e - 2, 0, 4.2, 6.5), (-e + 2, 0, 4.2, 6.5), (0, e - 2, 6.5, 4.2), (0, -e + 2, 6.5, 4.2)):
@@ -66,201 +87,225 @@ def extrusion(axis, a0, a1, c1, c2):
     return s.rotate((0, 0, 0), (1, 0, 0), -90).translate((c1, a0, c2))
 
 
-def cyl(r, length, at, axis):
-    return cq.Workplane().add(cq.Solid.makeCylinder(r, length, cq.Vector(*at), cq.Vector(*axis)))
+class Piece:
+    """One plate's worth: plate half-sizes px, pz; rails run x from -rx to rx; modules at (x, z)."""
+
+    def __init__(self, px, pz, modules, rx, middle=False):
+        self.px, self.pz, self.modules, self.rx, self.middle = px, pz, modules, rx, middle
+        self.zr = pz + 3.8                         # outer rails' centres; the plate's edge sits 6 mm into the strips
+        self.ox, self.oz = px - 6.2, pz - 6.2      # the opening the camera sees
+        self.cx, self.cz = px + 24.0, self.zr + RAIL / 2 + 7.0   # chamber, outside
+        self.sx = px + 8.0                         # strips' length, each way
+
+    def rails_z(self):
+        return [-self.zr, self.zr] + ([0.0] if self.middle else [])
+
+    def sandwich(self):
+        p, px, pz, zr = {}, self.px, self.pz, self.zr
+        p["rails"] = (U(extrusion("x", -self.rx, self.rx, YRC, z) for z in self.rails_z()), "rail",
+                      "80/20 1010 rails: the spine" + (", with a middle rail behind the plate" if self.middle else ""))
+        p["plate"] = (B(-px, px, -T, 0, -pz, pz), "plate",
+                      f"black anodized 6061, 1/4 in, {2 * px / 25.4:.0f} x {2 * pz / 25.4:.0f} in, no holes: slides in from the side")
+        strips, latch, nuts, screws = [], [], [], []
+        for s in (1, -1):
+            g0, g1 = sorted((s * (pz - 6.2), s * (pz + 0.8)))          # the groove's z span
+            r0, r1 = sorted((s * (zr - RAIL / 2), s * (zr + RAIL / 2)))
+            b0, b1 = sorted((s * (pz + 0.8), s * (zr + RAIL / 2)))
+            strips.append(U([B(-self.sx, self.sx, YRF, -T - 0.3, r0, r1),                 # web against the rail
+                             B(-self.sx, self.sx, -T - 0.3, 2.3, b0, b1),                 # body beyond the plate's edge
+                             B(-self.sx, self.sx, 0.3, 2.3, g0, g1),                      # front lip over the plate's edge
+                             B(-self.sx, self.sx, YRF - 2, YRF, s * zr - 3, s * zr + 3),  # ridge into the front slot
+                             B(-self.sx, -px - 0.5, -T - 0.3, 0.3, g0, g1)]))             # closed end
+            latch.append(B(px + 0.5, self.sx, -T - 0.3, 0.3, g0, g1).union(B(self.sx, self.sx + 3, -T - 0.3, 2.3, g0 - 1, g1 + 1)))
+            for x in (-px + 25, 0, px - 25):
+                screws.append(cyl(1.5, 2.3 - YRF + 3.5, (x, 2.3, s * zr), (0, -1, 0)).union(cyl(3, 2.5, (x, 2.3, s * zr), (0, 1, 0))))
+                nuts.append(B(x - 5, x + 5, YRF - 4.0, YRF - 2.05, s * zr - 3, s * zr + 3))
+        p["strips"] = (U(strips), "print", "printed strips in the rails' front slots, grooved like a film holder: the plate slides along them")
+        p["latch"] = (U(latch), "asa", "printed latch closing the grooves' open end, like a film holder's flap")
+        p["strip_screws"] = (U(screws), "steel", "M5 screws from the strips into T-nuts in the front slots")
+        bays = [(-zr + RAIL / 2, zr - RAIL / 2)] if not self.middle else [(-zr + RAIL / 2, -RAIL / 2), (RAIL / 2, zr - RAIL / 2)]
+        foam = U(B(-self.sx, self.sx, YRB, YRF, a, b) for a, b in bays)
+        for mx, mz in self.modules:
+            foam = foam.cut(B(mx - 30, mx + 30, YRB - 1, YRF + 1, mz - 30, mz + 30))
+        p["foam"] = (foam, "foam", "1 in XPS board, cut 1-2 mm oversize and pressed in between the rails: trapped on every side, no glue")
+        pel, blk, crad, spr, sscr, back, bscr, hose = [], [], [], [], [], [], [], []
+        yb = -T - TEC_T - BLOCK                                           # block's back
+        for mx, mz in self.modules:
+            pel.append(B(mx - TEC / 2, mx + TEC / 2, -T - TEC_T, -T, mz - TEC / 2, mz + TEC / 2))
+            blk.append(B(mx - 20, mx + 20, yb, -T - TEC_T, mz - 20, mz + 20))
+            c = B(mx - 28, mx + 28, yb - 4, yb + 8, mz - 28, mz + 28).cut(B(mx - 20.3, mx + 20.3, yb, yb + 9, mz - 20.3, mz + 20.3))
+            for dx in (-10, 10):
+                c = c.cut(cell.rod(mx + dx, yb - 5, yb + 1, mz, 9))
+            crad.append(c)
+            for dx in (-24, 24):
+                for dz in (-24, 24):
+                    spr.append(cell.rod(mx + dx, YRB, yb - 4, mz + dz, 7).cut(cell.rod(mx + dx, YRB - 1, yb, mz + dz, 3.6)))
+                    sscr.append(cell.rod(mx + dx, YRB - BP - 3, yb + 4, mz + dz, 3).union(cell.rod(mx + dx, YRB - BP - 3, YRB - BP, mz + dz, 7)))
+            if self.middle:
+                z0, z1 = (0.4, zr + RAIL / 2) if mz > 0 else (-zr - RAIL / 2, -0.4)
+                x0, x1 = mx - 60, mx + 60
+            else:
+                z0, z1, x0, x1 = -zr - RAIL / 2, zr + RAIL / 2, -px, px
+            bp = B(x0, x1, YRB - BP, YRB, z0, z1)
+            for z in self.rails_z():
+                if z0 < z < z1:
+                    bp = bp.union(B(x0 + 8, x1 - 8, YRB, YRB + 2, z - 3, z + 3))
+                    for x in (x0 + 15, x1 - 15):
+                        bscr.append(cell.rod(x, YRB - BP - 3, YRB + 4, z, 5).union(cell.rod(x, YRB - BP - 3, YRB - BP, z, 9)))
+                        nuts.append(B(x - 5, x + 5, YRB + 2.05, YRB + 4, z - 3, z + 3))
+            for dx in (-24, 24):
+                for dz in (-24, 24):
+                    bp = bp.cut(cell.rod(mx + dx, YRB - BP - 1, YRB + 1, mz + dz, 3.4))
+            for dx in (-10, 10):
+                bp = bp.cut(cell.rod(mx + dx, YRB - BP - 1, YRB + 1, mz, 11))
+            back.append(bp)
+            low = -self.cz - 70
+            for k, dx in enumerate((-10, 10)):
+                yh = YRB - BP - 14 - 12 * k
+                hose.append(U([cell.rod(mx + dx, yh, yb, mz, 8), cyl(4, mz - low, (mx + dx, yh, low), (0, 0, 1)),
+                               cyl(9, 22, (mx + dx, yh, low - 22), (0, 0, 1))]))
+        n = len(pel)
+        p["peltier"] = (U(pel), "peltier", "Peltier module, 40 x 40 mm" + (f" ({n} of them)" if n > 1 else ""))
+        p["water_block"] = (U(blk), "block", "40 mm water block, G1/4 barbs on the back (placeholder)")
+        p["cradle"] = (U(crad), "asa", "printed cradle holding the water block")
+        p["springs"] = (U(spr), "spring", "compression springs, four per module: they press the Peltier onto the plate (placeholder)")
+        p["spring_screws"] = (U(sscr), "steel", "heatsink spring screws, M3, through the back plate into the cradle")
+        p["back_plate"] = (U(back), "asa", "printed back plate: ridges in the rails' back slots, screwed into T-nuts")
+        p["back_screws"] = (U(bscr), "steel", "M5 screws from the back plate into T-nuts in the back slots")
+        p["cooling_hoses"] = (U(hose), "tube", "10/13 mm hoses out the back and down, each ending in a quick-disconnect")
+        p["t_nuts"] = (U(nuts), "tnut", "T-nuts inside the slots: every screw stops in one")
+        return p
+
+    def chamber(self):
+        p, ox, oz, cx, cz, zr = {}, self.ox, self.oz, self.cx, self.cz, self.zr
+        hx, hz = cx - 4, cz - 4
+        sh = B(-cx, cx, YRB, Y_FACE + 6, -cz, cz)
+        sh = sh.cut(B(-hx, hx, YRB - 1, Y_CH, -zr - RAIL / 2 - 0.3, zr + RAIL / 2 + 0.3))   # open back over the sandwich
+        for z in self.rails_z():
+            sh = sh.cut(B(-cx - 1, cx + 1, YRB - 0.3, YRF + 0.3, z - RAIL / 2 - 0.3, z + RAIL / 2 + 0.3))
+        sh = sh.cut(B(-hx, hx, Y_CH, Y_IN, -hz, hz))                     # light housings and the space in front of the plate
+        sh = sh.cut(B(-ox, ox, Y_IN - 1, Y_FACE + 7, -oz, oz))           # the window
+        sh = sh.cut(B(-ox - 8.5, ox + 8.5, Y_IN - 0.5, Y_FACE, -oz - 8.5, oz + 8.5))   # glass recess
+        for s in (1, -1):                                                 # ridges riding in the rails' top and bottom slots
+            sh = sh.union(B(-hx + 10, hx - 10, YRC - 3, YRC + 3, s * (zr + RAIL / 2), s * (zr + RAIL / 2 - 2)))
+        for x in (-hx + 14, hx - 14):
+            sh = sh.cut(cyl(2.7, 20, (x, YRC, zr + RAIL / 2 - 1), (0, 0, 1)))
+        p["chamber"] = (sh, "frame", "printed chamber, open at the back: slides over the rails, its walls hide everything")
+        p["glass_inner"] = (B(-ox - 6, ox + 6, Y_G1, Y_G1 + 3, -oz - 6, oz + 6), "glass", "inner pane, 3 mm, put in from inside")
+        p["glass_outer"] = (B(-ox - 8, ox + 8, Y_G2, Y_G2 + 3, -oz - 8, oz + 8), "glass", "outer pane, 3 mm")
+        p["glass_gaskets"] = (ring(ox + 6, oz + 6, Y_G1 + 3, Y_G2, 3).union(ring(ox + 6, oz + 6, Y_G1 - 2, Y_G1, 2.5)),
+                              "gasket", "gasket cord in printed grooves: between the panes and behind the inner pane")
+        p["warm_strip"] = (ring(ox + 8, oz + 8, Y_G2 + 3, Y_FACE, 3), "warm", "warming strip round the outer pane's edge, hidden by the frame face")
+        tabs = []
+        for s in (1, -1):
+            for t in (-0.5, 0.5):
+                tabs.append(B(t * ox - 6, t * ox + 6, Y_IN - 3, Y_G1 - 2, s * (oz + 4), s * (oz + 8.5)))
+                tabs.append(B(s * (ox + 4), s * (ox + 8.5), Y_IN - 3, Y_G1 - 2, t * oz - 6, t * oz + 6))
+        p["snap_tabs"] = (U(tabs), "asa", "printed snap tabs holding the glass from inside (PETG)")
+        p["gasket"] = (ring(ox + 4, oz + 4, 2.3, Y_CH, 2.5), "gasket", "gasket cord where the chamber meets the plate and strips")
+        blades, leds = [], []
+        slit0, slit1 = Y_CH + 2.5, Y_CH + 5.5                             # a 3 mm slit, 7-10 mm in front of the plate
+        for s in (1, -1):
+            for y0, y1 in ((Y_CH, slit0), (slit1, Y_IN)):
+                blades.append(B(-ox, ox, y0, y1, s * oz, s * (oz + 1)))
+                blades.append(B(s * ox, s * (ox + 1), y0, y1, -oz, oz))
+            leds.append(B(-ox + 10, ox - 10, slit0 - 2, slit1 + 6, s * (hz - 6), s * (hz - 2)))
+            leds.append(B(s * (hx - 6), s * (hx - 2), slit0 - 2, slit1 + 6, -oz + 10, oz - 10))
+        p["blades"] = (U(blades), "blade", "two blades per side sliding in a track; the gap between them is the slit (card at first)")
+        p["led_bars"] = (U(leds), "led", "LED bar on each side, each on its own channel: the Pi switches sides on and off (placeholder)")
+        p["mist_plenum"] = (B(-ox + 20, ox - 20, Y_IN - 15, Y_IN - 4, -hz + 1, -oz - 6).cut(B(-ox + 22, ox - 22, Y_IN - 11, Y_IN - 9, -oz - 7, -oz - 3)),
+                            "mist", "mist chamber in the floor: mist rises through a slit by the glass")
+        p["gutter"] = (B(-ox, ox, 0.3, Y_CH, -oz, -oz + 2), "drain", "gutter at the plate's foot, sloping to the drain")
+        ports = [cyl(7, 14, (x, y, -cz - 14), (0, 0, 1)).union(cyl(4, 60, (x, y, -cz - 74), (0, 0, 1)))
+                 for x, y in ((-ox + 10, Y_CH + 1), (ox - 30, Y_IN - 10))]
+        p["ports"] = (U(ports), "tube", "push-fit G1/4 bulkheads underneath: drain (gutter) and mist in, tubes hanging below")
+        p["thumb_screws"] = (U(cyl(2.5, 18, (x, YRC, zr + RAIL / 2 - 1), (0, 0, 1)).union(cyl(7, 6, (x, YRC, cz + 4), (0, 0, 1)))
+                               for x in (-hx + 14, hx - 14)), "steel", "thumb screws locking the chamber to the rail's top slot")
+        return p
 
 
-def profile_x(points, x0, x1):
-    """A prism along x from x0 to x1 whose cross-section is the given (y, z) points."""
-    return cq.Workplane("YZ").polyline(points).close().extrude(x1 - x0).translate((x0, 0, 0))
-
-
-def wall_cleat(x0, x1):
-    """The wall's half of a French cleat: its top slopes down toward the wall, making a groove behind its front."""
-    return profile_x([(YW, 12), (YT - 1, 12), (YT - 1, 69), (YW, 32)], x0, x1)
-
-
-RING = [(x, z) for x in (-88, 0, 88) for z in (-88, 0, 88) if (x, z) != (0, 0)]
-
-
-def tile(hose_to=-140.0):
-    """One tile at the origin: name -> (shape, colour key, what)."""
-    h = W / 2
-    p = {}
-    c = P / 2 + 0.3
-    body = box(-h, h, YT, LIP, -h, h)
-    body = body.cut(box(-c, c, YBP, 0, -c, c))                        # the plate and foam go in from behind
-    body = body.cut(box(-OPEN, OPEN, -1, LIP + 1, -OPEN, OPEN))       # the front lip's opening
-    body = body.cut(box(-85, 85, YT - 1, YBP + 0.01, -85, 85))       # back recess for the back plate
-    for x, z in RING:
-        body = body.cut(rod(x, LIP - 3, LIP + 1, z, 10.2))            # magnets
-    for x, z in [(a, b) for a in (-80, 80) for b in (-80, 80)] + [(0, -80), (0, 80), (-80, 0), (80, 0)]:
-        body = body.cut(rod(x, YBP - 1, YBP + 8, z, 5.6))             # heat-set inserts for the back plate
-    p["tile_body"] = (body, "body", "printed body (PETG or ASA): the plate drops in from behind against a 2 mm lip; no screws touch the plate")
-    p["black_plate"] = (box(-P / 2, P / 2, -T, 0, -P / 2, P / 2).edges("|Y").fillet(3), "plate",
-                        "black anodized aluminium, 6 in square, 1/4 in, with no holes: the springs press it against the lip")
-    yp, yk = -T - TEC_T, -T - TEC_T - BLOCK_T
-    p["peltier"] = (box(-TEC / 2, TEC / 2, yp, -T, -TEC / 2, TEC / 2), "peltier", "TEC1-12706")
-    blk = box(-BLOCK / 2, BLOCK / 2, yk, yp, -BLOCK / 2, BLOCK / 2)
-    for x in (-8, 8):
-        blk = blk.union(rod(x, YT - 10, yk, 0, 8))
-    p["water_block"] = (blk, "block", "40 mm aluminium water block; its barbs come out through the back plate (placeholder)")
-    cr = 28.0
-    cradle = box(-cr, cr, yk - 2, yp + 2, -cr, cr).cut(box(-20.5, 20.5, yk, yp + 3, -20.5, 20.5)).cut(box(-14, 14, yk - 3, yk + 1, -14, 14))
-    springs, screws = cq.Workplane(), cq.Workplane()
-    for x, z in [(a, b) for a in (-24, 24) for b in (-24, 24)]:
-        cradle = cradle.cut(rod(x, yk - 3, yk + 5, z, 4.0))
-        springs = springs.union(rod(x, YBP, yk - 2, z, 7.5).cut(rod(x, YBP - 1, yk, z, 5.2)))
-        screws = screws.union(rod(x, YT - 2.5, yk + 3, z, 3)).union(rod(x, YT - 3, YT, z, 5.5))
-    p["cradle"] = (cradle, "asa", "printed cradle: holds the block and locates the Peltier")
-    p["springs"] = (springs, "spring", "four springs: push cradle, block and Peltier forward, so the plate is pressed evenly (placeholder)")
-    p["spring_screws"] = (screws, "steel", "M3 screws from behind, through the springs into the cradle; they only guide")
-    foam = box(-c + 0.3, c - 0.3, YBP, -T, -c + 0.3, c - 0.3).cut(box(-cr - 1, cr + 1, YBP - 1, 0, -cr - 1, cr + 1))
-    p["foam"] = (foam, "foam", "1 in XPS foam board, cut to fit: keeps room heat and damp air off the cold parts")
-    back = box(-85, 85, YT, YBP, -85, 85).edges("|Y").fillet(4)
-    bs = cq.Workplane()
-    for x, z in [(a, b) for a in (-80, 80) for b in (-80, 80)] + [(0, -80), (0, 80), (-80, 0), (80, 0)]:
-        back = back.cut(rod(x, YT - 1, YBP + 1, z, 4.4))
-        bs = bs.union(rod(x, YT - 2.5, YBP + 6, z, 4)).union(rod(x, YT - 3, YT, z, 7))
-    for x, z in [(a, b) for a in (-24, 24) for b in (-24, 24)]:
-        back = back.cut(rod(x, YT - 1, YBP + 1, z, 3.4))
-    for x in (-8, 8):
-        back = back.cut(rod(x, YT - 1, YBP + 1, 0, 11))
-    p["back_plate"] = (back, "alu", "1/8 in aluminium back plate: the cold stack hangs off it; unscrew it to lift everything out")
-    p["back_screws"] = (bs, "steel", "eight M4 screws into heat-set inserts in the body")
-    # Hardwood cleat on the back, its bottom sloping down toward the wall to drop into the wall cleat's groove.
-    p["tile_cleat"] = (profile_x([(YT, 70), (YT, 98), (YW + 1, 98), (YW + 1, 33)], -h + 10, h - 10), "wood",
-                       "hardwood French cleat, screwed to the back plate: the tile hangs by it")
-    hose = cq.Workplane()
-    for x, y in ((-8, YT - 14), (8, YT - 26)):                       # supply, return
-        hose = hose.union(cq.Workplane().add(cq.Solid.makeCylinder(4, -hose_to, cq.Vector(x, y, hose_to), cq.Vector(0, 0, 1))))
-        hose = hose.union(rod(x, y - 4, YT - 10, 0, 8))
-    p["hoses"] = (hose, "tube", "8 mm hoses: from the barbs, down in the gap behind the tile")
-    return p
-
-
-def chamber():
-    """The chamber, on the tile's front: name -> (shape, colour key, what)."""
-    h = W / 2
-    p = {}
-    inner = h - SIDE
-    shell = box(-h, h, Y0, YG + FACE, -h, h).cut(box(-inner, inner, Y0 - 1, YG, -h + 10, h - 10))
-    shell = shell.cut(box(-OPEN, OPEN, YG - 1, YG + FACE + 1, -OPEN, OPEN))                 # the frame's opening
-    shell = shell.cut(box(-inner - 2, inner + 2, YG - 3, YG, -h + 8, h - 8))                 # recess for the glass
-    for s in (-1, 1):                                                                         # hollow side walls
-        shell = shell.cut(box(*sorted((s * (inner + 0.01), s * (h - 3))), Y0 + 4, YG - 4, -h + 12, h - 12))
-        shell = shell.cut(box(*sorted((s * (inner - 0.01), s * (inner + 3.2))), Y0 + 4, YG - 4, -h + 12, h + 1))  # card slot, open at the top
-    for x, z in RING:
-        shell = shell.cut(rod(x, Y0 - 1, Y0 + 3, z, 10.2))
-    shell = shell.cut(cyl(6, 12, (-40, 20, -h - 1), (0, 0, 1)))                              # mist inlet, in the floor
-    shell = shell.cut(cyl(2.5, 12, (40, YG - 8, -h - 1), (0, 0, 1)))                         # drain, at the front
-    p["chamber"] = (shell, "frame", "printed chamber: a plain frame face in front, hollow sides for the lights; held on by magnets")
-    p["glass"] = (box(-inner - 1.8, inner + 1.8, YG - 3, YG, -h + 8.2, h - 8.2), "glass", "3 mm glass or acrylic, in a recess behind the frame face")
-    buttons = cq.Workplane()
-    for x in (-inner + 6, inner - 6):
-        for z in (-h + 14, h - 14):
-            buttons = buttons.union(box(x - 6, x + 6, YG - 6, YG - 3, z - 3, z + 3))
-    p["turn_buttons"] = (buttons, "asa", "four turn buttons, as on the back of a picture frame: they hold the glass in")
-    cards, leds = cq.Workplane(), cq.Workplane()
-    for s in (-1, 1):
-        card = box(*sorted((s * inner, s * (inner + 3))), Y0 + 4.2, YG - 4.2, -h + 12.2, h + 4)
-        card = card.cut(box(*sorted((s * (inner - 1), s * (inner + 4))), Y0 + 4.5, Y0 + 6.5, -OPEN, OPEN))   # the slit
-        cards = cards.union(card)
-        leds = leds.union(box(*sorted((s * (inner + 5), s * (inner + 11))), Y0 + 9, Y0 + 17, -h + 16, h - 16))
-    p["slit_cards"] = (cards, "card", "the side walls' inner faces: printed cards with a 2 mm slit about 7 mm in front of the plate; they slide out the top")
-    p["led_bars"] = (leds, "led", "LED bars hidden in the side walls; clip them at any depth (placeholder)")
-    mags = cq.Workplane()
-    for x, z in RING:
-        mags = mags.union(rod(x, Y0 - 3, Y0 - 0.1, z, 10)).union(rod(x, Y0 + 0.1, Y0 + 3, z, 10))
-    p["magnets"] = (mags, "magnet", "10 mm magnets, pairs in tile and chamber: the chamber pulls off by hand (placeholder)")
-    p["sensor"] = (box(-10, 10, 20, 37.8, h - 14.6, h - 10), (0.15, 0.35, 0.75), "SHT45 humidity sensor, under the top")
-    return p
-
-
-def place(parts_list, offsets):
-    """The same parts at several places: name -> (merged shape, colour, what)."""
-    out = {}
-    for name, (shape, col, what) in parts_list.items():
-        merged = cq.Workplane()
-        for x, z in offsets:
-            merged = merged.union(shape.translate((x, 0, z)))
-        out[name] = (merged, col, what + (f" ({len(offsets)} of them)" if len(offsets) > 1 else ""))
-    return out
+DESK = Piece(76.2, 76.2, [(0, 0)], 150.0)
+BIG = Piece(228.6, 152.4, [(x, z) for x in (-152.4, 0, 152.4) for z in (-76.2, 76.2)], 252.6, middle=True)
 
 
 def desk():
-    p = {}
-    h = W / 2
-    xs, zf = 130.0, -240.0                       # stand: uprights at +-xs, feet centred at zf
-    yu = YW - RAIL / 2
-    cam_y = cell.lens_distance(2 * OPEN) + 7.65
-    st = cq.Workplane()
-    for x in (-xs, xs):
-        st = st.union(extrusion("z", zf + RAIL / 2, 120, x, yu)).union(extrusion("y", -260, cam_y + 40, x, zf))
-    st = st.union(extrusion("x", -xs + RAIL / 2, xs - RAIL / 2, yu, 40))
-    st = st.union(extrusion("x", -xs + RAIL / 2, xs - RAIL / 2, 20, zf))
-    p["stand"] = (st, "rail", "80/20 1010 stand: the wall cleat bolts to its crossbar, as it would to a wall")
-    p["wall_cleat"] = (wall_cleat(-xs + RAIL / 2, xs - RAIL / 2), "wood", "hardwood wall cleat, bolted to the stand")
-    top = zf + RAIL / 2
-    p["mist_unit"] = (box(-75, -5, -10, 50, top + 4, top + 89), "mist", "mist unit: mister in a cup and a 40 mm fan (placeholder)")
-    p["mist_tray"] = (box(-80, 0, -14, 54, top, top + 4), "asa", "printed tray, bolted into the front crossbar's top slot")
-    p["mist_duct"] = (cyl(6, -h - (top + 89) + 2, (-40, 20, top + 89), (0, 0, 1)).cut(cyl(4.5, 400, (-40, 20, top), (0, 0, 1))),
-                      "tube", "12 mm duct up into the chamber's floor")
+    p, pc = {}, DESK
+    xs, zf = pc.rx + RAIL / 2, -280.0
+    up = U(extrusion("z", zf + RAIL / 2, pc.zr + 60, x, YRC) for x in (-xs, xs))
+    feet = U(extrusion("y", -260, 260, x, zf) for x in (-xs, xs)).union(extrusion("x", -xs + RAIL / 2, xs - RAIL / 2, -240, zf))
+    p["stand"] = (up.union(feet), "rail", "80/20 stand: the rails' ends bolt to two uprights with corner brackets")
+    cam_y = cell.lens_distance(2 * pc.oz) + 7.65
     yb = cam_y + 22
     post = extrusion("x", -xs + RAIL / 2, xs - RAIL / 2, yb, zf).union(extrusion("z", zf + RAIL / 2, -22, 0, yb))
-    br = box(-12.7, 12.7, cam_y + 3, yb + 12.7, -22, -16).union(box(-14, 14, cam_y + 0.5, cam_y + 3, -22, 14))
     p["camera"] = (cell.camera_standin(cam_y), "cam", f"Camera Module 3, lens {cam_y - 7.65:.0f} mm from the plate")
-    p["camera_post"] = (post, "rail", "80/20 crossbar and post: square, so the camera can't turn")
-    p["camera_bracket"] = (br, "asa", "printed camera bracket")
-    p["radiator"] = (box(-70, 70, -220, -168, top, top + 140), "fins", "120 mm radiator and fan (placeholder)")
-    p["pump"] = (box(75, 120, -215, -175, top, top + 40), "pump", "12 V pump (placeholder)")
+    p["camera_post"] = (post, "rail", "80/20 crossbar and post for the camera")
+    p["camera_bracket"] = (B(-12.7, 12.7, cam_y + 3, yb + 12.7, -22, -16).union(B(-14, 14, cam_y + 0.5, cam_y + 3, -22, 14)), "asa",
+                           "printed camera bracket")
+    top = zf + RAIL / 2
+    p["mister"] = (B(20, 90, 0, 70, top, top + 70), "mist", "ultrasonic mister in its water cup, with a small fan (placeholder)")
+    p["radiator"] = (B(-70, 70, -230, -178, top, top + 140), "fins", "120 mm radiator and fan (placeholder)")
+    p["pump"] = (B(80, 125, -225, -185, top, top + 40), "pump", "12 V pump and reservoir, G1/4 (placeholder)")
     return p
 
 
-def wall_view():
+def big():
+    p, pc = {}, BIG
+    yw = YRB - 60
+    p["wall"] = (B(-pc.cx - 200, pc.cx + 200, yw - 20, yw, -pc.cz - 260, pc.cz + 200), "wall", "the gallery wall")
+    p["wall_brackets"] = (U(B(x - 10, x + 10, yw, YRB, z - 8, z + 8) for z in pc.rails_z() for x in (-pc.px - 8, pc.px + 8)),
+                          "asa", "brackets from the rails' back slots to the wall")
+    low = -pc.cz - 70
+    p["manifolds"] = (U(cyl(6, 2 * pc.px + 40, (-pc.px - 20, YRB - BP - 14 - 12 * k, low - 30 - 16 * k), (1, 0, 0)) for k in (0, 1)),
+                      "tube", "supply and return pipes under the piece, in view: plumbing as part of the work")
+    return p
+
+
+def quick():
+    """Stage 1: a Peltier on a CPU cooler, a small aluminium offcut on top, lying on the desk, frost side up."""
     p = {}
-    pitch_x, pitch_z = 230.0, 240.0
-    spots = [(x, z) for x in (-pitch_x, 0, pitch_x) for z in (0, pitch_z)]
-    p.update(place(tile(hose_to=-60.0), spots))
-    p.update(place(chamber(), spots))
-    x0, x1 = -pitch_x - W / 2, pitch_x + W / 2
-    cleats = cq.Workplane()
-    pipes = cq.Workplane()
-    for z in (0, pitch_z):
-        cleats = cleats.union(wall_cleat(x0, x1).translate((0, 0, z)))
-        for dy in (-14, -26):
-            pipes = pipes.union(cq.Workplane().add(cq.Solid.makeCylinder(5, x1 - x0 - 4, cq.Vector(x0 + 2, YT + dy, z - 65), cq.Vector(1, 0, 0))))
-    p["wall_cleats"] = (cleats, "wood", "one hardwood cleat per row, screwed to the wall: tiles slide along it")
-    p["manifolds"] = (pipes, "tube", "supply and return pipes under each row, behind the tiles: hidden from the front")
-    p["wall"] = (box(x0 - 150, x1 + 150, YW - 20, YW, -W / 2 - 150, pitch_z + W / 2 + 150), "wall", "the gallery wall")
-    p["hoses"] = (p["hoses"][0], "tube", "8 mm hoses from each tile down to its row's pipes, behind the tile")
+    p["cooler"] = (B(-45, 45, -45, 45, 0, 40).union(B(-20, 20, -20, 20, 40, 46)), "fins", "a CPU cooler (placeholder)")
+    p["fan"] = (cyl(44, 15, (0, 0, -15), (0, 0, 1)), "asa", "92 mm fan")
+    p["peltier"] = (B(-20, 20, -20, 20, 46, 46 + TEC_T), "peltier", "Peltier module, TEC1-12706")
+    p["offcut"] = (B(-35, 35, -35, 35, 49.8, 56.15), "alu", "aluminium offcut, 70 mm, 1/4 in")
+    p["foam_ring"] = (B(-60, 60, -60, 60, 46, 49.8).cut(B(-21, 21, -21, 21, 45, 51)), "foam", "foam sheet round the Peltier, under the offcut")
+    p["clamp_screws"] = (U(cyl(1.5, 40, (x, y, 20), (0, 0, 1)) for x, y in ((-30, -30), (30, 30))), "steel",
+                         "two nylon screws clamping the offcut to the cooler")
+    p["probe"] = (cyl(1.5, 40, (0, -60, 57.5), (0, 1, 0)), "steel", "temperature probe taped to the offcut")
     return p
 
 
-GROUP = {**{k: "Tile" for k in ("tile_body", "black_plate", "peltier", "water_block", "cradle", "springs", "spring_screws",
-                                "foam", "back_plate", "back_screws", "tile_cleat", "hoses")},
-         **{k: "Chamber" for k in ("chamber", "glass", "turn_buttons", "slit_cards", "led_bars", "magnets", "sensor")},
-         **{k: "Stand" for k in ("stand", "wall_cleat", "wall_cleats", "wall")},
-         **{k: "Mist" for k in ("mist_unit", "mist_tray", "mist_duct")},
+GROUP = {**{k: "Sandwich" for k in ("rails", "plate", "strips", "latch", "strip_screws", "foam", "peltier", "water_block", "cradle",
+                                    "springs", "spring_screws", "back_plate", "back_screws", "cooling_hoses", "t_nuts")},
+         **{k: "Chamber" for k in ("chamber", "glass_inner", "glass_outer", "glass_gaskets", "warm_strip", "snap_tabs", "gasket",
+                                   "blades", "led_bars", "mist_plenum", "gutter", "ports", "thumb_screws")},
+         **{k: "Stand and wall" for k in ("stand", "wall", "wall_brackets")},
          **{k: "Camera" for k in ("camera", "camera_post", "camera_bracket")},
-         **{k: "Water" for k in ("radiator", "pump", "manifolds")}}
-APART = {"black_plate": (0, 40, 0), "peltier": (0, -20, 0), "water_block": (0, -45, 0), "cradle": (0, -60, 0), "springs": (0, -80, 0),
-         "spring_screws": (0, -105, 0), "foam": (0, -30, 0), "back_plate": (0, -95, 0), "back_screws": (0, -115, 0),
-         "tile_cleat": (0, -130, 0), "hoses": (0, -130, 0), "chamber": (0, 90, 0), "magnets": (0, 70, 0), "glass": (0, 150, 0),
-         "turn_buttons": (0, 130, 0), "slit_cards": (0, 110, 0), "led_bars": (0, 110, 0), "sensor": (0, 90, 0)}
-LAYOUTS = ("desk", "tile", "chamber", "wall")
+         **{k: "Water and mist" for k in ("mister", "radiator", "pump", "manifolds")},
+         **{k: "Quick test" for k in ("cooler", "fan", "offcut", "foam_ring", "clamp_screws", "probe")}}
+APART = {"plate": (190, 0, 0), "latch": (110, 0, 0), "foam": (0, -35, 0), "peltier": (0, -55, 0), "water_block": (0, -75, 0),
+         "cradle": (0, -95, 0), "springs": (0, -110, 0), "spring_screws": (0, -150, 0), "back_plate": (0, -130, 0),
+         "back_screws": (0, -150, 0), "cooling_hoses": (0, -130, 0), "strip_screws": (0, 25, 0),
+         "chamber": (0, 70, 0), "glass_inner": (0, 120, 0), "glass_gaskets": (0, 135, 0), "glass_outer": (0, 150, 0),
+         "warm_strip": (0, 160, 0), "snap_tabs": (0, 100, 0), "gasket": (0, 20, 0), "ports": (0, 70, 0), "thumb_screws": (0, 70, 40),
+         "offcut": (0, 0, 40), "clamp_screws": (0, 0, 60), "probe": (0, 0, 40)}
+APART_Q = {"offcut": (0, 0, 40), "clamp_screws": (0, 0, 60), "probe": (0, 0, 40), "peltier": (0, 0, 20), "foam_ring": (0, 0, 10)}
+LAYOUTS = ("desk", "module", "chamber", "big", "quick")
 
 
 def layout(name):
     parts = {}
-    if name in ("desk", "tile"):
-        parts.update(tile())
+    if name in ("desk", "module"):
+        parts.update(DESK.sandwich())
     if name in ("desk", "chamber"):
-        parts.update(chamber())
+        parts.update(DESK.chamber())
     if name == "desk":
         parts.update(desk())
-    if name == "wall":
-        parts.update(wall_view())
+    if name == "big":
+        parts.update(BIG.sandwich())
+        parts.update(BIG.chamber())
+        parts.update(big())
+    if name == "quick":
+        parts.update(quick())
     return {k: (s, COL[c] if isinstance(c, str) else c, w) for k, (s, c, w) in parts.items()}
 
 
@@ -276,16 +321,17 @@ def scad(d, parts, file, move=None, hide=()):
     for part, (_, colour, _) in parts.items():
         if part in hide:
             continue
-        dy = (move or {}).get(part, 0)
-        lines.append(f'color([{", ".join(f"{v:.2f}" for v in colour)}]) translate([0,{dy},0]) import("{part}.stl");')
+        dx, dy, dz = (move or {}).get(part, (0, 0, 0))
+        lines.append(f'color([{", ".join(f"{v:.2f}" for v in colour)}]) translate([{dx},{dy},{dz}]) import("{part}.stl");')
     (d / file).write_text("\n".join(lines) + "\n")
 
 
 def save(name, parts):
     d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
-    for old in d.glob("*.stl"):
+    for old in d.glob("*"):
         old.unlink()
+    apart = APART_Q if name == "quick" else APART
     for part, (shape, _, _) in parts.items():
         cq.exporters.export(shape, str(d / f"{part}.stl"), tolerance=0.05, angularTolerance=0.2)
     rig = cq.Assembly(name=f"frost_{name}")
@@ -294,21 +340,22 @@ def save(name, parts):
     rig.export(str(d / f"{name}.glb"), tolerance=0.2, angularTolerance=0.4)
     rig.export(str(d / f"{name}.step"))
     (d / f"{name}.json").write_text(json.dumps([{"name": p, "label": p.replace("_", " "), "what": w, "placeholder": "placeholder" in w,
-                                                 "group": GROUP.get(p, "Other"), "apart": APART.get(p, (0, 0, 0))}
+                                                 "group": GROUP.get(p, "Other"), "apart": apart.get(p, (0, 0, 0))}
                                                 for p, (_, _, w) in parts.items()], indent=1))
-    scad(d, parts, "view.scad")
+    glass = ("glass_inner", "glass_outer")
+    scad(d, parts, "view.scad", hide=glass)
     render(d / "view.scad", d / "front.png", "0,0,0,72,0,205,0")
     render(d / "view.scad", d / "back.png", "0,0,0,62,0,25,0")
-    if name in ("tile", "chamber"):
-        scad(d, parts, "apart.scad", {k: v[1] for k, v in APART.items()})
-        render(d / "apart.scad", d / "apart.png", "0,0,0,72,0,240,0" if name == "chamber" else "0,0,0,70,0,300,0")
+    if name in ("module", "chamber", "quick"):
+        scad(d, parts, "apart.scad", apart, hide=() if name == "chamber" else glass)
+        render(d / "apart.scad", d / "apart.png", "0,0,0,65,0,235,0" if name == "module" else "0,0,0,68,0,215,0")
 
 
 def sheet():
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 28)
-    tiles = [("desk test", OUT / "desk" / "front.png"), ("tile, pulled apart", OUT / "tile" / "apart.png"),
-             ("chamber, pulled apart", OUT / "chamber" / "apart.png"), ("six tiles on a wall", OUT / "wall" / "front.png")]
+    tiles = [("desk test", OUT / "desk" / "front.png"), ("the sandwich, pulled apart", OUT / "module" / "apart.png"),
+             ("the chamber, pulled apart", OUT / "chamber" / "apart.png"), ("scaled up: 18 x 12 in, six modules", OUT / "big" / "front.png")]
     out = Image.new("RGB", (1100, 850), "white")
     for k, (label, f) in enumerate(tiles):
         im = Image.open(f).convert("RGB").resize((550, 425))

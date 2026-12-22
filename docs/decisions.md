@@ -54,21 +54,35 @@ whenever a decision is made, and move items out of "Open" when they close.
 - ~~**Frost: the rig is the Dometic cooler**~~ (replaced Dec 22, 2026 by the
   Peltier cartridge below). Every powered part near the meltwater still runs
   on low voltage, and the mains supply stays outside the piece.
-- **Frost: the module is a tile that hangs on a wall like a deep shadow-box
-  frame** (Dec 22, 2026, replacing the 80/20 cell drawn earlier that day).
-  Why: the work is going into a gallery, so the machinery should be out of
-  sight, as in Haacke's Condensation Cube, and each module must stand on its
-  own. The tile is an insulated printed body: the black plate drops in from
-  behind against a thin front lip (no screws in it, no metal touching it),
-  and the Peltier on its water block hangs off an aluminium back plate on
-  springs. 1 in XPS foam board fills the rest. Tiles hang on hardwood French
-  cleats, one long cleat per row, with hoses in the gap behind. 80/20 is
-  kept for the desk stand only.
-- **Frost: the chamber is its own unit, held to the tile by magnets.** Its
-  front is a plain frame face with the glass held from behind by turn
-  buttons, as in a picture frame. Its side walls are hollow and hide the LED
-  bars, which shine through a slit in a card that forms the wall's inner
-  face; cards slide out the top to change the slit.
+- **Frost: the module is a sandwich across two 80/20 rails** (Dec 22, 2026,
+  replacing the printed tile drawn earlier that day). Why: the rails carry
+  everything, so nothing large has to be printed, and the same parts scale by
+  making the rails longer (wider) or adding a middle rail (taller). Every
+  printed part fixes with a ridge in a slot and a screw into a T-nut; no
+  screw passes through a rail.
+  - The black plate (6061, 1/4 in, anodized, no holes) slides in from the
+    side along grooves in printed strips on the rails' front, like film into
+    a film holder; a printed latch closes the open end. Only plastic touches it.
+  - The cold module (Peltier, water block, cradle) sits on spring screws on a
+    printed back plate in the rails' back slots. Several modules on one big
+    plate, each at its own temperature, is how the pattern gets steered.
+  - 1 in XPS foam, cut oversize, is pressed in between the rails: trapped on
+    every side, no glue.
+  - The chamber is a printed box, open at the back, that slides over the
+    sandwich on ridges in the rails' top and bottom slots and hides it all.
+    Gasket cord where it meets the plate and round the glass.
+- **Frost: light from all four sides**, each an LED bar on its own channel
+  behind two sliding blades; the gap is the slit, so both its width and its
+  distance from the plate can be set and logged. Card blades first.
+- **Frost: warm the glass, not the chamber.** Double glass with a warming
+  strip at the outer pane's edge, switched by the Pi from the humidity
+  reading. Warming the chamber would change the frost being studied.
+- **Frost: one plumbing standard, in view.** G1/4 ports and 10/13 mm soft
+  tubing for cooling, mist and drain alike; quick-disconnects on cooling.
+  Ports underneath, tubes hanging below as part of the piece.
+- **Frost: build in three stages.** (1) Quick test: a Peltier on a CPU cooler
+  under a small offcut, to see it frost and reverse. (2) Desk test: the full
+  6 in plate on the rails, water-cooled. (3) The chamber.
 - **Frost: the point is the patterns frost makes on its own, steered, not
   forced.** Michel Winterberg's Melting (2024) is the closest precedent and
   imposes digital symmetry; this work does not.

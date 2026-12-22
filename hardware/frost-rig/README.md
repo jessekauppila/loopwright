@@ -57,24 +57,45 @@ degrees, not measured. Each cell can run at its own temperature, which puts a
 gradient across one plate. The camera stands farther back on a bigger plate
 (`lens_distance`).
 
-## The frost tile (`modules.py`)
+## The frost module on two rails (`modules.py`)
 
-    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py     desk, tile, chamber and wall views, into out/modules/
+    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py     quick, desk, module, chamber and big views, into out/modules/
 
-Decided Dec 22 (see `docs/decisions.md`); the module docstring describes
-every part. A tile is a printed, insulated body (200 mm square, fits the X2D)
-holding a 6 in, 1/4 in black plate against a front lip, with the Peltier and
-water block sprung forward from an aluminium back plate and XPS foam behind
-the plate. It hangs on a hardwood French cleat. The chamber (200 mm square,
-40 mm deep) holds to the tile by magnets; its glass sits behind a plain frame
-face, and its hollow side walls hide LED bars behind slit cards.
+Decided Dec 22, 2026 (see `docs/decisions.md`); the module docstring describes
+every part. Flat drawings: https://claude.ai/artifact/XUKgYq2kn8ZhXgeNJwKyAT ;
+3D: https://claude.ai/artifact/VJC8R9d24TXijePr4B39nk
 
 | View | What it is |
 | --- | --- |
-| desk | one tile and chamber on an 80/20 stand, with mist unit, camera, pump and radiator |
-| tile | the tile alone |
+| quick | stage 1: a Peltier on a CPU cooler under a 70 mm offcut |
+| desk | stage 2 and 3: one 6 in plate on two rails, chamber, stand, camera, mister, pump, radiator |
+| module | the sandwich alone: rails, strips, plate, latch, foam, cold module, back plate |
 | chamber | the chamber alone |
-| wall | six tiles in two rows on wall cleats, supply and return pipes behind each row |
+| big | 18 x 12 in plate, three rails, six modules, one chamber, on a wall |
 
-Placeholders: water block, springs, LED bars, magnets, mist unit, pump and
-radiator. In the model, x runs to the viewer's left when seen from the front.
+Placeholders: water block, springs, LED bars, mister, pump, radiator, CPU
+cooler. Screws are drawn without holes. Measure the 80/20 (outside size, slot
+opening, lip thickness) before printing anything that rides in a slot.
+
+### Stages and cost (Dec 22, 2026; estimates, prices not re-checked)
+
+| Stage | What | Answers | Cost |
+| --- | --- | --- | --- |
+| 1. Quick test | Peltier, CPU cooler, aluminium offcut, 12 V supply, H-bridge, thermometer | does it frost, how fast, does it reverse | about $40-70 |
+| 2. Desk test | 6 in plate on the rails, water-cooled, foam, sensors | how cold and how even at full size; cycle times | about $245-340 |
+| 3. Chamber | glass, four-side lights, mist, gaskets, warming strip | steering and imaging | about $170-275 |
+
+Calculated, not measured: the 6 in plate reaches about -14 C with a decent
+water cooler; a cycle (cool, then reverse to clear) takes roughly 20-35 min.
+
+### Where to get the plate (searched Dec 22, 2026; no quotes taken)
+
+- McMaster-Carr 7083T31: black anodized 6061 bar, 1/4 x 6 in, cut to length:
+  a 6 x 6 in plate with no holes, next-day. Only 6 or 12 in wide.
+- SendCutSend: 6061 at 0.250 in with black Type II anodize, up to 23 x 23 in,
+  but anodized parts need one hanging hole (0.063 in min): put it in a corner
+  the strips cover. Edges come out black.
+- Xometry: pre-anodized black 6061, 0.063-0.500 in, laser cut: no hole, but
+  cut edges likely bare.
+- Plain 6061 1/4 in plate (Zoro, Online Metals, Metals Depot) plus a local
+  anodizer, for sizes past 23 in.
