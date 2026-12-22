@@ -56,3 +56,25 @@ lower row warms the air the row above it breathes; a rough estimate is a few
 degrees, not measured. Each cell can run at its own temperature, which puts a
 gradient across one plate. The camera stands farther back on a bigger plate
 (`lens_distance`).
+
+## Modules on 80/20 rails (`modules.py`)
+
+    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py     every layout, an exploded module and a sheet, into out/modules/
+
+The plan since Dec 22: test one module on the desk, then reuse it. A module
+is an 80 mm plate (the existing `plate-80mm.dxf`), four nylon screws, foam,
+a Peltier module, a heat sink, and a printed ASA clamp whose tabs bolt to two
+80/20 rails with T-nuts, so it can sit anywhere along them.
+
+| Layout | What it is |
+| --- | --- |
+| desk | the first test: one module on an Arctic Freezer 36, in a small 80/20 frame |
+| module | the same module on a 40 mm water block |
+| grid | four modules behind one 1/4 in plate; rows share the rail between them |
+| row | four modules, each with its own plate, along one pair of rails |
+| scatter | six modules on rails at three heights, slid to uneven places |
+
+Only the clamp's back changes between the tower cooler and the water block.
+Water runs from one pump and radiator to a supply and a return pipe behind
+each row, modules in parallel. Placeholders: the water block, pump, radiator,
+and the 80/20 profile (1010 assumed until Jesse confirms his).
