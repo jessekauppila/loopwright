@@ -57,30 +57,27 @@ degrees, not measured. Each cell can run at its own temperature, which puts a
 gradient across one plate. The camera stands farther back on a bigger plate
 (`lens_distance`).
 
-## The cartridge and the pieces built from it (`modules.py`)
+## The cell and its box (`modules.py`)
 
-    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py     every layout, an exploded cartridge and a sheet, into out/modules/
+    ~/.venvs/cad/bin/python hardware/frost-rig/modules.py     the cell, the box and the desk test, into out/modules/
 
-Decided Dec 22 (see `docs/decisions.md`). A cartridge is a 40 mm water block
-and a Peltier module in a printed ASA frame, foam round the module, and four
-springs on screws between the frame and a carrier that bolts to two 80/20
-rails. The springs press the Peltier's face on whatever is in front of it.
+Decided Dec 22 (see `docs/decisions.md`); the module docstring describes
+every part. One Peltier module on a water block inside a 6 in square of 80/20
+1010. The cold parts hang off a 1/8 in aluminium back plate on four springs
+and press the Peltier onto a 6 in, 1/4 in black plate on the front, which
+stands off the square on printed pads with nylon screws. 1 in XPS foam board
+fills the square. The box hangs on the square by a tongue in the top rail's
+slot and two thumb screws; its bezel hides the plate's edges; LED bars in
+hoods rake light in through slits in swappable cards.
 
-| Layout | What it is |
+| View | What it is |
 | --- | --- |
-| module | the cartridge alone, with an 80 mm tile (`plate-80mm.dxf`) screwed to its front |
-| desk | the first test: one cartridge behind a 160 mm, 1/4 in plate, chamber unit in front, camera on a 1010 post, pump and 120 mm radiator behind |
-| grid | four cartridges behind one 300 mm plate |
-| scatter | six cartridges behind one 440 x 360 mm plate, at uneven places |
+| cell | the square, back plate, cradle, springs, block, Peltier, foam, black plate |
+| box | bezel, walls, window and ring, slit cards, light hoods, thumb screws, sensor |
+| desk | cell and box on an 80/20 stand, with mist unit, camera, pump and radiator |
 
-The plate is held only at its border: nylon 1/4-20 screws into the front
-slots of an 80/20 rectangle, standing off it on 5 mm printed pads, so no warm
-metal touches it. The chamber unit slides over that rectangle and screws into
-its side slots; it carries the LED channels, gutter, mist inlet, SHT45 and
-window. Pieces wider than about 240 mm print the chamber in sections.
-
-Predicted plate temperature (`frost/peltier.py`, one module, estimates):
-160 mm plate, -14 C with a 0.3 K/W loop, -17 C at 0.2 K/W.
-
-Placeholders: water block, pump, radiator, springs, mist unit, and the 80/20
-profile (1010 assumed until Jesse confirms his).
+Printed parts: the cradle, standoff pads, box (about 160 mm, fits the X2D),
+window ring, slit cards, light hoods, mist tray and camera bracket.
+Placeholders: water block, springs, pump, radiator, mist unit, LED bars, and
+the 80/20 profile (1010 assumed until Jesse confirms his). In the model, x
+runs to the viewer's left when seen from the front.

@@ -54,28 +54,30 @@ whenever a decision is made, and move items out of "Open" when they close.
 - ~~**Frost: the rig is the Dometic cooler**~~ (replaced Dec 22, 2026 by the
   Peltier cartridge below). Every powered part near the meltwater still runs
   on low voltage, and the mains supply stays outside the piece.
-- **Frost: the cold source is a Peltier module on a water block, in a sprung
-  cartridge** (Dec 22, 2026). Why: the cartridge is one part that works on
-  its own with an 80 mm tile, or pressed against the back of a big plate, so
-  the first test carries straight into the art piece. Water beats a tower
-  cooler per module from about three modules up, and keeps the piece thin.
-- **Frost: a piece is one plate, held only at its border on an 80/20 frame,
-  with cartridges sprung against its back** from rails behind. Why: the
-  plate's face stays clean, cartridges can sit anywhere and move without
-  drilling, and springs keep the pressure even as printed parts creep. The
-  plate stands off the frame on printed pads with nylon screws: clamped
-  metal round the border would leak in more heat than a module pulls
-  (rough estimate).
-- **Frost: the chamber is its own unit** that slides over the 80/20 frame and
-  screws to its side slots, with the LED channels, gutter, mist inlet,
-  humidity sensor and window. Why: it comes off for cleaning or relighting
-  without touching the plate or cartridges.
+- **Frost: the cell is a Peltier module on a water block inside a 6 in
+  square of 80/20** (Dec 22, 2026). The cold parts hang off a flat plate
+  across the square's back on four springs, which press the Peltier onto a
+  black plate on the front. Why: the block-to-Peltier joint is made once and
+  left alone, the printed parts shrink to one small cradle, and the square
+  is the part that later pieces repeat. The black plate stands off the
+  square on printed pads with nylon screws, since clamped metal would leak
+  in more heat than a module pulls (rough estimate). The cavity is filled
+  with 1 in XPS foam board.
+- **Frost: the box is its own unit** that hangs on the square by a tongue in
+  the top rail's slot and locks with two thumb screws. Its bezel hides the
+  plate's edges, corners and screws; its window ring screws to its rim.
+  Why: it comes off without touching the plate or the cold parts.
+- **Frost: hidden raking light through a slit.** LED bars sit in hoods
+  outside the box and shine through a thin slit in a swappable card just in
+  front of the plate; the bars slide on a knob. Why: light from very low
+  makes frost's relief show, and this lets the angle be found by trying.
+- **Frost: no scattered layout.** Jesse ruled it out on Dec 22. Bigger pieces
+  will repeat the cell; how is decided after one cell works.
 - **Frost: 80/20 for structure, DIN rail for the electrics** once there are
   several drivers. Why: DIN rail is made for mounting power supplies, fuses
   and terminals, and is too flimsy to carry the plate.
-- **Frost: start with one cartridge**, in a small copy of a piece (a 160 mm
-  plate, the chamber unit, the camera). Why: everything it teaches carries
-  over to the big piece.
+- **Frost: test one cell and one box first**, with the camera, mist unit and
+  water loop on a small 80/20 stand. Why: everything it teaches carries over.
 - **Mirrors and light painting are art pieces, not learning steps.** Why:
   they are mostly kinematics and aiming, which I already know.
 - **Do not build a shared toolkit first.** Why: a framework designed before
