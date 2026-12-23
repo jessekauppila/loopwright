@@ -93,6 +93,18 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Frost: the point is the patterns frost makes on its own, steered, not
   forced.** Michel Winterberg's Melting (2024) is the closest precedent and
   imposes digital symmetry; this work does not.
+- **Frost: keep the rails from chilling.** The plate touches its printed
+  strips only on thin ribs, with air between, not along a flat groove. Why:
+  estimated, the flat groove would let the rails settle near 4 C and sweat
+  on the outside of the piece; ribs should keep them near 16 C. A thermistor
+  on a rail checks it in the desk test.
+- **Frost: double-walled chamber**, two printed skins with a sealed still-air
+  gap. Why: air-tightness against the dryer, steady chamber air (the
+  plate-to-air gap steers the frost), warm inner walls. Not for the cooling
+  budget, where walls matter little (about 8 W of 50, estimated).
+- **Frost: two humidity sensors, chamber and room**, none at the plate. Why:
+  the room shows what leaks in and explains run-to-run drift; a sensor at the
+  plate would frost over and can't reach the layer that matters.
 - **Frost: no scattered layout.** Jesse ruled it out on Dec 22. Bigger pieces
   will repeat the cell; how is decided after one cell works.
 - **Frost: 80/20 for structure, DIN rail for the electrics** once there are

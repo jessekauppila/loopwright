@@ -2,54 +2,350 @@
  "checked": "2026-12-22",
  "key": "listed = price read from the seller's page; search = from a search snippet, check it; est = estimate; ebay = live on eBay when checked in a browser, may have sold since",
  "stages": [
-  {"id": "1", "name": "Quick test", "question": "Does it frost, how fast, and does it reverse cleanly?", "low": 170, "high": 255,
+  {
+   "id": "1",
+   "name": "Quick test",
+   "question": "Does it frost, how fast, and does it reverse cleanly?",
+   "low": 190,
+   "high": 275,
    "parts": [
-    ["Peltier TEC1-12706, 5-pack", "Aideepen, Amazon", "$14.99", "listed", "https://www.amazon.com/dp/B078GSC2L1", "Cheap modules wear under heat-cool cycling: that's why five. Single ones ship from abroad on eBay at about $2-5."],
-    ["CPU tower cooler", "Cooler Master Hyper 212 EVO, used", "$10 + $6.41", "ebay", "https://www.ebay.com/itm/366879678947", "New: $29.99 at Newegg. Any tower cooler with a flat base works."],
-    ["Reversing driver (H-bridge)", "Pololu G2 18v17", "$44.95", "listed", "https://www.pololu.com/product/2991", "17 A, PWM to 100 kHz, well documented. Cheaper: Cytron MD10C (~$18 est) or BTS7960 2-pack ($13.99, Walmart)."],
-    ["Thermistors, 10k NTC, x6", "Adafruit #372", "$24", "listed", "https://www.digikey.com/en/products/detail/adafruit-industries-llc/372/6051772", "Taped to the plate under Kapton. Bare Eaton beads are $0.15-0.35 each."],
-    ["ADC for thermistors, x2", "Adafruit ADS1115 #1085", "$29.90", "listed", "https://www.adafruit.com/product/1085", "Four channels each, I2C to the Pi."],
-    ["Humidity sensor", "Adafruit SHT45 #5665", "$12.50", "listed", "https://www.digikey.com/en/products/detail/adafruit-industries-llc/5665/17831054", "The PTFE-membrane version (#6174, ~$17.65) copes better near 100%."],
-    ["12 V supply", "ATX breakout board + a PC supply you own", "~$15", "est", "https://core-electronics.com.au/atx-power-supply-breakout-board-24-20-pin.html", "If none on hand: Mean Well LRS-350-12, $32.50 at DigiKey."],
-    ["Fuse holders, 10-pack + 10 A fuses", "The Wires Zone ATC, Newegg", "$10.95 + ~$6", "listed", "https://www.newegg.com/the-wires-zone-atcfh12-10/p/1X0-003J-00089", "One fuse per Peltier line."],
-    ["Silica gel, 2 lb, colour-change", "Wisedry, Walmart", "$16.99", "listed", "https://www.walmart.com/ip/wisedry-Silica-Gel-Crystal-for-Flowers-Drying-2-LBS-Color-Indicating-Reusable/692813773", "Oven-recharge it. For the dry-first run under a clear box."],
-    ["Thermal paste + Kapton tape", "Arctic MX-4 4 g; TekLine Kapton 1/2 in", "$8.99 + $7.29", "listed", "https://www.microcenter.com/product/601938/4g_thermal_compound", ""],
-    ["Aluminium offcut, 1/4 in", "Speedy Metals 6061 flat bar 1/4 x 3 in, 12 in", "$8.80", "listed", "https://www.speedymetals.com/p-2249-14-x-3-6061-t6511-aluminum-extruded.aspx", "Cuts into four 3 in squares: scratch one, leave one plain."]
-   ]},
-  {"id": "2", "name": "Desk test", "question": "How cold and how even does the full 6 in plate get, and how long is a cycle?", "low": 285, "high": 360,
+    [
+     "Peltier TEC1-12706, 5-pack",
+     "Aideepen, Amazon",
+     "$14.99",
+     "listed",
+     "https://www.amazon.com/dp/B078GSC2L1",
+     "Cheap modules wear under heat-cool cycling: that's why five. Single ones ship from abroad on eBay at about $2-5."
+    ],
+    [
+     "CPU tower cooler",
+     "Cooler Master Hyper 212 EVO, used",
+     "$10 + $6.41",
+     "ebay",
+     "https://www.ebay.com/itm/366879678947",
+     "New: $29.99 at Newegg. Any tower cooler with a flat base works."
+    ],
+    [
+     "Reversing driver (H-bridge)",
+     "Pololu G2 18v17",
+     "$44.95",
+     "listed",
+     "https://www.pololu.com/product/2991",
+     "17 A, PWM to 100 kHz, well documented. Cheaper: Cytron MD10C (~$18 est) or BTS7960 2-pack ($13.99, Walmart)."
+    ],
+    [
+     "Thermistors, 10k NTC, x6",
+     "Adafruit #372",
+     "$24",
+     "listed",
+     "https://www.digikey.com/en/products/detail/adafruit-industries-llc/372/6051772",
+     "Taped to the plate under Kapton. Bare Eaton beads are $0.15-0.35 each."
+    ],
+    [
+     "ADC for thermistors, x2",
+     "Adafruit ADS1115 #1085",
+     "$29.90",
+     "listed",
+     "https://www.adafruit.com/product/1085",
+     "Four channels each, I2C to the Pi."
+    ],
+    [
+     "Humidity sensors, x2 (chamber + room)",
+     "Adafruit SHT45 #5665",
+     "$25.00",
+     "listed",
+     "https://www.digikey.com/en/products/detail/adafruit-industries-llc/5665/17831054",
+     "One in the chamber at mid-height, one in the room. The PTFE-membrane version (#6174, ~$17.65) copes better near 100%."
+    ],
+    [
+     "I2C splitter",
+     "Adafruit TCA9548A #2717",
+     "~$7",
+     "est",
+     "https://www.adafruit.com/product/2717",
+     "Both SHT45s share one fixed address. Or use the Pi's second I2C bus and skip this."
+    ],
+    [
+     "12 V supply",
+     "ATX breakout board + a PC supply you own",
+     "~$15",
+     "est",
+     "https://core-electronics.com.au/atx-power-supply-breakout-board-24-20-pin.html",
+     "If none on hand: Mean Well LRS-350-12, $32.50 at DigiKey."
+    ],
+    [
+     "Fuse holders, 10-pack + 10 A fuses",
+     "The Wires Zone ATC, Newegg",
+     "$10.95 + ~$6",
+     "listed",
+     "https://www.newegg.com/the-wires-zone-atcfh12-10/p/1X0-003J-00089",
+     "One fuse per Peltier line."
+    ],
+    [
+     "Silica gel, 2 lb, colour-change",
+     "Wisedry, Walmart",
+     "$16.99",
+     "listed",
+     "https://www.walmart.com/ip/wisedry-Silica-Gel-Crystal-for-Flowers-Drying-2-LBS-Color-Indicating-Reusable/692813773",
+     "Oven-recharge it. For the dry-first run under a clear box."
+    ],
+    [
+     "Thermal paste + Kapton tape",
+     "Arctic MX-4 4 g; TekLine Kapton 1/2 in",
+     "$8.99 + $7.29",
+     "listed",
+     "https://www.microcenter.com/product/601938/4g_thermal_compound",
+     ""
+    ],
+    [
+     "Aluminium offcut, 1/4 in",
+     "Speedy Metals 6061 flat bar 1/4 x 3 in, 12 in",
+     "$8.80",
+     "listed",
+     "https://www.speedymetals.com/p-2249-14-x-3-6061-t6511-aluminum-extruded.aspx",
+     "Cuts into four 3 in squares: scratch one, leave one plain."
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Desk test",
+   "question": "How cold and how even does the full 6 in plate get, and how long is a cycle?",
+   "low": 310,
+   "high": 390,
    "parts": [
-    ["Black anodized plate, 6 x 6 x 1/4 in", "McMaster-Carr 7083T31, cut to 6 in", "~$30-45", "est", "https://www.mcmaster.com/black-anodized-aluminum-bars", "No holes. Price shows only in a browser. Plain 6061 fallback: Zoro, $24.99."],
-    ["Pump with reservoir (D5)", "Thermaltake PR22-D5 combo, used", "$70 + $8.03", "ebay", "https://www.ebay.com/itm/168914921065", "Or Watercool Heatkiller D5-TOP + D5 pump, $85 + $10.42 (ebay.com/itm/198684261349). New clone: Barrow SPG40A-X, $88.71."],
-    ["Water block, 40 x 40 mm", "Kalolary pure copper, eBay", "$18.99", "ebay", "https://www.ebay.com/itm/257834847164", "Check its ports are G1/4. Made-for-Peltier option: Koolance PLT-UN40F, $80.07 at Performance-PCs. Avoid aluminium blocks with a copper radiator."],
-    ["Radiator, 120 mm", "Hardware Labs Black Ice SR2 120, used", "$28.50 + $15.43", "ebay", "https://www.ebay.com/itm/800956438094", "A classic. Or Barrow 120 copper, $20 + $11.80 (ebay.com/itm/127093378459); new Alphacool ST25 copper, $46.63."],
-    ["Fan, 120 mm PWM", "Arctic P12 PWM PST", "$11.99", "listed", "https://www.arctic.de/us/P12-PWM-PST/ACFAN00120A", "The Pi sets its speed."],
-    ["Fittings, 10/13 mm G1/4, x6", "Alphacool compression, deep black", "$25.32", "listed", "https://www.performance-pcs.com/products/alphacool-13-10-10x1-5mm-compression-fitting-g1-4-deep-black-ac-17078", "Used singles from $2 on eBay (ebay.com/itm/267112650316)."],
-    ["Soft tube 10/13 mm, 3 m, clear", "EK-Loop", "$23.75", "listed", "https://www.performance-pcs.com/products/ek-loop-soft-tube-10-13mm-3m-clear", "Buy tube new."],
-    ["Coolant additive", "Mayhems X1 Clear concentrate, 250 ml", "$9.99", "listed", "https://www.performance-pcs.com/products/mayhems-x1-clear-concentrate-250ml", "Biocide and corrosion inhibitor, mixed with distilled water."],
-    ["XPS foam, 1 in, 2 x 2 ft", "Owens Corning Foamular project panel", "$9.87", "search", "", "Home Depot item 315401957."],
-    ["1010 extrusion, 8 ft", "Tnutz EX-1010", "$21.12", "listed", "https://www.tnutz.com/product/ex-1010/", "$0.22 per inch; black is $0.32. T-nuts and screws already owned."],
-    ["Spring screws, M3", "CPU-cooler or printer-bed spring kit", "~$8", "est", "", ""]
-   ]},
-  {"id": "3", "name": "The chamber", "question": "Can we grow ferns on purpose, and steer them?", "low": 210, "high": 290,
+    [
+     "Black anodized plate, 6 x 6 x 1/4 in",
+     "McMaster-Carr 7083T31, cut to 6 in",
+     "~$30-45",
+     "est",
+     "https://www.mcmaster.com/black-anodized-aluminum-bars",
+     "No holes. Price shows only in a browser. Plain 6061 fallback: Zoro, $24.99."
+    ],
+    [
+     "Pump with reservoir (D5)",
+     "Thermaltake PR22-D5 combo, used",
+     "$70 + $8.03",
+     "ebay",
+     "https://www.ebay.com/itm/168914921065",
+     "Or Watercool Heatkiller D5-TOP + D5 pump, $85 + $10.42 (ebay.com/itm/198684261349). New clone: Barrow SPG40A-X, $88.71."
+    ],
+    [
+     "Water block, 40 x 40 mm",
+     "Kalolary pure copper, eBay",
+     "$18.99",
+     "ebay",
+     "https://www.ebay.com/itm/257834847164",
+     "Check its ports are G1/4. Made-for-Peltier option: Koolance PLT-UN40F, $80.07 at Performance-PCs. Avoid aluminium blocks with a copper radiator."
+    ],
+    [
+     "Radiator, 120 mm",
+     "Hardware Labs Black Ice SR2 120, used",
+     "$28.50 + $15.43",
+     "ebay",
+     "https://www.ebay.com/itm/800956438094",
+     "A classic. Or Barrow 120 copper, $20 + $11.80 (ebay.com/itm/127093378459); new Alphacool ST25 copper, $46.63."
+    ],
+    [
+     "Fan, 120 mm PWM",
+     "Arctic P12 PWM PST",
+     "$11.99",
+     "listed",
+     "https://www.arctic.de/us/P12-PWM-PST/ACFAN00120A",
+     "The Pi sets its speed."
+    ],
+    [
+     "Fittings, 10/13 mm G1/4, x6",
+     "Alphacool compression, deep black",
+     "$25.32",
+     "listed",
+     "https://www.performance-pcs.com/products/alphacool-13-10-10x1-5mm-compression-fitting-g1-4-deep-black-ac-17078",
+     "Used singles from $2 on eBay (ebay.com/itm/267112650316)."
+    ],
+    [
+     "Soft tube 10/13 mm, 3 m, clear",
+     "EK-Loop",
+     "$23.75",
+     "listed",
+     "https://www.performance-pcs.com/products/ek-loop-soft-tube-10-13mm-3m-clear",
+     "Buy tube new."
+    ],
+    [
+     "Coolant additive",
+     "Mayhems X1 Clear concentrate, 250 ml",
+     "$9.99",
+     "listed",
+     "https://www.performance-pcs.com/products/mayhems-x1-clear-concentrate-250ml",
+     "Biocide and corrosion inhibitor, mixed with distilled water."
+    ],
+    [
+     "XPS foam, 1 in, 2 x 2 ft",
+     "Owens Corning Foamular project panel",
+     "$9.87",
+     "search",
+     "",
+     "Home Depot item 315401957."
+    ],
+    [
+     "1010 extrusion, 8 ft",
+     "Tnutz EX-1010",
+     "$21.12",
+     "listed",
+     "https://www.tnutz.com/product/ex-1010/",
+     "$0.22 per inch; black is $0.32. T-nuts and screws already owned."
+    ],
+    [
+     "Spring screws, M3",
+     "CPU-cooler or printer-bed spring kit",
+     "~$8",
+     "est",
+     "",
+     ""
+    ],
+    [
+     "Three more thermistors + a third ADC",
+     "Adafruit #372 x3, ADS1115 #1085",
+     "$12 + $14.95",
+     "listed",
+     "https://www.adafruit.com/product/1085",
+     "For water in and out, inner glass and a rail (T6-T9): nine thermistors in all, twelve channels."
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "name": "The chamber",
+   "question": "Can we grow ferns on purpose, and steer them?",
+   "low": 215,
+   "high": 300,
    "parts": [
-    ["Glass, two panes", "Frame Destination 8 x 10 clear, cut down", "$8.02", "search", "", "Better: low-iron anti-reflective 6 x 6 sample, $9.95 each at Two Way Mirrors."],
-    ["LED strip, CRI 95+", "Yuji CRI-MAX 4000K 24 V, 5 m", "$34.13", "listed", "https://store.yujiintl.com/products/cri-max-cri-95-led-flexible-strip-4000k", "5600K, 128 LEDs/m: $79.60. A 24 V supply for the strip is needed too."],
-    ["LED switching, x4", "ProtoSupplies D4184 MOSFET module", "$5.16", "listed", "https://protosupplies.com/product/d4184-mosfet-control-module/", "One per side, PWM from the Pi."],
-    ["Quick-disconnects, 2 pairs", "Koolance QD3 G1/4, used", "~$60 with shipping", "ebay", "https://www.ebay.com/itm/287789320545", "Male $14.99 and female $14.99 (ebay.com/itm/287789320556), + $7.49 each. New Barrow pairs: $19.32."],
-    ["Bulkheads G1/4, x2 + fittings x4", "Alphacool deep black", "$15.82 + $16.88", "listed", "https://www.performance-pcs.com/products/alphacool-bulkhead-connector-g1-4-deep-black-ac-17069", "Mist and drain ports underneath."],
-    ["Gasket maker, neutral cure", "GC Electronics 19-155", "$8.60", "search", "https://testequity.com/product/388CH155-19-155", "Truly neutral cure: safe by copper and sensors. Or 2 mm silicone cord, $11.99 (Zoro)."],
-    ["Ultrasonic mister", "Copper single-head, 24 V", "$34.95", "listed", "https://www.fruugo.ca/ultrasonic-mist-maker-copper-single-head-fog-machine-for-pond-fireplace-landscape-dc24v-650ma/p-416526414", "One head is plenty for this chamber."],
-    ["Dryer fan, 40 mm", "Noctua NF-A4x10", "$16.74", "listed", "https://www.3djake.com/noctua/nf-a4x10-fan", "Pulls chamber air through the silica-gel cartridge."],
-    ["Glass warming strip", "Resistive heater strip, 12 V, a few watts", "~$10-15", "est", "", "Like a telescope dew heater; not yet searched."],
-    ["Filament", "PETG for tabs, ASA or PETG for the chamber", "~$25-40", "est", "", ""]
-   ]}
+    [
+     "Glass, two panes",
+     "Frame Destination 8 x 10 clear, cut down",
+     "$8.02",
+     "search",
+     "",
+     "Better: low-iron anti-reflective 6 x 6 sample, $9.95 each at Two Way Mirrors."
+    ],
+    [
+     "LED strip, CRI 95+",
+     "Yuji CRI-MAX 4000K 24 V, 5 m",
+     "$34.13",
+     "listed",
+     "https://store.yujiintl.com/products/cri-max-cri-95-led-flexible-strip-4000k",
+     "5600K, 128 LEDs/m: $79.60. A 24 V supply for the strip is needed too."
+    ],
+    [
+     "LED switching, x4",
+     "ProtoSupplies D4184 MOSFET module",
+     "$5.16",
+     "listed",
+     "https://protosupplies.com/product/d4184-mosfet-control-module/",
+     "One per side, PWM from the Pi."
+    ],
+    [
+     "Quick-disconnects, 2 pairs",
+     "Koolance QD3 G1/4, used",
+     "~$60 with shipping",
+     "ebay",
+     "https://www.ebay.com/itm/287789320545",
+     "Male $14.99 and female $14.99 (ebay.com/itm/287789320556), + $7.49 each. New Barrow pairs: $19.32."
+    ],
+    [
+     "Bulkheads G1/4, x2 + fittings x4",
+     "Alphacool deep black",
+     "$15.82 + $16.88",
+     "listed",
+     "https://www.performance-pcs.com/products/alphacool-bulkhead-connector-g1-4-deep-black-ac-17069",
+     "Mist and drain ports underneath."
+    ],
+    [
+     "Gasket maker, neutral cure",
+     "GC Electronics 19-155",
+     "$8.60",
+     "search",
+     "https://testequity.com/product/388CH155-19-155",
+     "Truly neutral cure: safe by copper and sensors. Or 2 mm silicone cord, $11.99 (Zoro)."
+    ],
+    [
+     "Ultrasonic mister",
+     "Copper single-head, 24 V",
+     "$34.95",
+     "listed",
+     "https://www.fruugo.ca/ultrasonic-mist-maker-copper-single-head-fog-machine-for-pond-fireplace-landscape-dc24v-650ma/p-416526414",
+     "One head is plenty for this chamber."
+    ],
+    [
+     "Dryer fan, 40 mm",
+     "Noctua NF-A4x10",
+     "$16.74",
+     "listed",
+     "https://www.3djake.com/noctua/nf-a4x10-fan",
+     "Pulls chamber air through the silica-gel cartridge."
+    ],
+    [
+     "Glass warming strip",
+     "Resistive heater strip, 12 V, a few watts",
+     "~$10-15",
+     "est",
+     "",
+     "Like a telescope dew heater; not yet searched."
+    ],
+    [
+     "Filament",
+     "PETG for tabs and strips, ASA or PETG for the chamber",
+     "~$30-50",
+     "est",
+     "",
+     "The chamber is two skins with a sealed 6-8 mm air gap, so about twice the wall filament. Strips get thin ribs in the groove."
+    ]
+   ]
+  }
  ],
  "also": [
-  ["A whole used loop", "PC Water Cooling Parts Lot: two pump-reservoirs, Alphacool copper 120 and 240, MCP655, fittings", "$292 or offer", "ebay", "https://www.ebay.com/itm/266769852233", "Most of stage 2's cooling in one box; untested."],
-  ["A cheap used kit", "Corsair kit with radiators, pump, reservoir, fans, block (auction)", "$50 + $13.74", "ebay", "https://www.ebay.com/itm/287812636907", "Auction: the price will rise."],
-  ["A cheap complete kit", "Cooler Master complete kit with radiator, pump, reservoir", "$28.90 + $13.74", "ebay", "https://www.ebay.com/itm/267851075492", ""],
-  ["D5 pump on its own", "EK D5 PWM9-38, used", "$34.99 + $8.71", "ebay", "https://www.ebay.com/itm/168927632123", "Needs a top or reservoir."],
-  ["A ready-made lab cold plate", "TE Technology CP-200TT thermoelectric cold plate, used", "$200 or offer", "ebay", "https://www.ebay.com/itm/336903286087", "A finished Peltier cold plate with its own heat sink: a shortcut for experiments, not the gallery piece."]
+  [
+   "A whole used loop",
+   "PC Water Cooling Parts Lot: two pump-reservoirs, Alphacool copper 120 and 240, MCP655, fittings",
+   "$292 or offer",
+   "ebay",
+   "https://www.ebay.com/itm/266769852233",
+   "Most of stage 2's cooling in one box; untested."
+  ],
+  [
+   "A cheap used kit",
+   "Corsair kit with radiators, pump, reservoir, fans, block (auction)",
+   "$50 + $13.74",
+   "ebay",
+   "https://www.ebay.com/itm/287812636907",
+   "Auction: the price will rise."
+  ],
+  [
+   "A cheap complete kit",
+   "Cooler Master complete kit with radiator, pump, reservoir",
+   "$28.90 + $13.74",
+   "ebay",
+   "https://www.ebay.com/itm/267851075492",
+   ""
+  ],
+  [
+   "D5 pump on its own",
+   "EK D5 PWM9-38, used",
+   "$34.99 + $8.71",
+   "ebay",
+   "https://www.ebay.com/itm/168927632123",
+   "Needs a top or reservoir."
+  ],
+  [
+   "A ready-made lab cold plate",
+   "TE Technology CP-200TT thermoelectric cold plate, used",
+   "$200 or offer",
+   "ebay",
+   "https://www.ebay.com/itm/336903286087",
+   "A finished Peltier cold plate with its own heat sink: a shortcut for experiments, not the gallery piece."
+  ]
  ],
- "ended": ["Vintage Aquacomputer chipset block (ended Sep 25)", "Koolance/Bitspower D5 with 80 mm reservoir (sold Nov 16)"]
+ "ended": [
+  "Vintage Aquacomputer chipset block (ended Sep 25)",
+  "Koolance/Bitspower D5 with 80 mm reservoir (sold Nov 16)"
+ ]
 }
