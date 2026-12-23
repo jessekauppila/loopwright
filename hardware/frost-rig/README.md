@@ -99,3 +99,23 @@ water cooler; a cycle (cool, then reverse to clear) takes roughly 20-35 min.
   cut edges likely bare.
 - Plain 6061 1/4 in plate (Zoro, Online Metals, Metals Depot) plus a local
   anodizer, for sizes past 23 in.
+
+### What the papers say (read Dec 22, 2026)
+
+- Labuschagne, Zhu, Rohlfs (Univ. Twente / RWTH Aachen), "Micro-CT compatible
+  platform for frost formation studies", IEA Heat Pump Conference 2026,
+  https://doi.org/10.23697/0c4j-ja80 . A Peltier cold plate in a small wind
+  tunnel, humid air over it. Droplets condensed first (within 2 min), froze
+  at about 21 min starting at the colder edges, and the front crossed the
+  plate in about 15 s. The result was frozen droplets under a dull, even
+  white frost: the failure to avoid. Edges and where the air arrives frosted
+  most.
+- Libbrecht (Caltech), plate-on-pedestal growth, arXiv 1503.01019. A Peltier
+  stage at -15 C with warmer air at -14 C above; a single seed crystal grown
+  2-3.6 mm in 30-90 min, imaged by microscope at 1 um per pixel. Raising the
+  temperature gap starts branching; lowering it again facets; a low-then-high
+  sequence places side branches. Too high a gap condenses droplets, which
+  later freeze and stop growth. Seeding is "perhaps the most difficult step".
+- Takeaway for the rig: get the plate below freezing before the humid air
+  arrives, and raise humidity in small steps, so vapour deposits as ice
+  rather than condensing as water. Seed where ferns should start.
