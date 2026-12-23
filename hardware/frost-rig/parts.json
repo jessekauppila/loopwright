@@ -244,6 +244,30 @@
      "One per side, PWM from the Pi."
     ],
     [
+     "LED strip, colour (pick)",
+     "SK6812 RGBW addressable, 60/m, 5 V, 1 m",
+     "$26.95",
+     "search",
+     "https://www.solarbotics.com/?p=88576",
+     "Replaces the white strip and MOSFETs: the Pi sets colour and brightness per LED from one pin. Runs off the ATX 5 V rail. UK sellers list the same strip near £8-15."
+    ],
+    [
+     "Level shifter for the LED data",
+     "74AHCT125 (Adafruit #1787)",
+     "~$1.50",
+     "est",
+     "",
+     "Pi's 3.3 V signal up to 5 V for the strip."
+    ],
+    [
+     "Polarizing film",
+     "Adhesive linear polarizer, 2 sheets 20 x 30 cm",
+     "$17.99",
+     "search",
+     "https://ebay.com/itm/204875561922",
+     "One strip over each slit, all axes the same way; one sheet between the panes at 90 deg. The panes must be annealed glass, not tempered."
+    ],
+    [
      "Quick-disconnects, 2 pairs",
      "Koolance QD3 G1/4, used",
      "~$60 with shipping",
@@ -389,7 +413,27 @@
      9
     ]
    ],
-   "learn": "How cold a 3 in square gets, how fast frost comes, how cleanly it melts when reversed."
+   "learn": "How cold a 3 in square gets, how fast frost comes, how cleanly it melts when reversed.",
+   "extra": {
+    "name": "Light test add-on (optional)",
+    "low": 18,
+    "high": 30,
+    "buy": [
+     [
+      "Polarizing film, 2 sheets",
+      18
+     ],
+     [
+      "Colour gel swatch book or sweet wrappers (est.)",
+      5
+     ],
+     [
+      "Matte black spray paint for the offcut (est.)",
+      7
+     ]
+    ],
+    "learn": "Whether colour from each side splits the crystal faces, whether crossed polarizers deepen the black, and whether the frost reshapes when it breathes across the frost point."
+   }
   },
   {
    "n": 2,
@@ -489,23 +533,23 @@
   {
    "n": 5,
    "name": "The chamber and the light",
-   "low": 140,
-   "high": 165,
+   "low": 130,
+   "high": 155,
    "buy": [
     [
      "Filament, double-walled chamber (est.)",
      40
     ],
     [
-     "CRI 95 LED strip, 5 m",
-     34
+     "RGBW addressable strip, 1 m",
+     27
     ],
     [
-     "4 MOSFET switches",
-     5
+     "Level shifter",
+     2
     ],
     [
-     "24 V supply for LEDs and mister (est.)",
+     "24 V supply for the mister (est.)",
      20
     ],
     [

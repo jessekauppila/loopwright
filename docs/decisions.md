@@ -93,6 +93,17 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Frost: the point is the patterns frost makes on its own, steered, not
   forced.** Michel Winterberg's Melting (2024) is the closest precedent and
   imposes digital symmetry; this work does not.
+- **Frost: colour light from each side, polarizers, and a breathing cycle to test** (Dec 22, 2026).
+  Jesse liked lighting each side in its own colour (Rheinberg illumination
+  at wall scale), so step 5 uses an addressable RGBW strip (SK6812, one Pi
+  pin) instead of the white CRI strip and MOSFETs. Crossed polarizing film
+  (on the slits, and between the panes) is to deepen the black; the panes
+  must be annealed, not tempered. LEDs flash for photos and dim for display,
+  mounted outside the double wall, because their heat lands on the plate.
+  Before buying, an optional step-1 add-on tests three things: colour on
+  freezer frost, polarizers on a phone, and whether frost reshapes when the
+  plate swings across the frost point (breathing) instead of melting. Black
+  light was ruled out: ice does not fluoresce.
 - **Frost: hollow strip webs, rails 6 mm behind the plate** (Dec 22, 2026).
   The cold's shortest way into a rail was through the back ribs and a 2 mm
   web, too thin to hollow. The rails now sit 6 mm behind the plate (was 3) so

@@ -107,7 +107,9 @@ The 3D model has the ribbed grooves and the double chamber walls (Dec 22).
 `out/modules/desk/cut_groove.png` is a cut through the top groove. `section.py` draws a labelled colour cut
 (`out/modules/desk/section.png`). `plate_heat.py` maps plate temperature for
 several Peltier layouts and `raking_light.py` how the raking light fades; both
-are estimates, written up at https://claude.ai/artifact/3PQbcvRbjP43s2UDJgWDK5
+are estimates, written up at https://claude.ai/artifact/3PQbcvRbjP43s2UDJgWDK5. The same page has the
+first light test (colour, polarizers, breathing) and ideas for keeping the
+frost moving instead of melting it.
 
 First estimate:
 
