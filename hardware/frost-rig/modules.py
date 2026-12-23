@@ -43,6 +43,8 @@ BP = 5.0                              # printed back plate
 Y_CH = 4.5                            # chamber's back edge (gasket in front of the strips)
 Y_IN = 40.5                           # front of the chamber's hollow
 Y_G1, Y_G2 = 42.5, 51.5               # inner and outer panes' backs; 3 mm panes, 6 mm gap
+RIB = 0.9                             # the ribs stand 0.6 mm proud, leaving 0.3 mm play
+SKIN, WALL = 2.0, 11.0                # chamber walls: two 2 mm skins round a 7 mm air gap
 Y_FACE = 55.5                         # frame face, 6 mm; 1 mm behind it for the warming strip
 OUT = cell.HERE / "out" / "modules"
 COL = {"plate": (0.08, 0.08, 0.09), "peltier": (0.93, 0.93, 0.9), "foam": (0.95, 0.6, 0.7), "print": (0.87, 0.82, 0.74),
@@ -66,6 +68,15 @@ def U(shapes):
     out = None
     for s in shapes:
         out = s if out is None else out.union(s)
+    return out
+
+
+def ribs(sx, pz, s):
+    """Three 1 mm ribs each side of the groove, along its length: the plate touches the strip only on these."""
+    out = []
+    for z in (pz - 5.2, pz - 3.0, pz - 0.8):
+        z0, z1 = sorted((s * (z - 0.5), s * (z + 0.5)))
+        out += [B(-sx, sx, 0.3, RIB, z0, z1), B(-sx, sx, -T - RIB, -T - 0.3, z0, z1)]
     return out
 
 
@@ -94,7 +105,7 @@ class Piece:
         self.px, self.pz, self.modules, self.rx, self.middle = px, pz, modules, rx, middle
         self.zr = pz + 3.8                         # outer rails' centres; the plate's edge sits 6 mm into the strips
         self.ox, self.oz = px - 6.2, pz - 6.2      # the opening the camera sees
-        self.cx, self.cz = px + 24.0, self.zr + RAIL / 2 + 7.0   # chamber, outside
+        self.cx, self.cz = px + 31.0, self.zr + RAIL / 2 + 14.0  # chamber, outside: double walls, 2 + 7 + 2 mm
         self.sx = px + 8.0                         # strips' length, each way
 
     def rails_z(self):
@@ -111,9 +122,10 @@ class Piece:
             g0, g1 = sorted((s * (pz - 6.2), s * (pz + 0.8)))          # the groove's z span
             r0, r1 = sorted((s * (zr - RAIL / 2), s * (zr + RAIL / 2)))
             b0, b1 = sorted((s * (pz + 0.8), s * (zr + RAIL / 2)))
-            strips.append(U([B(-self.sx, self.sx, YRF, -T - 0.3, r0, r1),                 # web against the rail
+            strips.append(U([B(-self.sx, self.sx, YRF, -T - RIB, r0, r1),                 # web against the rail
                              B(-self.sx, self.sx, -T - 0.3, 2.3, b0, b1),                 # body beyond the plate's edge
-                             B(-self.sx, self.sx, 0.3, 2.3, g0, g1),                      # front lip over the plate's edge
+                             B(-self.sx, self.sx, RIB, 2.3, g0, g1),                      # front lip over the plate's edge
+                             *ribs(self.sx, pz, s),                                       # the plate touches only these
                              B(-self.sx, self.sx, YRF - 2, YRF, s * zr - 3, s * zr + 3),  # ridge into the front slot
                              B(-self.sx, -px - 0.5, -T - 0.3, 0.3, g0, g1)]))             # closed end
             latch.append(B(px + 0.5, self.sx, -T - 0.3, 0.3, g0, g1).union(B(self.sx, self.sx + 3, -T - 0.3, 2.3, g0 - 1, g1 + 1)))
@@ -178,7 +190,7 @@ class Piece:
 
     def chamber(self):
         p, ox, oz, cx, cz, zr = {}, self.ox, self.oz, self.cx, self.cz, self.zr
-        hx, hz = cx - 4, cz - 4
+        hx, hz = cx - WALL, cz - WALL
         sh = B(-cx, cx, YRB, Y_FACE + 6, -cz, cz)
         sh = sh.cut(B(-hx, hx, YRB - 1, Y_CH, -zr - RAIL / 2 - 0.3, zr + RAIL / 2 + 0.3))   # open back over the sandwich
         for z in self.rails_z():
@@ -187,10 +199,14 @@ class Piece:
         sh = sh.cut(B(-ox, ox, Y_IN - 1, Y_FACE + 7, -oz, oz))           # the window
         sh = sh.cut(B(-ox - 8.5, ox + 8.5, Y_IN - 0.5, Y_FACE, -oz - 8.5, oz + 8.5))   # glass recess
         for s in (1, -1):                                                 # ridges riding in the rails' top and bottom slots
-            sh = sh.union(B(-hx + 10, hx - 10, YRC - 3, YRC + 3, s * (zr + RAIL / 2), s * (zr + RAIL / 2 - 2)))
+            sh = sh.union(B(-hx + 10, hx - 10, YRC - 3, YRC + 3, s * (zr + RAIL / 2 + 0.5), s * (zr + RAIL / 2 - 2)))   # reaches past the 0.3 mm clearance to join the wall
         for x in (-hx + 14, hx - 14):
             sh = sh.cut(cyl(2.7, 20, (x, YRC, zr + RAIL / 2 - 1), (0, 0, 1)))
-        p["chamber"] = (sh, "frame", "printed chamber, open at the back: slides over the rails, its walls hide everything")
+        sh = sh.cut(ring(cx - SKIN, cz - SKIN, YRF + 2, Y_FACE + 6 - SKIN, cx - hx - 2 * SKIN))   # sealed still-air gap
+        floor = [(-ox + 10, Y_CH + 1), (ox - 30, Y_IN - 10)]                # ports through the floor, sleeved across the gap
+        for x, y in floor:
+            sh = sh.union(cyl(6, WALL, (x, y, -cz), (0, 0, 1))).cut(cyl(3.5, WALL + 2, (x, y, -cz - 1), (0, 0, 1)))
+        p["chamber"] = (sh, "frame", "printed chamber, open at the back, double-walled (2 mm skins, 7 mm sealed air gap): slides over the rails")
         p["glass_inner"] = (B(-ox - 6, ox + 6, Y_G1, Y_G1 + 3, -oz - 6, oz + 6), "glass", "inner pane, 3 mm, put in from inside")
         p["glass_outer"] = (B(-ox - 8, ox + 8, Y_G2, Y_G2 + 3, -oz - 8, oz + 8), "glass", "outer pane, 3 mm")
         p["glass_gaskets"] = (ring(ox + 6, oz + 6, Y_G1 + 3, Y_G2, 3).union(ring(ox + 6, oz + 6, Y_G1 - 2, Y_G1, 2.5)),
@@ -217,9 +233,9 @@ class Piece:
                             "mist", "mist chamber in the floor: mist rises through a slit by the glass")
         p["gutter"] = (B(-ox, ox, 0.3, Y_CH, -oz, -oz + 2), "drain", "gutter at the plate's foot, sloping to the drain")
         ports = [cyl(7, 14, (x, y, -cz - 14), (0, 0, 1)).union(cyl(4, 60, (x, y, -cz - 74), (0, 0, 1)))
-                 for x, y in ((-ox + 10, Y_CH + 1), (ox - 30, Y_IN - 10))]
+                 for x, y in floor]
         p["ports"] = (U(ports), "tube", "push-fit G1/4 bulkheads underneath: drain (gutter) and mist in, tubes hanging below")
-        p["thumb_screws"] = (U(cyl(2.5, 18, (x, YRC, zr + RAIL / 2 - 1), (0, 0, 1)).union(cyl(7, 6, (x, YRC, cz + 4), (0, 0, 1)))
+        p["thumb_screws"] = (U(cyl(2.5, 18, (x, YRC, zr + RAIL / 2 - 1), (0, 0, 1)).union(cyl(7, 6, (x, YRC, cz + 0.5), (0, 0, 1)))
                                for x in (-hx + 14, hx - 14)), "steel", "thumb screws locking the chamber to the rail's top slot")
         return p
 
@@ -309,9 +325,9 @@ def layout(name):
     return {k: (s, COL[c] if isinstance(c, str) else c, w) for k, (s, c, w) in parts.items()}
 
 
-def render(scad, png, cam, size="1100,850"):
-    r = cell.subprocess.run([cell.OPENSCAD, "-o", str(png), f"--imgsize={size}", f"--camera={cam}", "--viewall", "--autocenter",
-                             "--colorscheme=Tomorrow", "--projection=p", str(scad)], capture_output=True, text=True)
+def render(scad, png, cam, size="1100,850", proj="p", fit=True):
+    r = cell.subprocess.run([cell.OPENSCAD, "-o", str(png), f"--imgsize={size}", f"--camera={cam}", *(["--viewall", "--autocenter"] if fit else []),
+                             "--colorscheme=Tomorrow", f"--projection={proj}", str(scad)], capture_output=True, text=True)
     if r.returncode or "ERROR" in r.stderr or "Can't open" in r.stderr:
         raise SystemExit(r.stderr[-500:])
 
@@ -346,6 +362,13 @@ def save(name, parts):
     scad(d, parts, "view.scad", hide=glass)
     render(d / "view.scad", d / "front.png", "0,0,0,72,0,205,0")
     render(d / "view.scad", d / "back.png", "0,0,0,62,0,25,0")
+    if name == "desk":                                   # cut down the middle: the ribbed grooves and the walls' air gap
+        cut = ["chamber", "strips", "plate", "rails", "peltier", "water_block", "foam", "glass_inner", "glass_outer"]
+        (d / "cut.scad").write_text("".join(
+            f'color([{", ".join(f"{v:.2f}" for v in parts[k][1][:3])}]) difference() {{ import("{k}.stl"); '
+            f'translate([0, -500, -500]) cube(1000); }}\n' for k in cut if k in parts))
+        render(d / "cut.scad", d / "cut.png", "0,0,0,90,0,90,0", proj="o")
+        render(d / "cut.scad", d / "cut_groove.png", f"0,-5,{DESK.pz + 12},90,0,90,140", proj="o", fit=False)
     if name in ("module", "chamber", "quick"):
         scad(d, parts, "apart.scad", apart, hide=() if name == "chamber" else glass)
         render(d / "apart.scad", d / "apart.png", "0,0,0,65,0,235,0" if name == "module" else "0,0,0,68,0,215,0")

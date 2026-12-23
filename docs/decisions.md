@@ -105,6 +105,10 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Frost: two humidity sensors, chamber and room**, none at the plate. Why:
   the room shows what leaks in and explains run-to-run drift; a sensor at the
   plate would frost over and can't reach the layer that matters.
+- **Frost: buy in seven small steps**, each answering one question before
+  the next is bought, and run the full plate on the tower cooler (step 3)
+  before buying the water loop (step 4). Why: no step costs more than about
+  $230, and each one's answer can change what comes next.
 - **Frost: no scattered layout.** Jesse ruled it out on Dec 22. Bigger pieces
   will repeat the cell; how is decided after one cell works.
 - **Frost: 80/20 for structure, DIN rail for the electrics** once there are

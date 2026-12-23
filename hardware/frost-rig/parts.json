@@ -347,5 +347,231 @@
  "ended": [
   "Vintage Aquacomputer chipset block (ended Sep 25)",
   "Koolance/Bitspower D5 with 80 mm reservoir (sold Nov 16)"
+ ],
+ "steps_note": "Buy one step at a time. Each step reuses everything before it. Prices from the parts list (some estimates); ranges cover choices noted beside them. Assumes a spare PC power supply, the 80/20 T-nuts and screws, the Pi and its camera, and the printer.",
+ "steps": [
+  {
+   "n": 1,
+   "name": "Does it frost?",
+   "low": 110,
+   "high": 135,
+   "buy": [
+    [
+     "5 Peltiers",
+     15
+    ],
+    [
+     "Used Hyper 212 tower cooler",
+     16
+    ],
+    [
+     "Cytron MD10C reversing driver (est.)",
+     18
+    ],
+    [
+     "2 thermistors + 1 ADS1115",
+     23
+    ],
+    [
+     "ATX breakout (est.)",
+     15
+    ],
+    [
+     "Inline fuses (est.)",
+     10
+    ],
+    [
+     "Thermal paste + Kapton",
+     16
+    ],
+    [
+     "1/4 in aluminium bar, 3 in squares",
+     9
+    ]
+   ],
+   "learn": "How cold a 3 in square gets, how fast frost comes, how cleanly it melts when reversed."
+  },
+  {
+   "n": 2,
+   "name": "Does dry air change it?",
+   "low": 49,
+   "high": 60,
+   "buy": [
+    [
+     "2 SHT45 humidity sensors",
+     25
+    ],
+    [
+     "TCA9548A splitter (est.)",
+     7
+    ],
+    [
+     "2 lb silica gel",
+     17
+    ]
+   ],
+   "learn": "Under a clear box, dried first then misted by hand: droplets and dull frost, or ferns? The main lesson from the papers, tested."
+  },
+  {
+   "n": 3,
+   "name": "The full plate, still air-cooled",
+   "low": 100,
+   "high": 130,
+   "buy": [
+    [
+     "Black anodized 6 x 6 in plate (est.)",
+     38
+    ],
+    [
+     "XPS foam panel",
+     10
+    ],
+    [
+     "8 ft of 1010 (skip if on hand)",
+     21
+    ],
+    [
+     "Spring screws (est.)",
+     8
+    ],
+    [
+     "4 thermistors + 1 ADS1115",
+     31
+    ],
+    [
+     "Filament for strips and back plate (est.)",
+     15
+    ]
+   ],
+   "learn": "The real sandwich on the rails, with the ribbed strips. How even the plate is, centre to corners; whether the rails stay warm. Estimated: the plate reaches about -5 to -10 C on the tower cooler."
+  },
+  {
+   "n": 4,
+   "name": "The water loop",
+   "low": 200,
+   "high": 230,
+   "buy": [
+    [
+     "Used D5 pump and reservoir",
+     78
+    ],
+    [
+     "Copper 40 mm block",
+     19
+    ],
+    [
+     "Used 120 mm radiator",
+     44
+    ],
+    [
+     "120 mm PWM fan",
+     12
+    ],
+    [
+     "6 fittings",
+     25
+    ],
+    [
+     "3 m clear tube",
+     24
+    ],
+    [
+     "Coolant additive",
+     10
+    ],
+    [
+     "2 thermistors (water in, out)",
+     8
+    ]
+   ],
+   "learn": "How much colder and steadier the plate gets (estimated about -14 C), and the real cycle time. A used lot (about $292) could cover most of this step."
+  },
+  {
+   "n": 5,
+   "name": "The chamber and the light",
+   "low": 140,
+   "high": 165,
+   "buy": [
+    [
+     "Filament, double-walled chamber (est.)",
+     40
+    ],
+    [
+     "CRI 95 LED strip, 5 m",
+     34
+    ],
+    [
+     "4 MOSFET switches",
+     5
+    ],
+    [
+     "24 V supply for LEDs and mister (est.)",
+     20
+    ],
+    [
+     "2 panes of glass",
+     8
+    ],
+    [
+     "Neutral-cure RTV",
+     9
+    ],
+    [
+     "40 mm dryer fan",
+     17
+    ],
+    [
+     "1 thermistor + 1 ADS1115 (glass)",
+     19
+    ]
+   ],
+   "learn": "Whether the chamber stays dry, and what raking light from one side at a time shows. Slit cards in cereal-box card."
+  },
+  {
+   "n": 6,
+   "name": "Mist",
+   "low": 65,
+   "high": 75,
+   "buy": [
+    [
+     "Ultrasonic mister, 24 V",
+     35
+    ],
+    [
+     "2 bulkheads + 4 fittings",
+     33
+    ]
+   ],
+   "learn": "Mist in steps, steered by plate temperature: growing ferns on purpose. From here, every run is the real experiment."
+  },
+  {
+   "n": 7,
+   "name": "Gallery finish (optional, any order)",
+   "low": 150,
+   "high": 230,
+   "buy": [
+    [
+     "Quick-disconnects, 2 pairs",
+     60
+    ],
+    [
+     "Low-iron anti-reflective glass",
+     20
+    ],
+    [
+     "Glass warming strip (est.)",
+     12
+    ],
+    [
+     "5600K CRI 95 LED strip",
+     80
+    ],
+    [
+     "Black EPDM tube, 10 ft",
+     57
+    ]
+   ],
+   "learn": "Nothing new to learn: this is how it looks on a wall."
+  }
  ]
 }

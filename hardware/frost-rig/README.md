@@ -94,6 +94,18 @@ Run cycle (estimated): dry the chamber below about 20% RH with silica gel and
 a fan, cool the plate, add mist in steps, steer by plate temperature,
 photograph from one lit side at a time, reverse to melt, drain, dry again.
 
+Build it in seven steps, one at a time, each answering one question (the
+`steps` list in `parts.json`): (1) does it frost, about $110-135; (2) does dry
+air change it, $49-60; (3) the full plate on the rails, still on the tower
+cooler, $100-130; (4) the water loop, $200-230; (5) the chamber and the light,
+$140-165; (6) mist, $65-75. Core total about $665-795. (7) A gallery finish
+is optional, $150-230. Step 3 runs the full plate on air before the water loop
+is bought: estimated -5 to -10 C, enough to test evenness, the ribs and the
+rails.
+
+The 3D model has the ribbed grooves and the double chamber walls (Dec 22).
+`out/modules/desk/cut_groove.png` is a cut through the top groove.
+
 First estimate:
 
 | Stage | What | Answers | Cost |
