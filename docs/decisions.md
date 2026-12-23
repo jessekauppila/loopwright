@@ -93,6 +93,19 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Frost: the point is the patterns frost makes on its own, steered, not
   forced.** Michel Winterberg's Melting (2024) is the closest precedent and
   imposes digital symmetry; this work does not.
+- **Frost: the prototype plate screws on at its corners, and the lights start open** (Dec 22, 2026).
+  Jesse's call: rather than chamfering a plate edge for a flush groove, the
+  prototype plate comes from SendCutSend with four countersunk corner holes
+  (black anodized, if the quote allows at 1/4 in), held flush by black nylon
+  flat-head screws into printed posts on T-nuts in the rails' front slots.
+  All four edges are then open, so light can reach the plate from the very
+  edge on every side. The film-holder strips come back, or change, in a
+  later round. The light carriages (distance, height, tilt, a movable slit,
+  a swappable bare-LED or curved-mirror head) mount to the same front
+  slots, out in the open to play with. Order of builds: open bench first;
+  then a cover that slips over plate and lights, carrying the front frame
+  already designed (double glass, snap tabs, warming strip); then the
+  sealed LED pockets on aluminium bars.
 - **Frost: colour light from each side, polarizers, and a breathing cycle to test** (Dec 22, 2026).
   Jesse liked lighting each side in its own colour (Rheinberg illumination
   at wall scale), so step 5 uses an addressable RGBW strip (SK6812, one Pi
