@@ -77,7 +77,24 @@ Placeholders: water block, springs, LED bars, mister, pump, radiator, CPU
 cooler. Screws are drawn without holes. Measure the 80/20 (outside size, slot
 opening, lip thickness) before printing anything that rides in a slot.
 
-### Stages and cost (Dec 22, 2026; estimates, prices not re-checked)
+### Stages and cost (Dec 22, 2026)
+
+The first table was the estimate. The parts list in `parts.json` came later
+(listings found Dec 22, 2026, eBay included), and its totals are higher for
+stage 1. That's because stage 1 now buys the driver, the thermometers and the
+humidity sensor, and every later stage reuses them: about $170-255, then
+$285-360, then $210-290. Each line in it says whether the price was read from
+the seller's page, from a search snippet, an estimate or a used eBay listing.
+
+Write-ups: [Frost, simply](https://claude.ai/artifact/7YWCVY5Sk6A4ae5qwgaye9)
+(plain) and [Frost rail sandwich, drawn](https://claude.ai/artifact/XUKgYq2kn8ZhXgeNJwKyAT)
+(13 drawings plus the parts list).
+
+Run cycle (estimated): dry the chamber below about 20% RH with silica gel and
+a fan, cool the plate, add mist in steps, steer by plate temperature,
+photograph from one lit side at a time, reverse to melt, drain, dry again.
+
+First estimate:
 
 | Stage | What | Answers | Cost |
 | --- | --- | --- | --- |
