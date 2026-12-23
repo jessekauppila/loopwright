@@ -80,6 +80,13 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Frost: one plumbing standard, in view.** G1/4 ports and 10/13 mm soft
   tubing for cooling, mist and drain alike; quick-disconnects on cooling.
   Ports underneath, tubes hanging below as part of the piece.
+- **Frost: a D5-class pump with a reservoir from the start** (Dec 22, 2026),
+  or a cheaper D5-style clone (Barrow, Bykski). Run slow on one module; the
+  same pump should serve later, larger pieces. Used 12 V supplies (old PC
+  ATX, LED bricks, server supplies) are fine: about 6 A per module, fuse
+  each line, use 80% of the label's 12 V amps.
+- **Frost: grow in size in steps:** one 6 in module, then a 4 x 4 grid of
+  modules (about 24 in), then larger.
 - **Frost: build in three stages.** (1) Quick test: a Peltier on a CPU cooler
   under a small offcut, to see it frost and reverse. (2) Desk test: the full
   6 in plate on the rails, water-cooled. (3) The chamber.
