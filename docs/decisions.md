@@ -93,6 +93,19 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Frost: the point is the patterns frost makes on its own, steered, not
   forced.** Michel Winterberg's Melting (2024) is the closest precedent and
   imposes digital symmetry; this work does not.
+- **Frost: 1/8 in plate tiles, and one light unit per edge with swappable cassettes** (Dec 22, 2026).
+  The plate is now 1/8 in (black anodized 12 x 12 in engraving blanks, cut
+  into 6 in tiles; tiles meet edge to edge in a larger square, so cut edges
+  hide). Calculated: a 6 in tile on one Peltier stays within about 1 degC.
+  M3 countersunk corners (M5 is too deep for 1/8 in). Each edge gets a
+  printed holder with a notch for a plain 1/8 x 3/4 in aluminium bar (the
+  heatsink, two drilled holes); the LED strip lies on it facing out and a
+  clip-on cassette's mirror turns the light back across the plate. Side
+  bars span the two rails and screw into them; the top and bottom holders
+  screw to the rails behind the plate and hold its corners. Cassettes to
+  compare first on the top edge: parabolas of 6, 9 and 12 mm and a flat
+  mirror (traced: the flat one wastes most of the light). Replaces the
+  sliding 1010 light bars.
 - **Frost: the prototype plate screws on at its corners, and the lights start open** (Dec 22, 2026).
   Jesse's call: rather than chamfering a plate edge for a flush groove, the
   prototype plate comes from SendCutSend with four countersunk corner holes

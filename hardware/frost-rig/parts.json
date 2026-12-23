@@ -115,6 +115,14 @@
    "high": 390,
    "parts": [
     [
+     "Plate, 1/8 in",
+     "Black anodized 5052 blanks, 12 x 12 x 1/8 in, 2-pack (LOYORTY)",
+     "$33.99",
+     "search",
+     "",
+     "From an Amazon search, Dec 22. Cut into 6 in tiles; cut edges hide where tiles meet. 1/4 in stays an option for big single plates."
+    ],
+    [
      "Black anodized plate, 6 x 6 x 1/4 in",
      "McMaster-Carr 7083T31, cut to 6 in",
      "~$30-45",
@@ -458,13 +466,25 @@
   },
   {
    "n": 3,
-   "name": "The full plate, still air-cooled",
-   "low": 100,
-   "high": 130,
+   "name": "The open bench: full plate on the tower cooler, edge lights",
+   "low": 131,
+   "high": 161,
    "buy": [
     [
-     "Black anodized 6 x 6 in plate (est.)",
-     38
+     "2 black anodized blanks, 12 x 12 x 1/8 in (cut into 6 in tiles)",
+     34
+    ],
+    [
+     "1/8 x 3/4 in aluminium flat bar, 3 ft (est.)",
+     10
+    ],
+    [
+     "Black nylon M3 flat-head screws + countersink bit (est.)",
+     15
+    ],
+    [
+     "Mirror vinyl for the cassettes (est.)",
+     10
     ],
     [
      "XPS foam panel",
