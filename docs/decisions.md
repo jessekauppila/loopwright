@@ -93,6 +93,15 @@ whenever a decision is made, and move items out of "Open" when they close.
 - **Frost: the point is the patterns frost makes on its own, steered, not
   forced.** Michel Winterberg's Melting (2024) is the closest precedent and
   imposes digital symmetry; this work does not.
+- **Frost: hollow strip webs, rails 6 mm behind the plate** (Dec 22, 2026).
+  The cold's shortest way into a rail was through the back ribs and a 2 mm
+  web, too thin to hollow. The rails now sit 6 mm behind the plate (was 3) so
+  the web holds a sealed 2 mm air channel behind the ribs; the foam comes
+  forward to 0.5 mm from the plate's back. Estimated: about 4 W lost through
+  the strips becomes about 2 W, and the rail goes from 7-12 °C (could sweat
+  below a 9 °C dew point) to 12-16 °C. Calculated, not measured: a
+  thermistor on the rail checks it. Also fixed: the strip's body was not
+  joined to its web above the plate's edge.
 - **Frost: keep the rails from chilling.** The plate touches its printed
   strips only on thin ribs, with air between, not along a flat groove. Why:
   estimated, the flat groove would let the rails settle near 4 C and sweat

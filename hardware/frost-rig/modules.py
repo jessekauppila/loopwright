@@ -34,7 +34,7 @@ import cell
 
 RAIL = 25.4
 T = 6.35                              # plate
-GAP = 3.0                             # air behind the plate, in front of the rails
+GAP = 6.0                             # plate back to rails' front: room for a hollow web in the strips (was 3)
 YRF = -T - GAP                        # rails' front face
 YRB = YRF - RAIL                      # rails' back face
 YRC = (YRF + YRB) / 2
@@ -80,6 +80,12 @@ def ribs(sx, pz, s):
     return out
 
 
+def channel(sx, pz, s):
+    """A sealed air channel in the web, right behind the back ribs, where the cold has the shortest way to the rail."""
+    z0, z1 = sorted((s * (pz - 8.0), s * pz))
+    return B(-sx + 3, sx - 3, YRF + 1.6, -T - RIB - 1.6, z0, z1)
+
+
 def ring(a, b, y0, y1, w):
     """A rectangular loop, half-sizes a (x) and b (z), w wide, from y0 to y1."""
     return B(-a, a, y0, y1, -b, b).cut(B(-a + w, a - w, y0 - 1, y1 + 1, -b + w, b - w))
@@ -122,8 +128,8 @@ class Piece:
             g0, g1 = sorted((s * (pz - 6.2), s * (pz + 0.8)))          # the groove's z span
             r0, r1 = sorted((s * (zr - RAIL / 2), s * (zr + RAIL / 2)))
             b0, b1 = sorted((s * (pz + 0.8), s * (zr + RAIL / 2)))
-            strips.append(U([B(-self.sx, self.sx, YRF, -T - RIB, r0, r1),                 # web against the rail
-                             B(-self.sx, self.sx, -T - 0.3, 2.3, b0, b1),                 # body beyond the plate's edge
+            strips.append(U([B(-self.sx, self.sx, YRF, -T - RIB, r0, r1).cut(channel(self.sx, pz, s)),  # hollow web against the rail
+                             B(-self.sx, self.sx, -T - RIB, 2.3, b0, b1),                 # body beyond the plate's edge, joined to the web
                              B(-self.sx, self.sx, RIB, 2.3, g0, g1),                      # front lip over the plate's edge
                              *ribs(self.sx, pz, s),                                       # the plate touches only these
                              B(-self.sx, self.sx, YRF - 2, YRF, s * zr - 3, s * zr + 3),  # ridge into the front slot
@@ -132,13 +138,13 @@ class Piece:
             for x in (-px + 25, 0, px - 25):
                 screws.append(cyl(1.5, 2.3 - YRF + 3.5, (x, 2.3, s * zr), (0, -1, 0)).union(cyl(3, 2.5, (x, 2.3, s * zr), (0, 1, 0))))
                 nuts.append(B(x - 5, x + 5, YRF - 4.0, YRF - 2.05, s * zr - 3, s * zr + 3))
-        p["strips"] = (U(strips), "print", "printed strips in the rails' front slots, grooved like a film holder: the plate slides along them")
+        p["strips"] = (U(strips), "print", "printed strips in the rails' front slots, grooved like a film holder: the plate slides along them and touches only ribs; a sealed air channel in the web behind them")
         p["latch"] = (U(latch), "asa", "printed latch closing the grooves' open end, like a film holder's flap")
         p["strip_screws"] = (U(screws), "steel", "M5 screws from the strips into T-nuts in the front slots")
         bays = [(-zr + RAIL / 2, zr - RAIL / 2)] if not self.middle else [(-zr + RAIL / 2, -RAIL / 2), (RAIL / 2, zr - RAIL / 2)]
-        foam = U(B(-self.sx, self.sx, YRB, YRF, a, b) for a, b in bays)
+        foam = U(B(-self.sx, self.sx, YRB, -T - 0.5, a, b) for a, b in bays)          # up to 0.5 mm from the plate's back
         for mx, mz in self.modules:
-            foam = foam.cut(B(mx - 30, mx + 30, YRB - 1, YRF + 1, mz - 30, mz + 30))
+            foam = foam.cut(B(mx - 30, mx + 30, YRB - 1, 0, mz - 30, mz + 30))
         p["foam"] = (foam, "foam", "1 in XPS board, cut 1-2 mm oversize and pressed in between the rails: trapped on every side, no glue")
         pel, blk, crad, spr, sscr, back, bscr, hose = [], [], [], [], [], [], [], []
         yb = -T - TEC_T - BLOCK                                           # block's back

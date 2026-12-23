@@ -104,7 +104,10 @@ is bought: estimated -5 to -10 C, enough to test evenness, the ribs and the
 rails.
 
 The 3D model has the ribbed grooves and the double chamber walls (Dec 22).
-`out/modules/desk/cut_groove.png` is a cut through the top groove.
+`out/modules/desk/cut_groove.png` is a cut through the top groove. `section.py` draws a labelled colour cut
+(`out/modules/desk/section.png`). `plate_heat.py` maps plate temperature for
+several Peltier layouts and `raking_light.py` how the raking light fades; both
+are estimates, written up at https://claude.ai/artifact/3PQbcvRbjP43s2UDJgWDK5
 
 First estimate:
 
