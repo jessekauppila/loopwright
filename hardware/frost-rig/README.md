@@ -82,8 +82,8 @@ opening, lip thickness) before printing anything that rides in a slot.
 The first table was the estimate. The parts list in `parts.json` came later
 (listings found Dec 22, 2026, eBay included), and its totals are higher for
 stage 1. That's because stage 1 now buys the driver, the thermometers and the
-humidity sensor, and every later stage reuses them: about $170-255, then
-$285-360, then $210-290. Each line in it says whether the price was read from
+humidity sensor, and every later stage reuses them: about $190-275, then
+$310-390, then $215-300. Each line in it says whether the price was read from
 the seller's page, from a search snippet, an estimate or a used eBay listing.
 
 Write-ups: [Frost, simply](https://claude.ai/artifact/7YWCVY5Sk6A4ae5qwgaye9)
