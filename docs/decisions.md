@@ -64,6 +64,25 @@ whenever a decision is made, and move items out of "Open" when they close.
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
 
+## 2026-12-26
+
+- **Ribbon: first powered moves go through `ribbon/arm_nudge.py`, one joint
+  at a time, with a runaway guard.** The guard cuts a joint's torque once it
+  strays about 2 degrees outside its start-to-target span. Why: on the first
+  run the elbow, asked for 5 degrees, ran 165 degrees to its folded stop and
+  pushed there at its torque cap, and the wrist roll drove the wrong way on
+  every downward move (4 of 4). Both only ever pushed toward higher
+  positions. Every register on all six motors read the same. After a bent
+  pin between the elbow and wrist flex motors was found and straightened,
+  all of these joints moved under control both ways: three elbow runs and
+  one wrist roll run. How a bad data contact caused one-way runaway is not
+  understood. Watch for it coming back.
+- **Ribbon: small returns stop short, and that is expected.** On 2-degree
+  elbow moves the way back ends about 1.6 degrees off the goal, pushing the
+  right way at about half the cap. This is LeRobot's soft gain (P 16, no
+  integral) against gravity and the hand: an explanation that fits, not a
+  measurement.
+
 ## 2026-12-20
 
 - **Ribbon: the camera rig is built in three stages** (Jesse, Dec 20): a new
