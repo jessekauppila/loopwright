@@ -26,11 +26,28 @@ invalid solid at every size tried; the bevel is a loft cut instead.
 
 Print it as the file lies, with supports, like the stock body.
 
-**Later: a skeleton body** (Jesse, Dec 26). Windows in the servo pocket's two
-big side walls, a frame left round every screw hole, maybe 16 to 18 g (a
-guess). Not before this body has been printed and fitted: those walls carry
-the wrist's twist into the gripper servo. Check it by finite element analysis
-against this body first.
+**A skeleton body was tried on paper and loses** (Dec 26). `fea.py` compares
+bodies by finite element analysis (gmsh and scikit-fem, linear, solid PLA),
+held at the wrist mount, under three loads: the gripper servo at stall torque
+(about 30 kg cm, Feetech's figure), and the fork hitting each stop at twice
+the force that torque gives. `body.py`'s `skeleton()` is the draft: pockets
+up into the floor from below, and a hollow under the stop.
+
+| Body | Solid | Printed (PLA, supports) | Stop on the floor's end: stress, movement | Stop on the jaw's root | Servo torque |
+| --- | --- | --- | --- | --- | --- |
+| This body | 42.6 cm3 | 27.0 g, 1 h 16 min | 7.1 MPa, 0.21 mm | 5.2 MPa, 0.14 mm | 1.5 MPa, 0.03 mm |
+| Floor pockets | 38.2 cm3 | 27.8 g, 1 h 22 min | 14.8 MPa, 0.46 mm | 5.8 MPa | 1.8 MPa |
+| Floor pockets and hollow | 35.4 cm3 | 27.6 g, 1 h 22 min | 14.8 MPa, 0.46 mm | 5.9 MPa | 1.8 MPa |
+
+Stress is the 99.5th percentile; a finer mesh (170,000 elements) moved these
+by under 15%. Hollowing took solid away but the print got heavier and slower:
+the slicer already fills thick parts sparsely, and every pocket adds walls.
+And the floor, which the fork's horns stop against, worked twice as hard.
+The hardest-worked place in this body is that floor, 9 to 16 mm in from the
+stop. For a lighter body, try the slicer first (fewer walls, less infill),
+or windows through the thin walls, and run them through `fea.py`. Not
+measured: absolute strength. A print is weaker than solid PLA, about half
+as strong across its layers.
 
 ## Build
 

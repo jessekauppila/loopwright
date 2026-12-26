@@ -41,6 +41,32 @@ def bevelled(body, r=CHAMFER):
     return out
 
 
+WRIST_XY = (0.25, -0.25)         # the wrist roll's axis in the body's (x, y)
+FLOOR = (5.9, 11.9)              # [mm] the floor under the gripper servo: its underside and its top
+
+
+def skeleton(body, skin=2.0, rim=3.0, boss=15.0, rib=4.0, core=True):
+    """A draft lighter body, for comparing by fea.py; not for printing yet. Pockets come up into the floor from below,
+    leaving `skin` under the servo, `rim` round the outline, a ring of `boss` radius round the wrist mount and two ribs
+    across it; and, if `core`, a hollow up the middle of the jaw's root under the stop, with a peaked roof."""
+    s = body.solids().vals()[0]
+    outline = cq.Workplane().add(s).section(FLOOR[0] + 1).faces().val().outerWire().offset2D(-rim, "arc")[0]
+    pocket = cq.Workplane().add(cq.Solid.extrudeLinear(cq.Face.makeFromWires(outline), cq.Vector(0, 0, FLOOR[1] - skin - FLOOR[0] + 1)))
+    pocket = pocket.translate((0, 0, -outline.Center().z + FLOOR[0] - 1))
+    x, y = WRIST_XY
+    keep = (cq.Workplane().circle(boss).extrude(40).translate((x, y, -5))
+            .union(cq.Workplane().box(200, rib, 40).translate((x, y, 15)))
+            .union(cq.Workplane().box(rib, 200, 40).translate((x, y, 15)))
+            .union(cq.Workplane().box(10, 200, 40).translate((27, 0, 15))))          # the end the fork's horns stop on
+    cut = pocket.cut(keep)
+    if core:
+        hollow = cq.Workplane().box(12, 16, 26, centered=(True, True, False)).translate((-25, 0, FLOOR[0] - 1)).edges(">Z").chamfer(5.5)
+        cut = cut.union(hollow)
+    out = body.cut(cut)
+    print(f"  skeleton: {(s.Volume() - out.val().Volume()):.0f} mm3 off")
+    return out
+
+
 def to_fork_frame(shape):
     """Body's own frame to the fork's: holder.scad's to_jaw_frame(0) in_roll_frame_body(), worked out."""
     return shape.rotate((0, 0, 0), (1, 0, 0), 90).translate((-20.2, 24.35, 0.118))
