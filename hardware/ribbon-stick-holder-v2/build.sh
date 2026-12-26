@@ -6,13 +6,14 @@ set -e -o pipefail
 cd ${0:A:h}; export PYTHONDONTWRITEBYTECODE=1
 py=~/.venvs/cad/bin/python; S=~/.claude/skills/designing-bolt-on-parts/scripts
 mkdir -p ref stl previews
-for n in body_cut:'in_roll_frame_body() body_cut()' body_stock:'in_roll_frame_body() stock_body()' servo:'in_roll_frame_servo() stock_servo()'; do
+for n in body_stock:'in_roll_frame_body() stock_body()' servo:'in_roll_frame_servo() stock_servo()'; do
   [ -s ref/${n%%:*}.stl ] && continue
   echo "use <../ribbon-stick-holder/holder.scad>\nto_jaw_frame(0) ${n#*:};" > _ref.scad
   openscad --backend=manifold --export-format binstl -o ref/${n%%:*}.stl _ref.scad 2>/dev/null; rm _ref.scad
 done
 [ -s ref/stock_jaw.stl ] || cp ../../data/so101/print/Moving_Jaw_SO101.stl ref/stock_jaw.stl
 $py holder.py "$@"
+$py body.py                     # the gripper body without its fixed jaw: stl/gripper-body.stl and ref/body_cut.stl
 log=$(mktemp -d); jobs=()
 run() { local name=$1; shift; "$@" > $log/$name 2>&1 & jobs+=($name:$!) }
 for f in stl/*.stl; do run "1 ${f:t}" $py $S/print_check.py $f --clean --slice; done

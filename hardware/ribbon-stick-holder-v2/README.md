@@ -10,6 +10,28 @@ the nose and squeeze it shut; no bolts. Nothing here has been printed or fitted.
 | Print time | 80 min | 39 + 14 min |
 | Swing between the stops | 115 degrees | 90 degrees (45 each way) |
 
+## Gripper body without its fixed jaw
+
+`body.py` makes `stl/gripper-body.stl` from the official STEP file: the fixed
+jaw cut off where the first holder cut it, and the cut's rim bevelled 1.5 mm.
+What is left of the jaw's root is the fork's end stop on that side, so its
+faces stay flat. Everything else is the official part: the gripper servo's
+pocket and screw holes, the wrist mount, and the camera nut pockets (they sit
+in the stop's root, so they stay). Rounding the rim with fillets gave an
+invalid solid at every size tried; the bevel is a loft cut instead.
+
+| | Stock body | This body |
+| --- | --- | --- |
+| PLA, 0.2 mm, supports on | 33.7 g, 1 h 42 min | 27.0 g, 1 h 16 min |
+
+Print it as the file lies, with supports, like the stock body.
+
+**Later: a skeleton body** (Jesse, Dec 26). Windows in the servo pocket's two
+big side walls, a frame left round every screw hole, maybe 16 to 18 g (a
+guess). Not before this body has been printed and fitted: those walls carry
+the wrist's twist into the gripper servo. Check it by finite element analysis
+against this body first.
+
 ## Build
 
     hardware/ribbon-stick-holder-v2/build.sh            collet for the 4 mm wand
