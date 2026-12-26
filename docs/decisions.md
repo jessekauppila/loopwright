@@ -110,6 +110,25 @@ whenever a decision is made, and move items out of "Open" when they close.
   yet decided: the page on GitHub Pages, recordings on the Hugging Face Hub,
   shown in Rerun's viewer at app.rerun.io. Checked: that viewer fetches files
   from the Hub. Nothing is published.
+- **String figures join the projects, starting with the tool.** Jesse's call.
+  A simulated bench and a printable two-peg fork come before the cameras and
+  the game. Why: the fork fits a hand grip and the arm, so trying it by hand
+  tests the robot's real tool. The ribbon keeps first call on the arm.
+- **String: the fork pushes its loop off with a plate.** On paper a plain fork
+  let go of a taut loop 4 times in 18; the plate did 18 in 18 with the least
+  pull. The stock jaws, closing, did as well, and stay the fallback. To be
+  confirmed by hand. (Claude's choice; `string/README.md`.)
+- **String: the spreading pegs replace the fork as the arm's tool, and stick
+  out sideways.** Two arms stand at the ends of the cradle and roll their
+  wrists. Why: a real Soldier's Bed needs a swing of about 100 degrees, which
+  the arm cannot make from the side. 45 of 48 in simulation, against 0 of 21.
+  (Claude's choice.)
+- **String: the camera goes underneath, looking up.** With the arms at the
+  ends, the hands hide the crossings from above. (Claude's choice.)
+- **String: the figure is scored by its four crossings.** A single X had been
+  counted as Soldier's Bed, which was wrong; those counts are withdrawn.
+- **String: get it working first, then try Gemini 4 Hydrogen.** Jesse's call.
+  It will write plans that `string/plan.py` scores.
 
 ## 2026-12-18
 

@@ -56,3 +56,5 @@ Each run writes a Rerun recording to `runs/` and opens it in the viewer.
 - `burr/` and `frost/` are two later projects on the same loop: six-piece
   burr puzzles in MuJoCo (`burr.py` works), and frost grown on cold glass
   (planned). They are parked while the ribbon is built.
+- `string/` is a simulated bench for string figures: what can the arm hold a
+  loop with, and let go of it with?
