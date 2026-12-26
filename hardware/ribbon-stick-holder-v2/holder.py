@@ -36,6 +36,8 @@ COLLET_R, LIP_R, LIP_W = 4.9, 6.5, 1.5
 SLOT, SLOT_PAST = 1.2, 12.0    # the collet's slot, and how far past the mouth it runs
 POINT, TIP_R = 30.0, 3.5       # how far the collet reaches past the nose, and its radius there
 MOUTH_Y = NOSE_Y - GRIP
+PIN_D = 1.95                   # the shear pin's hole: 1.75 mm printer filament, through nose, collet and stick, along z
+PIN_Y = NOSE_Y - RELIEF - (COLLAR_END - RELIEF) / 2 - .4   # in the solid collar between the fork and the first clamp
 
 
 def box(x, y, z):
@@ -141,8 +143,14 @@ def fork():
     out = out.cut(seat.cut(ring))
     out = out.cut(box((STICK_X, 40), (MOUTH_Y - 1, NOSE_Y), (-SLIT / 2, SLIT / 2)))
     out = out.cut(box((STICK_X, 40), (NOSE_Y - RELIEF, NOSE_Y), (-12, 12)))
+    out = out.cut(pin(PIN_D))
     print("fork's mesh is closed:", closed(out))
     return out
+
+
+def pin(d, length=40):
+    """Across the stick at PIN_Y, along z: the line where the shear pin goes (the hole, or the pin itself)."""
+    return cq.Workplane("XY").circle(d / 2).extrude(length).translate((STICK_X, PIN_Y, -length / 2))
 
 
 def collet(d):
@@ -154,12 +162,13 @@ def collet(d):
     groove = rod(COLLET_R + 1, MOUTH_Y + RING_IN + RING_W / 2 + .2, RING_W + .4).cut(rod(COLLET_R - RING_H - .2, 0, 200))
     c = c.cut(groove).cut(rod(d / 2 + .08, back + 1, 200))
     c = c.cut(box((-20, 20), (MOUTH_Y - SLOT_PAST, back + 1), (-SLOT / 2, SLOT / 2)))
+    c = c.cut(pin(PIN_D))                # lines up with the nose's when the collet's slot lines up with the nose's slit
     return c.intersect(box((STICK_X - TIP_R + .1, 40), (-200, 0), (-40, 40)))
 
 
 def extras(d=4.0):
     """The stick and two clamps with their screw housings, for the collision check."""
-    e = rod(d / 2, NOSE_Y + POCKET - .5, 125)
+    e = rod(d / 2, NOSE_Y + POCKET - .5, 125).union(pin(1.75, 2 * NOSE_R + 2))
     for i in (0, 1):
         y = seat_y(i)
         e = e.union(rod(NOSE_R + .9, y + 4, 8).cut(rod(NOSE_R - SEAT, y + 5, 10)))

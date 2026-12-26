@@ -32,6 +32,12 @@ on, and fails if either end stop is missing.
   squeeze, so the collet is locked until the stick is pulled. Order: collet,
   stick, tighten. The seat and ring are the first holder's, so its printed
   sleeves fit too (checked in the model).
+- **Shear pin.** A piece of 1.75 mm printer filament goes across the nose,
+  the collet and the stick, in the solid collar between the fork and the
+  first clamp. It holds the stick, and it shears in a crash before the servo
+  takes the blow (ribbon rule 8). Line the collet's slot up with the nose's
+  slit and the holes line up; drill the stick 1.8 mm through the hole. A
+  sheared pin is pushed out with a new one.
 - **Point.** It reaches 30 mm past the clamps and thins out, so the stick
   bends gradually instead of at one sharp edge. Change `POINT` in `holder.py`.
 - **Nose.** A slit along the top, and a cut across it at the fork so that it
@@ -48,8 +54,8 @@ so that its layers run along the stick.
 
 - The clamps: an 8 mm band closing on 18 mm is assumed (`BAND`, `ROOM`,
   `NOSE_R`).
-- Whether friction alone holds the stick. Nothing else does: the first
-  holder's filament pin, which also sheared in a crash, is gone.
+- How hard a crash has to be to shear the pin: not worked out. The first
+  holder's pin of the same filament sheared in a crash.
 - Strength, by hand, against roughly 50 MPa for PLA: about 14 MPa where the
   nose meets the fork at half the servo's stall torque, and up to about 40
   along the bottom of the nose when the clamps close it fully. ASA would hold
