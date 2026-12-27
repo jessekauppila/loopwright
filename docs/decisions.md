@@ -85,25 +85,6 @@ whenever a decision is made, and move items out of "Open" when they close.
   truth; models are fitted to it and judged on runs they have not seen".
   Not decided, and not yet squared with `ribbon/dynamics.py`.
 
-## 2026-12-11
-
-- **One branch gathers the unmerged work.** `all-work-dec-11` is
-  `ribbon-video-reader` (which already held `setup-env-and-burr-checks` and
-  `ribbon-mount-check`) plus `ribbon-later-music`. Why: the work had spread
-  over four branches, and a phone session had been answering from `main`
-  as it stood on Nov 28.
-- **Music, conducting and video are later sources for the ribbon.** Written
-  up in `docs/ribbon-test-plan.md`. Why: Jesse's idea; it fits the tempo
-  steps already in the hand test, and the leader arm gives a way to record
-  conducting directly. Nothing built.
-- **Print order, from the Nov 30 phone chat:** the repo's gauges first, then
-  one motor holder, then the follower from the base up, then the leader,
-  each part test-fitted before the next. Why: a bad tolerance then costs
-  one small part.
-- **The `decisions-arm-and-hand-test` branch is dropped, not merged.** Why:
-  the Dec 1 and Dec 2 entries cover the same ground in more detail. Where
-  it disagreed with them, the difference is listed under Open.
-
 ## 2026-12-26
 
 - **Ribbon: first powered moves go through `ribbon/arm_nudge.py`, one joint
@@ -257,6 +238,25 @@ whenever a decision is made, and move items out of "Open" when they close.
   0.1% by volume. Print files are built, not kept in git
   (`hardware/ribbon-stick-holder/build.sh`).
 
+## 2026-12-11
+
+- **One branch gathers the unmerged work.** `all-work-dec-11` is
+  `ribbon-video-reader` (which already held `setup-env-and-burr-checks` and
+  `ribbon-mount-check`) plus `ribbon-later-music`. Why: the work had spread
+  over four branches, and a phone session had been answering from `main`
+  as it stood on Nov 28.
+- **Music, conducting and video are later sources for the ribbon.** Written
+  up in `docs/ribbon-test-plan.md`. Why: Jesse's idea; it fits the tempo
+  steps already in the hand test, and the leader arm gives a way to record
+  conducting directly. Nothing built.
+- **Print order, from the Nov 30 phone chat:** the repo's gauges first, then
+  one motor holder, then the follower from the base up, then the leader,
+  each part test-fitted before the next. Why: a bad tolerance then costs
+  one small part.
+- **The `decisions-arm-and-hand-test` branch is dropped, not merged.** Why:
+  the Dec 1 and Dec 2 entries cover the same ground in more detail. Where
+  it disagreed with them, the difference is listed under Open.
+
 ## 2026-12-09
 
 - **The follower's parts are ordered.** This replaces "Nothing ordered yet"
@@ -406,6 +406,33 @@ whenever a decision is made, and move items out of "Open" when they close.
   `ribbon/mounts.py`. Why: it costs nothing and already rules out the
   straight-up pose. Its numbers are estimates from the public SO-101 model
   and the servo's no-load speed.
+
+Recorded on Nov 30. The arm and filament choices were made between Nov 28
+and Nov 30.
+
+- **Ribbon arm: build the SO-101, not the SO-ARM 102.** Why: it is smaller
+  and cheaper, the 102 does not speed up the wrist, and the aim is to see
+  how far the cheaper arm gets.
+- **Print both arms myself, in black Bambu PLA-CF**, from one 1 kg spool.
+  Why: a black arm disappears under blacklight. That one spool covers both
+  arms is an estimate, not a measurement.
+- **Follower servos are the 12 V STS3215 (C018).** Why: 30 kg.cm stall
+  torque against 16.5 kg.cm for the 7.4 V type.
+- **Buy the follower electronics first, from ForgeMotion Labs.** Why: the
+  follower is the arm that gets programmed, the kit ships from the US with
+  a power supply and board, and servos in hand are needed for the print
+  gauge test. Seeed's kit was on backorder to late December. Not yet
+  ordered when this was written.
+- **Print order: gauges, then one motor holder, then the follower from the
+  base up, then the leader.** Why: each part is test-fitted before the next
+  is printed, so a bad tolerance costs one small part.
+- **Hand test: an ultralight ice fishing rod replaces the dowel.** Why: its
+  flex softens direction changes, and gripping it at the handle or near the
+  tip gives two stiffnesses.
+- **Hand test lights: a filtered 365 nm flashlight and a 395 nm one, plus a
+  USB 385 to 400 nm bar.** Why: 365 nm is the plan for the rig, and the pair
+  shows the difference on every ribbon. A 365 nm flood waits until a ribbon
+  is worth photographing.
 
 ## 2026-11-28
 
