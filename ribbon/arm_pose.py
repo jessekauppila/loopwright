@@ -36,7 +36,8 @@ sys.path.insert(0, str(HERE))
 import arm  # noqa: E402
 
 JOINTS = arm.JOINTS                     # the five the model knows; the gripper is left where it is
-TORQUE = {"shoulder_pan": 300, "shoulder_lift": 500, "elbow_flex": 450, "wrist_flex": 300, "wrist_roll": 300}
+TORQUE = {"shoulder_pan": 300, "shoulder_lift": 500, "elbow_flex": 450, "wrist_flex": 300, "wrist_roll": 300,
+          "gripper": 300}
 SPEED = 12.0                            # average degrees a second for a move
 RATE = 50                               # commands a second
 TRACK = 10.0                            # degrees a joint may lag its command before the arm is stopped

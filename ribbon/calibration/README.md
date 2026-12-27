@@ -10,3 +10,18 @@ To put it back after the cache is lost, or on another computer:
     cp ribbon/calibration/ribbon_follower.json ~/.cache/huggingface/lerobot/calibration/robots/so_follower/
 
 Calibrate again, and copy the new file here, if a motor is taken out, swapped or its horn is moved.
+
+## After fitting the stick holder
+
+The holder (`hardware/ribbon-stick-holder`) takes the moving jaw's place on servo 6, so the gripper's recorded
+range (1495-3011, made with the jaw) may no longer be safe. Before servo 6 is powered with the holder on:
+
+1. Power off. Swing the holder by hand through its whole travel; note anything it or the stick touches.
+2. Power on, motors stay off. Run `ribbon/arm_scan.py PORT --watch`, swing the holder from one end of its free
+   travel to the other, and note the lowest and highest numbers in column `6:`.
+3. Give those numbers to Claude: the gripper's `range_min` and `range_max` here, in the LeRobot cache copy, and
+   the motor's own position limits are then set to them, less a few degrees.
+4. Run `ribbon/arm_circle.py PORT --holder v1 --stick 29 --jaw-check`: it goes to home and turns the stick to
+   45 degrees, which the holder's drawing says lies in line with the forearm. Say how far off it looks.
+
+The other five joints keep their calibration.

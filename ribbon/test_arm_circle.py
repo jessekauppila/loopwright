@@ -58,3 +58,37 @@ def test_learning_cancels_a_steady_delay():
 def test_correction_is_capped():
     corr = ac.learn(np.zeros((10, 5)), np.full((10, 5), 100.0), np.zeros((10, 5)))
     assert np.abs(corr).max() <= ac.MAX_CORRECTION
+
+
+def test_new_tracker_matches_the_old_plan_for_the_bare_gripper():
+    import arm
+    t, pts = ac.tip_path(0.08, 0.1, 1)
+    home = np.zeros(5)
+    q_old, _ = arm.track(pts, home, ac.TIP, home=home)
+    q_new, _ = ac.track(pts, home, home)
+    assert np.degrees(np.abs(q_old - q_new)).max() < 1e-9     # learned corrections stay valid
+
+
+def test_holder_stick_lies_in_line_at_45_degrees():
+    import jaw
+    jaw.use_holder("v1")
+    ac.HOLDER, ac.STICK, ac.JAW_DEG = "v1", 0.29, 45.0
+    try:
+        butt, end = ac.tool_points(np.zeros(5))[-2:]
+        d = (end - butt) / np.linalg.norm(end - butt)
+        assert d[0] > 0.999                                    # straight forward, level, at home
+        assert np.linalg.norm(end - butt) == pytest.approx(0.29)
+        assert abs(ac.plane_y()) < 0.01
+    finally:
+        ac.HOLDER, ac.STICK, ac.JAW_DEG = None, 0.0, 45.0
+
+
+def test_gripper_target_maps_45_degrees_inside_the_range():
+    import json
+    import pathlib
+    cal = json.loads((pathlib.Path(ac.__file__).parent / "calibration" / "ribbon_follower.json").read_text())
+    pct = ac.gripper_target(cal, 45)
+    raw = cal["gripper"]["range_min"] + pct / 100 * (cal["gripper"]["range_max"] - cal["gripper"]["range_min"])
+    assert raw == pytest.approx(2047 + 45 * 4095 / 360)
+    with pytest.raises(SystemExit):
+        ac.gripper_target(cal, 100)                            # past the jaw's recorded range

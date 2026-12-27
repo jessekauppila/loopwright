@@ -5,12 +5,21 @@
     ~/.venvs/lerobot/bin/python ribbon/arm_circle.py --dry                    the plan's numbers, no arm needed
     .venv/bin/python ribbon/arm_circle.py --view                              watch the plan on the model in Rerun
     ~/.venvs/lerobot/bin/python ribbon/arm_circle.py PORT --runs 5            five runs, each corrected by the last
-    ~/.venvs/lerobot/bin/python ribbon/arm_circle.py PORT --stick 25 --size 12    the tip of a stick held in the gripper
+    ~/.venvs/lerobot/bin/python ribbon/arm_circle.py PORT --stick 25 --size 12    a stick held in the gripper's fingers
+    ~/.venvs/lerobot/bin/python ribbon/arm_circle.py PORT --holder v1 --stick 29 --size 12   the printed stick holder
 
 The circle is in the vertical plane straight out in front of the base, so the shoulder pan and wrist roll stay
 still and a side camera sees it face-on. The point traced is TIP metres past the wrist roll joint, about the end of
-the closed gripper, plus --stick: how far a stick held straight out from the fingertips reaches past them. With a
-stick, the circle's centre is the one, among a grid in the arm's plane, where the joints move least while staying
+the closed gripper, plus --stick: how far a stick held straight out from the fingertips reaches past them.
+
+With --holder v1 the stick holder of hardware/ribbon-stick-holder is on in place of the moving jaw, and --stick is
+the stick's whole length from its butt end in the clamp. The geometry is jaw.py's model of that holder. The
+gripper servo, which now swings the stick, is held still at JAW_DEG (the holder's drawing puts the stick in line
+with the forearm there) while the shoulder lift, elbow and wrist flex trace the circle. Its angle is turned into
+LeRobot's 0-100 gripper scale assuming the model's jaw zero is encoder 2047, as for the other joints: check it with
+--jaw-check before the first circle.
+
+With a stick, the circle's centre is the one, among a grid in the arm's plane, where the joints move least while staying
 15 degrees inside their ranges and the whole arm and stick 8 cm above the table (found once, kept in ribbon/runs/). The tip speeds up from rest over RAMP seconds, holds `--speed` (metres a second along the
 circle), slows to rest over RAMP seconds and stops where it began. Joint angles come from the model's path follower
 (arm.track), checked before anything moves: every point reached within 1 mm, every joint inside its range, no joint
@@ -44,6 +53,10 @@ import arm_pose as ap  # noqa: E402
 
 JOINTS = ap.JOINTS
 TIP = 0.10                     # metres past the wrist roll joint: the end of the closed gripper, roughly
+HOLDER = None                  # None, or "v1": the stick holder in place of the moving jaw (jaw.py)
+STICK = 0.0                    # with a holder: the stick's whole length, metres
+JAW_DEG = 45.0                 # with a holder: where the gripper servo holds the stick; 45 puts it in line (v1)
+FREE = [1, 2, 3]               # the joints that trace the circle: shoulder lift, elbow, wrist flex
 CENTRE = (0.34, 0.18)          # metres forward of and above the base: where an 8 cm circle needs least joint motion
 RAMP = 1.0                     # seconds to reach speed, and to stop
 MAX_JOINT_SPEED = 120.0        # degrees a second; the servos' no-load speed is about 270
@@ -55,10 +68,83 @@ MAX_CORRECTION = 15.0          # degrees, any joint, any moment
 REST_S = 5.0                   # seconds holding still between runs
 
 
-def best_centre(size, tip):
-    """Where in the arm's plane a circle `size` across, traced `tip` metres past the wrist roll, needs least joint
-    motion, keeping 15 degrees inside the model's ranges and everything 8 cm above the table. Cached."""
-    cache = HERE / "runs" / f"circle-centre-{size * 100:g}cm-tip{tip * 100:g}cm.json"
+def tool_tip(q):
+    """The traced point for the five arm joints q (radians): the gripper end or fingertip stick, or the holder's
+    stick tip with the gripper servo at JAW_DEG."""
+    if HOLDER:
+        import jaw
+        return jaw.tip(np.r_[q, np.radians(JAW_DEG)], STICK)
+    return arm.tip(q, TIP)
+
+
+def tool_points(q):
+    """Points along the arm and stick, for the check that nothing comes near the table."""
+    pts = list(arm.skeleton(q, 0.1)[2:])
+    if HOLDER:
+        import jaw
+        pts += list(jaw.stick_ends(np.r_[q, np.radians(JAW_DEG)], STICK))
+    else:
+        pts.append(tool_tip(q))
+    return np.array(pts)
+
+
+def tool_name():
+    if HOLDER:
+        return f"holder{HOLDER}-stick{STICK * 100:g}cm-jaw{JAW_DEG:g}"
+    return f"tip{TIP * 100:g}cm"
+
+
+def plane_y():
+    """The circle's plane: where the traced point sits sideways at the home pose (the free joints keep it there)."""
+    return float(tool_tip(np.zeros(5))[1])
+
+
+def track(points, q0, home, pull=0.05):
+    """The model's path follower for whichever tool is on. Without the holder it is arm.track itself, so plans
+    (and the corrections learned for them) stay as they were; with it, the same method moving only the FREE
+    joints. Returns (angles (T, 5), miss (T,))."""
+    if not HOLDER:
+        return arm.track(points, q0, TIP, home=home, pull=pull)
+    q = np.array(q0, float)
+    home = np.asarray(home, float)
+
+    def jac(q):
+        cols = []
+        for i in FREE:
+            d = np.zeros(5)
+            d[i] = 1e-6
+            cols.append((tool_tip(q + d) - tool_tip(q - d)) / 2e-6)
+        return np.array(cols).T
+
+    out, miss = [], []
+    for target in points:
+        j = jac(q)
+        q[FREE] += (np.eye(len(FREE)) - np.linalg.pinv(j) @ j) @ (pull * (home[FREE] - q[FREE]))
+        for _ in range(8):
+            err = target - tool_tip(q)
+            if np.linalg.norm(err) < 1e-7:
+                break
+            j = jac(q)
+            step = j.T @ np.linalg.solve(j @ j.T + 1e-6 * np.eye(3), err)
+            if np.abs(step).max() > 0.2:
+                step *= 0.2 / np.abs(step).max()
+            q[FREE] += step
+        out.append(q.copy())
+        miss.append(np.linalg.norm(target - tool_tip(q)))
+    return np.array(out), np.array(miss)
+
+
+def circle_points(centre, size, angle):
+    cx, cz = centre
+    angle = np.asarray(angle, float)
+    return np.stack([cx + size / 2 * np.cos(angle), np.full_like(angle, plane_y()),
+                     cz + size / 2 * np.sin(angle)], axis=1)
+
+
+def best_centre(size):
+    """Where in the arm's plane a circle `size` across needs least joint motion for the tool that is on, keeping
+    15 degrees inside the model's ranges and everything 8 cm above the table. Cached per size and tool."""
+    cache = HERE / "runs" / f"circle-centre-{size * 100:g}cm-{tool_name()}.json"
     if cache.exists():
         return tuple(json.loads(cache.read_text())["centre"])
     print("Finding where to put the circle (once for this size and stick)...")
@@ -66,16 +152,15 @@ def best_centre(size, tip):
     u = np.linspace(0, 1, 61)
     for cx in np.arange(0.20, 0.70, 0.04):
         for cz in np.arange(0.15, 0.60, 0.04):
-            pts = np.stack([cx + size / 2 * np.cos(2 * np.pi * u), np.zeros_like(u),
-                            cz + size / 2 * np.sin(2 * np.pi * u)], axis=1)
-            q0, m0 = arm.track(np.linspace(arm.tip(home, tip), pts[0], 30), home, tip, home=home)
-            q, miss = arm.track(np.vstack([pts, pts]), q0[-1], tip, home=q0[-1])
+            pts = circle_points((cx, cz), size, 2 * np.pi * u)
+            q0, m0 = track(np.linspace(tool_tip(home), pts[0], 30), home, home)
+            q, miss = track(np.vstack([pts, pts]), q0[-1], q0[-1])
             q, miss = q[len(u):], miss[len(u):]
             if max(miss.max(), m0.max()) > 1e-3:
                 continue
             d = np.degrees(q)
             margin = np.minimum(d.min(0) - lim[:, 0], lim[:, 1] - d.max(0))[1:4].min()
-            low = min(arm.skeleton(x, tip)[2:, 2].min() for x in q)
+            low = min(tool_points(x)[:, 2].min() for x in q)
             span = np.ptp(d, axis=0)[1:4].max()
             if margin >= 15 and low >= 0.08 and (best is None or span < best[0]):
                 best = (span, (round(float(cx), 2), round(float(cz), 2)))
@@ -105,18 +190,16 @@ def tip_path(size, speed, loops, rate=ap.RATE, centre=None, ramp=RAMP):
         return dist_up + hold + dist_down
 
     angle = travelled(t) / (size / 2)                         # radians round the circle, from its right-hand point
-    cx, cz = centre or CENTRE
-    pts = np.stack([cx + size / 2 * np.cos(angle), np.zeros_like(angle), cz + size / 2 * np.sin(angle)], axis=1)
-    return t, pts
+    return t, circle_points(centre or CENTRE, size, angle)
 
 
 def plan(size, speed, loops):
     """Joint angles (degrees, dicts) for the circle, the pose it starts from, and the checks' numbers."""
     t, pts = tip_path(size, speed, loops)
     home = np.zeros(5)
-    lead = np.linspace(arm.tip(home, TIP), pts[0], 60)
-    q_lead, miss_lead = arm.track(lead, home, TIP, home=home)
-    q, miss = arm.track(pts, q_lead[-1], TIP, home=q_lead[-1])
+    lead = np.linspace(tool_tip(home), pts[0], 60)
+    q_lead, miss_lead = track(lead, home, home)
+    q, miss = track(pts, q_lead[-1], q_lead[-1])
     deg = np.degrees(q)
     speeds = np.abs(np.diff(deg, axis=0)) / np.diff(t)[:, None]
     lim = np.degrees(arm.A.limits)
@@ -141,7 +224,7 @@ def problems(numbers):
 
 
 def tip_of(pose):
-    return arm.tip(np.radians([pose[j] for j in JOINTS]), TIP)
+    return tool_tip(np.radians([pose[j] for j in JOINTS]))
 
 
 def stream(robot, off, times, targets, sent):
@@ -227,9 +310,9 @@ def command_problems(times, commands, lim):
 
 
 def correction_file(size, speed, loops):
-    stick = round((TIP - 0.10) * 100)
+    name = tool_name()
     return HERE / "runs" / (f"circle-correction-{size * 100:g}cm-{speed:g}ms-{loops}loops"
-                            + (f"-stick{stick}cm" if stick else "") + ".json")
+                            + ("" if name == "tip10cm" else f"-{name}") + ".json")
 
 
 def load_correction(path, n, fresh):
@@ -237,10 +320,36 @@ def load_correction(path, n, fresh):
         return np.zeros((n, len(JOINTS))), []
     d = json.loads(path.read_text())
     c = np.array(d["correction"])
-    if c.shape != (n, len(JOINTS)) or d.get("centre") != list(CENTRE) or d.get("tip") != TIP:
+    if c.shape != (n, len(JOINTS)) or d.get("centre") != list(CENTRE) or d.get("tip", TIP) != TIP \
+            or d.get("tool", tool_name()) != tool_name():
         print("The saved correction is for a different plan: starting from none.")
         return np.zeros((n, len(JOINTS))), []
     return c, d["runs"]
+
+
+def gripper_target(cal, jaw_deg):
+    """LeRobot's 0-100 gripper value for a jaw angle (model degrees), assuming the model's jaw zero is encoder 2047
+    as for the other joints. Refuses angles within MARGIN of the calibrated range's ends."""
+    g = cal["gripper"]
+    raw = ap.HOMING + jaw_deg * ap.TICKS
+    lo, hi = g["range_min"] + ap.MARGIN * ap.TICKS, g["range_max"] - ap.MARGIN * ap.TICKS
+    if not lo <= raw <= hi:
+        raise SystemExit(f"Holding the stick at {jaw_deg:g} deg needs the gripper servo at encoder {raw:.0f}, outside "
+                         f"its calibrated {g['range_min']}-{g['range_max']} less the margin. Record the holder's range "
+                         f"first (see ribbon/calibration/README.md).")
+    return (raw - g["range_min"]) / (g["range_max"] - g["range_min"]) * 100
+
+
+def move_gripper(robot, target, seconds=2.0):
+    """Turn the gripper servo slowly to `target` on LeRobot's 0-100 scale, and leave it holding there."""
+    start = robot.get_observation()["gripper.pos"]
+    n = int(seconds * ap.RATE)
+    for k in range(1, n + 1):
+        x = (1 - np.cos(np.pi * k / n)) / 2
+        robot.send_action({"gripper.pos": start + (target - start) * x})
+        time.sleep(1 / ap.RATE)
+    time.sleep(0.5)
+    return robot.get_observation()["gripper.pos"]
 
 
 def view(size, speed, loops):
@@ -253,11 +362,13 @@ def view(size, speed, loops):
         frames.append((clock, "to the circle's start", p))
     clock += 1.0                                              # the Enter before the loops
     frames += [(clock + float(tt), f"circle {size * 100:g} cm at {speed:g} m/s", p) for tt, p in zip(t, poses)]
-    arm_pose_sim.show(frames, extra={"circle": pts}, tip=TIP,
-                      title=f"circle {size * 100:g} cm, {speed:g} m/s, {loops} loops, tip {TIP * 100:g} cm past the wrist roll")
+    arm_pose_sim.show(frames, extra={"circle": pts}, tip=TIP, points=tool_points,
+                      jaw=np.radians(JAW_DEG) if HOLDER else None,
+                      title=f"circle {size * 100:g} cm, {speed:g} m/s, {loops} loops, {tool_name()}")
 
 
 def main():
+    global TIP, CENTRE, HOLDER, STICK, JAW_DEG
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("port", nargs="?")
     p.add_argument("--size", type=float, default=8, help="circle diameter, cm (default 8)")
@@ -265,27 +376,49 @@ def main():
     p.add_argument("--loops", type=int, default=3)
     p.add_argument("--runs", type=int, default=1, help="runs back to back, each corrected by the one before")
     p.add_argument("--fresh", action="store_true", help="ignore the saved correction and start from none")
-    p.add_argument("--stick", type=float, default=0, help="cm of stick past the gripper's fingertips (default none)")
+    p.add_argument("--stick", type=float, default=0,
+                   help="cm of stick: past the fingertips, or with --holder its whole length (default none)")
+    p.add_argument("--holder", choices=["v1"], help="the printed stick holder is on in place of the moving jaw")
+    p.add_argument("--jaw-deg", type=float, default=JAW_DEG,
+                   help=f"with --holder: where the gripper servo holds the stick, model degrees (default {JAW_DEG:g})")
+    p.add_argument("--jaw-check", action="store_true",
+                   help="with --holder: go to home, turn the stick to --jaw-deg, and ask whether it lies in line with "
+                        "the forearm; no circle")
     p.add_argument("--dry", action="store_true", help="print the plan's numbers; move nothing")
     p.add_argument("--view", action="store_true", help="show the plan on the model in Rerun; move nothing")
     a = p.parse_args()
     size = a.size / 100
-    global TIP, CENTRE
     if not 0 <= a.stick <= 70:
         raise SystemExit("Keep --stick 0-70 cm.")
-    if a.stick:
+    cal = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
+    if a.holder:
+        import jaw
+        jaw.use_holder(a.holder)
+        if not a.stick:
+            raise SystemExit("With --holder, give the stick's whole length with --stick.")
+        lo, hi = np.degrees(jaw.JAW_LIMITS)
+        if not lo <= a.jaw_deg <= hi:
+            raise SystemExit(f"The {a.holder} holder swings {lo:.0f} to {hi:.0f} deg: --jaw-deg {a.jaw_deg:g} is outside.")
+        HOLDER, STICK, JAW_DEG = a.holder, a.stick / 100, a.jaw_deg
+        grip = gripper_target(cal, JAW_DEG)
+        if a.jaw_check:
+            if not a.port:
+                raise SystemExit("--jaw-check needs the port.")
+            return jaw_check(a.port, cal, grip)
+        CENTRE = best_centre(size)
+    elif a.stick:
         TIP = 0.10 + a.stick / 100
-        CENTRE = best_centre(size, TIP)
+        CENTRE = best_centre(size)
     if not (2 <= a.size <= 20 and 0.02 <= a.speed <= 1.0 and 1 <= a.loops <= 20 and 1 <= a.runs <= 20):
         raise SystemExit("Keep --size 2-20 cm, --speed 0.02-1.0 m/s, --loops 1-20, --runs 1-20.")
     t, pts, poses, numbers = plan(size, a.speed, a.loops)
     print(f"Circle {a.size:g} cm across at {a.speed:g} m/s, {a.loops} loops"
-          + (f", traced by a stick reaching {a.stick:g} cm past the fingertips" if a.stick else "")
+          + (f", traced by the tip of a {a.stick:g} cm stick in the {HOLDER} holder held at {JAW_DEG:g} deg" if HOLDER
+             else f", traced by a stick reaching {a.stick:g} cm past the fingertips" if a.stick else "")
           + f", centred {CENTRE[0] * 100:.0f} cm in front of the base and {CENTRE[1] * 100:.0f} cm up: {numbers['seconds']} s, "
           f"{numbers['loop_seconds']} s a loop at full speed.")
     print("  peak joint speed, deg/s: " + "  ".join(f"{j} {v}" for j, v in numbers["peak_joint_speed_deg_s"].items()))
     print("  closest to a limit, deg: " + "  ".join(f"{j} {v}" for j, v in numbers["limit_margin_deg"].items()))
-    cal = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
     off = ap.offsets(cal)
     lim = ap.limits(cal, off)                                 # the real arm's calibrated range, less ap.MARGIN
     bad = problems(numbers) + command_problems(t, poses, lim)
@@ -307,7 +440,9 @@ def main():
     if not a.port:
         raise SystemExit("Give the port to run on the arm, or --dry / --view.")
 
-    settings = {"stick_past_fingertips_m": a.stick / 100, "size_m": size, "speed_m_s": a.speed, "loops": a.loops, "centre_m": CENTRE, "tip_m": TIP,
+    settings = {"tool": tool_name(), "holder": HOLDER, "jaw_deg": JAW_DEG if HOLDER else None,
+                "stick_past_fingertips_m": 0 if HOLDER else a.stick / 100, "stick_length_m": STICK if HOLDER else None,
+                "size_m": size, "speed_m_s": a.speed, "loops": a.loops, "centre_m": CENTRE, "tip_m": TIP,
                 "ramp_s": RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": ap.TORQUE,
                 "learning": {"gain": GAIN, "lead_s": LEAD_S, "smooth_s": SMOOTH_S, "max_deg": MAX_CORRECTION}}
     robot = ap.open_arm(a.port)
@@ -319,6 +454,9 @@ def main():
         robot.configure()
         moves = []
         ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")       # from rest, through the upright pose
+        if HOLDER:
+            got = move_gripper(robot, grip)
+            print(f"  stick held at {JAW_DEG:g} deg: gripper {got:.1f} of 100 (asked {grip:.1f})")
         ap.move(robot, off, commands[0], moves, "circle start")
         input(f"\nAt the circle's start. Enter to run {a.runs} time(s), {numbers['seconds']} s each, "
               f"{REST_S:g} s rest between ")
@@ -346,7 +484,7 @@ def main():
             history.append(run)
             correction = learn(correction, [[x[1][j] for j in JOINTS] for x in trace],
                                [[x[3][j] for j in JOINTS] for x in trace])
-            cfile.write_text(json.dumps({"centre": list(CENTRE), "tip": TIP, "runs": history,
+            cfile.write_text(json.dumps({"centre": list(CENTRE), "tip": TIP, "tool": tool_name(), "runs": history,
                                          "correction": np.round(correction, 3).tolist()}))
             commands = corrected(poses, correction)
             bad = command_problems(t, commands, lim)
@@ -372,6 +510,32 @@ def main():
         if record:                                            # a run that did not finish
             (HERE / "runs" / f"{record['run']}.json").write_text(json.dumps(record, indent=1))
         print(f"Correction kept in {cfile}" if cfile.exists() else "")
+
+
+def jaw_check(port, cal, grip):
+    """Home, then the stick to JAW_DEG: does it lie in line with the forearm, as the holder's drawing says?"""
+    off = ap.offsets(cal)
+    robot = ap.open_arm(port)
+    try:
+        start = ap.read(robot, off)
+        input("Keep a hand near the arm. Enter switches torque on and moves to home (Ctrl-C cuts torque) ")
+        robot.configure()
+        moves = []
+        ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")
+        input(f"\nAt home. Enter to turn the stick slowly to {JAW_DEG:g} deg ")
+        got = move_gripper(robot, grip)
+        print(f"  gripper at {got:.1f} of 100 (asked {grip:.1f}).")
+        print(f"  The model says the stick now points straight forward, level, in line with the forearm"
+              f"{'' if JAW_DEG == 45 else ' turned from it'}. Look from the side: is it? Note any angle off it.")
+        input("\nEnter to go to the rest pose and go limp ")
+        ap.finish(robot, off, moves, start)
+    except ap.Stopped as e:
+        print(f"\nStopped: {e}")
+        input("Support the arm, then Enter to make it go limp ")
+    except KeyboardInterrupt:
+        print("\nStopped by Ctrl-C: torque cut.")
+    finally:
+        ap.close_arm(robot)
 
 
 if __name__ == "__main__":

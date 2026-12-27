@@ -40,9 +40,11 @@ def frames(start):
     return out
 
 
-def show(path, extra=None, title="arm pose check", save=None, tip=0.1):
+def show(path, extra=None, title="arm pose check", save=None, tip=0.1, points=None, jaw=None):
     """Play (seconds, label, pose in model degrees) frames on the model in Rerun, with the space they sweep.
-    extra: name -> (N, 3) points drawn as a line, e.g. the path the tip should follow."""
+    extra: name -> (N, 3) points drawn as a line, e.g. the path the tip should follow.
+    points: q (radians) -> points along the arm and tool, for the swept space; default the skeleton.
+    jaw: with the stick holder on, the gripper servo's angle (radians); the stick is then the last two points."""
     opened = save is None
     if opened:   # save to a file, then open it with this environment's own viewer, as the other scripts do
         (HERE / "runs").mkdir(exist_ok=True)
@@ -61,8 +63,11 @@ def show(path, extra=None, title="arm pose check", save=None, tip=0.1):
         tree.log_to_recording()
         by_name = {j.name: j for j in tree.joints()}
         joints = {ours: by_name[theirs] for ours, theirs in zip(ap.JOINTS, arm.A.urdf_joints)}
+        if jaw is not None and "gripper" in by_name:
+            rr.log("model/joints/gripper", by_name["gripper"].compute_transform(float(jaw), clamp=False), static=True)
     else:
         print("Drawing the arm as lines: run ribbon/fetch_arms.py once for the real shape.")
+    points = points or (lambda q: arm.skeleton(q, tip))
     rr.log("table", rr.Boxes3D(centers=[[0.1, 0, -0.005]], half_sizes=[[0.35, 0.3, 0.005]],
                                colors=[[90, 90, 90]]), static=True)
     home = arm.skeleton(np.zeros(5), tip)
@@ -71,7 +76,7 @@ def show(path, extra=None, title="arm pose check", save=None, tip=0.1):
     for name, pts in (extra or {}).items():
         rr.log(name, rr.LineStrips3D([pts], colors=[[255, 60, 200]], radii=0.003), static=True)
         ours.append(name)
-    swept = np.array([arm.skeleton(np.radians([p[j] for j in ap.JOINTS]), tip) for _, _, p in path]).reshape(-1, 3)
+    swept = np.array([points(np.radians([p[j] for j in ap.JOINTS])) for _, _, p in path]).reshape(-1, 3)
     pad = 0.05                                             # the arm's own thickness and the gripper, roughly
     lo, hi = swept.min(axis=0) - pad, swept.max(axis=0) + pad
     lo[2] = 0.0
@@ -93,10 +98,15 @@ def show(path, extra=None, title="arm pose check", save=None, tip=0.1):
                 rr.log(f"model/joints/{name}", joints[name].compute_transform(float(q[j]), clamp=False))
         else:
             rr.log("arm", rr.LineStrips3D([pts], colors=[[255, 200, 60]], radii=0.008))
-        rr.log("tip", rr.Points3D([pts[-1]], radii=0.006, colors=[[255, 255, 255]]))
-        if tip > 0.1:   # a stick past the gripper's fingertips, which sit about 10 cm past the wrist roll
-            base = pts[-2] + (pts[-1] - pts[-2]) * 0.1 / tip
-            rr.log("stick", rr.LineStrips3D([[base, pts[-1]]], colors=[[230, 60, 60]], radii=0.004))
+        if jaw is not None:   # the holder's stick: the last two of the tool's points
+            butt, end = points(q)[-2:]
+            rr.log("stick", rr.LineStrips3D([[butt, end]], colors=[[230, 60, 60]], radii=0.004))
+            rr.log("tip", rr.Points3D([end], radii=0.006, colors=[[255, 255, 255]]))
+        else:
+            rr.log("tip", rr.Points3D([pts[-1]], radii=0.006, colors=[[255, 255, 255]]))
+            if tip > 0.1:   # a stick past the gripper's fingertips, which sit about 10 cm past the wrist roll
+                base = pts[-2] + (pts[-1] - pts[-2]) * 0.1 / tip
+                rr.log("stick", rr.LineStrips3D([[base, pts[-1]]], colors=[[230, 60, 60]], radii=0.004))
         rr.log("step", rr.TextDocument(f"{title}\n\n{room}\n\n{label}\n\n"
                                        + "\n".join(f"{j}: {pose[j]:+6.1f} deg" for j in ap.JOINTS)))
     print(f"{t:.0f} s in all, not counting the time you take at each Enter.")
