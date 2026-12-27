@@ -40,18 +40,15 @@ def frames(start):
     return out
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--start-raw", default="1188,1782,1591,1883,1720",
-                   help="encoder values of pan, lift, elbow, wrist flex, wrist roll (default: the last scan)")
-    p.add_argument("--save", help="write the recording to this .rrd file instead of opening the viewer")
-    a = p.parse_args()
-    raw = [int(x) for x in a.start_raw.split(",")]
-    start = {j: (r - ap.HOMING) / ap.TICKS for j, r in zip(ap.JOINTS, raw)}
-
-    rr.init("loopwright_arm_pose_check", spawn=not a.save)
-    if a.save:
-        rr.save(a.save)
+def show(path, extra=None, title="arm pose check", save=None, tip=0.1):
+    """Play (seconds, label, pose in model degrees) frames on the model in Rerun, with the space they sweep.
+    extra: name -> (N, 3) points drawn as a line, e.g. the path the tip should follow."""
+    opened = save is None
+    if opened:   # save to a file, then open it with this environment's own viewer, as the other scripts do
+        (HERE / "runs").mkdir(exist_ok=True)
+        save = str(HERE / "runs" / "arm_sim.rrd")
+    rr.init("loopwright_arm_sim")
+    rr.save(save)
     rr.log("/", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
     rr.log("axes", rr.Arrows3D(origins=[[0, 0, 0]] * 3, vectors=np.eye(3) * 0.1,
                                colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]]), static=True)
@@ -68,35 +65,54 @@ def main():
         print("Drawing the arm as lines: run ribbon/fetch_arms.py once for the real shape.")
     rr.log("table", rr.Boxes3D(centers=[[0.1, 0, -0.005]], half_sizes=[[0.35, 0.3, 0.005]],
                                colors=[[90, 90, 90]]), static=True)
-    home = arm.skeleton(np.zeros(5), 0.1)
+    home = arm.skeleton(np.zeros(5), tip)
     rr.log("home_pose", rr.LineStrips3D([home], colors=[[80, 160, 255, 90]], radii=0.004), static=True)
-    path = frames(start)
-    swept = np.array([arm.skeleton(np.radians([p[j] for j in ap.JOINTS]), 0.1) for _, _, p in path]).reshape(-1, 3)
+    ours = ["table", "axes", "home_pose", "clear_this_space"]
+    for name, pts in (extra or {}).items():
+        rr.log(name, rr.LineStrips3D([pts], colors=[[255, 60, 200]], radii=0.003), static=True)
+        ours.append(name)
+    swept = np.array([arm.skeleton(np.radians([p[j] for j in ap.JOINTS]), tip) for _, _, p in path]).reshape(-1, 3)
     pad = 0.05                                             # the arm's own thickness and the gripper, roughly
     lo, hi = swept.min(axis=0) - pad, swept.max(axis=0) + pad
     lo[2] = 0.0
     rr.log("clear_this_space", rr.Boxes3D(mins=[lo], sizes=[hi - lo], colors=[[255, 80, 80, 60]],
                                           fill_mode="solid"), static=True)
-    room = (f"Space the check sweeps (arm plus 5 cm), from the middle of the base: "
+    room = (f"Space it sweeps (arm plus 5 cm), from the middle of the base: "
             f"{-lo[0] * 100:.0f} cm behind to {hi[0] * 100:.0f} cm in front, {-lo[1] * 100:.0f} cm to its right to "
             f"{hi[1] * 100:.0f} cm to its left, up to {hi[2] * 100:.0f} cm high.")
     print(room)
     if joints:   # our own drawing sits in the model's base frame, as in mounts.py
-        for ours in ("table", "axes", "home_pose", "clear_this_space"):
-            rr.log(ours, rr.CoordinateFrame(tree.root_link().name), static=True)
+        for name in ours:
+            rr.log(name, rr.CoordinateFrame(tree.root_link().name), static=True)
     for t, label, pose in path:
         rr.set_time("time", duration=t)
         q = np.radians([pose[j] for j in ap.JOINTS])
-        pts = arm.skeleton(q, 0.1)
+        pts = arm.skeleton(q, tip)
         if joints:
             for j, name in enumerate(ap.JOINTS):
                 rr.log(f"model/joints/{name}", joints[name].compute_transform(float(q[j]), clamp=False))
         else:
             rr.log("arm", rr.LineStrips3D([pts], colors=[[255, 200, 60]], radii=0.008))
-        rr.log("step", rr.TextDocument(room + "\n\n" + label + "\n\n" + "\n".join(f"{j}: {pose[j]:+6.1f} deg" for j in ap.JOINTS)))
+        rr.log("tip", rr.Points3D([pts[-1]], radii=0.006, colors=[[255, 255, 255]]))
+        rr.log("step", rr.TextDocument(f"{title}\n\n{room}\n\n{label}\n\n"
+                                       + "\n".join(f"{j}: {pose[j]:+6.1f} deg" for j in ap.JOINTS)))
     print(f"{t:.0f} s in all, not counting the time you take at each Enter.")
-    if a.save:
-        print(f"Saved {a.save}")
+    rr.disconnect()
+    print(f"Saved {save}")
+    if opened:
+        subprocess.Popen([str(pathlib.Path(sys.executable).parent / "rerun"), save],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--start-raw", default="1188,1782,1591,1883,1720",
+                   help="encoder values of pan, lift, elbow, wrist flex, wrist roll (default: the last scan)")
+    p.add_argument("--save", help="write the recording to this .rrd file instead of opening the viewer")
+    a = p.parse_args()
+    raw = [int(x) for x in a.start_raw.split(",")]
+    start = {j: (r - ap.HOMING) / ap.TICKS for j, r in zip(ap.JOINTS, raw)}
+    show(frames(start), save=a.save)
 
 
 if __name__ == "__main__":

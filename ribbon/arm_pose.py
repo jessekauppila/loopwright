@@ -155,6 +155,36 @@ def stop(robot, off, why):
     raise Stopped(f"{why}. Holding where it is.")
 
 
+def open_arm(port, p=16):
+    """Connect through LeRobot's follower driver with the repo's calibration. Torque stays off; every goal is set to
+    where its joint already is and the torque limits are written, so robot.configure() can switch torque on safely."""
+    from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
+    robot = SO101Follower(SO101FollowerConfig(port=port, id="ribbon_follower",
+                                              calibration_dir=HERE / "calibration", position_p_coefficient=p))
+    robot.bus.connect()
+    if not robot.is_calibrated:
+        robot.bus.disconnect(disable_torque=True)
+        raise SystemExit("The motors' calibration differs from ribbon/calibration/ribbon_follower.json: not run.")
+    robot.bus.disable_torque()
+    for m in robot.bus.motors:                                 # hold where it is when torque comes on
+        robot.bus.write("Goal_Position", m, robot.bus.read("Present_Position", m, normalize=False), normalize=False)
+    for m, t in TORQUE.items():
+        robot.bus.write("Torque_Limit", m, t, normalize=False)
+    return robot
+
+
+def close_arm(robot, p=16):
+    """Torque off, LeRobot's gain back if another was used (the motor keeps it), port closed."""
+    try:
+        robot.bus.disable_torque()
+        if p != 16:
+            for m in robot.bus.motors:
+                robot.bus.write("P_Coefficient", m, 16)
+            print("Gain set back to 16.")
+    finally:
+        robot.bus.disconnect(disable_torque=False)
+
+
 def plan(home, only=None):
     steps = [("home", dict(home))]
     for j in [only] if only else JOINTS:
@@ -189,20 +219,9 @@ def main():
             print(f"  {j} +{TEST:g}: {expect(j, home)}")
         return
 
-    from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
-    robot = SO101Follower(SO101FollowerConfig(port=a.port, id="ribbon_follower",
-                                              calibration_dir=HERE / "calibration", position_p_coefficient=a.p))
-    robot.bus.connect()
+    robot = open_arm(a.port, a.p)
     log, run = [], datetime.datetime.now().strftime("pose-%Y%m%d-%H%M%S")
     try:
-        if not robot.is_calibrated:
-            raise SystemExit("The motors' calibration differs from ribbon/calibration/ribbon_follower.json: not run.")
-        robot.bus.disable_torque()
-        for m in robot.bus.motors:                             # hold where it is when torque comes on
-            robot.bus.write("Goal_Position", m, robot.bus.read("Present_Position", m, normalize=False),
-                            normalize=False)
-        for m, t in TORQUE.items():
-            robot.bus.write("Torque_Limit", m, t, normalize=False)
         start = read(robot, off)
         print("Start: " + "  ".join(f"{j} {start[j]:+.1f}" for j in JOINTS))
         input("Keep a hand near the arm. Enter switches torque on and moves to home (Ctrl-C cuts torque) ")
@@ -223,14 +242,7 @@ def main():
     except KeyboardInterrupt:
         print("\nStopped by Ctrl-C: torque cut.")
     finally:
-        try:
-            robot.bus.disable_torque()
-            if a.p != 16:                                      # the gain is kept in the motor: put LeRobot's back
-                for m in robot.bus.motors:
-                    robot.bus.write("P_Coefficient", m, 16)
-                print("Gain set back to 16.")
-        finally:
-            robot.bus.disconnect(disable_torque=False)
+        close_arm(robot, a.p)
         if log:
             out = HERE / "runs" / f"{run}.json"
             out.parent.mkdir(exist_ok=True)
