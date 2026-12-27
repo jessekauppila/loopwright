@@ -133,6 +133,16 @@ whenever a decision is made, and move items out of "Open" when they close.
   and the shoulder lift, with the same current protection, has reached 464.
   The way to more speed is the gripper servo swinging the stick, not more
   wrist torque.
+- **Ribbon: the dome circle works on the arm** (`arm_dome.py`: stick up,
+  tip 73 cm above the table, the holder's servo swinging it sideways).
+  20 cm circle at 0.2 m/s, three corrected runs: tip error rms 23.0, 6.3,
+  3.3 mm; peak load 172-184, lower than the in-plane stick circles. On
+  paper it stays under our 120 deg/s cap to 0.6 m/s. The physics guess says
+  that at these speeds a ribbon mostly hangs: at 0.6 m/s a 30 cm ribbon's
+  end swings out about 17 cm from the axis (the tip circle is 10 cm), while
+  1 m and longer hang straight down, onto the arm and the table. So the
+  first ribbon is a short piece cut from the roll, not the whole roll cut
+  back.
 
 ## 2026-12-20
 
