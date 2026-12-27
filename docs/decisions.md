@@ -104,6 +104,16 @@ whenever a decision is made, and move items out of "Open" when they close.
   which is what this kind of correction removes, and it is the project's
   first rule on the simplest case. The correction is kept per circle in
   `ribbon/runs/`, which is not in git.
+- **Ribbon: the bare-gripper speed ladder (8 cm circle, five corrected runs
+  a speed).** Tip error rms, run 1 to run 5: 0.10 m/s 18.0 to 2.1 mm;
+  0.15 m/s 20.8 to 2.4; 0.20 m/s 23.4 to 2.5; 0.25 m/s 26.2 to 5.2 by run
+  3, where the series stopped because the next correction needed the
+  shoulder lift at 123 deg/s, over our own cap of 120. Peak load (of 1000)
+  rose with speed: 280, 340, 416, 464, the last close to the shoulder
+  lift's torque limit of 500 set by `arm_pose.TORQUE`. Motors stayed at 33
+  to 34 C, but runs were only 4 to 9 s. What limits speed here is our own
+  caps on joint speed and torque, not the servos' ratings (about 270 deg/s,
+  1000). Not yet tested: runs of ten seconds or more.
 
 ## 2026-12-20
 
