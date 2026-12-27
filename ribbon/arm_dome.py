@@ -1,0 +1,212 @@
+"""Circles over the top of the arm, the stick pointing up, with the stick holder's own servo swinging it.
+
+    .venv/bin/python ribbon/arm_dome.py --view                            the plan on the model, with a ribbon, in Rerun
+    .venv/bin/python ribbon/arm_dome.py --view --ribbon 0.4 --speed 0.3
+    ~/.venvs/lerobot/bin/python ribbon/arm_dome.py --dry                  the plan's numbers and checks, no arm needed
+    ~/.venvs/lerobot/bin/python ribbon/arm_dome.py PORT --runs 5          five runs, each corrected by the last
+
+The arm squats with the stick straight up over the base, the wrist roll turned so the gripper servo (now the holder's
+joint) swings the stick sideways while the shoulder lift, elbow and wrist flex move it front to back: the tip goes
+round a circle on the dome over the top (jaw.round_path), the base joint still. This is jaw.py's "circle" motion
+for the v1 holder, run on the real arm with all six servos.
+
+It reuses arm_circle.py's machinery: the timed stream with its runaway guard, the scores, the run-to-run
+correction (now for six joints, the holder's included) and the checks on every command: range (the holder's own
+recorded travel for servo 6), MAX_JOINT_SPEED, MAX_CORRECTION. The holder's zero comes from
+calibration/jaw_zero.json (arm_circle.py --jaw-level). Off the circle is measured across, round the dome's axis.
+
+The ribbon is only drawn in --view (the physics guess from physics.py; it passes through the arm). On the arm, tie
+it on or not; nothing here senses it yet. Hanging still from a tip that points up, a ribbon drapes over the arm.
+"""
+import argparse
+import datetime
+import json
+import pathlib
+import subprocess
+import sys
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import arm  # noqa: E402
+import arm_circle as ac  # noqa: E402
+import arm_pose as ap  # noqa: E402
+import colours as colour  # noqa: E402
+import jaw  # noqa: E402
+
+JOINTS6 = ap.JOINTS + ["gripper"]
+CAL = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
+MIN_HEIGHT = 0.08               # metres: every point of arm and stick stays this far above the table
+AXIS = (0.0, 0.0, 0.0)          # the dome circle's axis (x, y) and its radius across; set by plan()
+
+
+def setup(stick):
+    """Point arm_circle at the six-joint arm with the v1 holder."""
+    jaw.use_holder("v1")
+    zero = ac.load_jaw_zero("v1")
+    if zero is None:
+        raise SystemExit("The v1 holder's zero has not been measured: run arm_circle.py --holder v1 --jaw-level.")
+    ac.HOLDER, ac.STICK, ac.JAW_ZERO, ac.JOINTS = "v1", stick, zero, JOINTS6
+    ac.tip_of, ac.send, ac.read_now, ac.off_path, ac.CENTRE_AXES = tip_of, send, read_now, off_path, [0, 1]
+
+
+def q6(pose):
+    return np.radians([pose[j] for j in JOINTS6])
+
+
+def tip_of(pose):
+    return jaw.tip(q6(pose), ac.STICK)
+
+
+def jaw_to_pct(deg):
+    g = CAL["gripper"]
+    raw = ap.HOMING + ac.JAW_SIGN * (deg - ac.JAW_ZERO) * ap.TICKS
+    return float(np.clip((raw - g["range_min"]) / (g["range_max"] - g["range_min"]) * 100, 0, 100))
+
+
+def pct_to_jaw(pct):
+    g = CAL["gripper"]
+    return ac.raw_to_jaw(g["range_min"] + pct / 100 * (g["range_max"] - g["range_min"]))
+
+
+def send(robot, off, cmd):
+    action = {f"{j}.pos": cmd[j] + off[j] for j in ap.JOINTS}
+    action["gripper.pos"] = jaw_to_pct(cmd["gripper"])
+    robot.send_action(action)
+
+
+def read_now(robot, off):
+    obs = robot.get_observation()
+    out = {j: obs[f"{j}.pos"] - off[j] for j in ap.JOINTS}
+    out["gripper"] = pct_to_jaw(obs["gripper.pos"])
+    return out
+
+
+def off_path(got, size):
+    cx, cy, r = AXIS
+    return (np.hypot(got[:, 0] - cx, got[:, 1] - cy) - r) * 1000
+
+
+def limits6(off):
+    """The real arm's calibrated ranges less ap.MARGIN, model degrees, the holder's servo included."""
+    lim = ap.limits(CAL, off)
+    g = CAL["gripper"]
+    ends = sorted([ac.raw_to_jaw(g["range_min"]), ac.raw_to_jaw(g["range_max"])])
+    lim["gripper"] = (ends[0] + ap.MARGIN, ends[1] - ap.MARGIN)
+    return lim
+
+
+def points_of(q):
+    """Points along the arm and the stick, for the table check."""
+    return np.vstack([arm.skeleton(q[:5], 0.1)[2:], np.array(jaw.stick_ends(q, ac.STICK))])
+
+
+def plan(size_cm, speed, loops):
+    """(times, tip points, poses (dicts, model degrees), numbers) for `loops` times round the dome circle."""
+    global AXIS
+    q_loop = jaw.motion("circle", ac.STICK, size_cm)
+    angles = jaw.paced(q_loop, ac.STICK, speed, loops, ramp=ac.RAMP, fps=ap.RATE)
+    t = np.arange(len(angles)) / ap.RATE
+    tips = np.array([jaw.tip(q, ac.STICK) for q in angles])
+    loop_tips = np.array([jaw.tip(q, ac.STICK) for q in q_loop])
+    centre = loop_tips[:, :2].mean(0)
+    AXIS = (float(centre[0]), float(centre[1]), float(np.hypot(*(loop_tips[:, :2] - centre).T).mean()))
+    deg = np.degrees(angles)
+    speeds = np.abs(np.diff(deg, axis=0)) / np.diff(t)[:, None]
+    lim = np.degrees(jaw.limits())
+    margin = np.minimum(deg.min(0) - lim[:, 0], lim[:, 1] - deg.max(0))
+    home = np.r_[np.zeros(5), angles[0][5]]                   # the holder turns to its start at home, then the arm
+    lead = home + (angles[0] - home) * np.linspace(0, 1, 60)[:, None]
+    lowest = min(points_of(q)[:, 2].min() for q in np.vstack([lead, angles[::5]]))
+    poses = [dict(zip(JOINTS6, row)) for row in deg]
+    arc = float(np.linalg.norm(np.diff(loop_tips, axis=0), axis=1).sum())
+    numbers = {"peak_joint_speed_deg_s": {j: round(float(v), 1) for j, v in zip(JOINTS6, speeds.max(0))},
+               "joint_span_deg": {j: round(float(v), 1) for j, v in zip(JOINTS6, np.ptp(deg, axis=0))},
+               "limit_margin_deg": {j: round(float(v), 1) for j, v in zip(JOINTS6, margin)},
+               "lowest_point_m": round(float(lowest), 3), "tip_height_m": round(float(tips[:, 2].mean()), 3),
+               "seconds": round(float(t[-1]), 2), "loop_seconds": round(arc / speed, 2), "loop_m": round(arc, 3)}
+    return t, tips, poses, numbers
+
+
+def problems(numbers):
+    out = [f"{j} would come within {m} deg of its model limit"
+           for j, m in numbers["limit_margin_deg"].items() if m < ap.MARGIN]
+    if numbers["lowest_point_m"] < MIN_HEIGHT:
+        out.append(f"the arm or stick would come {numbers['lowest_point_m'] * 100:.0f} cm from the table")
+    return out
+
+
+def view(t, poses, size_cm, speed, loops, ribbon):
+    angles = np.array([q6(p) for p in poses])
+    loop = np.array([jaw.tip(q, ac.STICK) for q in angles])
+    run_id = datetime.datetime.now().strftime(f"dome-plan-%Y%m%d-%H%M%S-{size_cm:g}cm-{speed:g}ms-ribbon{ribbon * 100:g}cm")
+    shown = {"circle_cm": size_cm, "tip_speed_m_s": speed, "loops": loops, "stick_m": ac.STICK, "ribbon_m": ribbon,
+             "holder": "v1", "jaw_zero_deg": ac.JAW_ZERO}
+    about = ("A circle over the top, stick up, base joint still: the holder's servo swings the stick sideways, the "
+             "shoulder lift, elbow and wrist flex front to back. This is the plan arm_dome.py would run.")
+    path, _ = jaw._record(run_id, about, shown, t, angles, ac.STICK, ribbon,
+                          [(loop, np.tile(colour.PATH_FREE, (len(loop) - 1, 1)))])
+    rerun = pathlib.Path(sys.executable).parent / "rerun"
+    subprocess.Popen([str(rerun), "--port", "auto", "--bind", "127.0.0.1", str(path)],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print(f"Saved {path}")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("port", nargs="?")
+    p.add_argument("--size", type=float, default=20, help="circle across, cm, measured over the dome (default 20)")
+    p.add_argument("--speed", type=float, default=0.2, help="tip speed, m/s (default 0.2)")
+    p.add_argument("--loops", type=int, default=3)
+    p.add_argument("--runs", type=int, default=1)
+    p.add_argument("--fresh", action="store_true", help="ignore the saved correction and start from none")
+    p.add_argument("--stick", type=float, default=29, help="the stick's whole length, cm (default 29)")
+    p.add_argument("--ribbon", type=float, default=0.6, help="with --view: ribbon length drawn, m (default 0.6)")
+    p.add_argument("--dry", action="store_true")
+    p.add_argument("--view", action="store_true")
+    a = p.parse_args()
+    if not (5 <= a.size <= 40 and 0.02 <= a.speed <= 1.5 and 1 <= a.loops <= 20 and 1 <= a.runs <= 20
+            and 10 <= a.stick <= 70):
+        raise SystemExit("Keep --size 5-40 cm, --speed 0.02-1.5 m/s, --loops 1-20, --runs 1-20, --stick 10-70 cm.")
+    setup(a.stick / 100)
+    t, tips, poses, numbers = plan(a.size, a.speed, a.loops)
+    print(f"Dome circle {a.size:g} cm across, stick {a.stick:g} cm up, tip about {numbers['tip_height_m'] * 100:.0f} cm "
+          f"above the table, at {a.speed:g} m/s, {a.loops} loops: {numbers['seconds']} s, "
+          f"{numbers['loop_seconds']} s a loop ({1 / numbers['loop_seconds']:.1f} a second).")
+    print("  peak joint speed, deg/s: " + "  ".join(f"{j} {v}" for j, v in numbers["peak_joint_speed_deg_s"].items()))
+    print("  travel, deg: " + "  ".join(f"{j} {v}" for j, v in numbers["joint_span_deg"].items()))
+    print(f"  lowest point of arm and stick: {numbers['lowest_point_m'] * 100:.0f} cm above the table")
+    off = ap.offsets(CAL)
+    lim = limits6(off)
+    bad = problems(numbers) + ac.command_problems(t, poses, lim)
+    cfile = HERE / "runs" / f"dome-correction-{a.size:g}cm-{a.speed:g}ms-{a.loops}loops-holderv1-stick{a.stick:g}cm.json"
+    correction, history = ac.load_correction(cfile, len(poses), a.fresh)
+    if history:
+        print(f"  using the correction learned over {len(history)} run(s), largest {np.abs(correction).max():.1f} deg")
+        bad += [f"with the correction, {x}" for x in ac.command_problems(t, ac.corrected(poses, correction), lim)]
+    if bad:
+        raise SystemExit("Not run: " + "; ".join(dict.fromkeys(bad)) + ".")
+    if a.view:
+        return view(t, poses, a.size, a.speed, a.loops, a.ribbon)
+    if a.dry:
+        return
+    if not a.port:
+        raise SystemExit("Give the port to run on the arm, or --dry / --view.")
+    settings = {"tool": ac.tool_name(), "holder": "v1", "jaw_zero_deg": ac.JAW_ZERO, "stick_length_m": ac.STICK,
+                "size_cm_over_dome": a.size, "speed_m_s": a.speed, "loops": a.loops, "axis": AXIS,
+                "ramp_s": ac.RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": {**ap.TORQUE, **ac.HOLDER_TORQUE},
+                "learning": {"gain": ac.GAIN, "lead_s": ac.LEAD_S, "smooth_s": ac.SMOOTH_S, "max_deg": ac.MAX_CORRECTION}}
+
+    def to_start(robot, off, moves, first, from_home):
+        got = ac.move_gripper(robot, jaw_to_pct(first["gripper"]))
+        if from_home:
+            print(f"  holder at {pct_to_jaw(got):.1f} deg (asked {first['gripper']:.1f})")
+        ap.move(robot, off, {j: first[j] for j in ap.JOINTS}, moves, "dome start")
+
+    ac.run_series(a.port, settings, t, poses, correction, history, cfile, lim, numbers, a.size / 100, a.runs, to_start,
+                  kind="dome circle", prefix="dome", torque=ac.HOLDER_TORQUE, cal=CAL, centre_label="fwd, side")
+
+
+if __name__ == "__main__":
+    main()

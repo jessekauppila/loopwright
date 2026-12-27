@@ -233,15 +233,34 @@ def tip_of(pose):
     return tool_tip(np.radians([pose[j] for j in JOINTS]))
 
 
+def send(robot, off, cmd):
+    """Send one command (model degrees, by joint) to the arm."""
+    robot.send_action({f"{j}.pos": cmd[j] + off[j] for j in JOINTS})
+
+
+def read_now(robot, off):
+    """Where the joints are, model degrees."""
+    return ap.read(robot, off)
+
+
+def off_path(got, size):
+    """How far each measured tip point is off the planned figure, mm, signed."""
+    cx, cz = CENTRE
+    return (np.hypot(got[:, 0] - cx, got[:, 2] - cz) - size / 2) * 1000
+
+
+CENTRE_AXES = [0, 2]           # the drawn centre is compared in these axes: forward and up
+
+
 def stream(robot, off, times, targets, sent):
     """Send each command at its time; return the trace (t, target, sent, measured, load). Stops the arm if a joint
     strays too far from its planned angle."""
     trace = []
     t0 = time.time()
     for k, (t, want, cmd) in enumerate(zip(times, targets, sent)):
-        robot.send_action({f"{j}.pos": cmd[j] + off[j] for j in JOINTS})
+        send(robot, off, cmd)
         time.sleep(max(0.0, t0 + t - time.time()))
-        now = ap.read(robot, off)
+        now = read_now(robot, off)
         load = robot.bus.sync_read("Present_Load", normalize=False)
         trace.append((time.time() - t0, want, cmd, now, {j: int(load[j]) for j in JOINTS}))
         dt = t - times[k - 1] if k else 1 / ap.RATE
@@ -259,15 +278,15 @@ def scores(trace, size):
     want = np.array([tip_of(x[1]) for x in trace])
     got = np.array([tip_of(x[3]) for x in trace])
     err = np.linalg.norm(got - want, axis=1) * 1000
-    cx, cz = CENTRE
-    off_circle = (np.hypot(got[:, 0] - cx, got[:, 2] - cz) - size / 2) * 1000
+    off_circle = off_path(got, size)
     late = min(range(0, 30), key=lambda k: np.mean(np.linalg.norm(got[k:] - want[:len(want) - k], axis=1)))
     out = {"tip_error_mm": {"rms": round(float(np.sqrt(np.mean(err ** 2))), 2), "max": round(float(err.max()), 2)},
            "tip_error_share_of_circle": round(float(np.sqrt(np.mean(err ** 2)) / (size * 1000)), 4),
            "off_circle_mm": {"rms": round(float(np.sqrt(np.mean(off_circle ** 2))), 2),
                              "max": round(float(np.abs(off_circle).max()), 2)},
            # against the plan's own average point: the path dwells at its start, so that is not the centre
-           "drawn_centre_offset_mm": [round(float(v), 1) for v in (got[:, [0, 2]].mean(0) - want[:, [0, 2]].mean(0)) * 1000],
+           "drawn_centre_offset_mm": [round(float(v), 1) for v in
+                                       (got[:, CENTRE_AXES].mean(0) - want[:, CENTRE_AXES].mean(0)) * 1000],
            "late_ms": int(late * 1000 / ap.RATE),
            "roughness_deg_s": {}, "lag_deg": {}, "peak_load": {}}
     for j in JOINTS:
@@ -402,6 +421,77 @@ def view(size, speed, loops):
                       title=f"circle {size * 100:g} cm, {speed:g} m/s, {loops} loops, {tool_name()}")
 
 
+def run_series(port, settings, t, poses, correction, history, cfile, lim, numbers, size, runs, to_start, kind, prefix,
+               torque=None, cal=None, centre_label="fwd, up"):
+    """Home, to the start, then `runs` runs, each corrected by the one before, each logged; then rest and go limp.
+    to_start(robot, off, moves, first_command, from_home) takes the arm from home (or the end of a run) to the start."""
+    off = ap.offsets(cal)
+    commands = corrected(poses, correction)
+    robot = ap.open_arm(port, torque=torque)
+    record = None
+    try:
+        start = ap.read(robot, off)
+        input("Keep a hand near the arm and the space in front clear. Enter switches torque on and moves to the "
+              "circle's start, through home (Ctrl-C cuts torque) ")
+        robot.configure()
+        moves = []
+        ap.move(robot, off, {j: 0.0 for j in ap.JOINTS}, moves, "home")    # from rest, through the upright pose
+        to_start(robot, off, moves, commands[0], True)
+        input(f"\nAt the start. Enter to run {runs} time(s), {numbers['seconds']} s each, "
+              f"{REST_S:g} s rest between ")
+        print(f"\n run   tip error mm (rms / worst)   off the circle mm   drawn centre mm ({centre_label})   late ms   "
+              "peak load   hottest C")
+        for n in range(runs):
+            run = datetime.datetime.now().strftime(f"{prefix}-%Y%m%d-%H%M%S")
+            record = {"run": run, "kind": kind, "settings": settings, "plan": numbers,
+                      "correction_from_runs": list(history), "correction_largest_deg":
+                          round(float(np.abs(correction).max()), 2)}
+            trace = stream(robot, off, list(t), poses, commands)
+            s = scores(trace, size)
+            temps = {j: int(v) for j, v in robot.bus.sync_read("Present_Temperature", normalize=False).items()}
+            record |= {"scores": s, "temperature_after": temps,
+                       "trace": [{"t": round(x[0], 4), "target": {j: round(x[1][j], 2) for j in JOINTS},
+                                  "sent": {j: round(x[2][j], 2) for j in JOINTS},
+                                  "pos": {j: round(x[3][j], 2) for j in JOINTS}, "load": x[4]} for x in trace]}
+            out = HERE / "runs" / f"{run}.json"
+            out.write_text(json.dumps(record, indent=1))
+            record = None
+            print(f" {len(history) + 1:>3}   {s['tip_error_mm']['rms']:>8.1f} / {s['tip_error_mm']['max']:<8.1f}"
+                  f"          {s['off_circle_mm']['rms']:>6.1f}            {s['drawn_centre_offset_mm'][0]:+6.1f}, "
+                  f"{s['drawn_centre_offset_mm'][1]:+6.1f}            {s['late_ms']:>4}     "
+                  f"{max(s['peak_load'].values()):>5}       {max(temps.values()):>3}")
+            history.append(run)
+            correction = learn(correction, [[x[1][j] for j in JOINTS] for x in trace],
+                               [[x[3][j] for j in JOINTS] for x in trace])
+            cfile.write_text(json.dumps({"centre": list(CENTRE), "tip": TIP, "tool": tool_name(), "runs": history,
+                                         "correction": np.round(correction, 3).tolist()}))
+            commands = corrected(poses, correction)
+            bad = command_problems(t, commands, lim)
+            if bad:
+                print("Stopping the series: the next correction would be refused: " + "; ".join(bad) + ".")
+                break
+            if n < runs - 1:
+                to_start(robot, off, moves, commands[0], False)
+                time.sleep(REST_S)
+        input("\nEnter to go to the rest pose and go limp ")
+        ap.finish(robot, off, moves, start)
+        settle_stick(robot)
+    except ap.Stopped as e:
+        print(f"\nStopped: {e}")
+        if record:
+            record["stopped"] = str(e)
+        input("Support the arm, then Enter to make it go limp ")
+    except KeyboardInterrupt:
+        print("\nStopped by Ctrl-C: torque cut.")
+        if record:
+            record["stopped"] = "Ctrl-C"
+    finally:
+        ap.close_arm(robot)
+        if record:                                            # a run that did not finish
+            (HERE / "runs" / f"{record['run']}.json").write_text(json.dumps(record, indent=1))
+        print(f"Correction kept in {cfile}" if cfile.exists() else "")
+
+
 def main():
     global TIP, CENTRE, HOLDER, STICK, JAW_DEG, JAW_ZERO
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -491,72 +581,16 @@ def main():
                 "size_m": size, "speed_m_s": a.speed, "loops": a.loops, "centre_m": CENTRE, "tip_m": TIP,
                 "ramp_s": RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": {**ap.TORQUE, **(HOLDER_TORQUE if HOLDER else {})},
                 "learning": {"gain": GAIN, "lead_s": LEAD_S, "smooth_s": SMOOTH_S, "max_deg": MAX_CORRECTION}}
-    robot = ap.open_arm(a.port, torque=HOLDER_TORQUE if HOLDER else None)
-    record = None
-    try:
-        start = ap.read(robot, off)
-        input("Keep a hand near the arm and the space in front clear. Enter switches torque on and moves to the "
-              "circle's start, through home (Ctrl-C cuts torque) ")
-        robot.configure()
-        moves = []
-        ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")       # from rest, through the upright pose
-        if HOLDER:
+
+    def to_start(robot, off, moves, first, from_home):
+        if from_home and HOLDER:
             got = move_gripper(robot, grip)
             print(f"  stick held at {JAW_DEG:g} deg: gripper {got:.1f} of 100 (asked {grip:.1f})")
-        ap.move(robot, off, commands[0], moves, "circle start")
-        input(f"\nAt the circle's start. Enter to run {a.runs} time(s), {numbers['seconds']} s each, "
-              f"{REST_S:g} s rest between ")
-        print("\n run   tip error mm (rms / worst)   off the circle mm   drawn centre mm (fwd, up)   late ms   "
-              "peak load   hottest C")
-        for n in range(a.runs):
-            run = datetime.datetime.now().strftime("circle-%Y%m%d-%H%M%S")
-            record = {"run": run, "kind": "bare gripper circle", "settings": settings, "plan": numbers,
-                      "correction_from_runs": list(history), "correction_largest_deg":
-                          round(float(np.abs(correction).max()), 2)}
-            trace = stream(robot, off, list(t), poses, commands)
-            s = scores(trace, size)
-            temps = {j: int(v) for j, v in robot.bus.sync_read("Present_Temperature", normalize=False).items()}
-            record |= {"scores": s, "temperature_after": temps,
-                       "trace": [{"t": round(x[0], 4), "target": {j: round(x[1][j], 2) for j in JOINTS},
-                                  "sent": {j: round(x[2][j], 2) for j in JOINTS},
-                                  "pos": {j: round(x[3][j], 2) for j in JOINTS}, "load": x[4]} for x in trace]}
-            out = HERE / "runs" / f"{run}.json"
-            out.write_text(json.dumps(record, indent=1))
-            record = None
-            print(f" {len(history) + 1:>3}   {s['tip_error_mm']['rms']:>8.1f} / {s['tip_error_mm']['max']:<8.1f}"
-                  f"          {s['off_circle_mm']['rms']:>6.1f}            {s['drawn_centre_offset_mm'][0]:+6.1f}, "
-                  f"{s['drawn_centre_offset_mm'][1]:+6.1f}            {s['late_ms']:>4}     "
-                  f"{max(s['peak_load'].values()):>5}       {max(temps.values()):>3}")
-            history.append(run)
-            correction = learn(correction, [[x[1][j] for j in JOINTS] for x in trace],
-                               [[x[3][j] for j in JOINTS] for x in trace])
-            cfile.write_text(json.dumps({"centre": list(CENTRE), "tip": TIP, "tool": tool_name(), "runs": history,
-                                         "correction": np.round(correction, 3).tolist()}))
-            commands = corrected(poses, correction)
-            bad = command_problems(t, commands, lim)
-            if bad:
-                print("Stopping the series: the next correction would be refused: " + "; ".join(bad) + ".")
-                break
-            if n < a.runs - 1:
-                ap.move(robot, off, commands[0], moves, "circle start")
-                time.sleep(REST_S)
-        input("\nEnter to go to the rest pose and go limp ")
-        ap.finish(robot, off, moves, start)
-        settle_stick(robot)
-    except ap.Stopped as e:
-        print(f"\nStopped: {e}")
-        if record:
-            record["stopped"] = str(e)
-        input("Support the arm, then Enter to make it go limp ")
-    except KeyboardInterrupt:
-        print("\nStopped by Ctrl-C: torque cut.")
-        if record:
-            record["stopped"] = "Ctrl-C"
-    finally:
-        ap.close_arm(robot)
-        if record:                                            # a run that did not finish
-            (HERE / "runs" / f"{record['run']}.json").write_text(json.dumps(record, indent=1))
-        print(f"Correction kept in {cfile}" if cfile.exists() else "")
+        ap.move(robot, off, first, moves, "circle start")
+
+    run_series(a.port, settings, t, poses, correction, history, cfile, lim, numbers, size, a.runs, to_start,
+               kind="bare gripper circle" if not HOLDER else "stick circle", prefix="circle",
+               torque=HOLDER_TORQUE if HOLDER else None, cal=cal)
 
 
 def stick_pitch(q, jaw_deg):
