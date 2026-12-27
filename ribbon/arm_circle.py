@@ -489,7 +489,7 @@ def main():
     settings = {"tool": tool_name(), "holder": HOLDER, "jaw_deg": JAW_DEG if HOLDER else None,
                 "stick_past_fingertips_m": 0 if HOLDER else a.stick / 100, "stick_length_m": STICK if HOLDER else None,
                 "size_m": size, "speed_m_s": a.speed, "loops": a.loops, "centre_m": CENTRE, "tip_m": TIP,
-                "ramp_s": RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": ap.TORQUE,
+                "ramp_s": RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": {**ap.TORQUE, **(HOLDER_TORQUE if HOLDER else {})},
                 "learning": {"gain": GAIN, "lead_s": LEAD_S, "smooth_s": SMOOTH_S, "max_deg": MAX_CORRECTION}}
     robot = ap.open_arm(a.port, torque=HOLDER_TORQUE if HOLDER else None)
     record = None
