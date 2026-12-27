@@ -2,6 +2,7 @@
 
     ~/.venvs/lerobot/bin/python ribbon/arm_scan.py PORT            every motor that answers, at every baud rate
     ~/.venvs/lerobot/bin/python ribbon/arm_scan.py PORT --watch    live positions: move one joint by hand, see its id
+    ~/.venvs/lerobot/bin/python ribbon/arm_scan.py PORT --link 2000  read every motor 2000 times, count failed reads
 
 PORT is what lerobot-find-port printed, e.g. /dev/tty.usbmodem5A7A0123451. The power supply must be plugged in too.
 """
@@ -66,15 +67,36 @@ def watch(b):
         time.sleep(0.3)
 
 
+def link(b, count):
+    """Read each motor's position `count` times and count the reads that fail. Wiggle a cable while it runs to
+    find a loose one: the motors past a bad contact start failing."""
+    fails = {i: 0 for i in range(1, 7)}
+    t0 = time.time()
+    for n in range(1, count + 1):
+        for i in fails:
+            if read(b, "Present_Position", i) is None:
+                fails[i] += 1
+        if n % 200 == 0 or n == count:
+            row = "  ".join(f"{i}:{f:>4}" for i, f in fails.items())
+            print(f"{n:>6} reads each, failed: {row}", flush=True)
+    print(f"{time.time() - t0:.0f} s. Any failures at rest mean a poor contact; the first failing id is just past it.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("port")
     ap.add_argument("--watch", action="store_true")
+    ap.add_argument("--link", type=int, metavar="N", help="read every motor N times and count failed reads")
     a = ap.parse_args()
     b = bus(a.port)
     b._connect(handshake=False)
     try:
-        watch(b) if a.watch else scan(b)
+        if a.link:
+            link(b, a.link)
+        elif a.watch:
+            watch(b)
+        else:
+            scan(b)
     except KeyboardInterrupt:
         pass
     finally:
