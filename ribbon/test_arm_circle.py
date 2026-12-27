@@ -92,3 +92,16 @@ def test_gripper_target_maps_45_degrees_inside_the_range():
     assert raw == pytest.approx(2047 + ac.JAW_SIGN * 45 * 4095 / 360)
     with pytest.raises(SystemExit):
         ac.gripper_target(cal, 0)                              # the holder's recorded travel stops at about 21 deg
+
+
+def test_level_jaw_puts_the_stick_level():
+    import jaw
+    jaw.use_holder("v1")
+    ac.HOLDER, ac.STICK = "v1", 0.29
+    try:
+        q = np.radians([-0.6, 0.7, 3.8, -0.3, 0.5])            # the arm's real sag at home
+        j = ac.stick_level_jaw(q)
+        assert abs(ac.stick_pitch(q, j)) < 0.01
+        assert ac.stick_pitch(q, j + 5) == pytest.approx(5, abs=0.1)   # one for one in the arm's plane
+    finally:
+        ac.HOLDER, ac.STICK = None, 0.0

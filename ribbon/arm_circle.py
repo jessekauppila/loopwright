@@ -58,7 +58,8 @@ STICK = 0.0                    # with a holder: the stick's whole length, metres
 JAW_DEG = 45.0                 # with a holder: where the gripper servo holds the stick; 45 puts it in line (v1)
 JAW_SIGN = -1                  # with the v1 holder fitted, the model's jaw angle grows as the encoder falls: its
                                # recorded travel, 933-1805, is 98 to 21 deg this way, against the drawing's 100 to -10
-JAW_ZERO = 0.0                 # degrees to add to the model's jaw angle so it matches the real stick; from --jaw-check
+JAW_ZERO = 0.0                 # degrees to add to the model's jaw angle so it matches the real stick: measured by
+                               # --jaw-level and kept in calibration/jaw_zero.json, one entry per holder
 FREE = [1, 2, 3]               # the joints that trace the circle: shoulder lift, elbow, wrist flex
 CENTRE = (0.34, 0.18)          # metres forward of and above the base: where an 8 cm circle needs least joint motion
 RAMP = 1.0                     # seconds to reach speed, and to stop
@@ -330,6 +331,28 @@ def load_correction(path, n, fresh):
     return c, d["runs"]
 
 
+def jaw_zero_file():
+    return HERE / "calibration" / "jaw_zero.json"
+
+
+def load_jaw_zero(holder):
+    f = jaw_zero_file()
+    d = json.loads(f.read_text()) if f.exists() else {}
+    return float(d[holder]["zero_deg"]) if holder in d else None
+
+
+def stick_level_jaw(q):
+    """The model's jaw angle (degrees) that puts the stick level for arm joints q (radians)."""
+    j = JAW_DEG
+    for _ in range(5):
+        j -= stick_pitch(q, j)          # the jaw turns the stick in the arm's plane, one for one
+    return j
+
+
+def raw_to_jaw(raw):
+    return JAW_SIGN * (raw - ap.HOMING) / ap.TICKS + JAW_ZERO
+
+
 def gripper_target(cal, jaw_deg):
     """LeRobot's 0-100 gripper value for a jaw angle (model degrees), assuming the model's jaw zero is encoder 2047
     as for the other joints, turning the way JAW_SIGN says. Refuses angles within MARGIN of the calibrated ends."""
@@ -371,7 +394,7 @@ def view(size, speed, loops):
 
 
 def main():
-    global TIP, CENTRE, HOLDER, STICK, JAW_DEG
+    global TIP, CENTRE, HOLDER, STICK, JAW_DEG, JAW_ZERO
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("port", nargs="?")
     p.add_argument("--size", type=float, default=8, help="circle diameter, cm (default 8)")
@@ -384,6 +407,9 @@ def main():
     p.add_argument("--holder", choices=["v1"], help="the printed stick holder is on in place of the moving jaw")
     p.add_argument("--jaw-deg", type=float, default=JAW_DEG,
                    help=f"with --holder: where the gripper servo holds the stick, model degrees (default {JAW_DEG:g})")
+    p.add_argument("--jaw-level", action="store_true",
+                   help="with --holder: go to home, let the stick go limp, you set it level by hand, and the jaw's "
+                        "zero is measured and saved; no circle")
     p.add_argument("--jaw-check", action="store_true",
                    help="with --holder: go to home, turn the stick to --jaw-deg, and ask whether it lies in line with "
                         "the forearm; no circle")
@@ -403,6 +429,14 @@ def main():
         if not lo <= a.jaw_deg <= hi:
             raise SystemExit(f"The {a.holder} holder swings {lo:.0f} to {hi:.0f} deg: --jaw-deg {a.jaw_deg:g} is outside.")
         HOLDER, STICK, JAW_DEG = a.holder, a.stick / 100, a.jaw_deg
+        if a.jaw_level:
+            if not a.port:
+                raise SystemExit("--jaw-level needs the port.")
+            return jaw_level(a.port, cal)
+        zero = load_jaw_zero(HOLDER)
+        if zero is None:
+            raise SystemExit(f"The {HOLDER} holder's zero has not been measured: run --jaw-level first.")
+        JAW_ZERO = zero
         grip = gripper_target(cal, JAW_DEG)
         if a.jaw_check:
             if not a.port:
@@ -523,6 +557,55 @@ def stick_pitch(q, jaw_deg):
     return float(np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1]))))
 
 
+def jaw_level(port, cal):
+    """Measure the jaw's zero: the arm holds at home, the gripper servo goes limp, you turn the stick by hand until
+    it is level, and the encoder then says where level is. Saved to calibration/jaw_zero.json for this holder."""
+    import select
+    off = ap.offsets(cal)
+    robot = ap.open_arm(port)
+    try:
+        start = ap.read(robot, off)
+        input("Keep a hand near the arm. Enter switches torque on and moves to home (Ctrl-C cuts torque) ")
+        robot.configure()
+        moves = []
+        ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")
+        robot.bus.disable_torque("gripper")
+        print("\nAt home; the stick is now limp. Lay a phone's level app along the stick and turn the stick by hand")
+        print("until it reads level (0 deg). Hold it there and press Enter. Tilting the tip UP should make the")
+        print("'model' number below rise; if it falls instead, Ctrl-C and tell Claude.\n")
+        while True:
+            raw = robot.bus.read("Present_Position", "gripper", normalize=False)
+            q = np.radians([ap.read(robot, off)[j] for j in JOINTS])
+            print(f"\r  encoder {raw}   model, with no zero set: stick {stick_pitch(q, raw_to_jaw(raw)):+6.1f} deg "
+                  "above level   ", end="", flush=True)
+            if select.select([sys.stdin], [], [], 0.1)[0]:
+                sys.stdin.readline()
+                break
+        here = ap.read(robot, off)
+        q = np.radians([here[j] for j in JOINTS])
+        level = stick_level_jaw(q)
+        zero = level - JAW_SIGN * (raw - ap.HOMING) / ap.TICKS
+        robot.bus.write("Goal_Position", "gripper", int(raw), normalize=False)   # hold where it is, not a stale goal
+        robot.bus.enable_torque("gripper")
+        print(f"\n  Level is encoder {raw}. The model's jaw angle for a level stick here is {level:.1f} deg, so the "
+              f"zero is {zero:+.1f} deg.")
+        f = jaw_zero_file()
+        d = json.loads(f.read_text()) if f.exists() else {}
+        d[HOLDER] = {"zero_deg": round(zero, 2), "level_encoder": int(raw), "arm_deg": {j: round(here[j], 2) for j in JOINTS},
+                     "measured": datetime.datetime.now().isoformat(timespec="seconds")}
+        f.write_text(json.dumps(d, indent=2))
+        print(f"  Saved {f}.")
+        input("\nEnter to go to the rest pose and go limp ")
+        ap.finish(robot, off, moves, start)
+    except ap.Stopped as e:
+        print(f"\nStopped: {e}")
+        input("Support the arm, then Enter to make it go limp ")
+    except KeyboardInterrupt:
+        print("\nStopped by Ctrl-C: torque cut, nothing saved.")
+    finally:
+        ap.close_arm(robot)
+
+
 def jaw_check(port, cal, grip):
     """Home, then the stick to JAW_DEG: does it lie in line with the forearm, as the holder's drawing says?"""
     off = ap.offsets(cal)
@@ -538,7 +621,7 @@ def jaw_check(port, cal, grip):
         here = ap.read(robot, off)
         g = cal["gripper"]
         raw = g["range_min"] + got / 100 * (g["range_max"] - g["range_min"])
-        jaw_now = JAW_SIGN * (raw - ap.HOMING) / ap.TICKS + JAW_ZERO
+        jaw_now = raw_to_jaw(raw)
         pitch = stick_pitch(np.radians([here[j] for j in JOINTS]), jaw_now)
         print(f"  gripper at {got:.1f} of 100 (asked {grip:.1f}): the model's jaw angle {jaw_now:.1f} deg.")
         print("  joints now: " + "  ".join(f"{j} {here[j]:+.1f}" for j in JOINTS))
