@@ -5,12 +5,85 @@ spin's centre and moves it slowly. Why: on Dec 26 the dome circle topped out at 
 its torque limit, and the ribbon wound round the stick; a steady, balanced spin has no reversals, so torque stops
 being the limit. The cost is speed: an STS3215 turns at 45 RPM at most (Feetech's figure), about 0.75 turns a second.
 
-**State: stage 2 of designing-bolt-on-parts, plain blocks. Nothing printed or fitted. Stopped for a choice of
-layout.**
+**State (Dec 26): layout C chosen (Jesse: "Sure"). The hub is designed and checked through release; nothing is
+printed or fitted. Servo 6 has not been put in velocity mode.**
 
-    ~/.venvs/cad/bin/python hardware/ribbon-spinner/layouts.py     writes ref/*.stl (gitignored)
+## The hub (layout C)
 
-The checks below were run by hand with the skill's `clash.py`; there is no `build.sh` yet (stage 6).
+Servo 6, the gripper servo, spins; a printed hub replaces the moving jaw on its horn and holds the stick at a fixed
+angle off the spin axis. The wrist roll and wrist flex aim the spin axis. No new servo, no new cable.
+
+| File | What it is |
+| --- | --- |
+| `spinner.scad` | Every dimension, the hub, and the shapes the checks use |
+| `build.sh` | Builds every print file, cleans them, slices them, and runs every check; stops at the first failure |
+| `islands.py` | Finds layers that would start in mid-air (Bambu Studio's warning names no place) |
+| `layouts.py` | Stage 2's blocks, and the reference shapes in the jaw frame (`ref/`, gitignored) |
+| `previews/` | `hub-45.png` (four sides), `mounted-45.png` (on the gripper with 200 mm of stick), `hubs.png` (20, 30, 45 side on), `stage3-hub.png` (before the keepout and finish), `layout-*.png` |
+
+    hardware/ribbon-spinner/build.sh          about 7 minutes; stl/ and log/ are gitignored
+
+### What to print
+
+| File | Print | PLA, 0.2 mm | Note |
+| --- | --- | --- | --- |
+| `stl/hub-45.stl` | as it lies, horn face on the bed, **no supports**, a brim (2.9 cm2 on the bed under a 67 mm part that leans) | 14.4 g, 49 min | The one to print first |
+| `stl/sleeve-6mm.stl` | upright, lip down, no supports | 1.8 g, 22 min | For the 6 mm tube |
+| `stl/sleeve-4.5mm.stl` | the same | 2.3 g, 24 min | Only for the tapered kit rod's 4.5 mm butt |
+| `stl/hub-30.stl` | as the 45, no supports | 15.1 g, 51 min | Later: a smaller cone, tip 32 cm off the axis |
+| `stl/hub-20.stl` | as the 45, **supports on** (the slicer finds two specks over the relief cut without) | 21.8 g with supports, 1 h 11 min | Later |
+
+Job note: `~/GitHub/print-shop/inbox/loopwright-spinner-hub45-r01-job.md` (print ID spinner-hub45-r01; the hub and the 6 mm sleeve).
+
+ASA holds a clamp's squeeze better than PLA (the first holder's lesson); PLA is fine for a first fit.
+
+What else it needs, all as for the first stick holder unless said:
+- the four screws that hold the moving jaw (or the first holder) to the horn now: the hub's plate under their heads is
+  3.5 mm, the stock jaw's. Blue threadlocker on them is worth it: the horn now turns one way all the time.
+- two M3 x 20 screws and two M3 nuts, the pinch screws;
+- a short piece of 1.75 mm filament as the shear pin through the hub, the sleeve and the stick (drill the tube 1.8 mm
+  through the pin hole);
+- the stick: a carbon tube 6 mm outside, 4 mm inside, cut to 60 cm (WHABEST 6x4x1000 mm, about 24 g a metre, stated by
+  the listing and matching carbon's density);
+- a ball-bearing swivel with a snap at the stick's far end, the ribbon on the snap (emma kites size 4 was the pick);
+- optional: a hose clamp round the 13 mm seat between the lugs, if the screws do not hold.
+
+### How it works
+
+- **Horn.** The four horn screws drop straight down paths 5.6 mm across through the hub to their seats, 3.5 mm above
+  the horn, where the stock jaw seats them. The paths come out of the neck's sides as ovals; that is the driver's way
+  in. A 6 mm recess clears the horn's centre screw.
+- **Clamp.** The first holder's: a 10 mm bore with a ring the sleeve's groove snaps over, a 3 mm slit, a cross cut
+  that frees the pinching part from its root, two M3 pinch screws with nut traps, and the pin hole 4 mm from the butt.
+  All are measured from the butt stop as in the first holder, so its sleeves fit (`build.sh` builds them from
+  `../ribbon-stick-holder/holder.scad`).
+- **Angle.** `cone` is the stick's angle from the spin axis: 20, 30 or 45 degrees, one hub each. The stick leans
+  between two horn screws. Its butt sits far enough out that the bore stays clear of the drivers' paths.
+- **The gripper body.** Rises to 27.9 mm (z, jaw frame) from 12.4 to 30 mm out from servo 6's axis, round its +y side
+  (measured on the official body). Below 28.9 the hub is only its round foot, radius 11 (the horn is 10); beyond it,
+  the hub's underside is a 45 degree cone rising outward. That keeps it clear over a whole turn and prints without
+  supports. For the 45 degree hub the stick's line then crosses the axis 31.6 mm up rather than 25.5.
+- **No counterweight.** To balance the 45 degree hub (14.4 g, 13.8 mm off the axis), the tube (14.6 g, its middle
+  227 mm off), the sleeve and a swivel (guessed 1.5 g at 439 mm), about 4,200 g mm has to go opposite: 280 g at 15 mm,
+  or 105 g at 40 mm. That is more than everything it would balance. It is not needed at this speed: at 45 RPM the
+  out-of-balance force is about 0.09 N (9 grams' weight), and with the spin axis level it asks servo 6 for at most
+  0.04 N m, about 1.4% of its stall torque (30 kg cm, stated). With the spin axis straight up, gravity asks nothing.
+  A faster motor changes this: at 3 turns a second the force is about 1.5 N.
+
+| Hub | Stick's line crosses the axis | Butt stop from there | Tip of a 60 cm stick off the axis | Tip speed at 0.6 to 0.75 turns a second |
+| --- | --- | --- | --- | --- |
+| 45 | 31.6 mm up | 20.5 mm | 439 mm | 1.7 to 2.1 m/s |
+| 30 | 25.5 mm up | 30.7 mm | 315 mm | 1.2 to 1.5 m/s |
+| 20 | 25.5 mm up | 46.0 mm | 221 mm | 0.8 to 1.0 m/s |
+
+Tip speeds are estimates: Feetech's no-load speed, less for load.
+
+### Before it spins (not done here; `ribbon/*.py`)
+
+- Servo 6 must be put in velocity mode (LeRobot's `OperatingMode.VELOCITY`, 1), and back to position mode after.
+- The position limits `arm_range.py` wrote into servo 6 (956 to 1782) and LeRobot's lower gripper limits (torque 500,
+  current 250) were set for the holder. Check what each does in velocity mode before the first spin.
+- Recalibrate the gripper joint afterwards if it goes back to holding the first holder.
 
 ## The three layouts
 
@@ -58,8 +131,12 @@ axis. Every run's control forced the shapes together first and saw an overlap.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 Interface | Official SO-101 files placed in the jaw frame: servo 6, gripper body, servo 5, wrist link, moving jaw | Stock jaw on servo 6: 0.2. Stock body on the wrist link: 34 at roll 180, 0 elsewhere | Not checked (A keeps the stock jaw's ears, B the stock body's mount, C is a hub on the horn) | Stock files read whole by `print_check.read` | Not sliced. Stock jaw 20.7 cm3 solid; stock body 33.7 g with supports (the second holder's slice) | Not checked | Not checked |
 | 2 Layout | Three layouts in blocks: A, B, C | A: 0 from jaw 30 to 76, 4,425 at jaw 0. B: 0 (mount equals the stock body's, 34 at roll 180). C: 0 | Not checked | Blocks only; meshes not cleaned | Solid volumes above; not sliced | Not checked | All sharp (blocks) |
+| 3 Function | C only. Hub on the horn: four screws through a 3.5 mm plate (stock jaw's), straight driver paths, centre-screw recess; the first holder's clamp, bore and sleeves at 20, 30, 45 degrees; horn face on the bed | Hub over a whole turn, 15 degree steps: 0.1 (servo 6's horn face), but 68 against the gripper body at 45 to 165 degrees, from the neck: fixed by the keepout in stage 4 | Not checked | 1, clean after making the lugs hull onto the nose (2 bad edges where faces coincided) | 13.3 g (stock jaw not sliced) | 45 min; 3.2 cm2. The slicer found floating regions: a 0.3 mm2 island where the nose left the root past its rounded edge; fixed (root 0.5 mm deeper, nose started inside it) | Rounded: blocks 2 mm, mouth chamfered. Sharp: hole and slot edges, the foot |
+| 4 Strength | A revolved 45 degree keepout over the gripper body's top (27.9 mm, measured), so the neck is only the round foot below 28.9; the stick's crossing point raised to 31.6 mm (45 degree hub) so the clamp's underside clears it. Thinnest section between stick and horn: the relief cut, 86 mm2 (the half-round under the bore, the first holder's); next, the neck at the four driver paths, 282 mm2. At the relief cut the spinning stick's weight and spin bend it about 0.07 N m, about 0.7 MPa, against roughly 50 MPa for solid PLA (half that across layers): no rib needed | 0.1 at every angle, every hub; envelope against servo 5 and wrist at roll 0 to 315: 0 | Lowered onto the horn along its axis, 0 to 20 mm: 0.1 at 0 (the horn face), 0 after | 1, clean | 14.3 g | 49 min, 3.2 cm2; no supports | As stage 3 |
+| 5 Finish | One shape: foot and clamp root joined by their hull, tapering to the nose. The inside corner where the foot meets the 45 degree underside rounded 3 mm (3, 2 and 1 tried; 3, the largest, still clears over a turn). The bed edge chamfered 0.5 mm. Looked at from four sides twice; the clumsiest thing left, the driver paths opening on the neck as ovals, stays: the screw heads must pass straight down | 0.1, every hub, every angle | 0.1 at 0, 0 after | 1, clean | 14.4 g | 49 min, 2.9 cm2; no supports (hub 20: supports) | Rounded: the neck's inside corner 3 mm, the clamp's blocks 2 mm, the lugs hulled onto the nose (no corner under them), the mouth. Chamfered: the bed edge 0.5 mm. Sharp: the edges of holes, slit, relief cut, nut traps and the seat's shoulders |
+| 6 Release | `build.sh`: every print file (three hubs, two sleeves), cleaned, sliced, island check, clash over a whole turn for hub and 200 mm of stick, the swept envelope against servo 5 and the wrist over the roll, slide-on, pictures; stops at the first failure. Job note written | As stage 5 | As stage 5 | 5 files, clean | Hub 45: 14.4 g; sleeves 1.8 and 2.3 g | See "What to print" | As stage 5 |
 
-## Measured from the files, guessed, not checked
+## Measured from the files, guessed, not checked (layouts, Dec 26)
 
 - **Measured from the official files:** the STS3215's case, 45.4 x 24.8 mm; its shaft 12.5 mm from the case's centre;
   the horn, radius 10, its face 17.7 mm from the case's centre along the shaft; the horn screw's head standing about
@@ -73,3 +150,17 @@ axis. Every run's control forced the shapes together first and saw an overlap.
   - for C, whether servo 6 runs in velocity mode with the position limits `arm_range.py` wrote to it (956 to 1782),
     and LeRobot's lower torque and current limits for the gripper (500, 250); both need changing for the spinner;
   - the counterweight's size, the hub's clamp on the tube, the swivel at the tip (stage 3).
+
+## The hub: measured, guessed, not checked
+
+- **Measured from the official STEP of the moving jaw:** the horn holes (four 3.2 mm on a 7 mm radius at 45 degrees),
+  the counterbores (5.4 mm, seats at z = 21), the plate under them (3.5 mm), the horn face (z = 17.5), the centre
+  recess (6 mm, 1.5 deep). Sampled on a 0.5 mm grid, the hub's interface never removes material the stock ear has; the
+  stock's teardrop holes suit printing on its side, and the hub prints the other way up.
+- **Measured from the official body:** its height round servo 6 (27.9 mm from 12.4 to 30 mm out).
+- **Computed:** volumes, centroids, the section areas, the imbalance (with the tube at 24 g a metre).
+- **Guessed:** the swivel's weight (1.5 g), the loads (the stick's own weight and spin; the ribbon's pull is left out),
+  strength across layers (half of solid PLA's), and the fit tolerances (the first holder's, which fit its sleeves).
+- **Not checked:** the whole 60 cm cone against the rest of the arm and the table (pose-dependent; for the arm's
+  model); servo 6 in velocity mode with its stored limits; how long the horn screws stay tight spinning one way; the
+  print itself.
