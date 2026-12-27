@@ -5,6 +5,8 @@
     ~/.venvs/lerobot/bin/python ribbon/arm_dome.py --dry                  the plan's numbers and checks, no arm needed
     ~/.venvs/lerobot/bin/python ribbon/arm_dome.py PORT --runs 5          five runs, each corrected by the last
     .venv/bin/python ribbon/arm_dome.py --figure eight --size 100 --view  the big figure-eight, all six servos
+    ~/.venvs/lerobot/bin/python ribbon/arm_dome.py PORT --figure eight --ladder 0.3 0.2 1.5 --max-speed 200
+                                     faster each step until a guard trips; summary in runs/ladder-*.json
 
 --figure eight is jaw.py's figure-eight over the dome (gait, "sideways"): the base sweeps the whole arm and stick
 from side to side, the shoulder lift, elbow and wrist flex fold it in and out, and the holder's servo, turned
@@ -237,6 +239,11 @@ def main():
     p.add_argument("--torque", help=f"Torque_Limit, of 1000: '500' for all, or 'wrist_flex=600,gripper=450' "
                                     f"(at most {ac.TORQUE_CEILING}; the gripper 500)")
     p.add_argument("--balance", action="store_true", help="with --figure eight: each joint's use at each --share")
+    p.add_argument("--ladder", nargs=3, type=float, metavar=("FROM", "STEP", "TO"),
+                   help="speeds in m/s: --runs runs at each, faster each step, until a guard or --follow-mm stops it; "
+                        "a summary goes to runs/ladder-*.json")
+    p.add_argument("--follow-mm", type=float, default=20.0,
+                   help="with --ladder: stop once the last run at a speed is this far off the figure, rms (default 20)")
     p.add_argument("--dry", action="store_true")
     p.add_argument("--view", action="store_true")
     a = p.parse_args()
@@ -277,12 +284,9 @@ def main():
           f"{r['left_m'] * 100:.0f} to its left, {r['right_m'] * 100:.0f} to its right, {r['high_m'] * 100:.0f} high")
     off = ap.offsets(CAL)
     lim = limits6(off)
-    bad = problems(numbers) + ac.command_problems(t, poses, lim)
-    cfile = HERE / "runs" / f"{'dome' if FIGURE == 'circle' else 'eight'}-correction-{a.size:g}cm-{'' if FIGURE == 'circle' else f'share{a.share:g}-'}{a.speed:g}ms-{a.loops}loops-holderv1-stick{a.stick:g}cm.json"
-    correction, history = ac.load_correction(cfile, len(poses), a.fresh)
-    if history:
-        print(f"  using the correction learned over {len(history)} run(s), largest {np.abs(correction).max():.1f} deg")
-        bad += [f"with the correction, {x}" for x in ac.command_problems(t, ac.corrected(poses, correction), lim)]
+    if a.ladder:
+        return ladder(a, torque, lim)
+    step, bad = make_step(a, a.speed, torque, lim, t, poses, numbers)
     if bad:
         raise SystemExit("Not run: " + "; ".join(dict.fromkeys(bad)) + "."
                          + (" Add --fresh to start the correction again." if any("with the correction" in b for b in bad)
@@ -293,21 +297,91 @@ def main():
         return
     if not a.port:
         raise SystemExit("Give the port to run on the arm, or --dry / --view.")
+    series(a, torque, lim, [step])
+
+
+def make_step(a, speed, torque, lim, t=None, poses=None, numbers=None):
+    """One speed's plan, saved correction and settings, ready for ac.run_series; and what would refuse it."""
+    if t is None:
+        t, _, poses, numbers = plan(a.size, speed, a.loops, a.share)
+    bad = problems(numbers) + ac.command_problems(t, poses, lim)
+    cfile = HERE / "runs" / f"{'dome' if FIGURE == 'circle' else 'eight'}-correction-{a.size:g}cm-{'' if FIGURE == 'circle' else f'share{a.share:g}-'}{speed:g}ms-{a.loops}loops-holderv1-stick{a.stick:g}cm.json"
+    correction, history = ac.load_correction(cfile, len(poses), a.fresh)
+    if history:
+        print(f"  {speed:g} m/s: using the correction learned over {len(history)} run(s), largest "
+              f"{np.abs(correction).max():.1f} deg")
+        bad += [f"with the correction, {x}" for x in ac.command_problems(t, ac.corrected(poses, correction), lim)]
     settings = {"tool": ac.tool_name(), "holder": "v1", "jaw_zero_deg": ac.JAW_ZERO, "stick_length_m": ac.STICK,
-                "figure": FIGURE, "size_cm": a.size, "share": a.share if FIGURE == "eight" else None, "speed_m_s": a.speed, "loops": a.loops, "axis": AXIS,
+                "figure": FIGURE, "size_cm": a.size, "share": a.share if FIGURE == "eight" else None, "speed_m_s": speed, "loops": a.loops, "axis": AXIS,
                 "ramp_s": ac.RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": {**ap.TORQUE, **torque},
                 "max_joint_speed_deg_s": ac.MAX_JOINT_SPEED,
                 "learning": {"gain": ac.GAIN, "lead_s": ac.LEAD_S, "smooth_s": ac.SMOOTH_S, "max_deg": ac.MAX_CORRECTION}}
+    step = {"t": t, "poses": poses, "correction": correction, "history": history, "cfile": cfile, "numbers": numbers,
+            "settings": settings, "label": f"{speed:g} m/s", "speed": speed}
+    return step, bad
 
-    def to_start(robot, off, moves, first, from_home):
-        got = ac.move_gripper(robot, jaw_to_pct(first["gripper"]))
-        if from_home:
-            print(f"  holder at {pct_to_jaw(got):.1f} deg (asked {first['gripper']:.1f})")
-        ap.move(robot, off, {j: first[j] for j in ap.JOINTS}, moves, "dome start")
 
-    ac.run_series(a.port, settings, t, poses, correction, history, cfile, lim, numbers, a.size / 100, a.runs, to_start,
-                  kind="dome circle" if FIGURE == "circle" else "figure-eight", prefix="dome" if FIGURE == "circle" else "eight", torque=torque, cal=CAL, centre_label="fwd, side")
+def to_start(robot, off, moves, first, from_home):
+    got = ac.move_gripper(robot, jaw_to_pct(first["gripper"]))
+    if from_home:
+        print(f"  holder at {pct_to_jaw(got):.1f} deg (asked {first['gripper']:.1f})")
+    ap.move(robot, off, {j: first[j] for j in ap.JOINTS}, moves, "dome start")
 
+
+def series(a, torque, lim, steps, follow_mm=None):
+    first = steps[0]
+    return ac.run_series(a.port, first["settings"], first["t"], first["poses"], first["correction"], first["history"],
+                         first["cfile"], lim, first["numbers"], a.size / 100, a.runs, to_start,
+                         kind="dome circle" if FIGURE == "circle" else "figure-eight",
+                         prefix="dome" if FIGURE == "circle" else "eight", torque=torque, cal=CAL,
+                         centre_label="fwd, side", steps=steps if len(steps) > 1 or follow_mm else None,
+                         follow_mm=follow_mm)
+
+
+def ladder(a, torque, lim):
+    """Faster and faster, in one sitting, until something gives; then a summary of where it gave, and why."""
+    lo, step, hi = a.ladder
+    if not (0.02 <= lo <= hi <= 1.5 and step > 0 and (hi - lo) / step <= 20):
+        raise SystemExit("Keep --ladder between 0.02 and 1.5 m/s, and at most 20 steps.")
+    speeds = [round(lo + k * step, 3) for k in range(int(round((hi - lo) / step)) + 1)]
+    steps, paper = [], None
+    for v in speeds:
+        st, bad = make_step(a, v, torque, lim)
+        if bad:
+            paper = f"{v:g} m/s refused on paper: " + "; ".join(dict.fromkeys(bad))
+            break
+        steps.append(st)
+    print(f"Ladder: {', '.join(x['label'] for x in steps)}; {a.runs} run(s) at each, until a guard or "
+          f"{a.follow_mm:g} mm off the figure stops it.")
+    if paper:
+        print(f"  the ladder ends there at most: {paper}.")
+    if not steps:
+        raise SystemExit("Nothing to run.")
+    if a.dry or not a.port:
+        if not a.dry:
+            print("Give the port to run it on the arm.")
+        return None
+    done = series(a, torque, lim, steps, follow_mm=a.follow_mm)
+    ended = next((d for d in done if d["ended"]), None)
+    clean = [d for d in done if not d["ended"] and d["runs"]]
+    summary = {"ladder": datetime.datetime.now().strftime("ladder-%Y%m%d-%H%M%S"),
+               "figure": FIGURE, "size_cm": a.size, "share": a.share, "stick_cm": a.stick, "runs_per_step": a.runs,
+               "max_joint_speed_deg_s": ac.MAX_JOINT_SPEED, "torque_limit": {**ap.TORQUE, **torque},
+               "follow_mm": a.follow_mm, "speeds_planned": [x["speed"] for x in steps], "paper_limit": paper,
+               "fastest_clean_m_s": max((x["speed"] for x, d in zip(steps, done) if d in clean), default=None),
+               "ended_at": ended and ended["label"], "why": ended["ended"] if ended else
+               ("every step ran" + (f"; {paper}" if paper else "")),
+               "steps": [{"speed_m_s": x["speed"], "runs": d["runs"], "ended": d["ended"],
+                          "off_figure_mm": d["scores"] and d["scores"]["off_circle_mm"],
+                          "peak_load": d["scores"] and d["scores"]["peak_load"],
+                          "at_limit_ms": d["scores"] and d["scores"]["at_limit_ms"],
+                          "temperature_after": d["scores"] and d["scores"]["temperature_after"]}
+                         for x, d in zip(steps, done)]}
+    out = HERE / "runs" / f"{summary['ladder']}.json"
+    out.write_text(json.dumps(summary, indent=1))
+    print(f"\nLadder: fastest clean {summary['fastest_clean_m_s']} m/s; ended at {summary['ended_at']}: "
+          f"{summary['why']}.\nSummary: {out}")
+    return summary
 
 if __name__ == "__main__":
     main()

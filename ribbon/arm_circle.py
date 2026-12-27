@@ -459,14 +459,21 @@ def view(size, speed, loops):
 
 
 def run_series(port, settings, t, poses, correction, history, cfile, lim, numbers, size, runs, to_start, kind, prefix,
-               torque=None, cal=None, centre_label="fwd, up"):
+               torque=None, cal=None, centre_label="fwd, up", steps=None, follow_mm=None):
     """Home, to the start, then `runs` runs, each corrected by the one before, each logged; then rest and go limp.
-    to_start(robot, off, moves, first_command, from_home) takes the arm from home (or the end of a run) to the start."""
+    to_start(robot, off, moves, first_command, from_home) takes the arm from home (or the end of a run) to the start.
+
+    steps: for a ladder, a list of dicts with keys t, poses, correction, history, cfile, numbers, settings, label,
+    run one after the other in one sitting, each `runs` times; the first step that ends early ends the ladder, and
+    so does one whose last run strays more than follow_mm (rms) off its figure. Without steps, the arguments make
+    the one step. Returns, per step run: {"label", "runs", "ended" (why it ended early, or None), "scores"}."""
+    if steps is None:
+        steps = [{"t": t, "poses": poses, "correction": correction, "history": history, "cfile": cfile,
+                  "numbers": numbers, "settings": settings, "label": None}]
     off = ap.offsets(cal)
-    commands = corrected(poses, correction)
     limits = {**ap.TORQUE, **(torque or {})}
     robot = ap.open_arm(port, torque=torque)
-    record = None
+    record, done = None, []
     try:
         start = ap.read(robot, off)
         input("Keep a hand near the arm and the space in front clear. Enter switches torque on and moves to the "
@@ -474,52 +481,82 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
         robot.configure()
         moves = []
         ap.move(robot, off, {j: 0.0 for j in ap.JOINTS}, moves, "home")    # from rest, through the upright pose
-        to_start(robot, off, moves, commands[0], True)
-        input(f"\nAt the start. Enter to run {runs} time(s), {numbers['seconds']} s each, "
-              f"{REST_S:g} s rest between ")
-        print(f"\n run   tip error mm (rms / worst)   off the circle mm   drawn centre mm ({centre_label})   late ms   "
-              "peak load   hottest C")
-        for n in range(runs):
-            if not cool_enough(robot):
-                break
-            run = datetime.datetime.now().strftime(f"{prefix}-%Y%m%d-%H%M%S")
-            record = {"run": run, "kind": kind, "settings": settings, "plan": numbers,
-                      "correction_from_runs": list(history), "correction_largest_deg":
-                          round(float(np.abs(correction).max()), 2)}
-            trace = stream(robot, off, list(t), poses, commands)
-            s = scores(trace, size, limits)
-            temps = {j: int(v) for j, v in robot.bus.sync_read("Present_Temperature", normalize=False).items()}
-            record |= {"scores": s, "temperature_after": temps,
-                       "trace": [{"t": round(x[0], 4), "target": {j: round(x[1][j], 2) for j in JOINTS},
-                                  "sent": {j: round(x[2][j], 2) for j in JOINTS},
-                                  "pos": {j: round(x[3][j], 2) for j in JOINTS}, "load": x[4]} for x in trace]}
-            out = HERE / "runs" / f"{run}.json"
-            out.write_text(json.dumps(record, indent=1))
-            record = None
-            print(f" {len(history) + 1:>3}   {s['tip_error_mm']['rms']:>8.1f} / {s['tip_error_mm']['max']:<8.1f}"
-                  f"          {s['off_circle_mm']['rms']:>6.1f}            {s['drawn_centre_offset_mm'][0]:+6.1f}, "
-                  f"{s['drawn_centre_offset_mm'][1]:+6.1f}            {s['late_ms']:>4}     "
-                  f"{max(s['peak_load'].values()):>5}       {max(temps.values()):>3}")
-            history.append(run)
-            pinned = {j: ms for j, ms in s["at_limit_ms"].items() if ms}
-            if pinned:
-                print("       at its torque limit: " + ", ".join(f"{j} {ms} ms" for j, ms in pinned.items()))
-            if pinned and max(pinned.values()) > MAX_AT_LIMIT_MS:
-                print(f"Stopping the series: a joint spent over {MAX_AT_LIMIT_MS} ms at its torque limit. Raise "
-                      "--torque for it, slow down, or give its work to another joint.")
-                break
-            correction = learn(correction, [[x[1][j] for j in JOINTS] for x in trace],
-                               [[x[3][j] for j in JOINTS] for x in trace])
-            cfile.write_text(json.dumps({"centre": list(CENTRE), "tip": TIP, "tool": tool_name(), "runs": history,
-                                         "correction": np.round(correction, 3).tolist()}))
+        first = steps[0]
+        to_start(robot, off, moves, corrected(first["poses"], first["correction"])[0], True)
+        total = sum(x["numbers"]["seconds"] for x in steps) * runs
+        input(f"\nAt the start. Enter to run {runs} time(s){f' at each of {len(steps)} steps' if len(steps) > 1 else ''}"
+              f", {total:.0f} s of running in all, {REST_S:g} s rest between ")
+        for k, step in enumerate(steps):
+            t, poses, correction, history, cfile = (step[x] for x in ("t", "poses", "correction", "history", "cfile"))
             commands = corrected(poses, correction)
-            bad = command_problems(t, commands, lim)
-            if bad:
-                print("Stopping the series: the next correction would be refused: " + "; ".join(bad) + ".")
-                break
-            if n < runs - 1:
+            result = {"label": step["label"], "runs": [], "ended": None, "scores": None}
+            done.append(result)
+            if k:
+                print(f"\nNext: {step['label']}")
+                bad = command_problems(t, commands, lim)
+                if bad:
+                    result["ended"] = "refused: " + "; ".join(bad)
+                    print("Not run: " + result["ended"] + ".")
+                    break
                 to_start(robot, off, moves, commands[0], False)
                 time.sleep(REST_S)
+            elif step["label"]:
+                print(f"\n{step['label']}")
+            print(f" run   tip error mm (rms / worst)   off the circle mm   drawn centre mm ({centre_label})   late ms   "
+                  "peak load   hottest C")
+            for n in range(runs):
+                if not cool_enough(robot):
+                    result["ended"] = "too hot"
+                    break
+                run = datetime.datetime.now().strftime(f"{prefix}-%Y%m%d-%H%M%S")
+                record = {"run": run, "kind": kind, "settings": step["settings"], "plan": step["numbers"],
+                          "correction_from_runs": list(history), "correction_largest_deg":
+                              round(float(np.abs(correction).max()), 2)}
+                trace = stream(robot, off, list(t), poses, commands)
+                s = scores(trace, size, limits)
+                temps = {j: int(v) for j, v in robot.bus.sync_read("Present_Temperature", normalize=False).items()}
+                record |= {"scores": s, "temperature_after": temps,
+                           "trace": [{"t": round(x[0], 4), "target": {j: round(x[1][j], 2) for j in JOINTS},
+                                      "sent": {j: round(x[2][j], 2) for j in JOINTS},
+                                      "pos": {j: round(x[3][j], 2) for j in JOINTS}, "load": x[4]} for x in trace]}
+                (HERE / "runs" / f"{run}.json").write_text(json.dumps(record, indent=1))
+                record = None
+                result["runs"].append(run)
+                result["scores"] = s | {"temperature_after": temps}
+                print(f" {len(history) + 1:>3}   {s['tip_error_mm']['rms']:>8.1f} / {s['tip_error_mm']['max']:<8.1f}"
+                      f"          {s['off_circle_mm']['rms']:>6.1f}            {s['drawn_centre_offset_mm'][0]:+6.1f}, "
+                      f"{s['drawn_centre_offset_mm'][1]:+6.1f}            {s['late_ms']:>4}     "
+                      f"{max(s['peak_load'].values()):>5}       {max(temps.values()):>3}")
+                history.append(run)
+                pinned = {j: ms for j, ms in s["at_limit_ms"].items() if ms}
+                if pinned:
+                    print("       at its torque limit: " + ", ".join(f"{j} {ms} ms" for j, ms in pinned.items()))
+                if pinned and max(pinned.values()) > MAX_AT_LIMIT_MS:
+                    worst = max(pinned, key=pinned.get)
+                    result["ended"] = f"{worst} spent {pinned[worst]} ms at its torque limit"
+                    print(f"Stopping the series: a joint spent over {MAX_AT_LIMIT_MS} ms at its torque limit. Raise "
+                          "--torque for it, slow down, or give its work to another joint.")
+                    break
+                correction = learn(correction, [[x[1][j] for j in JOINTS] for x in trace],
+                                   [[x[3][j] for j in JOINTS] for x in trace])
+                cfile.write_text(json.dumps({"centre": list(CENTRE), "tip": TIP, "tool": tool_name(), "runs": history,
+                                             "correction": np.round(correction, 3).tolist()}))
+                commands = corrected(poses, correction)
+                bad = command_problems(t, commands, lim)
+                if bad:
+                    result["ended"] = "the next correction would be refused: " + "; ".join(bad)
+                    print("Stopping the series: " + result["ended"] + ".")
+                    break
+                if n < runs - 1:
+                    to_start(robot, off, moves, commands[0], False)
+                    time.sleep(REST_S)
+            if (not result["ended"] and follow_mm and result["scores"]
+                    and result["scores"]["off_circle_mm"]["rms"] > follow_mm):
+                result["ended"] = (f"still {result['scores']['off_circle_mm']['rms']:.0f} mm off the figure after "
+                                   f"{runs} run(s), over {follow_mm:g}")
+                print("Stopping the ladder: " + result["ended"] + ".")
+            if result["ended"]:
+                break
         input("\nEnter to go to the rest pose and go limp ")
         ap.finish(robot, off, moves, start)
         settle_stick(robot)
@@ -527,16 +564,22 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
         print(f"\nStopped: {e}")
         if record:
             record["stopped"] = str(e)
+        if done:
+            done[-1]["ended"] = f"stopped: {e}"
         input("Support the arm, then Enter to make it go limp ")
     except KeyboardInterrupt:
         print("\nStopped by Ctrl-C: torque cut.")
         if record:
             record["stopped"] = "Ctrl-C"
+        if done:
+            done[-1]["ended"] = "Ctrl-C"
     finally:
         ap.close_arm(robot)
         if record:                                            # a run that did not finish
             (HERE / "runs" / f"{record['run']}.json").write_text(json.dumps(record, indent=1))
-        print(f"Correction kept in {cfile}" if cfile.exists() else "")
+        if len(steps) == 1:
+            print(f"Correction kept in {steps[0]['cfile']}" if steps[0]["cfile"].exists() else "")
+    return done
 
 
 def main():

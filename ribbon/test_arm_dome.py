@@ -168,3 +168,26 @@ def test_figure_eight_plan_keeps_inside_every_check(dome, monkeypatch):
     assert ac.command_problems(t, poses, dome.limits6(off)) == []
     assert numbers["joint_span_deg"]["shoulder_pan"] > 20                # the base sweeps the arm
     assert dome.off_path(tips, 1.0).max() < 5.0                          # the plan is on its own figure
+
+
+def test_the_ladder_climbs_until_something_gives_and_writes_a_summary(dome, fake_clock, monkeypatch, tmp_path):
+    import argparse
+
+    (tmp_path / "runs").mkdir()
+    monkeypatch.setattr(dome, "HERE", tmp_path)
+    monkeypatch.setattr(ac, "HERE", tmp_path)
+    monkeypatch.setattr(dome, "FIGURE", "eight")
+    off = ap.offsets(dome.CAL)
+    rest = ap.rest_pose()
+    robot = FakeArm({j: rest[j] + off[j] for j in ap.JOINTS} | {"gripper": 98.0})
+    monkeypatch.setattr(ap, "open_arm", lambda *a, **k: robot)
+    monkeypatch.setattr(ap, "close_arm", lambda *a, **k: None)
+    a = argparse.Namespace(port="fake", size=100, share=0.4, stick=29, loops=1, runs=1, fresh=True, dry=False,
+                           ladder=(0.3, 0.3, 0.9), follow_mm=20.0)
+    s = dome.ladder(a, dict(ac.HOLDER_TORQUE), dome.limits6(off))
+    assert s["speeds_planned"] == [0.3, 0.6, 0.9] and s["fastest_clean_m_s"] == 0.9 and s["ended_at"] is None
+    assert json.loads((tmp_path / "runs" / f"{s['ladder']}.json").read_text())["steps"][2]["runs"]
+
+    robot.bus.load = {"gripper": 399}                                     # pinned at its limit from the first step
+    s = dome.ladder(a, dict(ac.HOLDER_TORQUE), dome.limits6(off))
+    assert s["ended_at"] == "0.3 m/s" and "gripper" in s["why"] and s["fastest_clean_m_s"] is None
