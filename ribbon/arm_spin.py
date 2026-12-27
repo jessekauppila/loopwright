@@ -40,9 +40,9 @@ import arm_pose as ap  # noqa: E402
 import jaw  # noqa: E402
 
 CAL = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
-APEX = 0.0255          # m along servo 6's axis from the jaw frame's origin to where the stick leaves the hub:
-                       # horn face at 17.5 mm plus the hub's 8 mm (hardware/ribbon-spinner/layouts.py, measured
-                       # from the official files; the printed hub may differ by a millimetre or two)
+APEX = 0.0316          # m along servo 6's axis from the jaw frame's origin to where the stick's line crosses it,
+                       # for the 45-degree hub as drawn (hardware/ribbon-spinner/spinner.scad, raised to clear the
+                       # gripper body); the 20 and 30 hubs differ by a few mm
 MIN_HEIGHT = 0.08      # m: the stick's whole sweep stays this far above the table
 MIN_GAP = 0.05         # m: the stick's sweep, from 5 cm out, stays this far from the arm's own skeleton
 STEPS_PER_RPM = 4096 / 60
