@@ -154,6 +154,53 @@ def problems(numbers):
     return out
 
 
+def parse_torque(text):
+    """'500' for every joint, or 'wrist_flex=600,gripper=450'. Returns the overrides, checked."""
+    if not text:
+        return {}
+    if "=" not in text:
+        out = {j: int(text) for j in JOINTS6}
+    else:
+        out = {k.strip(): int(v) for k, v in (x.split("=") for x in text.split(","))}
+    for j, v in out.items():
+        if j not in JOINTS6:
+            raise SystemExit(f"--torque: no joint called {j}; they are {', '.join(JOINTS6)}")
+        top = min(ac.TORQUE_CEILING, 500) if j == "gripper" else ac.TORQUE_CEILING  # LeRobot sets its Max_Torque_Limit to 500
+        if not 100 <= v <= top:
+            raise SystemExit(f"--torque: keep {j} between 100 and {top}")
+    return out
+
+
+def balance(size_cm, speed, stick, shares=(0.0, 0.25, 0.4, 0.5, 0.6, 0.75, 1.0)):
+    """For the figure-eight: how hard each share of the base's turn given to the holder works each joint.
+
+    Each joint's use is the larger of its peak speed over MAX_JOINT_SPEED and its torque (the rigid model of
+    jaw.py: motor, gears, friction and the ribbon left out, so optimistic) over what the servo has left at that speed.
+    Returns rows (share, {joint: use}, worst joint, {joint: "s" speed or "t" torque, whichever is the larger}), and
+    the share whose worst joint is least used.
+    """
+    from dynamics import along_loop
+
+    no_load, stall = jaw.speeds()
+    rows = []
+    for share in shares:
+        try:
+            q = jaw.motion("sideways", stick, size_cm, share=share)
+        except ValueError:
+            continue
+        loop = np.array([jaw.tip(a, stick) for a in q])
+        qs, dq, ddq = along_loop(q, loop)
+        w, a = dq * speed, ddq * speed ** 2
+        need = np.abs(jaw.torques(qs, w, a, stick)).max(axis=0)
+        have = (stall * np.clip(1 - np.abs(w) / no_load, 1e-6, None)).min(axis=0)
+        by_speed, by_torque = np.degrees(np.abs(w)).max(axis=0) / ac.MAX_JOINT_SPEED, need / have
+        row = dict(zip(JOINTS6, np.round(np.maximum(by_speed, by_torque), 2)))
+        what = dict(zip(JOINTS6, np.where(by_speed >= by_torque, "s", "t")))
+        rows.append((share, row, max(row, key=row.get), what))
+    best = min(rows, key=lambda r: r[1][r[2]])[0]
+    return rows, best
+
+
 def view(t, poses, size_cm, speed, loops, ribbon):
     angles = np.array([q6(p) for p in poses])
     loop = np.array([jaw.tip(q, ac.STICK) for q in angles])
@@ -185,9 +232,18 @@ def main():
     p.add_argument("--fresh", action="store_true", help="ignore the saved correction and start from none")
     p.add_argument("--stick", type=float, default=29, help="the stick's whole length, cm (default 29)")
     p.add_argument("--ribbon", type=float, default=0.6, help="with --view: ribbon length drawn, m (default 0.6)")
+    p.add_argument("--max-speed", type=float, default=ac.MAX_JOINT_SPEED,
+                   help=f"joint speed cap, deg/s (default {ac.MAX_JOINT_SPEED:g}, at most {ac.SPEED_CEILING:g})")
+    p.add_argument("--torque", help=f"Torque_Limit, of 1000: '500' for all, or 'wrist_flex=600,gripper=450' "
+                                    f"(at most {ac.TORQUE_CEILING}; the gripper 500)")
+    p.add_argument("--balance", action="store_true", help="with --figure eight: each joint's use at each --share")
     p.add_argument("--dry", action="store_true")
     p.add_argument("--view", action="store_true")
     a = p.parse_args()
+    if not 30 <= a.max_speed <= ac.SPEED_CEILING:
+        raise SystemExit(f"Keep --max-speed 30-{ac.SPEED_CEILING:g} deg/s.")
+    ac.MAX_JOINT_SPEED = a.max_speed
+    torque = {**ac.HOLDER_TORQUE, **parse_torque(a.torque)}
     global FIGURE
     FIGURE = a.figure
     a.size = a.size or (20 if FIGURE == "circle" else 100)
@@ -196,6 +252,18 @@ def main():
             and 10 <= a.stick <= 70):
         raise SystemExit(f"Keep --size 5-{top} cm, --share 0-1, --speed 0.02-1.5 m/s, --loops 1-20, --runs 1-20, --stick 10-70 cm.")
     setup(a.stick / 100)
+    if a.balance:
+        if FIGURE != "eight":
+            raise SystemExit("--balance is for --figure eight.")
+        rows, best = balance(a.size, a.speed, a.stick / 100)
+        print(f"Figure-eight {a.size:g} cm at {a.speed:g} m/s: each joint's use, 1 = at its limit (speed cap "
+              f"{ac.MAX_JOINT_SPEED:g} deg/s, or the model's torque). On paper.")
+        print(f"{'share':>6}  " + "".join(f"{j:>14}" for j in JOINTS6) + "   busiest")
+        for share, row, worst, what in rows:
+            print(f"{share:>6}  " + "".join(f"{row[j]:>13.2f}{what[j]}" for j in JOINTS6) + f"   {worst}")
+        print("s: its speed is the limit; t: its torque.")
+        print(f"Most even: --share {best:g}")
+        return
     t, tips, poses, numbers = plan(a.size, a.speed, a.loops, a.share)
     name = f"Dome circle {a.size:g} cm across" if FIGURE == "circle" else f"Figure-eight {a.size:g} cm long"
     print(f"{name}, stick {a.stick:g} cm, tip about {numbers['tip_height_m'] * 100:.0f} cm "
@@ -227,7 +295,8 @@ def main():
         raise SystemExit("Give the port to run on the arm, or --dry / --view.")
     settings = {"tool": ac.tool_name(), "holder": "v1", "jaw_zero_deg": ac.JAW_ZERO, "stick_length_m": ac.STICK,
                 "figure": FIGURE, "size_cm": a.size, "share": a.share if FIGURE == "eight" else None, "speed_m_s": a.speed, "loops": a.loops, "axis": AXIS,
-                "ramp_s": ac.RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": {**ap.TORQUE, **ac.HOLDER_TORQUE},
+                "ramp_s": ac.RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": {**ap.TORQUE, **torque},
+                "max_joint_speed_deg_s": ac.MAX_JOINT_SPEED,
                 "learning": {"gain": ac.GAIN, "lead_s": ac.LEAD_S, "smooth_s": ac.SMOOTH_S, "max_deg": ac.MAX_CORRECTION}}
 
     def to_start(robot, off, moves, first, from_home):
@@ -237,7 +306,7 @@ def main():
         ap.move(robot, off, {j: first[j] for j in ap.JOINTS}, moves, "dome start")
 
     ac.run_series(a.port, settings, t, poses, correction, history, cfile, lim, numbers, a.size / 100, a.runs, to_start,
-                  kind="dome circle" if FIGURE == "circle" else "figure-eight", prefix="dome" if FIGURE == "circle" else "eight", torque=ac.HOLDER_TORQUE, cal=CAL, centre_label="fwd, side")
+                  kind="dome circle" if FIGURE == "circle" else "figure-eight", prefix="dome" if FIGURE == "circle" else "eight", torque=torque, cal=CAL, centre_label="fwd, side")
 
 
 if __name__ == "__main__":

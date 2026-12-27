@@ -22,9 +22,16 @@ def dome(monkeypatch):
 
 class FakeBus:
     motors = JOINTS = ap.JOINTS + ["gripper"]
+    load = {}               # Present_Load per motor, 0 if not given
+    temps = None            # a list of temperatures to give in turn, the last one kept; 30 if None
 
     def sync_read(self, name, normalize=True, **_):
-        return {m: (30 if name == "Present_Temperature" else 0) for m in self.motors}
+        if name == "Present_Temperature":
+            t = (self.temps.pop(0) if len(self.temps) > 1 else self.temps[0]) if self.temps else 30
+            return {m: t for m in self.motors}
+        if name == "Present_Load":
+            return {m: self.load.get(m, 0) for m in self.motors}
+        return {m: 0 for m in self.motors}
 
     def read(self, *a, **k):
         return 0
@@ -77,6 +84,52 @@ def test_dome_plan_keeps_inside_every_check(dome):
 def test_jaw_scale_round_trips(dome):
     for deg in (10, 30, 45, 60):
         assert dome.pct_to_jaw(dome.jaw_to_pct(deg)) == pytest.approx(deg)
+
+
+def dome_series(dome, monkeypatch, tmp_path, runs=2, torque=None, load=None, temps=None):
+    """A dome series on the stand-in arm; returns (the arm, the run logs)."""
+    (tmp_path / "runs").mkdir(parents=True)
+    monkeypatch.setattr(ac, "HERE", tmp_path)
+    t, tips, poses, numbers = dome.plan(20, 0.4, 1)
+    off = ap.offsets(dome.CAL)
+    rest = ap.rest_pose()
+    robot = FakeArm({j: rest[j] + off[j] for j in ap.JOINTS} | {"gripper": 98.0})
+    robot.bus.load, robot.bus.temps = load or {}, temps
+    monkeypatch.setattr(ap, "open_arm", lambda *a, **k: robot)
+    monkeypatch.setattr(ap, "close_arm", lambda *a, **k: None)
+    cfile = tmp_path / "runs" / "dome-correction.json"
+    correction, history = ac.load_correction(cfile, len(poses), False)
+
+    def to_start(robot, off, moves, first, from_home):
+        ac.move_gripper(robot, dome.jaw_to_pct(first["gripper"]))
+        ap.move(robot, off, {j: first[j] for j in ap.JOINTS}, moves, "dome start")
+
+    ac.run_series("fake", {}, t, poses, correction, history, cfile, dome.limits6(off), numbers, 0.2, runs, to_start,
+                  kind="dome circle", prefix="dome", torque=torque, cal=dome.CAL)
+    return robot, sorted((tmp_path / "runs").glob("dome-2*.json"))
+
+
+def test_a_joint_pinned_at_its_torque_limit_ends_the_series(dome, fake_clock, monkeypatch, tmp_path):
+    _, logs = dome_series(dome, monkeypatch, tmp_path, runs=3, torque={"gripper": 400}, load={"gripper": 395})
+    assert len(logs) == 1
+    s = json.loads(logs[0].read_text())["scores"]
+    assert s["at_limit_ms"]["gripper"] > ac.MAX_AT_LIMIT_MS
+    assert s["at_limit_ms"]["wrist_flex"] == 0
+
+
+def test_a_hot_motor_is_waited_for_and_a_very_hot_one_ends_it(dome, fake_clock, monkeypatch, tmp_path):
+    _, logs = dome_series(dome, monkeypatch, tmp_path / "a", runs=1, temps=[52, 49, 46, 44])
+    assert len(logs) == 1                                                # waited until 44, then ran
+    _, logs = dome_series(dome, monkeypatch, tmp_path / "b", runs=1, temps=[61])
+    assert logs == []
+
+
+def test_torque_option_is_checked(dome):
+    assert dome.parse_torque("wrist_flex=600,gripper=450") == {"wrist_flex": 600, "gripper": 450}
+    assert dome.parse_torque("500")["shoulder_pan"] == 500
+    for bad in ("gripper=600", "wrist_flex=900", "elbow=400"):
+        with pytest.raises(SystemExit):
+            dome.parse_torque(bad)
 
 
 def test_a_dome_series_runs_logs_and_learns(dome, fake_clock, monkeypatch, tmp_path):

@@ -73,6 +73,18 @@ LEAD_S = 0.12                  # how late the arm answers, from the first run: t
 SMOOTH_S = 0.1                 # moving-average window for the correction, so encoder steps are not learned
 MAX_CORRECTION = 15.0          # degrees, any joint, any moment
 REST_S = 5.0                   # seconds holding still between runs
+# Going nearer the edge without cooking the servos. The servos guard themselves too: read off this arm (Dec 26),
+# a load over 80 (Overload_Torque, %) for 200 ms (Protection_Time) drops the motor to 20% (Protective_Torque).
+# Whether that 80% is of full torque or of Torque_Limit is not known, so stay under it either way.
+SPEED_CEILING = 220.0          # deg/s: the most --max-speed may set; the servos' no-load speed is about 270
+TORQUE_CEILING = 700           # of 1000: the most --torque may set, below the servos' own 80% cutback
+AT_LIMIT = 0.95                # a load this share of a joint's Torque_Limit counts as at the limit
+MAX_AT_LIMIT_MS = 300          # a run with any joint this long at its limit ends the series: more correction
+                               # would only ask that joint for more, and heat it
+HOT_C = 50                     # before a run, wait while any motor is this hot...
+COOL_C = 45                    # ...until all are this cool (up to COOL_WAIT_S)
+COOL_WAIT_S = 600
+STOP_C = 60                    # end the series; the servos' own cutoff is usually 70 (not read off this arm)
 
 
 def tool_tip(q):
@@ -274,7 +286,8 @@ def stream(robot, off, times, targets, sent):
     return trace
 
 
-def scores(trace, size):
+def scores(trace, size, torque=None):
+    """torque: each joint's Torque_Limit, to count the time it spent at that limit."""
     times = [x[0] for x in trace]
     want = np.array([tip_of(x[1]) for x in trace])
     got = np.array([tip_of(x[3]) for x in trace])
@@ -298,6 +311,9 @@ def scores(trace, size):
             out["lag_deg"][j] = {"rms": round(float(np.sqrt(np.mean((np.array(m) - c) ** 2))), 2),
                                  "max": round(float(np.abs(np.array(m) - c).max()), 2)}
         out["peak_load"][j] = int(max(abs(x[4][j]) for x in trace))
+    if torque:
+        out["at_limit_ms"] = {j: int(sum(abs(x[4][j]) >= AT_LIMIT * torque[j] for x in trace) * 1000 / ap.RATE)
+                              for j in JOINTS if j in torque}
     gaps = np.diff(times) * 1000
     out["command_gap_ms"] = {"mean": round(float(gaps.mean()), 1), "sd": round(float(gaps.std()), 1),
                              "max": round(float(gaps.max()), 1)}
@@ -315,6 +331,26 @@ def learn(correction, targets, measured, gain=GAIN, lead_s=LEAD_S, smooth_s=SMOO
     kernel = np.ones(w) / w
     smooth = np.stack([np.convolve(pad[:, k], kernel, mode="valid") for k in range(pad.shape[1])], axis=1)
     return np.clip(np.asarray(correction, float) + gain * smooth, -MAX_CORRECTION, MAX_CORRECTION)
+
+
+def cool_enough(robot):
+    """Before a run: wait while any motor is HOT_C or more, until all are COOL_C. False ends the series."""
+    waited = 0
+    while True:
+        temps = {j: int(v) for j, v in robot.bus.sync_read("Present_Temperature", normalize=False).items()}
+        hot = max(temps, key=temps.get)
+        if temps[hot] >= STOP_C:
+            print(f"Stopping the series: {hot} is at {temps[hot]} C.")
+            return False
+        if temps[hot] < (COOL_C if waited else HOT_C):
+            return True
+        if waited >= COOL_WAIT_S:
+            print(f"Stopping the series: {hot} still at {temps[hot]} C after {waited} s.")
+            return False
+        if waited % 30 == 0:
+            print(f"       resting: {hot} at {temps[hot]} C, waiting for {COOL_C} C")
+        time.sleep(5)
+        waited += 5
 
 
 def corrected(poses, correction):
@@ -428,6 +464,7 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
     to_start(robot, off, moves, first_command, from_home) takes the arm from home (or the end of a run) to the start."""
     off = ap.offsets(cal)
     commands = corrected(poses, correction)
+    limits = {**ap.TORQUE, **(torque or {})}
     robot = ap.open_arm(port, torque=torque)
     record = None
     try:
@@ -443,12 +480,14 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
         print(f"\n run   tip error mm (rms / worst)   off the circle mm   drawn centre mm ({centre_label})   late ms   "
               "peak load   hottest C")
         for n in range(runs):
+            if not cool_enough(robot):
+                break
             run = datetime.datetime.now().strftime(f"{prefix}-%Y%m%d-%H%M%S")
             record = {"run": run, "kind": kind, "settings": settings, "plan": numbers,
                       "correction_from_runs": list(history), "correction_largest_deg":
                           round(float(np.abs(correction).max()), 2)}
             trace = stream(robot, off, list(t), poses, commands)
-            s = scores(trace, size)
+            s = scores(trace, size, limits)
             temps = {j: int(v) for j, v in robot.bus.sync_read("Present_Temperature", normalize=False).items()}
             record |= {"scores": s, "temperature_after": temps,
                        "trace": [{"t": round(x[0], 4), "target": {j: round(x[1][j], 2) for j in JOINTS},
@@ -462,6 +501,13 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
                   f"{s['drawn_centre_offset_mm'][1]:+6.1f}            {s['late_ms']:>4}     "
                   f"{max(s['peak_load'].values()):>5}       {max(temps.values()):>3}")
             history.append(run)
+            pinned = {j: ms for j, ms in s["at_limit_ms"].items() if ms}
+            if pinned:
+                print("       at its torque limit: " + ", ".join(f"{j} {ms} ms" for j, ms in pinned.items()))
+            if pinned and max(pinned.values()) > MAX_AT_LIMIT_MS:
+                print(f"Stopping the series: a joint spent over {MAX_AT_LIMIT_MS} ms at its torque limit. Raise "
+                      "--torque for it, slow down, or give its work to another joint.")
+                break
             correction = learn(correction, [[x[1][j] for j in JOINTS] for x in trace],
                                [[x[3][j] for j in JOINTS] for x in trace])
             cfile.write_text(json.dumps({"centre": list(CENTRE), "tip": TIP, "tool": tool_name(), "runs": history,

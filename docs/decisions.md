@@ -66,6 +66,33 @@ whenever a decision is made, and move items out of "Open" when they close.
 
 ## 2026-12-26
 
+- **Ribbon: go nearer the servos' limits behind guards, not by guesswork.**
+  The runner takes `--max-speed` (up to 220 deg/s; no-load is about 270)
+  and `--torque` (up to 700 of 1000, the gripper 500), and records both.
+  A series ends when any joint spends over 300 ms at 95% of its torque
+  limit, since more correction would only ask that joint for more. Before
+  each run it waits while any motor is 50 C or more, until all are under
+  45 C, and stops at 60 C. Why 700: read off this arm, the servos drop to
+  20% after 200 ms over 80% load; whether that 80% is of full torque or of
+  Torque_Limit is not known, so stay under it either way. The servos' own
+  70 C cutoff is the usual figure, not read off this arm.
+- **Ribbon: on paper the figure-eight is held back by our speed cap, not
+  torque.** `arm_dome.py --figure eight --balance` lists each joint's use
+  for each share of the base's turn given to the holder. At 0.9 and 1.3 m/s
+  every busy joint is limited by speed, and the most even split is a share
+  of 0.4 (0.5 so far). Shoulder lift and wrist roll do almost nothing. The
+  torque model leaves out the motors, gears and ribbon, and the real dome
+  circle reached the holder's 400 limit at 0.6 m/s, so the real runs decide.
+- **Ribbon: a tip spinner, probably servo 6 itself.** Jesse chose a spinner
+  over a slip-ring base (Dec 26). Three layouts were drawn as blocks
+  (`hardware/ribbon-spinner/`): the spare servo on a yoke on servo 6, a
+  servo on the wrist roll, or servo 6 spinning a hub on its own horn.
+  Claude recommends the last: no new cable, the stock gripper body kept, no
+  collisions found, and the arm's wrist still aims the spin axis. Its catch:
+  servo 6's position limits and LeRobot's gripper settings must change for
+  velocity mode. On paper a 60 cm stick at 45 degrees spins its tip at about
+  1.6 to 2.0 m/s at 45 RPM. Not decided until Jesse picks a layout.
+
 - **Ribbon: first powered moves go through `ribbon/arm_nudge.py`, one joint
   at a time, with a runaway guard.** The guard cuts a joint's torque once it
   strays about 2 degrees outside its start-to-target span. Why: on the first
