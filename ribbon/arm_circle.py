@@ -568,7 +568,9 @@ def main():
     if history:
         bad += [f"with the correction, {x}" for x in command_problems(t, commands, lim)]
     if bad:
-        raise SystemExit("Not run: " + "; ".join(dict.fromkeys(bad)) + ".")
+        raise SystemExit("Not run: " + "; ".join(dict.fromkeys(bad)) + "."
+                         + (" Add --fresh to start the correction again." if any("with the correction" in b for b in bad)
+                            else ""))
     if a.view:
         view(size, a.speed, a.loops)
         return

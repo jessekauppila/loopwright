@@ -186,7 +186,9 @@ def main():
         print(f"  using the correction learned over {len(history)} run(s), largest {np.abs(correction).max():.1f} deg")
         bad += [f"with the correction, {x}" for x in ac.command_problems(t, ac.corrected(poses, correction), lim)]
     if bad:
-        raise SystemExit("Not run: " + "; ".join(dict.fromkeys(bad)) + ".")
+        raise SystemExit("Not run: " + "; ".join(dict.fromkeys(bad)) + "."
+                         + (" Add --fresh to start the correction again." if any("with the correction" in b for b in bad)
+                            else ""))
     if a.view:
         return view(t, poses, a.size, a.speed, a.loops, a.ribbon)
     if a.dry:
