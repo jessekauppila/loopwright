@@ -6,8 +6,8 @@ the nose and squeeze it shut; no bolts. Nothing here has been printed or fitted.
 
 | | First holder | This one |
 | --- | --- | --- |
-| Plastic, PLA, 0.2 mm | 27 g with supports, plus a sleeve | 11.6 g fork, 3.3 g collet, no supports |
-| Print time | 80 min | 39 + 14 min |
+| Plastic, PLA, 0.2 mm | 27 g with supports, plus a sleeve | 12.8 g fork with supports, 3.3 g collet without |
+| Print time | 80 min | 45 + 14 min |
 | Swing between the stops | 115 degrees | 90 degrees (45 each way) |
 
 ## Gripper body without its fixed jaw
@@ -86,8 +86,19 @@ on, and fails if either end stop is missing.
 
 ## Print
 
-Files in `stl/`, already the right way up, no supports. The collet lies down
-so that its layers run along the stick.
+Files in `stl/`, already the right way up. The collet lies down so that its
+layers run along the stick, and needs no supports. The fork needs supports
+(tree, from the build plate only), for the undersides of its neck and nose.
+
+The first fork (Dec 26) was printed without supports and failed: each horn
+disc stood on the bed at a single point, the bottom of one drooped, and it
+snapped off. Each disc now has a foot: 45 degree flats tangent to the disc
+down to a flat on the bed, kept clear of the servo's hub, and on the lower
+ear trimmed at both corners where it would touch the gripper body. The horn
+plates' bed contact went from 0.4 to 0.7 cm2 and travel, stops and slide-on
+still check clean. Still not checked: the plates' layers stack across them,
+so a twist that bends a plate in its own plane pulls partly across layers.
+If a plate cracks in use, print the fork in two halves, each on its plate.
 
 ## Not known yet
 

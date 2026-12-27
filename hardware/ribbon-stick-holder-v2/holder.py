@@ -22,6 +22,7 @@ STOP = 45.0                    # [deg] swing each way at which the fork meets th
 UNDERSIDE = 13.6               # the body's flat underside, below the servo's axis: the stop on its side
 SIDE = 8.6                     # the body's side face, across from the axis: the stop the other way
 BED = -10.0
+FOOT_R = 10.0                  # the horn disc's radius; its foot is drawn tangent to it
 STICK_X = -1.0                 # the stick's axis; 1 mm off centre so that nose and ears share one flat side
 NOSE_R, SEAT = 9.0, 0.8        # what the clamps squeeze, and how deep their seats are
 BAND, ROOM = 9.5, 13.0         # seat for an 8 mm band, and the length its screw housing takes. ASSUMED, measure the clamp
@@ -107,6 +108,16 @@ def fork():
     jaw = cq.importers.importStep(str(STEP))
     ears = jaw.intersect(box((-10, 10), (-11.5, 50), (-50, 50)))
     ears = ears.cut(slab([(-12, -1.5), (-10, -2.6), (-5.5, -12), (-12, -12)], -30, 30))   # corners that would catch before the stop does
+    # a foot under each horn disc, so that it stands on a flat instead of a point: 45 degree flats tangent to the disc,
+    # clear of the servo's hub, and on the lower ear clear of the gripper body's corners
+    c = FOOT_R / math.sqrt(2)
+    hub = cq.Workplane("XY").circle(11.5).extrude(41.2).translate((0, 0, -20.6))
+    for z0, z1 in ((-24, -18.8), (18.8, 24)):
+        foot = slab([(0, 0), (-c, -c), (BED, -(2 * c + BED)), (BED, 2 * c + BED), (-c, c)], z0, z1).cut(hub)
+        if z0 < 0:
+            foot = foot.cut(box((BED - 1, BED + 1), (3.3, 10), (z0 - 1, z1 + 1)))
+            foot = foot.cut(box((BED - 1, BED + 1), (-10, -2.9), (z0 - 1, z1 + 1)))
+        ears = ears.union(foot)
     r2 = math.sqrt(2)
     k = UNDERSIDE * r2                        # the stop face is the line x - y = k, at STOP = 45 degrees
     side = [(9.5, -11), (9.5, -22), (STICK_X + NOSE_R, NOSE_Y), (BED, NOSE_Y), (BED, BED - k), (-3, -3 - k), (-3.5, -15), (-5, -11)]
