@@ -82,6 +82,18 @@ whenever a decision is made, and move items out of "Open" when they close.
   right way at about half the cap. This is LeRobot's soft gain (P 16, no
   integral) against gravity and the hand: an explanation that fits, not a
   measurement.
+- **Ribbon: keep LeRobot's gain (P 16) for now; the jerk seen in the pose
+  check is slow motion, not the gain.** Measured on the shoulder pan with
+  `arm_pose.py`: at about 12 degrees a second the encoder moved 3 to 5 steps
+  every 20 ms, never stopping, at P 16 and at P 32 alike (roughness about
+  3 degrees a second both times, near the floor one encoder step sets).
+  Commands went out every 20 ms, spread 2 ms. The jerk is where a joint is
+  asked for less than one encoder step (0.09 degrees) per command: at the
+  start and end of each move, and on joints that move only a little while
+  another moves a lot. There it sits still, then steps. P 32 halved the lag
+  (1.8 to 1.0 degrees) without making it rougher. Why: ribbon moves are
+  fast, where the servos follow smoothly. Revisit the gain if lag matters
+  at phase 2 speeds.
 
 ## 2026-12-20
 

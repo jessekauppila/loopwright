@@ -41,3 +41,16 @@ def test_expectations_name_a_direction():
     for j in arm_pose.JOINTS:
         words = arm_pose.expect(j, home)
         assert any(w in words for w in ("left", "right", "up", "down", "clockwise"))
+
+
+def test_roughness_is_zero_when_following_exactly_and_grows_with_stick_slip():
+    t = [k / 50 for k in range(51)]
+    cmd = [10 * x for x in t]                                 # 10 deg/s
+    assert arm_pose.roughness(t, cmd, cmd) == pytest.approx(0)
+    jerky = [c - 0.5 * ((k // 5) % 2) for k, c in enumerate(cmd)]   # holds then jumps, half a degree
+    assert arm_pose.roughness(t, cmd, jerky) > 5
+
+
+def test_only_plans_one_joint():
+    steps = arm_pose.plan({j: 0.0 for j in arm_pose.JOINTS}, "shoulder_pan")
+    assert [label for label, _ in steps] == ["home", "shoulder_pan +30", "home"]

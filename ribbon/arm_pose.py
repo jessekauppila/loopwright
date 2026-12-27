@@ -2,6 +2,11 @@
 
     ~/.venvs/lerobot/bin/python ribbon/arm_pose.py PORT
     ~/.venvs/lerobot/bin/python ribbon/arm_pose.py PORT --dry     print the plan and the expected motions, move nothing
+    ~/.venvs/lerobot/bin/python ribbon/arm_pose.py PORT --only shoulder_pan --p 32    one joint, a stiffer gain
+
+After each move it prints a roughness score per moving joint: how far the joint's measured speed strays from the
+commanded speed, root mean square, in degrees a second. Smooth following scores low; stick-slip jerks score high.
+It also prints how evenly the commands went out (the spread of the time between them).
 
 The arm goes slowly to the model's zero pose ("home": upper arm straight up, forearm level and pointing forward,
 wrist in line with the forearm), then turns one joint at a time 30 degrees and back. Before each joint it prints
@@ -92,23 +97,45 @@ class Stopped(Exception):
     pass
 
 
+def roughness(times, commanded, measured):
+    """RMS gap between measured and commanded speed, degrees a second, for one joint over one move."""
+    t = np.asarray(times)
+    v_cmd = np.diff(commanded) / np.diff(t)
+    v_meas = np.diff(measured) / np.diff(t)
+    return float(np.sqrt(np.mean((v_meas - v_cmd) ** 2)))
+
+
 def move(robot, off, target, log, label):
     """Drive the five joints to `target` (model degrees) along a smooth profile, watching the lag."""
     start = read(robot, off)
     t0 = time.time()
+    trace = []                                                 # (seconds, commanded pose, measured pose)
     for k, pose in enumerate(profile(start, target)):
         robot.send_action({f"{j}.pos": pose[j] + off[j] for j in JOINTS})
         time.sleep(max(0.0, t0 + (k + 1) / RATE - time.time()))
         now = read(robot, off)
+        trace.append((time.time() - t0, pose, now))
         lag = {j: now[j] - pose[j] for j in JOINTS}
         worst = max(JOINTS, key=lambda j: abs(lag[j]))
         if abs(lag[worst]) > TRACK:
             stop(robot, off, f"{worst} is {lag[worst]:+.1f} deg off its command during '{label}'")
     time.sleep(0.5)                                            # let it settle before the reading that is logged
     now = read(robot, off)
+    times = [t for t, _, _ in trace]
+    moving = [j for j in JOINTS if abs(target[j] - start[j]) > 1]
+    rough = {j: round(roughness(times, [c[j] for _, c, _ in trace], [m[j] for _, _, m in trace]), 2) for j in moving}
+    gaps = np.diff(times) * 1000
     log.append({"pose": label, "commanded": target, "reached": now,
-                "error": {j: round(now[j] - target[j], 2) for j in JOINTS}})
+                "error": {j: round(now[j] - target[j], 2) for j in JOINTS},
+                "roughness_deg_s": rough, "command_gap_ms": {"mean": round(float(gaps.mean()), 1),
+                                                             "sd": round(float(gaps.std()), 1),
+                                                             "max": round(float(gaps.max()), 1)},
+                "trace": [{"t": round(t, 4), "cmd": {j: round(c[j], 2) for j in JOINTS},
+                           "pos": {j: round(m[j], 2) for j in JOINTS}} for t, c, m in trace]})
     print("  reached: " + "  ".join(f"{j} {now[j]:+6.1f} ({now[j] - target[j]:+.1f})" for j in JOINTS))
+    if rough:
+        print("  roughness, deg/s: " + "  ".join(f"{j} {r:.1f}" for j, r in rough.items())
+              + f"   (commands every {gaps.mean():.0f} ms, spread {gaps.std():.0f} ms, longest {gaps.max():.0f} ms)")
 
 
 def read(robot, off):
@@ -128,9 +155,9 @@ def stop(robot, off, why):
     raise Stopped(f"{why}. Holding where it is.")
 
 
-def plan(home):
+def plan(home, only=None):
     steps = [("home", dict(home))]
-    for j in JOINTS:
+    for j in [only] if only else JOINTS:
         out = dict(home)
         out[j] = home[j] + TEST
         steps += [(f"{j} +{TEST:g}", out), ("home", dict(home))]
@@ -141,11 +168,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("port")
     ap.add_argument("--dry", action="store_true", help="print the plan and the expected motions; move nothing")
+    ap.add_argument("--only", choices=JOINTS, help="test only this joint (still goes to home first)")
+    ap.add_argument("--p", type=int, default=16, help="position gain for this run (LeRobot's 16; factory 32)")
     a = ap.parse_args()
     cal = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
     off, lim = offsets(cal), limits(cal, offsets(cal))
     home = {j: 0.0 for j in JOINTS}
-    steps = plan(home)
+    if not 8 <= a.p <= 64:
+        raise SystemExit("Keep --p between 8 and 64.")
+    steps = plan(home, a.only)
     for label, pose in steps:
         for j in JOINTS:
             if not lim[j][0] <= pose[j] <= lim[j][1]:
@@ -154,13 +185,13 @@ def main():
     print("Gap between LeRobot's 0 and the model's 0, degrees: "
           + "  ".join(f"{j} {off[j]:+.1f}" for j in JOINTS))
     if a.dry:
-        for j in JOINTS:
+        for j in [a.only] if a.only else JOINTS:
             print(f"  {j} +{TEST:g}: {expect(j, home)}")
         return
 
     from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
     robot = SO101Follower(SO101FollowerConfig(port=a.port, id="ribbon_follower",
-                                              calibration_dir=HERE / "calibration"))
+                                              calibration_dir=HERE / "calibration", position_p_coefficient=a.p))
     robot.bus.connect()
     log, run = [], datetime.datetime.now().strftime("pose-%Y%m%d-%H%M%S")
     try:
@@ -194,12 +225,17 @@ def main():
     finally:
         try:
             robot.bus.disable_torque()
+            if a.p != 16:                                      # the gain is kept in the motor: put LeRobot's back
+                for m in robot.bus.motors:
+                    robot.bus.write("P_Coefficient", m, 16)
+                print("Gain set back to 16.")
         finally:
             robot.bus.disconnect(disable_torque=False)
         if log:
             out = HERE / "runs" / f"{run}.json"
             out.parent.mkdir(exist_ok=True)
-            out.write_text(json.dumps({"run": run, "torque": TORQUE, "speed": SPEED, "test_degrees": TEST,
+            out.write_text(json.dumps({"run": run, "p": a.p, "only": a.only, "torque": TORQUE, "speed": SPEED,
+                                       "test_degrees": TEST,
                                        "offsets": off, "moves": log}, indent=1))
             print(f"Log: {out}")
 
