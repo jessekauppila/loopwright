@@ -381,10 +381,10 @@ def move_gripper(robot, target, seconds=2.0):
 
 
 def settle_stick(robot):
-    """At rest, with the holder on: lower the stick slowly to the open end of its travel, where gravity takes it in
-    the rest pose, so it does not drop onto the stop when the motors go limp."""
+    """At rest, with the holder on: lower the stick slowly against the fixed jaw, where gravity takes it in the rest
+    pose (seen Dec 26), so it does not drop onto it when the motors go limp. 98 of 100 is 2 deg short of the end."""
     if HOLDER:
-        move_gripper(robot, 2.0, seconds=3.0)
+        move_gripper(robot, 98.0, seconds=3.0)
 
 
 def view(size, speed, loops):
