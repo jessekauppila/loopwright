@@ -56,6 +56,8 @@ TIP = 0.10                     # metres past the wrist roll joint: the end of th
 HOLDER = None                  # None, or "v1": the stick holder in place of the moving jaw (jaw.py)
 STICK = 0.0                    # with a holder: the stick's whole length, metres
 JAW_DEG = 45.0                 # with a holder: where the gripper servo holds the stick; 45 puts it in line (v1)
+JAW_SIGN = -1                  # with the v1 holder fitted, the model's jaw angle grows as the encoder falls: its
+                               # recorded travel, 933-1805, is 98 to 21 deg this way, against the drawing's 100 to -10
 FREE = [1, 2, 3]               # the joints that trace the circle: shoulder lift, elbow, wrist flex
 CENTRE = (0.34, 0.18)          # metres forward of and above the base: where an 8 cm circle needs least joint motion
 RAMP = 1.0                     # seconds to reach speed, and to stop
@@ -329,9 +331,9 @@ def load_correction(path, n, fresh):
 
 def gripper_target(cal, jaw_deg):
     """LeRobot's 0-100 gripper value for a jaw angle (model degrees), assuming the model's jaw zero is encoder 2047
-    as for the other joints. Refuses angles within MARGIN of the calibrated range's ends."""
+    as for the other joints, turning the way JAW_SIGN says. Refuses angles within MARGIN of the calibrated ends."""
     g = cal["gripper"]
-    raw = ap.HOMING + jaw_deg * ap.TICKS
+    raw = ap.HOMING + JAW_SIGN * jaw_deg * ap.TICKS
     lo, hi = g["range_min"] + ap.MARGIN * ap.TICKS, g["range_max"] - ap.MARGIN * ap.TICKS
     if not lo <= raw <= hi:
         raise SystemExit(f"Holding the stick at {jaw_deg:g} deg needs the gripper servo at encoder {raw:.0f}, outside "

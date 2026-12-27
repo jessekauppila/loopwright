@@ -89,6 +89,6 @@ def test_gripper_target_maps_45_degrees_inside_the_range():
     cal = json.loads((pathlib.Path(ac.__file__).parent / "calibration" / "ribbon_follower.json").read_text())
     pct = ac.gripper_target(cal, 45)
     raw = cal["gripper"]["range_min"] + pct / 100 * (cal["gripper"]["range_max"] - cal["gripper"]["range_min"])
-    assert raw == pytest.approx(2047 + 45 * 4095 / 360)
+    assert raw == pytest.approx(2047 + ac.JAW_SIGN * 45 * 4095 / 360)
     with pytest.raises(SystemExit):
-        ac.gripper_target(cal, 100)                            # past the jaw's recorded range
+        ac.gripper_target(cal, 0)                              # the holder's recorded travel stops at about 21 deg

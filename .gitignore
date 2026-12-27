@@ -34,3 +34,6 @@ hardware/**/page/models/
 
 # The test page written for a website: rebuild with ribbon/studies.py --export
 site/
+
+# Calibration backups arm_range.py keeps before rewriting a range
+ribbon/calibration/*.before-*.json
