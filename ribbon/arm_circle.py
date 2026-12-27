@@ -58,6 +58,7 @@ STICK = 0.0                    # with a holder: the stick's whole length, metres
 JAW_DEG = 45.0                 # with a holder: where the gripper servo holds the stick; 45 puts it in line (v1)
 JAW_SIGN = -1                  # with the v1 holder fitted, the model's jaw angle grows as the encoder falls: its
                                # recorded travel, 933-1805, is 98 to 21 deg this way, against the drawing's 100 to -10
+JAW_ZERO = 0.0                 # degrees to add to the model's jaw angle so it matches the real stick; from --jaw-check
 FREE = [1, 2, 3]               # the joints that trace the circle: shoulder lift, elbow, wrist flex
 CENTRE = (0.34, 0.18)          # metres forward of and above the base: where an 8 cm circle needs least joint motion
 RAMP = 1.0                     # seconds to reach speed, and to stop
@@ -333,7 +334,7 @@ def gripper_target(cal, jaw_deg):
     """LeRobot's 0-100 gripper value for a jaw angle (model degrees), assuming the model's jaw zero is encoder 2047
     as for the other joints, turning the way JAW_SIGN says. Refuses angles within MARGIN of the calibrated ends."""
     g = cal["gripper"]
-    raw = ap.HOMING + JAW_SIGN * jaw_deg * ap.TICKS
+    raw = ap.HOMING + JAW_SIGN * (jaw_deg - JAW_ZERO) * ap.TICKS
     lo, hi = g["range_min"] + ap.MARGIN * ap.TICKS, g["range_max"] - ap.MARGIN * ap.TICKS
     if not lo <= raw <= hi:
         raise SystemExit(f"Holding the stick at {jaw_deg:g} deg needs the gripper servo at encoder {raw:.0f}, outside "
@@ -514,6 +515,14 @@ def main():
         print(f"Correction kept in {cfile}" if cfile.exists() else "")
 
 
+def stick_pitch(q, jaw_deg):
+    """The holder's stick, degrees above level (forward), for arm joints q (radians) and the jaw angle."""
+    import jaw
+    butt, end = jaw.stick_ends(np.r_[q, np.radians(jaw_deg)], STICK)
+    v = end - butt
+    return float(np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1]))))
+
+
 def jaw_check(port, cal, grip):
     """Home, then the stick to JAW_DEG: does it lie in line with the forearm, as the holder's drawing says?"""
     off = ap.offsets(cal)
@@ -526,9 +535,17 @@ def jaw_check(port, cal, grip):
         ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")
         input(f"\nAt home. Enter to turn the stick slowly to {JAW_DEG:g} deg ")
         got = move_gripper(robot, grip)
-        print(f"  gripper at {got:.1f} of 100 (asked {grip:.1f}).")
-        print(f"  The model says the stick now points straight forward, level, in line with the forearm"
-              f"{'' if JAW_DEG == 45 else ' turned from it'}. Look from the side: is it? Note any angle off it.")
+        here = ap.read(robot, off)
+        g = cal["gripper"]
+        raw = g["range_min"] + got / 100 * (g["range_max"] - g["range_min"])
+        jaw_now = JAW_SIGN * (raw - ap.HOMING) / ap.TICKS + JAW_ZERO
+        pitch = stick_pitch(np.radians([here[j] for j in JOINTS]), jaw_now)
+        print(f"  gripper at {got:.1f} of 100 (asked {grip:.1f}): the model's jaw angle {jaw_now:.1f} deg.")
+        print("  joints now: " + "  ".join(f"{j} {here[j]:+.1f}" for j in JOINTS))
+        print(f"\n  With the arm where it really is, the model says the stick points {abs(pitch):.1f} deg "
+              f"{'above' if pitch >= 0 else 'below'} level.")
+        print("  Measure the stick against level (a phone's level app laid along it, or by eye from the side), and")
+        print("  give Claude both numbers: the difference is the correction.")
         input("\nEnter to go to the rest pose and go limp ")
         ap.finish(robot, off, moves, start)
     except ap.Stopped as e:
