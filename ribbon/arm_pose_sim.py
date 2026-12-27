@@ -94,6 +94,9 @@ def show(path, extra=None, title="arm pose check", save=None, tip=0.1):
         else:
             rr.log("arm", rr.LineStrips3D([pts], colors=[[255, 200, 60]], radii=0.008))
         rr.log("tip", rr.Points3D([pts[-1]], radii=0.006, colors=[[255, 255, 255]]))
+        if tip > 0.1:   # a stick past the gripper's fingertips, which sit about 10 cm past the wrist roll
+            base = pts[-2] + (pts[-1] - pts[-2]) * 0.1 / tip
+            rr.log("stick", rr.LineStrips3D([[base, pts[-1]]], colors=[[230, 60, 60]], radii=0.004))
         rr.log("step", rr.TextDocument(f"{title}\n\n{room}\n\n{label}\n\n"
                                        + "\n".join(f"{j}: {pose[j]:+6.1f} deg" for j in ap.JOINTS)))
     print(f"{t:.0f} s in all, not counting the time you take at each Enter.")

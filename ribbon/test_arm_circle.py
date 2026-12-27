@@ -25,8 +25,9 @@ def test_default_circle_is_reachable_and_within_the_checks():
 
 
 def test_too_fast_is_refused():
-    _, _, _, numbers = ac.plan(0.08, 0.3, 3)
-    assert any("deg/s" in x for x in ac.problems(numbers))
+    t, _, poses, _ = ac.plan(0.08, 0.3, 3)
+    wide = {j: (-180.0, 180.0) for j in ac.JOINTS}
+    assert any("deg/s" in x for x in ac.command_problems(t, poses, wide))
 
 
 def test_learning_cancels_a_steady_sag():

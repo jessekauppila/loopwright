@@ -185,6 +185,45 @@ def close_arm(robot, p=16):
         robot.bus.disconnect(disable_torque=False)
 
 
+REST = HERE / "calibration" / "rest_pose.json"
+
+
+def rest_pose():
+    """The pose the arm sits in stably when limp (model degrees), saved with --save-rest; None if not saved."""
+    return json.loads(REST.read_text())["pose"] if REST.exists() else None
+
+
+def save_rest(port):
+    """Read where the arm is now, limp, and keep it as the rest pose. Torque stays off."""
+    cal = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
+    robot = open_arm(port)
+    try:
+        here = read(robot, offsets(cal))
+    finally:
+        close_arm(robot)
+    lim = limits(cal, offsets(cal))
+    for j in JOINTS:                                          # never aim at an end stop: keep MARGIN clear
+        here[j] = min(max(here[j], lim[j][0]), lim[j][1])
+    low = min(float(arm.skeleton(np.radians([p[j] for j in JOINTS]), 0.1)[2:, 2].min())
+              for p in profile({j: 0.0 for j in JOINTS}, here))
+    print(f"On the way from home to here, the model's lowest point is {low * 100:.0f} cm above the base's foot.")
+    if low < 0.02:
+        print("That is at or below the table: check the move in the simulation before trusting it.")
+    REST.write_text(json.dumps({"pose": {j: round(v, 1) for j, v in here.items()},
+                                "saved": datetime.datetime.now().isoformat(timespec="seconds"),
+                                "about": "where the arm rests stably with its motors off; scripts end here"},
+                               indent=1))
+    print("Rest pose saved: " + "  ".join(f"{j} {v:+.1f}" for j, v in here.items()))
+
+
+def finish(robot, off, log, start):
+    """End a run: through home to the rest pose (or back to the start if none is saved), then torque off."""
+    rest = rest_pose()
+    move(robot, off, {j: 0.0 for j in JOINTS}, log, "home")
+    move(robot, off, rest or start, log, "rest" if rest else "start")
+    print("At rest. Going limp." if rest else "Back at the start (no rest pose saved). Going limp.")
+
+
 def plan(home, only=None):
     steps = [("home", dict(home))]
     for j in [only] if only else JOINTS:
@@ -200,7 +239,12 @@ def main():
     ap.add_argument("--dry", action="store_true", help="print the plan and the expected motions; move nothing")
     ap.add_argument("--only", choices=JOINTS, help="test only this joint (still goes to home first)")
     ap.add_argument("--p", type=int, default=16, help="position gain for this run (LeRobot's 16; factory 32)")
+    ap.add_argument("--save-rest", action="store_true",
+                    help="keep where the limp arm is now as its rest pose; moves nothing")
     a = ap.parse_args()
+    if a.save_rest:
+        save_rest(a.port)
+        return
     cal = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
     off, lim = offsets(cal), limits(cal, offsets(cal))
     home = {j: 0.0 for j in JOINTS}
@@ -233,9 +277,8 @@ def main():
             else:
                 print(f"\n{label}: upper arm straight up, forearm level and forward, wrist in line with the forearm")
             move(robot, off, pose, log, label)
-        input("\nDone. Enter to go back to the start pose and go limp ")
-        move(robot, off, start, log, "start")
-        print("Back at the start. Going limp.")
+        input("\nDone. Enter to go to the rest pose and go limp ")
+        finish(robot, off, log, start)
     except Stopped as e:
         print(f"\nStopped: {e}")
         input("Support the arm, then Enter to make it go limp ")

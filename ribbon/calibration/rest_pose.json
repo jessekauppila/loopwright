@@ -1,0 +1,11 @@
+{
+ "pose": {
+  "shoulder_pan": -1.0,
+  "shoulder_lift": -97.8,
+  "elbow_flex": 77.5,
+  "wrist_flex": -100.1,
+  "wrist_roll": 88.8
+ },
+ "saved": "2026-12-26T17:30:13",
+ "about": "where the arm rests stably with its motors off; scripts end here"
+}
