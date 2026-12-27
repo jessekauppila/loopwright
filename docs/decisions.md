@@ -114,6 +114,25 @@ whenever a decision is made, and move items out of "Open" when they close.
   to 34 C, but runs were only 4 to 9 s. What limits speed here is our own
   caps on joint speed and torque, not the servos' ratings (about 270 deg/s,
   1000). Not yet tested: runs of ten seconds or more.
+- **Ribbon: the first stick holder (v1) is fitted, and its zero is
+  measured, not assumed.** The gripper servo's travel with the holder is
+  encoder 933-1805; the fixed jaw stops it at one end, so the fixed jaw
+  stays. The holder sat 22 deg off the model (stick 22 deg above level when
+  the model said level, by a phone level): LeRobot's calibration puts the
+  gripper's 2047 wherever the jaw sat, which nothing tied to the model, and
+  the holder's spline seating adds to it. `arm_circle.py --jaw-level`
+  measures it by hand-levelling the stick; it is kept per holder in
+  `ribbon/calibration/jaw_zero.json`. Refit the holder, measure again.
+- **Ribbon: stick circles (29 cm stick in v1, 12 cm circle) run at
+  0.15 m/s.** Five corrected runs: tip error rms 32.7, 14.8, 5.8, 3.4,
+  3.2 mm; wrist flex peak load 268-280, under 300 throughout. At 0.20 m/s
+  the wrist flex load sat flat at exactly 300 for stretches of about 0.3 s
+  (15% of the run), with its torque limit at 300 and again at 400, and the
+  error stalled at 5-9 mm. The cause of that ceiling is open: the limit
+  reads back 400, the overload protection (80% for 2 s) was not reached,
+  and the shoulder lift, with the same current protection, has reached 464.
+  The way to more speed is the gripper servo swinging the stick, not more
+  wrist torque.
 
 ## 2026-12-20
 
