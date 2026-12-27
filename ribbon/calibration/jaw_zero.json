@@ -1,0 +1,14 @@
+{
+  "v1": {
+    "zero_deg": -21.99,
+    "level_encoder": 1256,
+    "arm_deg": {
+      "shoulder_pan": -0.18,
+      "shoulder_lift": 0.35,
+      "elbow_flex": 2.29,
+      "wrist_flex": -0.09,
+      "wrist_roll": 0.35
+    },
+    "measured": "2026-12-26T18:37:38"
+  }
+}

@@ -378,6 +378,13 @@ def move_gripper(robot, target, seconds=2.0):
     return robot.get_observation()["gripper.pos"]
 
 
+def settle_stick(robot):
+    """At rest, with the holder on: lower the stick slowly to the open end of its travel, where gravity takes it in
+    the rest pose, so it does not drop onto the stop when the motors go limp."""
+    if HOLDER:
+        move_gripper(robot, 2.0, seconds=3.0)
+
+
 def view(size, speed, loops):
     import arm_pose_sim
     t, pts, poses, numbers = plan(size, speed, loops)
@@ -533,6 +540,7 @@ def main():
                 time.sleep(REST_S)
         input("\nEnter to go to the rest pose and go limp ")
         ap.finish(robot, off, moves, start)
+        settle_stick(robot)
     except ap.Stopped as e:
         print(f"\nStopped: {e}")
         if record:
@@ -597,6 +605,7 @@ def jaw_level(port, cal):
         print(f"  Saved {f}.")
         input("\nEnter to go to the rest pose and go limp ")
         ap.finish(robot, off, moves, start)
+        settle_stick(robot)
     except ap.Stopped as e:
         print(f"\nStopped: {e}")
         input("Support the arm, then Enter to make it go limp ")
@@ -631,6 +640,7 @@ def jaw_check(port, cal, grip):
         print("  give Claude both numbers: the difference is the correction.")
         input("\nEnter to go to the rest pose and go limp ")
         ap.finish(robot, off, moves, start)
+        settle_stick(robot)
     except ap.Stopped as e:
         print(f"\nStopped: {e}")
         input("Support the arm, then Enter to make it go limp ")
