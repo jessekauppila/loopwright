@@ -27,3 +27,33 @@ def test_default_circle_is_reachable_and_within_the_checks():
 def test_too_fast_is_refused():
     _, _, _, numbers = ac.plan(0.08, 0.3, 3)
     assert any("deg/s" in x for x in ac.problems(numbers))
+
+
+def test_learning_cancels_a_steady_sag():
+    n = 200
+    targets = np.zeros((n, 5))
+    corr = np.zeros((n, 5))
+    for _ in range(6):                                         # a plant that sags 3 degrees below what it is sent
+        measured = targets + corr - 3.0
+        corr = ac.learn(corr, targets, measured)
+    assert np.abs((targets + corr - 3.0) - targets).max() < 0.05
+
+
+def test_learning_cancels_a_steady_delay():
+    n, d = 300, 6                                              # the arm answers d steps late
+    t = np.arange(n) / 50
+    targets = np.zeros((n, 5))
+    targets[:, 1] = 20 * np.sin(2 * np.pi * t / 2.0)
+    corr = np.zeros((n, 5))
+    errors = []
+    for _ in range(8):
+        sent = targets + corr
+        measured = np.vstack([np.repeat(sent[:1], d, axis=0), sent[:-d]])
+        errors.append(np.abs(measured - targets)[50:-50, 1].mean())
+        corr = ac.learn(corr, targets, measured)
+    assert errors[-1] < errors[0] / 4
+
+
+def test_correction_is_capped():
+    corr = ac.learn(np.zeros((10, 5)), np.full((10, 5), 100.0), np.zeros((10, 5)))
+    assert np.abs(corr).max() <= ac.MAX_CORRECTION

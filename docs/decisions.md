@@ -94,6 +94,16 @@ whenever a decision is made, and move items out of "Open" when they close.
   (1.8 to 1.0 degrees) without making it rougher. Why: ribbon moves are
   fast, where the servos follow smoothly. Revisit the gain if lag matters
   at phase 2 speeds.
+- **Ribbon: correct the arm run by run, in joint space.** After each run,
+  each joint's miss is read 120 ms ahead, smoothed over 0.1 s, and 70% of
+  it is added to the next run's commands (`ribbon/arm_circle.py --runs`).
+  Measured on the bare gripper, 8 cm circle at 0.10 m/s, five runs: tip
+  error 18.0, 9.3, 4.2, 2.2, 2.1 mm rms (worst 34.5 down to 5.7 mm); off
+  the circle 8.9 down to 0.6 mm; sag 12.3 down to 0.6 mm; lateness 120 ms
+  down to 0. Why: the misses (sag and lag) repeat the same way every run,
+  which is what this kind of correction removes, and it is the project's
+  first rule on the simplest case. The correction is kept per circle in
+  `ribbon/runs/`, which is not in git.
 
 ## 2026-12-20
 
