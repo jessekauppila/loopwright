@@ -4,6 +4,12 @@
     .venv/bin/python ribbon/arm_dome.py --view --ribbon 0.4 --speed 0.3
     ~/.venvs/lerobot/bin/python ribbon/arm_dome.py --dry                  the plan's numbers and checks, no arm needed
     ~/.venvs/lerobot/bin/python ribbon/arm_dome.py PORT --runs 5          five runs, each corrected by the last
+    .venv/bin/python ribbon/arm_dome.py --figure eight --size 100 --view  the big figure-eight, all six servos
+
+--figure eight is jaw.py's figure-eight over the dome (gait, "sideways"): the base sweeps the whole arm and stick
+from side to side, the shoulder lift, elbow and wrist flex fold it in and out, and the holder's servo, turned
+sideways by the wrist roll, takes --share of the base's turn. --size is the figure's length, cm. Off the figure
+is then the distance to the nearest point of the planned figure, unsigned. Not yet run on the arm.
 
 The arm squats with the stick straight up over the base, the wrist roll turned so the gripper servo (now the holder's
 joint) swings the stick sideways while the shoulder lift, elbow and wrist flex move it front to back: the tip goes
@@ -39,6 +45,8 @@ JOINTS6 = ap.JOINTS + ["gripper"]
 CAL = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
 MIN_HEIGHT = 0.08               # metres: every point of arm and stick stays this far above the table
 AXIS = (0.0, 0.0, 0.0)          # the dome circle's axis (x, y) and its radius across; set by plan()
+FIGURE = "circle"               # "circle" (over the dome) or "eight" (the figure-eight); set by main()
+LOOP = np.zeros((1, 3))         # one time round the planned figure, tip points; set by plan()
 
 
 def setup(stick):
@@ -84,6 +92,9 @@ def read_now(robot, off):
 
 
 def off_path(got, size):
+    if FIGURE == "eight":
+        d = np.linalg.norm(got[:, None, :] - LOOP[None, ::4, :], axis=2)
+        return d.min(axis=1) * 1000
     cx, cy, r = AXIS
     return (np.hypot(got[:, 0] - cx, got[:, 1] - cy) - r) * 1000
 
@@ -102,14 +113,15 @@ def points_of(q):
     return np.vstack([arm.skeleton(q[:5], 0.1)[2:], np.array(jaw.stick_ends(q, ac.STICK))])
 
 
-def plan(size_cm, speed, loops):
-    """(times, tip points, poses (dicts, model degrees), numbers) for `loops` times round the dome circle."""
-    global AXIS
-    q_loop = jaw.motion("circle", ac.STICK, size_cm)
+def plan(size_cm, speed, loops, share=0.5):
+    """(times, tip points, poses (dicts, model degrees), numbers) for `loops` times round the figure."""
+    global AXIS, LOOP
+    q_loop = jaw.motion("circle" if FIGURE == "circle" else "sideways", ac.STICK, size_cm, share=share)
     angles = jaw.paced(q_loop, ac.STICK, speed, loops, ramp=ac.RAMP, fps=ap.RATE)
     t = np.arange(len(angles)) / ap.RATE
     tips = np.array([jaw.tip(q, ac.STICK) for q in angles])
     loop_tips = np.array([jaw.tip(q, ac.STICK) for q in q_loop])
+    LOOP = loop_tips
     centre = loop_tips[:, :2].mean(0)
     AXIS = (float(centre[0]), float(centre[1]), float(np.hypot(*(loop_tips[:, :2] - centre).T).mean()))
     deg = np.degrees(angles)
@@ -121,11 +133,16 @@ def plan(size_cm, speed, loops):
     lowest = min(points_of(q)[:, 2].min() for q in np.vstack([lead, angles[::5]]))
     poses = [dict(zip(JOINTS6, row)) for row in deg]
     arc = float(np.linalg.norm(np.diff(loop_tips, axis=0), axis=1).sum())
+    every = np.vstack([points_of(q) for q in angles[::5]])
+    clear = {"front_m": round(float(every[:, 0].max()), 2), "behind_m": round(float(-every[:, 0].min()), 2),
+             "left_m": round(float(every[:, 1].max()), 2), "right_m": round(float(-every[:, 1].min()), 2),
+             "high_m": round(float(every[:, 2].max()), 2)}
     numbers = {"peak_joint_speed_deg_s": {j: round(float(v), 1) for j, v in zip(JOINTS6, speeds.max(0))},
                "joint_span_deg": {j: round(float(v), 1) for j, v in zip(JOINTS6, np.ptp(deg, axis=0))},
                "limit_margin_deg": {j: round(float(v), 1) for j, v in zip(JOINTS6, margin)},
                "lowest_point_m": round(float(lowest), 3), "tip_height_m": round(float(tips[:, 2].mean()), 3),
-               "seconds": round(float(t[-1]), 2), "loop_seconds": round(arc / speed, 2), "loop_m": round(arc, 3)}
+               "seconds": round(float(t[-1]), 2), "loop_seconds": round(arc / speed, 2), "loop_m": round(arc, 3),
+               "reach_from_base": clear}
     return t, tips, poses, numbers
 
 
@@ -140,11 +157,13 @@ def problems(numbers):
 def view(t, poses, size_cm, speed, loops, ribbon):
     angles = np.array([q6(p) for p in poses])
     loop = np.array([jaw.tip(q, ac.STICK) for q in angles])
-    run_id = datetime.datetime.now().strftime(f"dome-plan-%Y%m%d-%H%M%S-{size_cm:g}cm-{speed:g}ms-ribbon{ribbon * 100:g}cm")
-    shown = {"circle_cm": size_cm, "tip_speed_m_s": speed, "loops": loops, "stick_m": ac.STICK, "ribbon_m": ribbon,
+    run_id = datetime.datetime.now().strftime(f"{FIGURE}-plan-%Y%m%d-%H%M%S-{size_cm:g}cm-{speed:g}ms-ribbon{ribbon * 100:g}cm")
+    shown = {"figure": FIGURE, "size_cm": size_cm, "tip_speed_m_s": speed, "loops": loops, "stick_m": ac.STICK, "ribbon_m": ribbon,
              "holder": "v1", "jaw_zero_deg": ac.JAW_ZERO}
     about = ("A circle over the top, stick up, base joint still: the holder's servo swings the stick sideways, the "
-             "shoulder lift, elbow and wrist flex front to back. This is the plan arm_dome.py would run.")
+             "shoulder lift, elbow and wrist flex front to back." if FIGURE == "circle" else
+             "The figure-eight over the dome: the base sweeps the arm side to side, the holder's servo, turned "
+             "sideways, sharing its turn.") + " This is the plan arm_dome.py would run."
     path, _ = jaw._record(run_id, about, shown, t, angles, ac.STICK, ribbon,
                           [(loop, np.tile(colour.PATH_FREE, (len(loop) - 1, 1)))])
     rerun = pathlib.Path(sys.executable).parent / "rerun"
@@ -156,7 +175,10 @@ def view(t, poses, size_cm, speed, loops, ribbon):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("port", nargs="?")
-    p.add_argument("--size", type=float, default=20, help="circle across, cm, measured over the dome (default 20)")
+    p.add_argument("--figure", choices=["circle", "eight"], default="circle")
+    p.add_argument("--size", type=float, help="circle across over the dome (default 20), or the figure-eight's "
+                                              "length (default 100), cm")
+    p.add_argument("--share", type=float, default=0.5, help="with --figure eight: the holder's share of the base's turn")
     p.add_argument("--speed", type=float, default=0.2, help="tip speed, m/s (default 0.2)")
     p.add_argument("--loops", type=int, default=3)
     p.add_argument("--runs", type=int, default=1)
@@ -166,21 +188,29 @@ def main():
     p.add_argument("--dry", action="store_true")
     p.add_argument("--view", action="store_true")
     a = p.parse_args()
-    if not (5 <= a.size <= 40 and 0.02 <= a.speed <= 1.5 and 1 <= a.loops <= 20 and 1 <= a.runs <= 20
+    global FIGURE
+    FIGURE = a.figure
+    a.size = a.size or (20 if FIGURE == "circle" else 100)
+    top = 40 if FIGURE == "circle" else 150
+    if not (5 <= a.size <= top and 0 <= a.share <= 1 and 0.02 <= a.speed <= 1.5 and 1 <= a.loops <= 20 and 1 <= a.runs <= 20
             and 10 <= a.stick <= 70):
-        raise SystemExit("Keep --size 5-40 cm, --speed 0.02-1.5 m/s, --loops 1-20, --runs 1-20, --stick 10-70 cm.")
+        raise SystemExit(f"Keep --size 5-{top} cm, --share 0-1, --speed 0.02-1.5 m/s, --loops 1-20, --runs 1-20, --stick 10-70 cm.")
     setup(a.stick / 100)
-    t, tips, poses, numbers = plan(a.size, a.speed, a.loops)
-    print(f"Dome circle {a.size:g} cm across, stick {a.stick:g} cm up, tip about {numbers['tip_height_m'] * 100:.0f} cm "
+    t, tips, poses, numbers = plan(a.size, a.speed, a.loops, a.share)
+    name = f"Dome circle {a.size:g} cm across" if FIGURE == "circle" else f"Figure-eight {a.size:g} cm long"
+    print(f"{name}, stick {a.stick:g} cm, tip about {numbers['tip_height_m'] * 100:.0f} cm "
           f"above the table, at {a.speed:g} m/s, {a.loops} loops: {numbers['seconds']} s, "
           f"{numbers['loop_seconds']} s a loop ({1 / numbers['loop_seconds']:.1f} a second).")
     print("  peak joint speed, deg/s: " + "  ".join(f"{j} {v}" for j, v in numbers["peak_joint_speed_deg_s"].items()))
     print("  travel, deg: " + "  ".join(f"{j} {v}" for j, v in numbers["joint_span_deg"].items()))
     print(f"  lowest point of arm and stick: {numbers['lowest_point_m'] * 100:.0f} cm above the table")
+    r = numbers["reach_from_base"]
+    print(f"  space it sweeps, from the base: {r['front_m'] * 100:.0f} cm in front, {r['behind_m'] * 100:.0f} behind, "
+          f"{r['left_m'] * 100:.0f} to its left, {r['right_m'] * 100:.0f} to its right, {r['high_m'] * 100:.0f} high")
     off = ap.offsets(CAL)
     lim = limits6(off)
     bad = problems(numbers) + ac.command_problems(t, poses, lim)
-    cfile = HERE / "runs" / f"dome-correction-{a.size:g}cm-{a.speed:g}ms-{a.loops}loops-holderv1-stick{a.stick:g}cm.json"
+    cfile = HERE / "runs" / f"{'dome' if FIGURE == 'circle' else 'eight'}-correction-{a.size:g}cm-{'' if FIGURE == 'circle' else f'share{a.share:g}-'}{a.speed:g}ms-{a.loops}loops-holderv1-stick{a.stick:g}cm.json"
     correction, history = ac.load_correction(cfile, len(poses), a.fresh)
     if history:
         print(f"  using the correction learned over {len(history)} run(s), largest {np.abs(correction).max():.1f} deg")
@@ -196,7 +226,7 @@ def main():
     if not a.port:
         raise SystemExit("Give the port to run on the arm, or --dry / --view.")
     settings = {"tool": ac.tool_name(), "holder": "v1", "jaw_zero_deg": ac.JAW_ZERO, "stick_length_m": ac.STICK,
-                "size_cm_over_dome": a.size, "speed_m_s": a.speed, "loops": a.loops, "axis": AXIS,
+                "figure": FIGURE, "size_cm": a.size, "share": a.share if FIGURE == "eight" else None, "speed_m_s": a.speed, "loops": a.loops, "axis": AXIS,
                 "ramp_s": ac.RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": {**ap.TORQUE, **ac.HOLDER_TORQUE},
                 "learning": {"gain": ac.GAIN, "lead_s": ac.LEAD_S, "smooth_s": ac.SMOOTH_S, "max_deg": ac.MAX_CORRECTION}}
 
@@ -207,7 +237,7 @@ def main():
         ap.move(robot, off, {j: first[j] for j in ap.JOINTS}, moves, "dome start")
 
     ac.run_series(a.port, settings, t, poses, correction, history, cfile, lim, numbers, a.size / 100, a.runs, to_start,
-                  kind="dome circle", prefix="dome", torque=ac.HOLDER_TORQUE, cal=CAL, centre_label="fwd, side")
+                  kind="dome circle" if FIGURE == "circle" else "figure-eight", prefix="dome" if FIGURE == "circle" else "eight", torque=ac.HOLDER_TORQUE, cal=CAL, centre_label="fwd, side")
 
 
 if __name__ == "__main__":

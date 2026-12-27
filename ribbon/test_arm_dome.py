@@ -105,3 +105,13 @@ def test_a_dome_series_runs_logs_and_learns(dome, fake_clock, monkeypatch, tmp_p
     assert "gripper" in s["peak_load"]
     assert json.loads(cfile.read_text())["runs"]
     assert robot.state["gripper.pos" if "gripper.pos" in robot.state else "gripper"] == pytest.approx(98.0, abs=0.5)
+
+
+def test_figure_eight_plan_keeps_inside_every_check(dome, monkeypatch):
+    monkeypatch.setattr(dome, "FIGURE", "eight")
+    t, tips, poses, numbers = dome.plan(100, 0.9, 1)
+    off = ap.offsets(dome.CAL)
+    assert dome.problems(numbers) == []
+    assert ac.command_problems(t, poses, dome.limits6(off)) == []
+    assert numbers["joint_span_deg"]["shoulder_pan"] > 20                # the base sweeps the arm
+    assert dome.off_path(tips, 1.0).max() < 5.0                          # the plan is on its own figure
