@@ -60,8 +60,9 @@ JAW_SIGN = -1                  # with the v1 holder fitted, the model's jaw angl
                                # recorded travel, 933-1805, is 98 to 21 deg this way, against the drawing's 100 to -10
 JAW_ZERO = 0.0                 # degrees to add to the model's jaw angle so it matches the real stick: measured by
                                # --jaw-level and kept in calibration/jaw_zero.json, one entry per holder
-HOLDER_TORQUE = {"wrist_flex": 400}   # with a holder: the wrist carries the stick, and sat at 300 (its usual cap) in
-                                      # all five of the first stick circles (Dec 26). Of the motor's 1000.
+HOLDER_TORQUE = {"wrist_flex": 400,   # with a holder: the wrist carries the stick, and sat at 300 (its usual cap) in
+                 "gripper": 400}      # all five of the first stick circles (Dec 26); the holder's servo sat at 300
+                                      # in the dome circle at 0.6 m/s. Of 1000; LeRobot caps the gripper at 500.
 FREE = [1, 2, 3]               # the joints that trace the circle: shoulder lift, elbow, wrist flex
 CENTRE = (0.34, 0.18)          # metres forward of and above the base: where an 8 cm circle needs least joint motion
 RAMP = 1.0                     # seconds to reach speed, and to stop
