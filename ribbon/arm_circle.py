@@ -60,6 +60,8 @@ JAW_SIGN = -1                  # with the v1 holder fitted, the model's jaw angl
                                # recorded travel, 933-1805, is 98 to 21 deg this way, against the drawing's 100 to -10
 JAW_ZERO = 0.0                 # degrees to add to the model's jaw angle so it matches the real stick: measured by
                                # --jaw-level and kept in calibration/jaw_zero.json, one entry per holder
+HOLDER_TORQUE = {"wrist_flex": 400}   # with a holder: the wrist carries the stick, and sat at 300 (its usual cap) in
+                                      # all five of the first stick circles (Dec 26). Of the motor's 1000.
 FREE = [1, 2, 3]               # the joints that trace the circle: shoulder lift, elbow, wrist flex
 CENTRE = (0.34, 0.18)          # metres forward of and above the base: where an 8 cm circle needs least joint motion
 RAMP = 1.0                     # seconds to reach speed, and to stop
@@ -489,7 +491,7 @@ def main():
                 "size_m": size, "speed_m_s": a.speed, "loops": a.loops, "centre_m": CENTRE, "tip_m": TIP,
                 "ramp_s": RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": ap.TORQUE,
                 "learning": {"gain": GAIN, "lead_s": LEAD_S, "smooth_s": SMOOTH_S, "max_deg": MAX_CORRECTION}}
-    robot = ap.open_arm(a.port)
+    robot = ap.open_arm(a.port, torque=HOLDER_TORQUE if HOLDER else None)
     record = None
     try:
         start = ap.read(robot, off)
@@ -570,7 +572,7 @@ def jaw_level(port, cal):
     it is level, and the encoder then says where level is. Saved to calibration/jaw_zero.json for this holder."""
     import select
     off = ap.offsets(cal)
-    robot = ap.open_arm(port)
+    robot = ap.open_arm(port, torque=HOLDER_TORQUE)
     try:
         start = ap.read(robot, off)
         input("Keep a hand near the arm. Enter switches torque on and moves to home (Ctrl-C cuts torque) ")
@@ -618,7 +620,7 @@ def jaw_level(port, cal):
 def jaw_check(port, cal, grip):
     """Home, then the stick to JAW_DEG: does it lie in line with the forearm, as the holder's drawing says?"""
     off = ap.offsets(cal)
-    robot = ap.open_arm(port)
+    robot = ap.open_arm(port, torque=HOLDER_TORQUE)
     try:
         start = ap.read(robot, off)
         input("Keep a hand near the arm. Enter switches torque on and moves to home (Ctrl-C cuts torque) ")

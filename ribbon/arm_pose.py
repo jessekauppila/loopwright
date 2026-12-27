@@ -156,7 +156,7 @@ def stop(robot, off, why):
     raise Stopped(f"{why}. Holding where it is.")
 
 
-def open_arm(port, p=16):
+def open_arm(port, p=16, torque=None):
     """Connect through LeRobot's follower driver with the repo's calibration. Torque stays off; every goal is set to
     where its joint already is and the torque limits are written, so robot.configure() can switch torque on safely."""
     from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
@@ -169,7 +169,7 @@ def open_arm(port, p=16):
     robot.bus.disable_torque()
     for m in robot.bus.motors:                                 # hold where it is when torque comes on
         robot.bus.write("Goal_Position", m, robot.bus.read("Present_Position", m, normalize=False), normalize=False)
-    for m, t in TORQUE.items():
+    for m, t in {**TORQUE, **(torque or {})}.items():
         robot.bus.write("Torque_Limit", m, t, normalize=False)
     return robot
 
