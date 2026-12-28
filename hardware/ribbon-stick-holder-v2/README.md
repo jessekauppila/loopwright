@@ -104,6 +104,16 @@ still check clean. Still not checked: the plates' layers stack across them,
 so a twist that bends a plate in its own plane pulls partly across layers.
 If a plate cracks in use, print the fork in two halves, each on its plate.
 
+## First fit (Dec 27, 2026)
+
+The new gripper body and the fork are on the arm, with the 4 mm stick and the ribbon. Measured with
+`ribbon/arm_scan.py`, torque off: the fork swings from 1156 to 2214 (93 degrees) between its stops, against
+the design's 90. The gripper's range is set to 1190-2180 (`ribbon/calibration/README.md`). Under power,
+`arm_nudge.py --joint gripper` moved it 5 and 10 degrees and back with the stick on, load 40-44 of 1000,
+nothing rubbing. From a photo (an estimate): at the middle of its swing the stick points roughly 50-60
+degrees off the forearm's line, out of the gripper's front, as the stock jaw does. Not checked yet: the servo
+cable loops past the fork's horn plate; and the clamps and pin under a real swing.
+
 ## Not known yet
 
 - The clamps: an 8 mm band closing on 18 mm is assumed (`BAND`, `ROOM`,
