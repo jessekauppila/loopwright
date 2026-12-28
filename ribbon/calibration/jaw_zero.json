@@ -10,5 +10,17 @@
       "wrist_roll": 0.35
     },
     "measured": "2026-12-26T18:37:38"
+  },
+  "v2": {
+    "zero_deg": -20.31,
+    "level_encoder": 1790,
+    "arm_deg": {
+      "shoulder_pan": -0.09,
+      "shoulder_lift": 0.7,
+      "elbow_flex": 1.76,
+      "wrist_flex": -0.18,
+      "wrist_roll": 0.44
+    },
+    "measured": "2026-12-27T19:23:43"
   }
 }
