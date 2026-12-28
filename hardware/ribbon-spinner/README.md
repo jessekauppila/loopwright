@@ -55,7 +55,7 @@ What else it needs, all as for the first stick holder unless said:
 
 ### How it works
 
-- **Horn.** The four horn screws drop straight down paths 5.6 mm across through the hub to their seats, 3.5 mm above
+- **Horn.** The four horn screws drop straight down paths 6.8 mm across (5.6 until Dec 27; Jesse's driver is 6 mm) through the hub to their seats, 3.5 mm above
   the horn, where the stock jaw seats them. The paths come out of the neck's sides as ovals; that is the driver's way
   in. A 6 mm recess clears the horn's centre screw.
 - **Pocket (Dec 27, asked for by Jesse).** The hub drops 1.5 mm over the horn, as the stock jaw does (its rim ends at

@@ -25,7 +25,8 @@ win_w       = 8.6;       // its width: the head's path and 1.5 mm each side for 
 plate_top   = 21.0;      // the screw heads seat here: a 3.5 mm plate, as the stock jaw, so the same four screws fit
 hole_d      = 3.2;       // four, on a 7 mm radius at 45 degrees ((+-4.95, +-4.95))
 hole_at     = [[4.95, 4.95], [4.95, -4.95], [-4.95, 4.95], [-4.95, -4.95]];
-head_d      = 5.6;       // the stock counterbore is 5.4; here it runs on up through the hub as the driver's path
+head_d      = 6.8;       // the driver's path, on up through the hub from the seat: Jesse's driver is 6 mm (Dec 27).
+                         // The stock counterbore is 5.4; the head still seats on the flat round the 3.2 hole
 centre_d    = 6.0;       // recess over the horn's centre screw (stands about 0.6 proud: layouts.py)
 centre_h    = 1.5;
 disc_r      = 11.5;      // the hub's round foot and the pocket's rim; the gripper body starts 12.4 out (measured)
@@ -56,7 +57,7 @@ pin_in      = 4;
 round_r     = 2.0;
 
 // --- Placement ---
-clear_r     = 9.9 + 1.0;       // the bore stays outside the drivers' paths (radius 7 + 2.8) with 1 mm to spare
+clear_r     = 7 + head_d / 2 + 1.0;   // the bore stays outside the drivers' paths (on a 7 mm radius) with 1 mm to spare
 // The gripper body rises to z = 27.9 from 12.4 mm out from servo 6's axis to 30 mm, round the +y side (measured on the
 // official body, ref/body.stl). Over a whole turn the hub must stay out of that: below keep_z it is only the round
 // foot, and beyond the foot its underside is a 45 degree cone rising outward, which prints without supports.
