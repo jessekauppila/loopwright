@@ -98,6 +98,12 @@ whenever a decision is made, and move items out of "Open" when they close.
   drawn 9.75 mm across; Jesse measures 9.5 on his prints. The spinner hubs
   already follow it. The second holder's fork has the same bore and ring
   and from Dec 27 the same pin position (it was about 9 mm from the butt).
+- **Ribbon: the second holder's pointed collet is retired.** Jesse
+  (Dec 27): the first sleeve is the collet, it grips from all sides and
+  comes in every stick size; the pointed one was a second design nobody
+  asked for, and having two caused confusion. Its taper is the one thing
+  worth keeping. Do not draw another collet; if the taper is wanted, add it
+  to the first sleeve as an option.
 
 ## 2026-12-26
 
