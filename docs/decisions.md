@@ -82,6 +82,14 @@ whenever a decision is made, and move items out of "Open" when they close.
   is now a 20 mm bridge, and only a thin ring touches the bed. `pocket_d =
   0` in `spinner.scad` goes back to a flat face if the print shows that
   matters.
+- **Ribbon spinner: the hub squeezes the stick with two hose clamps, not
+  pinch screws; and collets should be interchangeable between holders.**
+  Jesse's choice: fewer fiddly parts. The hub keeps the first holder's
+  sleeve seat. Weight is not the reason either way: the hub is 3.5 g
+  lighter (sliced) but two clamps are guessed at 6 g each against about 3 g
+  of screws and nuts. Not yet interchangeable: the second holder's pointed
+  collet has its pin hole 9 mm from the butt, the sleeves 4 mm. Next holder
+  drawn should use one pin position.
 
 ## 2026-12-26
 

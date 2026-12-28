@@ -7,8 +7,9 @@
 //
 //   openscad -D 'part="hub"' -D cone=45 -o stl/hub-45.stl spinner.scad
 //
-// The clamp is the first stick holder's: same bore, ridge, slit, pinch screws, pin and butt stop, measured from
-// the butt stop, so its printed sleeves (sleeve-6mm, and one built for a 4.5 mm butt) fit this hub too.
+// The collet seat is the first stick holder's: same bore, ridge, slit, pin and butt stop, measured from the butt
+// stop, so its printed sleeves (sleeve-6mm, and one built for a 4.5 mm butt) fit this hub too. The squeeze is the
+// second holder's: a round slit nose with two seats for hose clamps, no pinch screws or lugs (Jesse, Dec 27).
 
 part = "hub";            // hub | stick | envelope | assembly
 cone = 45;               // [deg] the stick's angle from the spin axis; built at 30, 45 and 60
@@ -35,16 +36,16 @@ fit         = 0.25;
 root_back   = 4;         // root starts this far behind the butt stop (v1: 36 - 32)
 root_len    = 11;
 relief_w    = 1.2;
-lug_len     = 9;
-seat_len    = 13;        // round stretch between the lugs: room for a hose clamp, as a backup to the screws
+room        = 13;        // length each hose clamp's screw housing takes (the second holder's; ASSUMED, measure the clamp)
+band_w      = 9.5;       // seat for an 8 mm band (the second holder's; ASSUMED)
+seat_deep   = 0.8;
+seat_ramp   = 2.4;       // each seat rises to the nose over this length, toward the mouth
+lip_len     = 5;         // from the second seat's room to the mouth; the ridge is under it
 block_w     = 18;
 block_below = 9.5;       // v1 has 8; here the root reaches 0.5 below the nose, so the nose leaves it through its front
                          // face and not past its rounded bottom edge, where its first layer would hang (Dec 26)
-block_above = 16;
+block_above = 9;         // level with the nose (16 when it carried the pinch screws' lugs)
 slit_w      = 3.0;
-screw_d     = 3.4;
-nut_flat    = 5.7;
-nut_depth   = 2.6;
 ridge_h     = 0.5;
 ridge_w     = 1.6;
 ridge_in    = 6;
@@ -83,11 +84,10 @@ flat_keep   = cone > 45;
 wrist_lift  = flat_keep ? 4.0 : 0;
 apex_z      = max(horn_face + 8, keep_z + (flat_keep ? wrist_lift : corner_r - keep_r) + 0.5 - root_start * cos(cone) + block_below * sin(cone));
 grip_start  = root_start + root_len + relief_w;
-grip_len    = 2 * lug_len + seat_len;
+grip_len    = 2 * room + lip_len;   // 31, as the first holder's, so the mouth is where its sleeves expect it
 clamp_end   = grip_start + grip_len;
 nose_d      = block_w;
-screw_n     = bore_d / 2 + (block_above - bore_d / 2) / 2 + 1;
-screw_at    = [grip_start + lug_len / 2, clamp_end - lug_len / 2];
+seat_at     = [grip_start + room / 2, grip_start + room * 1.5];   // the middle of each clamp's seat
 
 echo(str("cone ", cone, ": apex at z ", apex_z, ", butt stop ", butt, " mm from the apex, mouth at ", clamp_end, " mm; tip of a 600 mm stick ",
          (butt + 600) * sin(cone), " mm off the spin axis"));
@@ -107,11 +107,6 @@ module nose() along_stick() {
     translate([root_start + root_len - 4, 0, 0]) rotate([0, 90, 0]) hull() {
         cylinder(d = nose_d, h = clamp_end - root_start - root_len + 2);
         cylinder(d = nose_d - 3, h = clamp_end - root_start - root_len + 4);  // rounded-off mouth
-    }
-    // each lug is hulled onto its slice of the nose, so its corners never hang out past the round below them
-    for (from = [grip_start, clamp_end - lug_len]) hull() {
-        translate([from, -block_w / 2, 0]) rbox([lug_len, block_w, block_above]);
-        translate([from, 0, 0]) rotate([0, 90, 0]) cylinder(d = nose_d - 0.2, h = lug_len);  // just inside the nose: coincident faces leave bad edges
     }
 }
 
@@ -140,11 +135,21 @@ module clamp_cuts() along_stick() {
     translate([grip_start - relief_w, -slit_w / 2, 0]) cube([grip_len + relief_w + 1, slit_w, block_above + 1]);
     translate([grip_start - relief_w, -block_w / 2 - 1, 0]) cube([relief_w, block_w + 2, block_above + 1]);
     translate([butt + pin_in, 0, 0]) rotate([90, 0, 0]) cylinder(d = pin_d, h = block_w + 2, center = true, $fn = 24);
-    for (u = screw_at) translate([u, 0, screw_n]) {
-        rotate([90, 0, 0]) cylinder(d = screw_d, h = block_w + 2, center = true, $fn = 32);
-        translate([0, block_w / 2 - nut_depth, 0]) rotate([-90, 0, 0]) rotate([0, 0, 30])
-            cylinder(d = nut_flat / cos(30), h = nut_depth + 1, $fn = 6);
+    // the clamps' seats. Each ends in a ramp toward the mouth, not a step: on the leaning nose's underside a square
+    // step's edge starts in mid-air (islands of 0.2 mm2 at every angle, Dec 27)
+    for (u = seat_at) translate([u - band_w / 2, 0, 0]) rotate([0, 90, 0]) rotate_extrude($fn = 96)
+        polygon([[nose_d / 2 - seat_deep, 0], [nose_d / 2 + 1, 0],
+                 [nose_d / 2 + 1, band_w + seat_ramp * (1 + seat_deep) / seat_deep], [nose_d / 2 - seat_deep, band_w]]);
+}
+
+// the two hose clamps, for the collision check: a band and its screw housing, the housing over the slit (the side
+// toward the spin axis, away from the gripper body). Sizes are the second holder's, ASSUMED
+module clamps() along_stick() for (u = seat_at) translate([u, 0, 0]) {
+    rotate([0, 90, 0]) difference() {
+        cylinder(d = nose_d + 1.8, h = 8, center = true);
+        cylinder(d = nose_d - 2 * seat_deep, h = 10, center = true);
     }
+    translate([-6, -8, nose_d / 2 - seat_deep]) cube([12, 16, 8]);
 }
 
 module horn_cuts() {
@@ -179,9 +184,10 @@ module solid() difference() {
     translate([-50, -50, bed_z - 50]) cube([100, 100, 50]);
 }
 
-module stick() along_stick() translate([butt, 0, 0]) rotate([0, 90, 0]) cylinder(d = 6, h = stick_len, $fn = 32);
+module stick() { along_stick() translate([butt, 0, 0]) rotate([0, 90, 0]) cylinder(d = 6, h = stick_len, $fn = 32); clamps(); }
 
 if (part == "hub") hub();
 else if (part == "stick") stick();
 else if (part == "envelope") for (a = [0 : spin_step : 360 - spin_step]) rotate([0, 0, a]) { solid(); stick(); }
+else if (part == "clamps") clamps();
 else { color("orange") hub(); color("steelblue") stick(); }

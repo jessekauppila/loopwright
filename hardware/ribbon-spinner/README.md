@@ -27,11 +27,11 @@ angle off the spin axis. The wrist roll and wrist flex aim the spin axis. No new
 
 | File | Print | PLA, 0.2 mm | Note |
 | --- | --- | --- | --- |
-| `stl/hub-45.stl` | as it lies, the pocket's rim on the bed, **no supports**, a brim (only the rim, 0.6 cm2, is on the bed under a 68 mm part that leans) | 14.8 g, 51 min | The one to print first |
+| `stl/hub-45.stl` | as it lies, the pocket's rim on the bed, **no supports**, a brim (only the rim, 0.6 cm2, is on the bed under a 68 mm part that leans) | 11.3 g, 42 min | The one to print first |
 | `stl/sleeve-6mm.stl` | upright, lip down, no supports | 1.8 g, 22 min | For the 6 mm tube |
 | `stl/sleeve-4.5mm.stl` | the same | 2.3 g, 24 min | Only for the tapered kit rod's 4.5 mm butt |
-| `stl/hub-30.stl` | as the 45, no supports | 15.8 g, 53 min | Later: for spinning toward the camera, tip 32 cm off the axis |
-| `stl/hub-60.stl` | as the 45, **supports on** (the slicer finds a floating cantilever without) | 16.6 g with supports, 1 h | Later: the fastest, tip 53 cm off the axis, spin axis up |
+| `stl/hub-30.stl` | as the 45, no supports | 12.3 g, 45 min | Later: for spinning toward the camera, tip 32 cm off the axis |
+| `stl/hub-60.stl` | as the 45, **supports on** (the slicer finds a floating cantilever without) | 13.1 g with supports, 51 min | Later: the fastest, tip 53 cm off the axis, spin axis up |
 
 The seat on the horn is the pocket's ceiling: a bridge 20 mm across, 1.5 mm above the bed, so it will be rougher than
 a face printed on the bed. The window ceilings bridge 8.6 mm. If the seat prints badly, `pocket_d = 0` puts the flat
@@ -44,13 +44,13 @@ ASA holds a clamp's squeeze better than PLA (the first holder's lesson); PLA is 
 What else it needs, all as for the first stick holder unless said:
 - the four screws that hold the moving jaw (or the first holder) to the horn now: the hub's plate under their heads is
   3.5 mm, the stock jaw's. Blue threadlocker on them is worth it: the horn now turns one way all the time.
-- two M3 x 20 screws and two M3 nuts, the pinch screws;
+- two small hose clamps, an 8 mm band closing on 16.4 mm (the seats are 9.5 mm wide, 13 mm apart; ASSUMED sizes, the
+  second holder's: measure the clamps). They replace the two M3 pinch screws (Dec 27);
 - a short piece of 1.75 mm filament as the shear pin through the hub, the sleeve and the stick (drill the tube 1.8 mm
   through the pin hole);
 - the stick: a carbon tube 6 mm outside, 4 mm inside, cut to 60 cm (WHABEST 6x4x1000 mm, about 24 g a metre, stated by
   the listing and matching carbon's density);
 - a ball-bearing swivel with a snap at the stick's far end, the ribbon on the snap (emma kites size 4 was the pick);
-- optional: a hose clamp round the 13 mm seat between the lugs, if the screws do not hold.
 
 ### How it works
 
@@ -65,10 +65,14 @@ What else it needs, all as for the first stick holder unless said:
   gripper body covers the +y side below 27.9; turn the hub by hand until the screw faces the open side. Between the
   windows four pillars are left, about 84 mm2 in all (a rough estimate, not measured on the mesh), near the relief cut's 86. Windows wide enough for
   ordinary pliers would meet each other: the heads are 9.9 mm apart. Socket-head screws are the better defence.
-- **Clamp.** The first holder's: a 10 mm bore with a ring the sleeve's groove snaps over, a 3 mm slit, a cross cut
-  that frees the pinching part from its root, two M3 pinch screws with nut traps, and the pin hole 4 mm from the butt.
-  All are measured from the butt stop as in the first holder, so its sleeves fit (`build.sh` builds them from
-  `../ribbon-stick-holder/holder.scad`).
+- **Clamp (Dec 27, Jesse's choice).** The collet seat is the first holder's: a 10 mm bore with a ring the sleeve's
+  groove snaps over, a 3 mm slit, a cross cut that frees the pinching part from its root, and the pin hole 4 mm from
+  the butt, all measured from the butt stop, so the first holder's sleeves fit (`build.sh` builds them from
+  `../ribbon-stick-holder/holder.scad`). The squeeze is the second holder's: a round nose with two seats for hose
+  clamps, no pinch screws, lugs or nuts. Each seat ends in a ramp toward the mouth; a square step left islands of
+  0.2 mm2 on the leaning nose's underside. The clamps' screw housings go over the slit, the side toward the spin
+  axis, and are in the collision check that way (8 mm high, 12 x 16: ASSUMED). The second holder's pointed collet
+  uses the same bore and ring but its pin hole is 9 mm from the butt, not 4: not interchangeable yet.
 - **Angle.** `cone` is the stick's angle from the spin axis: 30, 45 or 60 degrees, one hub each (20 was dropped on
   Dec 27: about 0.8 m/s at the tip). Past 45 the keepout over the body is flat, not a 45 degree cone, so the 60 hub
   needs supports; its clamp is 4 mm higher still, because with the wrist rolled 135 to 180 degrees the wrist link came
@@ -151,6 +155,7 @@ axis. Every run's control forced the shapes together first and saw an overlap.
 | 5 Finish | One shape: foot and clamp root joined by their hull, tapering to the nose. The inside corner where the foot meets the 45 degree underside rounded 3 mm (3, 2 and 1 tried; 3, the largest, still clears over a turn). The bed edge chamfered 0.5 mm. Looked at from four sides twice; the clumsiest thing left, the driver paths opening on the neck as ovals, stays: the screw heads must pass straight down | 0.1, every hub, every angle | 0.1 at 0, 0 after | 1, clean | 14.4 g | 49 min, 2.9 cm2; no supports (hub 20: supports) | Rounded: the neck's inside corner 3 mm, the clamp's blocks 2 mm, the lugs hulled onto the nose (no corner under them), the mouth. Chamfered: the bed edge 0.5 mm. Sharp: the edges of holes, slit, relief cut, nut traps and the seat's shoulders |
 | 6 Release | `build.sh`: every print file (three hubs, two sleeves), cleaned, sliced, island check, clash over a whole turn for hub and 200 mm of stick, the swept envelope against servo 5 and the wrist over the roll, slide-on, pictures; stops at the first failure. Job note written | As stage 5 | As stage 5 | 5 files, clean | Hub 45: 14.4 g; sleeves 1.8 and 2.3 g | See "What to print" | As stage 5 |
 | 7 Pocket, windows, 60 (Dec 27) | The hub drops 1.5 mm over the horn; a plier window at each horn screw; hubs now 30, 45, 60 (20 dropped); the 60 with a flat keepout, raised 4 mm | Hub and 200 mm of stick over a whole turn, all three: pass. Envelope over the roll: pass (the 60 was 4.8 against the wrist link at roll 180 before the 4 mm) | Lowered onto the horn, 0 to 20 mm: pass, all three | 1, clean, all three | 14.8 g (45) | 51 min; 0.6 cm2 on the bed, 6.3 cm2 over air (the pocket's ceiling and the windows: bridges) | As stage 5; the windows' edges sharp |
+| 8 Hose clamps (Dec 27) | Pinch screws, nuts and lugs off; two hose-clamp seats on a round nose, each ending in a ramp; the root block lowered to the nose | Hub, and stick with both clamps and their housings, over a whole turn, all three: pass. Envelope over the roll: pass | Pass, all three | 1, clean, all three | 11.3 g (45), plus two clamps (guessed 6 g each) | 42 min; 0.6 cm2 on the bed, 6.1 cm2 over air | The seats' ramps; the rest as before |
 
 ## Measured from the files, guessed, not checked (layouts, Dec 26)
 
