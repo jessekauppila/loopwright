@@ -313,6 +313,9 @@ def make_step(a, speed, torque, lim, t=None, poses=None, numbers=None):
     if history:
         print(f"  {speed:g} m/s: using the correction learned over {len(history)} run(s), largest "
               f"{np.abs(correction).max():.1f} deg")
+    else:
+        correction = ac.lead_start(poses)
+    if np.abs(correction).max() > 0:
         bad += [f"with the correction, {x}" for x in ac.command_problems(t, ac.corrected(poses, correction), lim)]
     settings = {"tool": ac.tool_name(), "holder": ac.HOLDER, "jaw_zero_deg": ac.JAW_ZERO, "stick_length_m": ac.STICK,
                 "figure": FIGURE, "size_cm": a.size, "share": a.share if FIGURE == "eight" else None, "speed_m_s": speed, "loops": a.loops, "axis": AXIS,

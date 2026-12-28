@@ -358,6 +358,24 @@ def cool_enough(robot):
         waited += 5
 
 
+START_LEAD_S = {"gripper": 0.2}  # seconds early each joint's commands start out, before any correction is learned:
+                                 # the v2 fork ran 199 ms behind its commands in the 0.2 m/s figure-eight (Dec 27),
+                                 # and at 0.6 m/s that put it 11 deg behind and stopped the run before it could learn
+
+
+def lead_start(poses, rate=ap.RATE):
+    """A first correction that sends the joints in START_LEAD_S that many seconds early: each command becomes the
+    planned angle that long ahead, held at the end."""
+    c = np.zeros((len(poses), len(JOINTS)))
+    for j, lead in START_LEAD_S.items():
+        if j in JOINTS and HOLDER:
+            k, n = JOINTS.index(j), int(round(lead * rate))
+            col = np.array([p[j] for p in poses])
+            ahead = np.r_[col[n:], np.full(n, col[-1])]
+            c[:, k] = ahead - col
+    return c
+
+
 def corrected(poses, correction):
     return [{j: p[j] + correction[i][k] for k, j in enumerate(JOINTS)} for i, p in enumerate(poses)]
 

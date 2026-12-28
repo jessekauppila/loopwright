@@ -196,3 +196,14 @@ def test_the_ladder_climbs_until_something_gives_and_writes_a_summary(dome, fake
     robot.bus.load = {"gripper": 399}                                     # pinned at its limit from the first step
     s = dome.ladder(a, dict(ac.HOLDER_TORQUE), dome.limits6(off))
     assert s["ended_at"] == "0.3 m/s" and "gripper" in s["why"] and s["fastest_clean_m_s"] is None
+
+
+def test_the_fork_starts_out_led_by_its_measured_lag(dome):
+    tt = np.arange(0, 4, 1 / ap.RATE)
+    poses = [{j: (10 * np.sin(2 * np.pi * x / 2) if j == "gripper" else 5.0) for j in ac.JOINTS} for x in tt]
+    c = ac.lead_start(poses)
+    k = ac.JOINTS.index("gripper")
+    n = int(round(ac.START_LEAD_S["gripper"] * ap.RATE))
+    g = np.array([p["gripper"] for p in poses])
+    assert np.allclose(g[:-n] + c[:-n, k], g[n:])                    # each command is the plan 0.2 s ahead
+    assert np.allclose(np.delete(c, k, axis=1), 0)                  # the other joints are left alone
