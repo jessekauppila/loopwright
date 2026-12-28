@@ -26,7 +26,7 @@ One that spins (a spinner hub, servo 6 in velocity mode; no stops):
 
 Each step asks before it starts (Enter to go, s to skip, q to stop). The first step that fails ends the sequence,
 and says how to carry on from it. The record, with every step's numbers, is runs/bringup-PART-DATE.json, written
-after each step. The steps run the existing scripts; their own prompts and guards still apply.
+after each step, and everything shown and typed is in runs/bringup-PART-DATE.log, for Claude to read. The steps run the existing scripts; their own prompts and guards still apply.
 """
 import argparse
 import datetime
@@ -61,10 +61,34 @@ class Failed(Exception):
     pass
 
 
+LOG = None             # the session's transcript, runs/bringup-PART-DATE.log; set by main()
+
+
+def say(text=""):
+    """Print, and keep it in the transcript."""
+    print(text)
+    if LOG:
+        with LOG.open("a") as f:
+            f.write(text + "\n")
+
+
+def ask(prompt):
+    said = input(prompt)
+    if LOG:
+        with LOG.open("a") as f:
+            f.write(f"{prompt}{said}\n")
+    return said
+
+
 def run(cmd):
-    """Run one of the arm scripts in this terminal, its prompts and all. Returns its exit code."""
-    print("  $ " + " ".join(str(c) for c in cmd[1:]))
-    return subprocess.call([str(c) for c in cmd])
+    """Run one of the arm scripts in this terminal, its prompts and all, through macOS's `script`, which adds
+    everything it shows and everything typed to the transcript. Under `script` a Ctrl-C goes to that script alone,
+    not to this sequence as well. Returns its exit code."""
+    say("  $ " + " ".join(str(c) for c in cmd[1:]))
+    cmd = [str(c) for c in cmd]
+    if LOG:
+        cmd = ["script", "-q", "-a", str(LOG)] + cmd
+    return subprocess.call(cmd)
 
 
 def script(name):
@@ -140,7 +164,7 @@ def step_scan(a, part):
 
 def step_range(a, part):
     before = json.loads(CAL.read_text())["gripper"]
-    print(f"  The drawing says {part['travel_deg']:g} deg stop to stop. Swing it end to end twice, then Ctrl-C.")
+    say(f"  The drawing says {part['travel_deg']:g} deg stop to stop. Swing it end to end twice, then Ctrl-C.")
     run(script("arm_range.py") + [a.port, "--inset", 3])
     return judge_range(before, json.loads(CAL.read_text())["gripper"], part["travel_deg"])
 
@@ -150,13 +174,13 @@ def step_nudge(a, part):
     from lerobot.motors import Motor, MotorNormMode, SerialMotorsBus
     cal = json.loads(CAL.read_text())
     out = {}
-    input("  Push the part by hand to about the middle of its swing, clear the stick's path, then Enter ")
+    ask("  Push the part by hand to about the middle of its swing, clear the stick's path, then Enter ")
     b = SerialMotorsBus(a.port, {"gripper": Motor(cal["gripper"]["id"], "sts3215", MotorNormMode.RANGE_M100_100)})
     b.connect()
     try:
         b.disable_torque()
         for degrees, torque in ((5, 150), (10, None)):
-            input(f"  Enter to move it {degrees} deg and back" + (f" at torque {torque}" if torque else "") + " ")
+            ask(f"  Enter to move it {degrees} deg and back" + (f" at torque {torque}" if torque else "") + " ")
             out[f"{degrees}deg"] = judge_nudge(arm_nudge.nudge(b, "gripper", cal["gripper"], degrees, torque), degrees)
     finally:
         b.disable_torque()
@@ -178,7 +202,7 @@ def step_check(a, part):
     code = run(script("arm_circle.py") + [a.port, "--holder", part["holder"], "--stick", a.stick, "--jaw-check"])
     if code:
         raise Failed(f"--jaw-check ended with code {code}.")
-    said = input("  Did the stick's real angle agree with the model's, within about 5 deg? y/n, or a number "
+    said = ask("  Did the stick's real angle agree with the model's, within about 5 deg? y/n, or a number "
                  "(how far off, deg): ").strip().lower()
     if said not in ("y", "yes"):
         raise Failed(f"the angle check said {said!r}: tell Claude the two numbers before running figures.")
@@ -250,10 +274,12 @@ def main():
     RUNS.mkdir(exist_ok=True)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     out = RUNS / f"bringup-{a.part}-{stamp}.json"
+    global LOG
+    LOG = out.with_suffix(".log")
     record = {"part": a.part, "kind": part["kind"], "stick_cm": a.stick, "started": stamp, "steps": {}}
     for name in steps:
-        print(f"\n== {name} ==")
-        said = input("  Enter to start, s to skip, q to stop: ").strip().lower()
+        say(f"\n== {name} ==")
+        said = ask("  Enter to start, s to skip, q to stop: ").strip().lower()
         if said == "q":
             break
         if said == "s":
@@ -262,20 +288,20 @@ def main():
         try:
             got = ACTIONS[name](a, part)
             record["steps"][name] = {"ok": True, **got}
-            print(f"  PASS {name}: {got}")
+            say(f"  PASS {name}: {got}")
         except Failed as e:
             record["steps"][name] = {"ok": False, "why": str(e)}
-            print(f"  FAIL {name}: {e}\n  Fix it, then carry on with: --part {a.part} --from {name}")
+            say(f"  FAIL {name}: {e}\n  Fix it, then carry on with: --part {a.part} --from {name}")
             break
         except KeyboardInterrupt:
             record["steps"][name] = {"ok": False, "why": "stopped by Ctrl-C"}
-            print(f"\n  Stopped. Carry on with: --part {a.part} --from {name}")
+            say(f"\n  Stopped. Carry on with: --part {a.part} --from {name}")
             break
         finally:
             out.write_text(json.dumps(record, indent=1))
     else:
-        print(f"\nAll steps done for {a.part}.")
-    print(f"Record: {out}")
+        say(f"\nAll steps done for {a.part}.")
+    say(f"Record: {out}  Transcript: {LOG}")
 
 
 if __name__ == "__main__":
