@@ -37,13 +37,14 @@ def nudge(b, name, cal, degrees, torque=None):
     target = min(max(now + step, lo), hi)
     if not lo <= now <= hi:
         print(f"  {name} is at {now}, outside its safe range {lo}-{hi}: skipped. Move it inward by hand.")
-        return
+        return {"ok": False, "why": f"at {now}, outside its safe range {lo}-{hi}"}
     b.write("Torque_Limit", name, torque or TORQUE.get(name, 300), normalize=False)
     b.write("Acceleration", name, ACCEL, normalize=False)
     b.write("Goal_Speed", name, SPEED, normalize=False)
     b.write("Goal_Position", name, now, normalize=False)      # hold where it is before switching on
     b.enable_torque(name)
     span = (min(now, target) - GUARD, max(now, target) + GUARD)
+    result = {"ok": True, "start": int(now), "asked_deg": round(step / TICKS_PER_DEG, 1), "moves": []}
     try:
         for goal in (target, now):
             b.write("Goal_Position", name, goal, normalize=False)
@@ -56,12 +57,15 @@ def nudge(b, name, cal, degrees, torque=None):
                     print(f"  to {goal:>4}: ran to {pos} ({(pos - now) / TICKS_PER_DEG:+.1f} deg), outside "
                           f"{span[0]}-{span[1]}: torque cut. Do not run {name} again until this is understood.")
                     print(f"  (seconds, position) read: {trace}, load {b.read('Present_Load', name, normalize=False)}")
-                    return
+                    return result | {"ok": False, "why": f"ran to {pos}, outside {span[0]}-{span[1]}: guard cut torque"}
                 if abs(pos - goal) <= 4:
                     break
                 time.sleep(0.05)
             load = b.read("Present_Load", name, normalize=False)
             print(f"  to {goal:>4}: reached {pos:>4} ({(pos - now) / TICKS_PER_DEG:+.1f} deg), load {load}")
+            result["moves"].append({"goal": int(goal), "reached": int(pos), "deg": round((pos - now) / TICKS_PER_DEG, 1),
+                                    "load": int(load)})
+        return result
     finally:
         b.disable_torque(name)
 
