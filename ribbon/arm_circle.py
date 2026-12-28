@@ -286,9 +286,19 @@ def stream(robot, off, times, targets, sent):
         for j in JOINTS:
             allowed = ap.TRACK + LAG_S * abs(want[j] - prev[j]) / dt
             if abs(now[j] - want[j]) > allowed:
-                ap.stop(robot, off, f"{j} is {now[j] - want[j]:+.1f} deg off its planned angle at {t:.2f} s "
-                                    f"(allowed {allowed:.1f})")
+                try:
+                    ap.stop(robot, off, f"{j} is {now[j] - want[j]:+.1f} deg off its planned angle at {t:.2f} s "
+                                        f"(allowed {allowed:.1f})")
+                except ap.Stopped as e:
+                    e.trace = trace             # so a stopped run is kept up to the moment it stopped
+                    raise
     return trace
+
+
+def trace_json(trace):
+    return [{"t": round(x[0], 4), "target": {j: round(x[1][j], 2) for j in JOINTS},
+             "sent": {j: round(x[2][j], 2) for j in JOINTS},
+             "pos": {j: round(x[3][j], 2) for j in JOINTS}, "load": x[4]} for x in trace]
 
 
 def scores(trace, size, torque=None):
@@ -621,6 +631,7 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
         print(f"\nStopped: {e}")
         if record:
             record["stopped"] = str(e)
+            record["trace"] = trace_json(getattr(e, "trace", []))
         if done:
             done[-1]["ended"] = f"stopped: {e}"
         input("Support the arm, then Enter to make it go limp ")
