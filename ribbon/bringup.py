@@ -16,10 +16,12 @@ Two kinds of part. One with end stops (the v1 holder, the v2 fork):
           (NUDGE_REACH), come back within NUDGE_BACK, and keep its load under NUDGE_LOAD; no guard trip
   zero    arm_circle.py --jaw-level: at home, the stick's tip held up by hand, then level; which way the part
           turns, and its zero, saved
-  check   arm_circle.py --jaw-check: the stick turned to in-line; you compare it with level and say if it agrees
   dry     the 8 cm circle and the 100 cm figure-eight planned with that zero, every check passed
-  circle  one slow 8 cm circle on the arm, two loops
   eight   the 100 cm figure-eight over the dome, all six servos, two loops at 0.2 m/s
+
+Two more for a part with stops, run only with --only (the zero step already sets level against the phone):
+  check   arm_circle.py --jaw-check: the stick turned to in-line; you compare it with level and say if it agrees
+  circle  one slow 8 cm circle on the arm, two loops
 
 One that spins (a spinner hub, servo 6 in velocity mode; no stops):
   scan    as above
@@ -52,7 +54,7 @@ PARTS = {
     "spinner45": {"kind": "spin", "cone": 45, "stick": 60},
     "spinner60": {"kind": "spin", "cone": 60, "stick": 60},
 }
-STEPS = {"stops": ["scan", "range", "nudge", "zero", "check", "dry", "circle", "eight"], "spin": ["scan", "dry", "spin"]}
+STEPS = {"stops": ["scan", "range", "nudge", "zero", "dry", "eight"], "spin": ["scan", "dry", "spin"]}
 TRAVEL_SLACK = 10.0     # degrees the measured stop-to-stop travel may differ from the drawing's
 NUDGE_REACH = 0.6       # a nudge must reach this share of the move asked (the stick's weight holds it a little short)
 NUDGE_BACK = 1.5        # degrees from its start it must come back to
@@ -271,12 +273,16 @@ def main():
     p.add_argument("--part", required=True, choices=sorted(PARTS))
     p.add_argument("--stick", type=float, help="the stick's whole length, cm (default: the part's usual stick)")
     p.add_argument("--from", dest="start", help="begin at this step")
+    p.add_argument("--only", choices=sorted(ACTIONS), help="run just this one step (check and circle are only run "
+                                                          "this way)")
     p.add_argument("--steps", action="store_true", help="list the steps and stop")
     a = p.parse_args()
     part = PARTS[a.part]
     steps = STEPS[part["kind"]]
     a.stick = a.stick or part["stick"]
-    if a.start:
+    if a.only:
+        steps = [a.only]
+    elif a.start:
         if a.start not in steps:
             raise SystemExit(f"--from: the steps for {a.part} are {', '.join(steps)}")
         steps = steps[steps.index(a.start):]
