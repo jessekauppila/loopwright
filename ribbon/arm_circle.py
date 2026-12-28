@@ -53,11 +53,13 @@ import arm_pose as ap  # noqa: E402
 
 JOINTS = ap.JOINTS
 TIP = 0.10                     # metres past the wrist roll joint: the end of the closed gripper, roughly
-HOLDER = None                  # None, or "v1": the stick holder in place of the moving jaw (jaw.py)
+HOLDER = None                  # None, "v1" or "v2": the stick holder in place of the moving jaw (jaw.py)
 STICK = 0.0                    # with a holder: the stick's whole length, metres
-JAW_DEG = 45.0                 # with a holder: where the gripper servo holds the stick; 45 puts it in line (v1)
+JAW_DEG = 45.0                 # with a holder: where the gripper servo holds the stick; by default the angle that
+                               # puts it in line with the forearm on the holder's drawing (v1 45, v2 0)
 JAW_SIGN = -1                  # with the v1 holder fitted, the model's jaw angle grows as the encoder falls: its
-                               # recorded travel, 933-1805, is 98 to 21 deg this way, against the drawing's 100 to -10
+                               # recorded travel, 933-1805, is 98 to 21 deg this way, against the drawing's 100 to -10.
+                               # Taken to be the same for v2, on the same servo and horns: --jaw-level checks it
 JAW_ZERO = 0.0                 # degrees to add to the model's jaw angle so it matches the real stick: measured by
                                # --jaw-level and kept in calibration/jaw_zero.json, one entry per holder
 HOLDER_TORQUE = {"wrist_flex": 400,   # with a holder: the wrist carries the stick, and sat at 300 (its usual cap) in
@@ -436,11 +438,21 @@ def move_gripper(robot, target, seconds=2.0):
     return robot.get_observation()["gripper.pos"]
 
 
-def settle_stick(robot):
-    """At rest, with the holder on: lower the stick slowly against the fixed jaw, where gravity takes it in the rest
-    pose (seen Dec 26), so it does not drop onto it when the motors go limp. 98 of 100 is 2 deg short of the end."""
-    if HOLDER:
+def settle_stick(robot, off=None):
+    """At rest, with a holder on: lower the stick slowly to the end of its travel that gravity takes it to, so it
+    does not drop there when the motors go limp. v1: against the fixed jaw, 98 of 100 (seen Dec 26). v2: the end
+    where the model puts the stick's tip lower in the pose the arm is in, 2 of 100 from it."""
+    if HOLDER == "v1":
         move_gripper(robot, 98.0, seconds=3.0)
+    elif HOLDER and off is not None:
+        import jaw
+        here = ap.read(robot, off)
+        q = np.radians([here[j] for j in ap.JOINTS[:5]])
+        lo, hi = jaw.JAW_LIMITS
+        low_end = lo if jaw.tip(np.r_[q, lo], STICK)[2] < jaw.tip(np.r_[q, hi], STICK)[2] else hi
+        # the model's jaw angle grows as the encoder falls when JAW_SIGN is -1, and LeRobot's 0-100 rises with it
+        at_top_of_scale = (low_end == lo) == (JAW_SIGN < 0)
+        move_gripper(robot, 98.0 if at_top_of_scale else 2.0, seconds=3.0)
 
 
 def view(size, speed, loops):
@@ -559,7 +571,7 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
                 break
         input("\nEnter to go to the rest pose and go limp ")
         ap.finish(robot, off, moves, start)
-        settle_stick(robot)
+        settle_stick(robot, off)
     except ap.Stopped as e:
         print(f"\nStopped: {e}")
         if record:
@@ -593,9 +605,11 @@ def main():
     p.add_argument("--fresh", action="store_true", help="ignore the saved correction and start from none")
     p.add_argument("--stick", type=float, default=0,
                    help="cm of stick: past the fingertips, or with --holder its whole length (default none)")
-    p.add_argument("--holder", choices=["v1"], help="the printed stick holder is on in place of the moving jaw")
-    p.add_argument("--jaw-deg", type=float, default=JAW_DEG,
-                   help=f"with --holder: where the gripper servo holds the stick, model degrees (default {JAW_DEG:g})")
+    p.add_argument("--holder", choices=["v1", "v2"], help="a printed stick holder is on in place of the moving jaw: "
+                   "v1 the bolted clamp, v2 the fork with hose clamps and collet")
+    p.add_argument("--jaw-deg", type=float, default=None,
+                   help="with --holder: where the gripper servo holds the stick, model degrees (default: in line "
+                        "with the forearm on the holder's drawing, v1 45, v2 0)")
     p.add_argument("--jaw-level", action="store_true",
                    help="with --holder: go to home, let the stick go limp, you set it level by hand, and the jaw's "
                         "zero is measured and saved; no circle")
@@ -614,6 +628,8 @@ def main():
         jaw.use_holder(a.holder)
         if not a.stick:
             raise SystemExit("With --holder, give the stick's whole length with --stick.")
+        if a.jaw_deg is None:
+            a.jaw_deg = float(np.degrees(jaw.INLINE))
         lo, hi = np.degrees(jaw.JAW_LIMITS)
         if not lo <= a.jaw_deg <= hi:
             raise SystemExit(f"The {a.holder} holder swings {lo:.0f} to {hi:.0f} deg: --jaw-deg {a.jaw_deg:g} is outside.")
@@ -733,7 +749,7 @@ def jaw_level(port, cal):
         print(f"  Saved {f}.")
         input("\nEnter to go to the rest pose and go limp ")
         ap.finish(robot, off, moves, start)
-        settle_stick(robot)
+        settle_stick(robot, off)
     except ap.Stopped as e:
         print(f"\nStopped: {e}")
         input("Support the arm, then Enter to make it go limp ")
@@ -768,7 +784,7 @@ def jaw_check(port, cal, grip):
         print("  give Claude both numbers: the difference is the correction.")
         input("\nEnter to go to the rest pose and go limp ")
         ap.finish(robot, off, moves, start)
-        settle_stick(robot)
+        settle_stick(robot, off)
     except ap.Stopped as e:
         print(f"\nStopped: {e}")
         input("Support the arm, then Enter to make it go limp ")

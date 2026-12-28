@@ -16,7 +16,7 @@ is then the distance to the nearest point of the planned figure, unsigned. Not y
 The arm squats with the stick straight up over the base, the wrist roll turned so the gripper servo (now the holder's
 joint) swings the stick sideways while the shoulder lift, elbow and wrist flex move it front to back: the tip goes
 round a circle on the dome over the top (jaw.round_path), the base joint still. This is jaw.py's "circle" motion
-for the v1 holder, run on the real arm with all six servos.
+for the v1 holder, run on the real arm with all six servos; --holder v2 (the default) for the fork.
 
 It reuses arm_circle.py's machinery: the timed stream with its runaway guard, the scores, the run-to-run
 correction (now for six joints, the holder's included) and the checks on every command: range (the holder's own
@@ -51,13 +51,14 @@ FIGURE = "circle"               # "circle" (over the dome) or "eight" (the figur
 LOOP = np.zeros((1, 3))         # one time round the planned figure, tip points; set by plan()
 
 
-def setup(stick):
-    """Point arm_circle at the six-joint arm with the v1 holder."""
-    jaw.use_holder("v1")
-    zero = ac.load_jaw_zero("v1")
+def setup(stick, holder="v2"):
+    """Point arm_circle at the six-joint arm with the given holder (v1 or v2)."""
+    jaw.use_holder(holder)
+    zero = ac.load_jaw_zero(holder)
     if zero is None:
-        raise SystemExit("The v1 holder's zero has not been measured: run arm_circle.py --holder v1 --jaw-level.")
-    ac.HOLDER, ac.STICK, ac.JAW_ZERO, ac.JOINTS = "v1", stick, zero, JOINTS6
+        raise SystemExit(f"The {holder} holder's zero has not been measured: run arm_circle.py --holder {holder} "
+                         f"--stick LENGTH --jaw-level.")
+    ac.HOLDER, ac.STICK, ac.JAW_ZERO, ac.JOINTS = holder, stick, zero, JOINTS6
     ac.tip_of, ac.send, ac.read_now, ac.off_path, ac.CENTRE_AXES = tip_of, send, read_now, off_path, [0, 1]
 
 
@@ -208,7 +209,7 @@ def view(t, poses, size_cm, speed, loops, ribbon):
     loop = np.array([jaw.tip(q, ac.STICK) for q in angles])
     run_id = datetime.datetime.now().strftime(f"{FIGURE}-plan-%Y%m%d-%H%M%S-{size_cm:g}cm-{speed:g}ms-ribbon{ribbon * 100:g}cm")
     shown = {"figure": FIGURE, "size_cm": size_cm, "tip_speed_m_s": speed, "loops": loops, "stick_m": ac.STICK, "ribbon_m": ribbon,
-             "holder": "v1", "jaw_zero_deg": ac.JAW_ZERO}
+             "holder": ac.HOLDER, "jaw_zero_deg": ac.JAW_ZERO}
     about = ("A circle over the top, stick up, base joint still: the holder's servo swings the stick sideways, the "
              "shoulder lift, elbow and wrist flex front to back." if FIGURE == "circle" else
              "The figure-eight over the dome: the base sweeps the arm side to side, the holder's servo, turned "
@@ -233,6 +234,8 @@ def main():
     p.add_argument("--runs", type=int, default=1)
     p.add_argument("--fresh", action="store_true", help="ignore the saved correction and start from none")
     p.add_argument("--stick", type=float, default=29, help="the stick's whole length, cm (default 29)")
+    p.add_argument("--holder", choices=["v1", "v2"], default="v2",
+                   help="which stick holder is on servo 6 (default v2, the fork)")
     p.add_argument("--ribbon", type=float, default=0.6, help="with --view: ribbon length drawn, m (default 0.6)")
     p.add_argument("--max-speed", type=float, default=ac.MAX_JOINT_SPEED,
                    help=f"joint speed cap, deg/s (default {ac.MAX_JOINT_SPEED:g}, at most {ac.SPEED_CEILING:g})")
@@ -258,7 +261,7 @@ def main():
     if not (5 <= a.size <= top and 0 <= a.share <= 1 and 0.02 <= a.speed <= 1.5 and 1 <= a.loops <= 20 and 1 <= a.runs <= 20
             and 10 <= a.stick <= 70):
         raise SystemExit(f"Keep --size 5-{top} cm, --share 0-1, --speed 0.02-1.5 m/s, --loops 1-20, --runs 1-20, --stick 10-70 cm.")
-    setup(a.stick / 100)
+    setup(a.stick / 100, a.holder)
     if a.balance:
         if FIGURE != "eight":
             raise SystemExit("--balance is for --figure eight.")
@@ -305,13 +308,13 @@ def make_step(a, speed, torque, lim, t=None, poses=None, numbers=None):
     if t is None:
         t, _, poses, numbers = plan(a.size, speed, a.loops, a.share)
     bad = problems(numbers) + ac.command_problems(t, poses, lim)
-    cfile = HERE / "runs" / f"{'dome' if FIGURE == 'circle' else 'eight'}-correction-{a.size:g}cm-{'' if FIGURE == 'circle' else f'share{a.share:g}-'}{speed:g}ms-{a.loops}loops-holderv1-stick{a.stick:g}cm.json"
+    cfile = HERE / "runs" / f"{'dome' if FIGURE == 'circle' else 'eight'}-correction-{a.size:g}cm-{'' if FIGURE == 'circle' else f'share{a.share:g}-'}{speed:g}ms-{a.loops}loops-holder{a.holder}-stick{a.stick:g}cm.json"
     correction, history = ac.load_correction(cfile, len(poses), a.fresh)
     if history:
         print(f"  {speed:g} m/s: using the correction learned over {len(history)} run(s), largest "
               f"{np.abs(correction).max():.1f} deg")
         bad += [f"with the correction, {x}" for x in ac.command_problems(t, ac.corrected(poses, correction), lim)]
-    settings = {"tool": ac.tool_name(), "holder": "v1", "jaw_zero_deg": ac.JAW_ZERO, "stick_length_m": ac.STICK,
+    settings = {"tool": ac.tool_name(), "holder": ac.HOLDER, "jaw_zero_deg": ac.JAW_ZERO, "stick_length_m": ac.STICK,
                 "figure": FIGURE, "size_cm": a.size, "share": a.share if FIGURE == "eight" else None, "speed_m_s": speed, "loops": a.loops, "axis": AXIS,
                 "ramp_s": ac.RAMP, "rate_hz": ap.RATE, "p": 16, "torque_limit": {**ap.TORQUE, **torque},
                 "max_joint_speed_deg_s": ac.MAX_JOINT_SPEED,

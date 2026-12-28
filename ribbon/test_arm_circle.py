@@ -87,6 +87,7 @@ def test_gripper_target_maps_45_degrees_inside_the_range():
     import json
     import pathlib
     cal = json.loads((pathlib.Path(ac.__file__).parent / "calibration" / "ribbon_follower.json").read_text())
+    cal["gripper"].update(range_min=956, range_max=1782)        # the v1 holder's recorded travel (commit b624d21)
     pct = ac.gripper_target(cal, 45)
     raw = cal["gripper"]["range_min"] + pct / 100 * (cal["gripper"]["range_max"] - cal["gripper"]["range_min"])
     assert raw == pytest.approx(2047 + ac.JAW_SIGN * 45 * 4095 / 360)

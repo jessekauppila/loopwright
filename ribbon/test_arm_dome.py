@@ -2,6 +2,8 @@
 import json
 import time
 
+import copy
+
 import numpy as np
 import pytest
 
@@ -16,7 +18,10 @@ PATCHED = ["HOLDER", "STICK", "JAW_ZERO", "JOINTS", "tip_of", "send", "read_now"
 def dome(monkeypatch):
     for name in PATCHED:
         monkeypatch.setattr(ac, name, getattr(ac, name))
-    ad.setup(0.29)
+    ad.setup(0.29, "v1")
+    v1 = copy.deepcopy(ad.CAL)
+    v1["gripper"].update(range_min=956, range_max=1782)     # the v1 holder's recorded travel (commit b624d21)
+    monkeypatch.setattr(ad, "CAL", v1)
     return ad
 
 
@@ -182,7 +187,7 @@ def test_the_ladder_climbs_until_something_gives_and_writes_a_summary(dome, fake
     robot = FakeArm({j: rest[j] + off[j] for j in ap.JOINTS} | {"gripper": 98.0})
     monkeypatch.setattr(ap, "open_arm", lambda *a, **k: robot)
     monkeypatch.setattr(ap, "close_arm", lambda *a, **k: None)
-    a = argparse.Namespace(port="fake", size=100, share=0.4, stick=29, loops=1, runs=1, fresh=True, dry=False,
+    a = argparse.Namespace(port="fake", size=100, share=0.4, stick=29, holder="v1", loops=1, runs=1, fresh=True, dry=False,
                            ladder=(0.3, 0.3, 0.9), follow_mm=20.0)
     s = dome.ladder(a, dict(ac.HOLDER_TORQUE), dome.limits6(off))
     assert s["speeds_planned"] == [0.3, 0.6, 0.9] and s["fastest_clean_m_s"] == 0.9 and s["ended_at"] is None
