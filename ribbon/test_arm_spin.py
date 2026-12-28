@@ -25,7 +25,7 @@ def test_aiming_forward_with_a_wide_cone_is_refused_and_a_narrow_one_is_not():
 
 def test_the_sweep_is_a_cone_of_the_right_angle():
     q, _ = sp.plan("up", 0.6, 30, 10)
-    a, o = sp.axis_and_apex(q)
+    a, o = sp.axis_and_apex(q, 30)
     pts = sp.cone(q, 0.6, 30)
     d = pts[:, -1] - o
     ang = np.degrees(np.arccos(d @ a / np.linalg.norm(d, axis=1)))

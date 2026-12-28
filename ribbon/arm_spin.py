@@ -40,9 +40,9 @@ import arm_pose as ap  # noqa: E402
 import jaw  # noqa: E402
 
 CAL = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
-APEX = 0.0316          # m along servo 6's axis from the jaw frame's origin to where the stick's line crosses it,
-                       # for the 45-degree hub as drawn (hardware/ribbon-spinner/spinner.scad, raised to clear the
-                       # gripper body); the 20 and 30 hubs differ by a few mm
+HUBS = {30: 0.0255, 45: 0.0313, 60: 0.0359}   # the hubs as drawn (hardware/ribbon-spinner/spinner.scad): the stick's
+                       # angle from the spin axis, deg, and how far along servo 6's axis from the jaw frame's origin
+                       # the stick's line crosses it, m. Another angle uses the nearest hub's figure
 MIN_HEIGHT = 0.08      # m: the stick's whole sweep stays this far above the table
 MIN_GAP = 0.05         # m: the stick's sweep, from 5 cm out, stays this far from the arm's own skeleton
 STEPS_PER_RPM = 4096 / 60
@@ -55,16 +55,20 @@ SPIN_TORQUE = 400      # servo 6's Torque_Limit for spinning (LeRobot caps it at
 REST_S = 10.0          # between ladder steps, spinner stopped
 
 
-def axis_and_apex(q):
-    """The spin axis (unit vector) and where the stick leaves the hub, for joint angles q (radians, six)."""
+def apex(cone_deg):
+    return HUBS[min(HUBS, key=lambda c: abs(c - cone_deg))]
+
+
+def axis_and_apex(q, cone_deg=45):
+    """The spin axis (unit vector) and where the stick's line crosses it, for joint angles q (radians, six)."""
     m = jaw.jaw_frame(q)
     a = m[:3, :3] @ jaw.JAW_AXIS
-    return a, m[:3, 3] + APEX * a
+    return a, m[:3, 3] + apex(cone_deg) * a
 
 
 def cone(q, stick, cone_deg, n=72, along=12):
     """Points of the stick over one turn: (n, along, 3)."""
-    a, o = axis_and_apex(q)
+    a, o = axis_and_apex(q, cone_deg)
     u = np.cross(a, [0, 0, 1.0] if abs(a[2]) < 0.9 else [1.0, 0, 0])
     u /= np.linalg.norm(u)
     v = np.cross(a, u)
@@ -90,7 +94,7 @@ def check(q, stick, cone_deg):
     pts = cone(q, stick, cone_deg)
     far = pts[:, pts.shape[1] // 3 if stick > 0.15 else 1:].reshape(-1, 3)
     out = {"lowest_m": round(float(pts[..., 2].min()), 3), "gap_to_arm_m": round(gap_to_arm(q, far), 3)}
-    a, o = axis_and_apex(q)
+    a, o = axis_and_apex(q, cone_deg)
     out["axis"] = [round(float(x), 3) for x in a]
     out["apex_m"] = [round(float(x), 3) for x in o]
     out["tip_circle_radius_m"] = round(stick * np.sin(np.radians(cone_deg)), 3)
@@ -233,6 +237,8 @@ def main():
                          f"{MIN_HEIGHT * 100:.0f} cm off the table and {MIN_GAP * 100:.0f} cm off the arm. "
                          "Try a smaller --cone or a shorter --stick.")
     q, c = got
+    if a.cone not in HUBS:
+        print(f"No hub is drawn at {a.cone:g} deg (there are {', '.join(str(h) for h in sorted(HUBS))}); this plan is for one that is not built.")
     print(f"Spin axis {a.aim} (off by {c['aim_miss_deg']} deg): pose " +
           "  ".join(f"{j} {v:+.0f}" for j, v in c["pose_deg"].items()))
     print(f"  stick {a.stick:g} cm at {a.cone:g} deg: tip circle {c['tip_circle_radius_m'] * 200:.0f} cm across, "
@@ -282,7 +288,7 @@ def main():
             rec = spin(robot, off, r, a.seconds, torque)
             rec |= {"settings": {"aim": a.aim, "stick_m": stick, "cone_deg": a.cone, "rpm": r, "seconds": a.seconds,
                                  "ramp_s": RAMP_S, "accel_register": ACCEL, "torque_limit": torque,
-                                 "open_limits": a.open_limits, "apex_m": APEX}, "plan": c}
+                                 "open_limits": a.open_limits, "apex_m": apex(a.cone)}, "plan": c}
             (HERE / "runs" / f"{rec['run']}.json").write_text(json.dumps(rec, indent=1))
             records.append(rec)
             s = rec["scores"]

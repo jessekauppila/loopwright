@@ -11,19 +11,23 @@
 // the butt stop, so its printed sleeves (sleeve-6mm, and one built for a 4.5 mm butt) fit this hub too.
 
 part = "hub";            // hub | stick | envelope | assembly
-cone = 45;               // [deg] the stick's angle from the spin axis; built at 20, 30 and 45
+cone = 45;               // [deg] the stick's angle from the spin axis; built at 30, 45 and 60
 stick_len = 200;         // [mm] of stick drawn for the collision check (the rest depends on the arm's pose)
 spin_step = 10;          // [deg] step of the turned copies in the envelope
 
 // --- The horn interface, measured from the official Moving_Jaw_SO101.step (+z ear) ---
-horn_face   = 17.5;      // the horn's outer face; the hub's bed face
+horn_face   = 17.5;      // the horn's outer face; the hub seats on it
+pocket_d    = 1.5;       // the hub drops this far over the horn, as the stock jaw does (its rim ends at z 16.0, measured)
+pocket_r    = 10.15;     // the horn is radius 10.0 (measured); the stock pocket is 10.0 too, 0.15 added for a printed fit
+win_h       = 6.0;       // a window above each horn screw's seat, open to the side, for pliers on a stripped head
+win_w       = 8.6;       // its width: the head's path and 1.5 mm each side for a jaw
 plate_top   = 21.0;      // the screw heads seat here: a 3.5 mm plate, as the stock jaw, so the same four screws fit
 hole_d      = 3.2;       // four, on a 7 mm radius at 45 degrees ((+-4.95, +-4.95))
 hole_at     = [[4.95, 4.95], [4.95, -4.95], [-4.95, 4.95], [-4.95, -4.95]];
 head_d      = 5.6;       // the stock counterbore is 5.4; here it runs on up through the hub as the driver's path
 centre_d    = 6.0;       // recess over the horn's centre screw (stands about 0.6 proud: layouts.py)
 centre_h    = 1.5;
-disc_r      = 11.0;      // the hub's round foot; the horn is radius 10
+disc_r      = 11.5;      // the hub's round foot and the pocket's rim; the gripper body starts 12.4 out (measured)
 
 // --- The clamp, the first holder's (hardware/ribbon-stick-holder/holder.scad), along the stick from its butt ---
 bore_d      = 10.0;
@@ -56,6 +60,7 @@ clear_r     = 9.9 + 1.0;       // the bore stays outside the drivers' paths (rad
 body_top    = 27.9;
 keep_z      = body_top + 1.0;
 keep_r      = disc_r;     // the keepout trims the foot (drawn 0.5 mm wider) to its size, so no faces coincide
+bed_z       = horn_face - pocket_d;   // the rim's end: the bed face
 neck_round  = 3.0;       // [mm] rounding of the inside corner where the foot meets the 45 degree underside, on the
                          // side the clamp leans to; 3, the largest tried, still clears the body over a turn (Dec 26)
 bed_chamfer = 0.5;       // [mm] on the foot's bed edge, against the first layer's flare
@@ -70,7 +75,13 @@ root_start  = butt - root_back;
 // where the stick's line crosses the spin axis: as low as lets the clamp's underside, from its root's lower back
 // corner on, clear the keepout cone with 0.5 mm to spare (for cone <= 45 the rest of the underside then clears too)
 corner_r    = root_start * sin(cone) + block_below * cos(cone);
-apex_z      = max(horn_face + 8, keep_z + (corner_r - keep_r) + 0.5 - root_start * cos(cone) + block_below * sin(cone));
+// past 45 degrees the clamp's underside is flatter than the keepout cone and would have to climb far to clear it, so
+// those hubs get a flat keepout 1 mm over the body's top and print with supports
+flat_keep   = cone > 45;
+// wrist_lift: with the wrist rolled 135 to 180 degrees the wrist link comes round to 22-25 mm out from the spin axis
+// and 2.5 mm into the 60 degree clamp's sweep (4.8 mm3, Dec 27); 4 mm more height clears it
+wrist_lift  = flat_keep ? 4.0 : 0;
+apex_z      = max(horn_face + 8, keep_z + (flat_keep ? wrist_lift : corner_r - keep_r) + 0.5 - root_start * cos(cone) + block_below * sin(cone));
 grip_start  = root_start + root_len + relief_w;
 grip_len    = 2 * lug_len + seat_len;
 clamp_end   = grip_start + grip_len;
@@ -80,7 +91,7 @@ screw_at    = [grip_start + lug_len / 2, clamp_end - lug_len / 2];
 
 echo(str("cone ", cone, ": apex at z ", apex_z, ", butt stop ", butt, " mm from the apex, mouth at ", clamp_end, " mm; tip of a 600 mm stick ",
          (butt + 600) * sin(cone), " mm off the spin axis"));
-assert(cone >= 15 && cone <= 45, "cone outside the range checked");
+assert(cone >= 15 && cone <= 60, "cone outside the range checked");
 
 // along_stick(): +x along the stick, +z the clamp's "above" side (toward the spin axis and up), origin the apex
 module along_stick() translate([0, 0, apex_z]) rotate([0, cone - 90, 0]) children();
@@ -104,14 +115,14 @@ module nose() along_stick() {
     }
 }
 
-module foot() translate([0, 0, horn_face]) {
+module foot() translate([0, 0, bed_z]) {
     cylinder(r1 = disc_r - bed_chamfer, r2 = disc_r + 0.5, h = bed_chamfer + 0.5);
-    translate([0, 0, bed_chamfer + 0.5 - eps]) cylinder(r = disc_r + 0.5, h = keep_z - horn_face - bed_chamfer - 0.5 + eps);
+    translate([0, 0, bed_chamfer + 0.5 - eps]) cylinder(r = disc_r + 0.5, h = keep_z - bed_z - bed_chamfer - 0.5 + eps);
 }
 
 module keepout() rotate_extrude($fn = 128)   // its corner rounded, which rounds the hub's inside corner there
     offset(delta = neck_round) offset(r = -neck_round)
-        polygon([[keep_r, horn_face - 10], [300, horn_face - 10], [300, keep_z + 300 - keep_r], [keep_r, keep_z]]);
+        polygon([[keep_r, horn_face - 10], [300, horn_face - 10], [300, keep_z + (flat_keep ? 0 : 300 - keep_r)], [keep_r, keep_z]]);
 
 module body() {
     // one shape: the round foot and the clamp's root joined by their hull, so it tapers from the horn to the stick
@@ -137,10 +148,16 @@ module clamp_cuts() along_stick() {
 }
 
 module horn_cuts() {
-    translate([-50, -50, horn_face - 50]) cube([100, 100, 50]);                   // nothing below the horn's face
+    translate([-50, -50, bed_z - 50]) cube([100, 100, 50]);                       // nothing below the rim
+    translate([0, 0, bed_z - eps]) cylinder(r = pocket_r, h = pocket_d + eps, $fn = 128);   // the pocket over the horn
     for (h = hole_at) translate([h[0], h[1], 0]) {
         cylinder(d = hole_d, h = 100, $fn = 32);
         translate([0, 0, plate_top]) cylinder(d = head_d, h = 200, $fn = 32);      // head, and the driver's path
+        // the plier window: from the head outward, leaving a pillar between each pair of screws
+        translate([0, 0, plate_top]) linear_extrude(win_h) hull() {
+            circle(d = win_w, $fn = 32);
+            translate([h[0] * 3, h[1] * 3]) circle(d = win_w, $fn = 32);
+        }
     }
     translate([0, 0, horn_face - eps]) cylinder(d = centre_d, h = centre_h + eps, $fn = 32);
 }
@@ -154,9 +171,17 @@ module hub() {
     }
 }
 
+// the hub without its holes, pocket and windows: what the envelope turns. The cut hub, turned in 10 degree steps,
+// left a mesh the clash check could not close (Dec 27); this is never smaller than the hub
+module solid() difference() {
+    body();
+    keepout();
+    translate([-50, -50, bed_z - 50]) cube([100, 100, 50]);
+}
+
 module stick() along_stick() translate([butt, 0, 0]) rotate([0, 90, 0]) cylinder(d = 6, h = stick_len, $fn = 32);
 
 if (part == "hub") hub();
 else if (part == "stick") stick();
-else if (part == "envelope") for (a = [0 : spin_step : 360 - spin_step]) rotate([0, 0, a]) { hub(); stick(); }
+else if (part == "envelope") for (a = [0 : spin_step : 360 - spin_step]) rotate([0, 0, a]) { solid(); stick(); }
 else { color("orange") hub(); color("steelblue") stick(); }

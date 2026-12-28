@@ -19,7 +19,7 @@ angle off the spin axis. The wrist roll and wrist flex aim the spin axis. No new
 | `build.sh` | Builds every print file, cleans them, slices them, and runs every check; stops at the first failure |
 | `islands.py` | Finds layers that would start in mid-air (Bambu Studio's warning names no place) |
 | `layouts.py` | Stage 2's blocks, and the reference shapes in the jaw frame (`ref/`, gitignored) |
-| `previews/` | `hub-45.png` (four sides), `mounted-45.png` (on the gripper with 200 mm of stick), `hubs.png` (20, 30, 45 side on), `stage3-hub.png` (before the keepout and finish), `layout-*.png` |
+| `previews/` | `hub-45.png` (four sides), `mounted-45.png` (on the gripper with 200 mm of stick), `hubs.png` (30, 45, 60 side on), `stage3-hub.png` (before the keepout and finish), `layout-*.png` |
 
     hardware/ribbon-spinner/build.sh          about 7 minutes; stl/ and log/ are gitignored
 
@@ -27,11 +27,15 @@ angle off the spin axis. The wrist roll and wrist flex aim the spin axis. No new
 
 | File | Print | PLA, 0.2 mm | Note |
 | --- | --- | --- | --- |
-| `stl/hub-45.stl` | as it lies, horn face on the bed, **no supports**, a brim (2.9 cm2 on the bed under a 67 mm part that leans) | 14.4 g, 49 min | The one to print first |
+| `stl/hub-45.stl` | as it lies, the pocket's rim on the bed, **no supports**, a brim (only the rim, 0.6 cm2, is on the bed under a 68 mm part that leans) | 14.8 g, 51 min | The one to print first |
 | `stl/sleeve-6mm.stl` | upright, lip down, no supports | 1.8 g, 22 min | For the 6 mm tube |
 | `stl/sleeve-4.5mm.stl` | the same | 2.3 g, 24 min | Only for the tapered kit rod's 4.5 mm butt |
-| `stl/hub-30.stl` | as the 45, no supports | 15.1 g, 51 min | Later: a smaller cone, tip 32 cm off the axis |
-| `stl/hub-20.stl` | as the 45, **supports on** (the slicer finds two specks over the relief cut without) | 21.8 g with supports, 1 h 11 min | Later |
+| `stl/hub-30.stl` | as the 45, no supports | 15.8 g, 53 min | Later: for spinning toward the camera, tip 32 cm off the axis |
+| `stl/hub-60.stl` | as the 45, **supports on** (the slicer finds a floating cantilever without) | 16.6 g with supports, 1 h | Later: the fastest, tip 53 cm off the axis, spin axis up |
+
+The seat on the horn is the pocket's ceiling: a bridge 20 mm across, 1.5 mm above the bed, so it will be rougher than
+a face printed on the bed. The window ceilings bridge 8.6 mm. If the seat prints badly, `pocket_d = 0` puts the flat
+face back on the bed.
 
 Job note: `~/GitHub/print-shop/inbox/loopwright-spinner-hub45-r01-job.md` (print ID spinner-hub45-r01; the hub and the 6 mm sleeve).
 
@@ -53,11 +57,22 @@ What else it needs, all as for the first stick holder unless said:
 - **Horn.** The four horn screws drop straight down paths 5.6 mm across through the hub to their seats, 3.5 mm above
   the horn, where the stock jaw seats them. The paths come out of the neck's sides as ovals; that is the driver's way
   in. A 6 mm recess clears the horn's centre screw.
+- **Pocket (Dec 27, asked for by Jesse).** The hub drops 1.5 mm over the horn, as the stock jaw does (its rim ends at
+  z = 16.0, pocket radius 10.0, both measured; here 10.15 for a printed fit). The rim is radius 11.5; the gripper body
+  starts 12.4 out. It centres the hub and takes side load off the screws.
+- **Plier windows (Dec 27, asked for by Jesse).** Above each horn screw's seat a window 8.6 mm wide and 6 mm high
+  opens to the side: the head's path and 1.5 mm each side for a jaw, so a stripped head can be gripped. Mounted, the
+  gripper body covers the +y side below 27.9; turn the hub by hand until the screw faces the open side. Between the
+  windows four pillars are left, about 84 mm2 in all (a rough estimate, not measured on the mesh), near the relief cut's 86. Windows wide enough for
+  ordinary pliers would meet each other: the heads are 9.9 mm apart. Socket-head screws are the better defence.
 - **Clamp.** The first holder's: a 10 mm bore with a ring the sleeve's groove snaps over, a 3 mm slit, a cross cut
   that frees the pinching part from its root, two M3 pinch screws with nut traps, and the pin hole 4 mm from the butt.
   All are measured from the butt stop as in the first holder, so its sleeves fit (`build.sh` builds them from
   `../ribbon-stick-holder/holder.scad`).
-- **Angle.** `cone` is the stick's angle from the spin axis: 20, 30 or 45 degrees, one hub each. The stick leans
+- **Angle.** `cone` is the stick's angle from the spin axis: 30, 45 or 60 degrees, one hub each (20 was dropped on
+  Dec 27: about 0.8 m/s at the tip). Past 45 the keepout over the body is flat, not a 45 degree cone, so the 60 hub
+  needs supports; its clamp is 4 mm higher still, because with the wrist rolled 135 to 180 degrees the wrist link came
+  4.8 mm3 into its sweep. The stick leans
   between two horn screws. Its butt sits far enough out that the bore stays clear of the drivers' paths.
 - **The gripper body.** Rises to 27.9 mm (z, jaw frame) from 12.4 to 30 mm out from servo 6's axis, round its +y side
   (measured on the official body). Below 28.9 the hub is only its round foot, radius 11 (the horn is 10); beyond it,
@@ -72,9 +87,9 @@ What else it needs, all as for the first stick holder unless said:
 
 | Hub | Stick's line crosses the axis | Butt stop from there | Tip of a 60 cm stick off the axis | Tip speed at 0.6 to 0.75 turns a second |
 | --- | --- | --- | --- | --- |
-| 45 | 31.6 mm up | 20.5 mm | 439 mm | 1.7 to 2.1 m/s |
+| 60 | 35.9 mm up | 15.5 mm | 533 mm | 2.0 to 2.5 m/s |
+| 45 | 31.3 mm up | 20.5 mm | 439 mm | 1.7 to 2.1 m/s |
 | 30 | 25.5 mm up | 30.7 mm | 315 mm | 1.2 to 1.5 m/s |
-| 20 | 25.5 mm up | 46.0 mm | 221 mm | 0.8 to 1.0 m/s |
 
 Tip speeds are estimates: Feetech's no-load speed, less for load.
 
@@ -131,10 +146,11 @@ axis. Every run's control forced the shapes together first and saw an overlap.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 Interface | Official SO-101 files placed in the jaw frame: servo 6, gripper body, servo 5, wrist link, moving jaw | Stock jaw on servo 6: 0.2. Stock body on the wrist link: 34 at roll 180, 0 elsewhere | Not checked (A keeps the stock jaw's ears, B the stock body's mount, C is a hub on the horn) | Stock files read whole by `print_check.read` | Not sliced. Stock jaw 20.7 cm3 solid; stock body 33.7 g with supports (the second holder's slice) | Not checked | Not checked |
 | 2 Layout | Three layouts in blocks: A, B, C | A: 0 from jaw 30 to 76, 4,425 at jaw 0. B: 0 (mount equals the stock body's, 34 at roll 180). C: 0 | Not checked | Blocks only; meshes not cleaned | Solid volumes above; not sliced | Not checked | All sharp (blocks) |
-| 3 Function | C only. Hub on the horn: four screws through a 3.5 mm plate (stock jaw's), straight driver paths, centre-screw recess; the first holder's clamp, bore and sleeves at 20, 30, 45 degrees; horn face on the bed | Hub over a whole turn, 15 degree steps: 0.1 (servo 6's horn face), but 68 against the gripper body at 45 to 165 degrees, from the neck: fixed by the keepout in stage 4 | Not checked | 1, clean after making the lugs hull onto the nose (2 bad edges where faces coincided) | 13.3 g (stock jaw not sliced) | 45 min; 3.2 cm2. The slicer found floating regions: a 0.3 mm2 island where the nose left the root past its rounded edge; fixed (root 0.5 mm deeper, nose started inside it) | Rounded: blocks 2 mm, mouth chamfered. Sharp: hole and slot edges, the foot |
+| 3 Function | C only. Hub on the horn: four screws through a 3.5 mm plate (stock jaw's), straight driver paths, centre-screw recess; the first holder's clamp, bore and sleeves at 20, 30, 45 degrees (as built then); horn face on the bed | Hub over a whole turn, 15 degree steps: 0.1 (servo 6's horn face), but 68 against the gripper body at 45 to 165 degrees, from the neck: fixed by the keepout in stage 4 | Not checked | 1, clean after making the lugs hull onto the nose (2 bad edges where faces coincided) | 13.3 g (stock jaw not sliced) | 45 min; 3.2 cm2. The slicer found floating regions: a 0.3 mm2 island where the nose left the root past its rounded edge; fixed (root 0.5 mm deeper, nose started inside it) | Rounded: blocks 2 mm, mouth chamfered. Sharp: hole and slot edges, the foot |
 | 4 Strength | A revolved 45 degree keepout over the gripper body's top (27.9 mm, measured), so the neck is only the round foot below 28.9; the stick's crossing point raised to 31.6 mm (45 degree hub) so the clamp's underside clears it. Thinnest section between stick and horn: the relief cut, 86 mm2 (the half-round under the bore, the first holder's); next, the neck at the four driver paths, 282 mm2. At the relief cut the spinning stick's weight and spin bend it about 0.07 N m, about 0.7 MPa, against roughly 50 MPa for solid PLA (half that across layers): no rib needed | 0.1 at every angle, every hub; envelope against servo 5 and wrist at roll 0 to 315: 0 | Lowered onto the horn along its axis, 0 to 20 mm: 0.1 at 0 (the horn face), 0 after | 1, clean | 14.3 g | 49 min, 3.2 cm2; no supports | As stage 3 |
 | 5 Finish | One shape: foot and clamp root joined by their hull, tapering to the nose. The inside corner where the foot meets the 45 degree underside rounded 3 mm (3, 2 and 1 tried; 3, the largest, still clears over a turn). The bed edge chamfered 0.5 mm. Looked at from four sides twice; the clumsiest thing left, the driver paths opening on the neck as ovals, stays: the screw heads must pass straight down | 0.1, every hub, every angle | 0.1 at 0, 0 after | 1, clean | 14.4 g | 49 min, 2.9 cm2; no supports (hub 20: supports) | Rounded: the neck's inside corner 3 mm, the clamp's blocks 2 mm, the lugs hulled onto the nose (no corner under them), the mouth. Chamfered: the bed edge 0.5 mm. Sharp: the edges of holes, slit, relief cut, nut traps and the seat's shoulders |
 | 6 Release | `build.sh`: every print file (three hubs, two sleeves), cleaned, sliced, island check, clash over a whole turn for hub and 200 mm of stick, the swept envelope against servo 5 and the wrist over the roll, slide-on, pictures; stops at the first failure. Job note written | As stage 5 | As stage 5 | 5 files, clean | Hub 45: 14.4 g; sleeves 1.8 and 2.3 g | See "What to print" | As stage 5 |
+| 7 Pocket, windows, 60 (Dec 27) | The hub drops 1.5 mm over the horn; a plier window at each horn screw; hubs now 30, 45, 60 (20 dropped); the 60 with a flat keepout, raised 4 mm | Hub and 200 mm of stick over a whole turn, all three: pass. Envelope over the roll: pass (the 60 was 4.8 against the wrist link at roll 180 before the 4 mm) | Lowered onto the horn, 0 to 20 mm: pass, all three | 1, clean, all three | 14.8 g (45) | 51 min; 0.6 cm2 on the bed, 6.3 cm2 over air (the pocket's ceiling and the windows: bridges) | As stage 5; the windows' edges sharp |
 
 ## Measured from the files, guessed, not checked (layouts, Dec 26)
 

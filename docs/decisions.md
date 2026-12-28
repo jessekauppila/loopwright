@@ -64,6 +64,25 @@ whenever a decision is made, and move items out of "Open" when they close.
   `ribbon/README.md`). 200 links is a placeholder default. The value should
   be fitted to real ribbon footage from the hand test.
 
+## 2026-12-27
+
+- **Ribbon spinner: servo 6 spins the hub (layout C), with three fixed hubs
+  at 30, 45 and 60 degrees.** Jesse chose fixed hubs over an adjustable
+  joint: lighter, and nothing to slip while spinning. A camera-stand joint
+  with a wing nut (about 10 g more, an estimate) is kept in reserve if the
+  angle gets changed often. A rotating jaw was ruled out for this: it tilts
+  the spin axis, which the wrist already does, not the stick's angle from
+  it. Why these three: on paper, facing the camera a 60 cm stick clears the
+  table up to about 35 degrees; with the axis up, 60 degrees gives about
+  2.2 m/s at 40 RPM against 1.8 at 45. The 20 degree hub was dropped: about
+  0.8 m/s.
+- **Ribbon spinner: the hub sits 1.5 mm down over the horn, and each horn
+  screw has a side window for pliers.** Both asked for by Jesse. The pocket
+  is the stock jaw's (measured). Its cost: the face that seats on the horn
+  is now a 20 mm bridge, and only a thin ring touches the bed. `pocket_d =
+  0` in `spinner.scad` goes back to a flat face if the print shows that
+  matters.
+
 ## 2026-12-26
 
 - **Ribbon: go nearer the servos' limits behind guards, not by guesswork.**
@@ -91,7 +110,8 @@ whenever a decision is made, and move items out of "Open" when they close.
   collisions found, and the arm's wrist still aims the spin axis. Its catch:
   servo 6's position limits and LeRobot's gripper settings must change for
   velocity mode. On paper a 60 cm stick at 45 degrees spins its tip at about
-  1.6 to 2.0 m/s at 45 RPM. Not decided until Jesse picks a layout.
+  1.6 to 2.0 m/s at 45 RPM. Jesse picked this layout the same day (see
+  2026-12-27).
 
 - **Ribbon: first powered moves go through `ribbon/arm_nudge.py`, one joint
   at a time, with a runaway guard.** The guard cuts a joint's torque once it
