@@ -87,9 +87,7 @@ whenever a decision is made, and move items out of "Open" when they close.
   Jesse's choice: fewer fiddly parts. The hub keeps the first holder's
   sleeve seat. Weight is not the reason either way: the hub is 3.5 g
   lighter (sliced) but two clamps are guessed at 6 g each against about 3 g
-  of screws and nuts. Not yet interchangeable: the second holder's pointed
-  collet has its pin hole 9 mm from the butt, the sleeves 4 mm. Next holder
-  drawn should use one pin position.
+  of screws and nuts.
 - **Ribbon: one collet for every holder, the first holder's slit sleeve.**
   Jesse's call (Dec 27): he has two printed and likes them. The standard,
   from `hardware/ribbon-stick-holder/holder.scad`: a 10 mm bore (10.25

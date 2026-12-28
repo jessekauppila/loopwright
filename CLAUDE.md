@@ -14,6 +14,12 @@ different material: observe, score, decide, act, log, learn.
 Read `docs/` before proposing anything. `docs/decisions.md` records what has
 been decided and why; add to it whenever a decision is made.
 
+`docs/solutions/` holds documented lessons from past work (bugs, best
+practices, workflow patterns), by category, with YAML frontmatter (`module`,
+`tags`, `problem_type`); relevant when working in an area it covers.
+`CONCEPTS.md` holds the shared vocabulary (stick, collet, spinner hub and
+the rest).
+
 ## About me
 
 I already work in robotics and controls (ABB and KUKA programming, data
