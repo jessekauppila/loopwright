@@ -11,7 +11,8 @@ that aims the spin axis. The tip goes round a circle; nothing reverses, so the s
 work on the spin). --aim forward: the axis points at the camera, so the circle faces it (working rule 4); the
 stick then dips on the way round, so it needs a smaller --cone or a shorter --stick to clear the table.
 
-Only with the spinner hub fitted and the v1 holder off: the holder has end stops and would be wrecked. The stick
+Only with the spinner hub fitted and every stick holder off (v1, or the v2 fork): both have end stops and would
+be wrecked. The stick
 goes on once the arm is at its pose and comes off before it leaves: which way it points on the way is not known,
 so the moves are checked without it.
 
@@ -254,7 +255,7 @@ def main():
         return
     if not a.port:
         raise SystemExit("Give the port to run on the arm, or --dry.")
-    if input("Is the v1 holder OFF, the spinner hub ON servo 6, and the stick OFF the hub (it goes on at the "
+    if input("Is the stick holder (v1 or the v2 fork) OFF, the spinner hub ON servo 6, and the stick OFF the hub (it goes on at the "
              "pose)? Type yes: ").strip().lower() != "yes":
         raise SystemExit("Not run.")
     off = ap.offsets(CAL)
