@@ -65,6 +65,9 @@ JAW_ZERO = 0.0                 # degrees to add to the model's jaw angle so it m
 HOLDER_TORQUE = {"wrist_flex": 400,   # with a holder: the wrist carries the stick, and sat at 300 (its usual cap) in
                  "gripper": 400}      # all five of the first stick circles (Dec 26); the holder's servo sat at 300
                                       # in the dome circle at 0.6 m/s. Of 1000; LeRobot caps the gripper at 500.
+HOLDER_P = 32                  # with a holder: servo 6's position gain, the motor's own default. At LeRobot's 16 the
+                               # v2 fork stopped 7.6 deg off its goal with the stick on (Dec 27); arm_nudge.py,
+                               # which leaves the motor's 32, brought it back within 0.7 deg
 FREE = [1, 2, 3]               # the joints that trace the circle: shoulder lift, elbow, wrist flex
 CENTRE = (0.34, 0.18)          # metres forward of and above the base: where an 8 cm circle needs least joint motion
 RAMP = 1.0                     # seconds to reach speed, and to stop
@@ -443,6 +446,12 @@ def gripper_target(cal, jaw_deg):
     return (raw - g["range_min"]) / (g["range_max"] - g["range_min"]) * 100
 
 
+def holder_gain(robot):
+    """With a holder on, give servo 6 HOLDER_P after LeRobot's configure() has set every joint to 16."""
+    if HOLDER:
+        robot.bus.write("P_Coefficient", "gripper", HOLDER_P)
+
+
 def move_gripper(robot, target, seconds=2.0):
     """Turn the gripper servo slowly to `target` on LeRobot's 0-100 scale, and leave it holding there."""
     start = robot.get_observation()["gripper.pos"]
@@ -508,6 +517,7 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
         input("Keep a hand near the arm and the space in front clear. Enter switches torque on and moves to the "
               "circle's start, through home (Ctrl-C cuts torque) ")
         robot.configure()
+        holder_gain(robot)
         moves = []
         ap.move(robot, off, {j: 0.0 for j in ap.JOINTS}, moves, "home")    # from rest, through the upright pose
         first = steps[0]
@@ -736,6 +746,7 @@ def jaw_level(port, cal):
         start = ap.read(robot, off)
         input("Keep a hand near the arm. Enter switches torque on and moves to home (Ctrl-C cuts torque) ")
         robot.configure()
+        holder_gain(robot)
         moves = []
         ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")
         robot.bus.disable_torque("gripper")
@@ -796,6 +807,7 @@ def jaw_check(port, cal, grip):
         start = ap.read(robot, off)
         input("Keep a hand near the arm. Enter switches torque on and moves to home (Ctrl-C cuts torque) ")
         robot.configure()
+        holder_gain(robot)
         moves = []
         ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")
         input(f"\nAt home. Enter to turn the stick slowly to {JAW_DEG:g} deg ")
@@ -807,8 +819,8 @@ def jaw_check(port, cal, grip):
         pitch = stick_pitch(np.radians([here[j] for j in JOINTS]), jaw_now)
         print(f"  gripper at {got:.1f} of 100 (asked {grip:.1f}): the model's jaw angle {jaw_now:.1f} deg.")
         if abs(got - grip) > 3:
-            print(f"  IT STOPPED SHORT by {abs(got - grip):.1f} of 100: something holds it (the table, a cable), or "
-                  "it turns the other way from what the model expects. Answer n below.")
+            print(f"  IT ENDED {abs(got - grip):.1f} of 100 OFF ITS GOAL: something holds it (the table, a cable), its "
+                  "gain is too low for the stick, or it turns the other way from what the model expects. Answer n below.")
         print("  joints now: " + "  ".join(f"{j} {here[j]:+.1f}" for j in JOINTS))
         print(f"\n  With the arm where it really is, the model says the stick points {abs(pitch):.1f} deg "
               f"{'above' if pitch >= 0 else 'below'} level.")
