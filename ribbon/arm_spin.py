@@ -40,7 +40,7 @@ import arm_pose as ap  # noqa: E402
 import jaw  # noqa: E402
 
 CAL = json.loads((HERE / "calibration" / "ribbon_follower.json").read_text())
-HUBS = {30: 0.0255, 45: 0.0313, 60: 0.0359}   # the hubs as drawn (hardware/ribbon-spinner/spinner.scad): the stick's
+HUBS = {30: 0.0255, 45: 0.0330, 60: 0.0369}   # the hubs as drawn (hardware/ribbon-spinner/spinner.scad): the stick's
                        # angle from the spin axis, deg, and how far along servo 6's axis from the jaw frame's origin
                        # the stick's line crosses it, m. Another angle uses the nearest hub's figure
 MIN_HEIGHT = 0.08      # m: the stick's whole sweep stays this far above the table

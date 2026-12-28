@@ -27,11 +27,11 @@ angle off the spin axis. The wrist roll and wrist flex aim the spin axis. No new
 
 | File | Print | PLA, 0.2 mm | Note |
 | --- | --- | --- | --- |
-| `stl/hub-45.stl` | as it lies, the pocket's rim on the bed, **no supports**, a brim (only the rim, 0.6 cm2, is on the bed under a 68 mm part that leans) | 11.3 g, 42 min | The one to print first |
+| `stl/hub-45.stl` | as it lies, the pocket's rim on the bed, **no supports**, a brim (only the rim, 0.6 cm2, is on the bed under a 68 mm part that leans) | 13.0 g, 44 min | The one to print first |
 | `stl/sleeve-6mm.stl` | upright, lip down, no supports | 1.8 g, 22 min | For the 6 mm tube |
 | `stl/sleeve-4.5mm.stl` | the same | 2.3 g, 24 min | Only for the tapered kit rod's 4.5 mm butt |
-| `stl/hub-30.stl` | as the 45, no supports | 12.3 g, 45 min | Later: for spinning toward the camera, tip 32 cm off the axis |
-| `stl/hub-60.stl` | as the 45, **supports on** (the slicer finds a floating cantilever without) | 13.1 g with supports, 51 min | Later: the fastest, tip 53 cm off the axis, spin axis up |
+| `stl/hub-30.stl` | as the 45, no supports | 13.8 g, 46 min | Later: for spinning toward the camera, tip 32 cm off the axis |
+| `stl/hub-60.stl` | as the 45, **supports on** (the slicer finds a floating cantilever without) | 14.9 g with supports, 55 min | Later: the fastest, tip 53 cm off the axis, spin axis up |
 
 The seat on the horn is the pocket's ceiling: a bridge 20 mm across, 1.5 mm above the bed, so it will be rougher than
 a face printed on the bed. The window ceilings bridge 8.6 mm. If the seat prints badly, `pocket_d = 0` puts the flat
@@ -44,8 +44,9 @@ ASA holds a clamp's squeeze better than PLA (the first holder's lesson); PLA is 
 What else it needs, all as for the first stick holder unless said:
 - the four screws that hold the moving jaw (or the first holder) to the horn now: the hub's plate under their heads is
   3.5 mm, the stock jaw's. Blue threadlocker on them is worth it: the horn now turns one way all the time.
-- two small hose clamps, an 8 mm band closing on 16.4 mm (the seats are 9.5 mm wide, 13 mm apart; ASSUMED sizes, the
-  second holder's: measure the clamps). They replace the two M3 pinch screws (Dec 27);
+- two small hose clamps, an 8 mm band closing on 18.8 mm (the seats are 9.5 mm wide, 13 mm apart). Jesse's
+  clamps: band 8 mm, housing 10.6 mm wide, stamped 8/22, 18 mm outside when closed (his measurements, Dec 27); their
+  smallest inside size is not known, so the nose was made 20.4 mm and the seats 18.8. They replace the two M3 pinch screws (Dec 27);
 - a short piece of 1.75 mm filament as the shear pin through the hub, the sleeve and the stick (drill the tube 1.8 mm
   through the pin hole);
 - the stick: a carbon tube 6 mm outside, 4 mm inside, cut to 60 cm (WHABEST 6x4x1000 mm, about 24 g a metre, stated by
@@ -72,7 +73,7 @@ What else it needs, all as for the first stick holder unless said:
   clamps, no pinch screws, lugs or nuts. Each seat ends in a ramp toward the mouth; a square step left islands of
   0.2 mm2 on the leaning nose's underside. The clamps' screw housings go over the slit, the side toward the spin
   axis, and are in the collision check that way (8 mm high, 12 x 16: ASSUMED). The second holder's pointed collet
-  uses the same bore and ring but its pin hole is 9 mm from the butt, not 4: not interchangeable yet.
+  uses the same bore and ring, and from Dec 27 the same pin position.
 - **Angle.** `cone` is the stick's angle from the spin axis: 30, 45 or 60 degrees, one hub each (20 was dropped on
   Dec 27: about 0.8 m/s at the tip). Past 45 the keepout over the body is flat, not a 45 degree cone, so the 60 hub
   needs supports; its clamp is 4 mm higher still, because with the wrist rolled 135 to 180 degrees the wrist link came
@@ -91,8 +92,8 @@ What else it needs, all as for the first stick holder unless said:
 
 | Hub | Stick's line crosses the axis | Butt stop from there | Tip of a 60 cm stick off the axis | Tip speed at 0.6 to 0.75 turns a second |
 | --- | --- | --- | --- | --- |
-| 60 | 35.9 mm up | 15.5 mm | 533 mm | 2.0 to 2.5 m/s |
-| 45 | 31.3 mm up | 20.5 mm | 439 mm | 1.7 to 2.1 m/s |
+| 60 | 36.9 mm up | 15.5 mm | 533 mm | 2.0 to 2.5 m/s |
+| 45 | 33.0 mm up | 20.5 mm | 439 mm | 1.7 to 2.1 m/s |
 | 30 | 25.5 mm up | 30.7 mm | 315 mm | 1.2 to 1.5 m/s |
 
 Tip speeds are estimates: Feetech's no-load speed, less for load.
@@ -156,6 +157,7 @@ axis. Every run's control forced the shapes together first and saw an overlap.
 | 6 Release | `build.sh`: every print file (three hubs, two sleeves), cleaned, sliced, island check, clash over a whole turn for hub and 200 mm of stick, the swept envelope against servo 5 and the wrist over the roll, slide-on, pictures; stops at the first failure. Job note written | As stage 5 | As stage 5 | 5 files, clean | Hub 45: 14.4 g; sleeves 1.8 and 2.3 g | See "What to print" | As stage 5 |
 | 7 Pocket, windows, 60 (Dec 27) | The hub drops 1.5 mm over the horn; a plier window at each horn screw; hubs now 30, 45, 60 (20 dropped); the 60 with a flat keepout, raised 4 mm | Hub and 200 mm of stick over a whole turn, all three: pass. Envelope over the roll: pass (the 60 was 4.8 against the wrist link at roll 180 before the 4 mm) | Lowered onto the horn, 0 to 20 mm: pass, all three | 1, clean, all three | 14.8 g (45) | 51 min; 0.6 cm2 on the bed, 6.3 cm2 over air (the pocket's ceiling and the windows: bridges) | As stage 5; the windows' edges sharp |
 | 8 Hose clamps (Dec 27) | Pinch screws, nuts and lugs off; two hose-clamp seats on a round nose, each ending in a ramp; the root block lowered to the nose | Hub, and stick with both clamps and their housings, over a whole turn, all three: pass. Envelope over the roll: pass | Pass, all three | 1, clean, all three | 11.3 g (45), plus two clamps (guessed 6 g each) | 42 min; 0.6 cm2 on the bed, 6.1 cm2 over air | The seats' ramps; the rest as before |
+| 9 Fatter nose (Dec 27) | Nose 18 to 20.4 mm so the seats are 18.8 across, for clamps that may not close under about 16.7; root block to match | All three, hub and stick with clamps over a turn, envelope over the roll: pass | Pass, all three | 1, clean (level with the nose the root left an edge with more than two faces on the 45; 0.2 mm over cured it) | 13.0 g (45) | 44 min; 0.6 cm2 on the bed, 6.3 cm2 over air | As stage 8 |
 
 ## Measured from the files, guessed, not checked (layouts, Dec 26)
 

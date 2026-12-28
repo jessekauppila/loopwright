@@ -26,19 +26,21 @@ FOOT_R = 10.0                  # the horn disc's radius; its foot is drawn tange
 STICK_X = -1.0                 # the stick's axis; 1 mm off centre so that nose and ears share one flat side
 NOSE_R, SEAT = 9.0, 0.8        # what the clamps squeeze, and how deep their seats are
 BAND, ROOM = 9.5, 13.0         # seat for an 8 mm band, and the length its screw housing takes. ASSUMED, measure the clamp
-COLLAR_END, LIP = 5.0, 3.0
+COLLAR_END, LIP = 3.0, 3.0     # the collar was 5 when it held the pin
 GRIP = COLLAR_END + 2 * ROOM + LIP
 NOSE_Y = -33.0                 # where the nose starts
 SLIT, RELIEF = 3.0, 1.5        # the slit along the nose's top, and the cut across it that frees the nose from the fork
 BORE_R = 5.1                   # the collet's seat. Same size, depth and click ring as the first holder, so its sleeves fit
-POCKET = 5.5                   # how far the seat runs on into the solid fork
+POCKET = 7.2                   # how far the seat runs on into the solid fork: 39.2 from the mouth, the first holder's
 RING_IN, RING_W, RING_H = 6.0, 1.6, 0.5   # the click ring: how far in from the mouth, how wide, how high
 COLLET_R, LIP_R, LIP_W = 4.9, 6.5, 1.5
 SLOT, SLOT_PAST = 1.2, 12.0    # the collet's slot, and how far past the mouth it runs
 POINT, TIP_R = 30.0, 3.5       # how far the collet reaches past the nose, and its radius there
 MOUTH_Y = NOSE_Y - GRIP
 PIN_D = 1.95                   # the shear pin's hole: 1.75 mm printer filament, through nose, collet and stick, along z
-PIN_Y = NOSE_Y - RELIEF - (COLLAR_END - RELIEF) / 2 - .4   # in the solid collar between the fork and the first clamp
+PIN_Y = MOUTH_Y + 35.2         # the standard (docs/decisions.md, Dec 27): 35.2 from the mouth, 4 from the stick's butt, as the
+                               # first holder and the spinner hubs, so one drilled stick and one sleeve fit them all. It is
+                               # in the solid fork now, 3.2 behind the nose's start, not in the collar
 
 
 def box(x, y, z):

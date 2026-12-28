@@ -72,8 +72,12 @@ on, and fails if either end stop is missing.
   stick, tighten. The seat and ring are the first holder's, so its printed
   sleeves fit too (checked in the model).
 - **Shear pin.** A piece of 1.75 mm printer filament goes across the nose,
-  the collet and the stick, in the solid collar between the fork and the
-  first clamp. It holds the stick, and it shears in a crash before the servo
+  the collet and the stick, in the solid fork 3.2 mm behind the nose's start
+  (moved Dec 27 from the collar: it is now 4 mm from the stick's butt and
+  35.2 mm from the mouth, as the first holder and the spinner hubs, so one
+  drilled stick and one sleeve fit all three. The seat is 1.7 mm deeper and
+  the collar 2 mm shorter to make room; the weights and times in this file
+  are from before that). It holds the stick, and it shears in a crash before the servo
   takes the blow (ribbon rule 8). Line the collet's slot up with the nose's
   slit and the holes line up; drill the stick 1.8 mm through the hole. A
   sheared pin is pushed out with a new one.

@@ -97,8 +97,7 @@ whenever a decision is made, and move items out of "Open" when they close.
   the stick's butt stop, the shear pin 4 mm from the butt. The sleeve is
   drawn 9.75 mm across; Jesse measures 9.5 on his prints. The spinner hubs
   already follow it. The second holder's fork has the same bore and ring
-  but its pin is about 9 mm from the butt; move it to 4 before printing
-  that fork again.
+  and from Dec 27 the same pin position (it was about 9 mm from the butt).
 
 ## 2026-12-26
 

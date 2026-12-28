@@ -41,10 +41,12 @@ band_w      = 9.5;       // seat for an 8 mm band (the second holder's; ASSUMED)
 seat_deep   = 0.8;
 seat_ramp   = 2.4;       // each seat rises to the nose over this length, toward the mouth
 lip_len     = 5;         // from the second seat's room to the mouth; the ridge is under it
-block_w     = 18;
-block_below = 9.5;       // v1 has 8; here the root reaches 0.5 below the nose, so the nose leaves it through its front
+block_w     = 20.4;     // the nose's diameter: the seats are then 18.8 across. Jesse's clamps are stamped 8/22 and
+                         // measure 18 outside when closed (Dec 27); whether they go smaller is not known, and 18.8
+                         // grips either way (16.4, the second holder's, might not)
+block_below = 10.7;      // v1 has 8; here the root reaches 0.5 below the nose, so the nose leaves it through its front
                          // face and not past its rounded bottom edge, where its first layer would hang (Dec 26)
-block_above = 9;         // level with the nose (16 when it carried the pinch screws' lugs)
+block_above = 10.4;      // just over the nose: level with it (10.2) left an edge shared by more than two faces;  (16 when it carried the pinch screws' lugs)
 slit_w      = 3.0;
 ridge_h     = 0.5;
 ridge_w     = 1.6;
