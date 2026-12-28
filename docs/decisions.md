@@ -90,6 +90,15 @@ whenever a decision is made, and move items out of "Open" when they close.
   of screws and nuts. Not yet interchangeable: the second holder's pointed
   collet has its pin hole 9 mm from the butt, the sleeves 4 mm. Next holder
   drawn should use one pin position.
+- **Ribbon: one collet for every holder, the first holder's slit sleeve.**
+  Jesse's call (Dec 27): he has two printed and likes them. The standard,
+  from `hardware/ribbon-stick-holder/holder.scad`: a 10 mm bore (10.25
+  drawn), a click ring 6 mm in from the mouth, 39.2 mm from the mouth to
+  the stick's butt stop, the shear pin 4 mm from the butt. The sleeve is
+  drawn 9.75 mm across; Jesse measures 9.5 on his prints. The spinner hubs
+  already follow it. The second holder's fork has the same bore and ring
+  but its pin is about 9 mm from the butt; move it to 4 before printing
+  that fork again.
 
 ## 2026-12-26
 
