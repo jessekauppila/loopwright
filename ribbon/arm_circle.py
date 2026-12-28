@@ -396,9 +396,26 @@ def jaw_zero_file():
 
 
 def load_jaw_zero(holder):
+    """The holder's measured zero, or None. Sets JAW_SIGN too, where --jaw-level measured it."""
+    global JAW_SIGN
     f = jaw_zero_file()
     d = json.loads(f.read_text()) if f.exists() else {}
-    return float(d[holder]["zero_deg"]) if holder in d else None
+    if holder not in d:
+        return None
+    if "sign" in d[holder]:
+        JAW_SIGN = int(d[holder]["sign"])
+    elif holder != "v1":                # v1's sign was found by use (Dec 26); every other holder's is measured
+        return None
+    return float(d[holder]["zero_deg"])
+
+
+def sign_from(raw_up, raw_level, q, jaw_deg):
+    """JAW_SIGN from two readings: the encoder with the stick's tip held up, and with it level. The model's jaw
+    angle must turn the stick up the same way the encoder says it went up."""
+    if abs(raw_up - raw_level) < 10 * ap.TICKS:
+        return None
+    model_up = stick_pitch(q, jaw_deg + 1) - stick_pitch(q, jaw_deg)        # degrees up per model degree of jaw
+    return int(np.sign(raw_up - raw_level) * np.sign(model_up))
 
 
 def stick_level_jaw(q):
@@ -722,28 +739,40 @@ def jaw_level(port, cal):
         moves = []
         ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")
         robot.bus.disable_torque("gripper")
-        print("\nAt home; the stick is now limp. Lay a phone's level app along the stick and turn the stick by hand")
-        print("until it reads level (0 deg). Hold it there and press Enter. Tilting the tip UP should make the")
-        print("'model' number below rise; if it falls instead, Ctrl-C and tell Claude.\n")
-        while True:
-            raw = robot.bus.read("Present_Position", "gripper", normalize=False)
-            q = np.radians([ap.read(robot, off)[j] for j in JOINTS])
-            print(f"\r  encoder {raw}   model, with no zero set: stick {stick_pitch(q, raw_to_jaw(raw)):+6.1f} deg "
-                  "above level   ", end="", flush=True)
-            if select.select([sys.stdin], [], [], 0.1)[0]:
-                sys.stdin.readline()
-                break
-        here = ap.read(robot, off)
-        q = np.radians([here[j] for j in JOINTS])
+        print("\nAt home; the stick is now limp. Two readings, by hand:")
+        print("  1. Lift the stick's tip about 30 deg above level (the phone's level app laid along it), hold it, Enter.")
+        print("  2. Bring it down to level (0 deg), hold it, Enter.\n")
+        sign = None
+        while sign is None:                     # the arm stays up at home: never leave this by raising
+            raws = []
+            for what in ("tip held up about 30 deg", "level"):
+                while True:
+                    raw = robot.bus.read("Present_Position", "gripper", normalize=False)
+                    print(f"\r  {what}: encoder {raw}   ", end="", flush=True)
+                    if select.select([sys.stdin], [], [], 0.1)[0]:
+                        sys.stdin.readline()
+                        break
+                raws.append(raw)
+                print()
+            here = ap.read(robot, off)
+            q = np.radians([here[j] for j in JOINTS])
+            sign = sign_from(raws[0], raws[1], q, stick_level_jaw(q))
+            if sign is None:
+                print(f"  Those two are only {abs(raws[0] - raws[1]) / ap.TICKS:.0f} deg apart. Again: tip about "
+                      "30 deg up, Enter; then level, Enter.")
+        global JAW_SIGN
+        JAW_SIGN = sign
         level = stick_level_jaw(q)
         zero = level - JAW_SIGN * (raw - ap.HOMING) / ap.TICKS
+        print(f"  Tip up was encoder {raws[0]}, level {raws[1]}: the encoder {'rises' if raws[0] > raws[1] else 'falls'} "
+              f"as the tip rises, so JAW_SIGN is {JAW_SIGN:+d}.")
         robot.bus.write("Goal_Position", "gripper", int(raw), normalize=False)   # hold where it is, not a stale goal
         robot.bus.enable_torque("gripper")
         print(f"\n  Level is encoder {raw}. The model's jaw angle for a level stick here is {level:.1f} deg, so the "
               f"zero is {zero:+.1f} deg.")
         f = jaw_zero_file()
         d = json.loads(f.read_text()) if f.exists() else {}
-        d[HOLDER] = {"zero_deg": round(zero, 2), "level_encoder": int(raw), "arm_deg": {j: round(here[j], 2) for j in JOINTS},
+        d[HOLDER] = {"zero_deg": round(zero, 2), "sign": JAW_SIGN, "tip_up_encoder": int(raws[0]), "level_encoder": int(raw), "arm_deg": {j: round(here[j], 2) for j in JOINTS},
                      "measured": datetime.datetime.now().isoformat(timespec="seconds")}
         f.write_text(json.dumps(d, indent=2))
         print(f"  Saved {f}.")
@@ -777,6 +806,9 @@ def jaw_check(port, cal, grip):
         jaw_now = raw_to_jaw(raw)
         pitch = stick_pitch(np.radians([here[j] for j in JOINTS]), jaw_now)
         print(f"  gripper at {got:.1f} of 100 (asked {grip:.1f}): the model's jaw angle {jaw_now:.1f} deg.")
+        if abs(got - grip) > 3:
+            print(f"  IT STOPPED SHORT by {abs(got - grip):.1f} of 100: something holds it (the table, a cable), or "
+                  "it turns the other way from what the model expects. Answer n below.")
         print("  joints now: " + "  ".join(f"{j} {here[j]:+.1f}" for j in JOINTS))
         print(f"\n  With the arm where it really is, the model says the stick points {abs(pitch):.1f} deg "
               f"{'above' if pitch >= 0 else 'below'} level.")

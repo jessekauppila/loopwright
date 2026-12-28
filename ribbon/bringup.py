@@ -14,10 +14,12 @@ Two kinds of part. One with end stops (the v1 holder, the v2 fork):
           drawing's; the range, LeRobot's copy and the motor's limits are written 3 degrees inside the stops
   nudge   servo 6 moves 5 degrees at torque 150, then 10 at the default, and back; each must get most of the way
           (NUDGE_REACH), come back within NUDGE_BACK, and keep its load under NUDGE_LOAD; no guard trip
-  zero    arm_circle.py --jaw-level: the stick set level by hand at home; its zero saved
+  zero    arm_circle.py --jaw-level: at home, the stick's tip held up by hand, then level; which way the part
+          turns, and its zero, saved
   check   arm_circle.py --jaw-check: the stick turned to in-line; you compare it with level and say if it agrees
   dry     the 8 cm circle and the 100 cm figure-eight planned with that zero, every check passed
   circle  one slow 8 cm circle on the arm, two loops
+  eight   the 100 cm figure-eight over the dome, all six servos, two loops at 0.2 m/s
 
 One that spins (a spinner hub, servo 6 in velocity mode; no stops):
   scan    as above
@@ -50,7 +52,7 @@ PARTS = {
     "spinner45": {"kind": "spin", "cone": 45, "stick": 60},
     "spinner60": {"kind": "spin", "cone": 60, "stick": 60},
 }
-STEPS = {"stops": ["scan", "range", "nudge", "zero", "check", "dry", "circle"], "spin": ["scan", "dry", "spin"]}
+STEPS = {"stops": ["scan", "range", "nudge", "zero", "check", "dry", "circle", "eight"], "spin": ["scan", "dry", "spin"]}
 TRAVEL_SLACK = 10.0     # degrees the measured stop-to-stop travel may differ from the drawing's
 NUDGE_REACH = 0.6       # a nudge must reach this share of the move asked (the stick's weight holds it a little short)
 NUDGE_BACK = 1.5        # degrees from its start it must come back to
@@ -234,6 +236,17 @@ def step_circle(a, part):
     return {"run": f.stem, "tip_error_mm_rms": s["tip_error_mm"]["rms"], "off_circle_mm_rms": s["off_circle_mm"]["rms"]}
 
 
+def step_eight(a, part):
+    t0 = time.time()
+    run(script("arm_dome.py") + [a.port, "--holder", part["holder"], "--stick", a.stick, "--figure", "eight",
+                                 "--size", 100, "--loops", 2])
+    f = newest("eight-2*.json", t0)
+    if f is None:
+        raise Failed("no figure-eight run was recorded.")
+    s = json.loads(f.read_text())["scores"]
+    return {"run": f.stem, "tip_error_mm_rms": s["tip_error_mm"]["rms"]}
+
+
 def step_spin(a, part):
     t0 = time.time()
     run(script("arm_spin.py") + [a.port, "--cone", part["cone"], "--stick", a.stick, "--rpm", 10, "--seconds", 10,
@@ -248,7 +261,8 @@ def step_spin(a, part):
 
 
 ACTIONS = {"scan": step_scan, "range": step_range, "nudge": step_nudge, "zero": step_zero, "check": step_check,
-           "dry": step_dry, "circle": step_circle, "spin": step_spin}
+           "dry": step_dry, "circle": step_circle, "eight": step_eight,
+           "spin": step_spin}
 
 
 def main():

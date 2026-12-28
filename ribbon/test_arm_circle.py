@@ -106,3 +106,16 @@ def test_level_jaw_puts_the_stick_level():
         assert ac.stick_pitch(q, j + 5) == pytest.approx(5, abs=0.1)   # one for one in the arm's plane
     finally:
         ac.HOLDER, ac.STICK = None, 0.0
+
+
+def test_jaw_sign_is_measured_from_tip_up_and_level(monkeypatch):
+    import jaw
+    jaw.use_holder("v2")
+    monkeypatch.setattr(ac, "HOLDER", "v2")
+    monkeypatch.setattr(ac, "STICK", 0.29)
+    q = np.zeros(5)
+    j = ac.stick_level_jaw(q)
+    up = ac.sign_from(1808 + 340, 1808, q, j)            # encoder rose as the tip went up
+    assert up in (-1, 1)
+    assert ac.sign_from(1808 - 340, 1808, q, j) == -up    # the other way round gives the other sign
+    assert ac.sign_from(1808 + 50, 1808, q, j) is None    # too close together to tell
