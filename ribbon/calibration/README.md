@@ -25,3 +25,13 @@ range (1495-3011, made with the jaw) may no longer be safe. Before servo 6 is po
    45 degrees, which the holder's drawing says lies in line with the forearm. Say how far off it looks.
 
 The other five joints keep their calibration.
+
+## Second holder (v2 fork), Dec 27, 2026
+
+The v2 fork (`hardware/ribbon-stick-holder-v2`) is now on servo 6. Measured by hand, torque off, with
+`arm_scan.py`: the fork stops at 1156 (closed) and 2214 (open), 1058 steps or 93 degrees, against the design's
+45 degrees each way. The gripper's range here, in the LeRobot cache copy, and the motor's own position limits
+are 1190 to 2180: 34 steps (3 degrees) in from each stop. Homing offset unchanged (1906).
+
+The v1 holder's range was 956 to 1782 (commit b624d21). Put that back, in both files and the motor's limits,
+if the v1 holder goes on again.
