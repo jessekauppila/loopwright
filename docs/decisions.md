@@ -211,6 +211,18 @@ whenever a decision is made, and move items out of "Open" when they close.
   first ribbon is a short piece cut from the roll, not the whole roll cut
   back.
 
+## 2026-12-30
+
+- **Ribbon: the rig grows to several Pis, tied to the base by tags.** Jesse's
+  direction (Dec 30): one Pi per camera, two or three cameras, later a Pi
+  running the arm, all reached from the Mac over Tailscale; and tags fixed to
+  something the base jigs into, so cameras find their own place. Why: film
+  from all sides without re-measuring when anything moves. Agreed limits:
+  the Mac still plans, scores and learns; only whole runs, traces and videos
+  cross the network, never the 20 ms servo commands; it is a plate with
+  uprights, not a box over the swing. The arm stays on the Mac until the
+  cameras work. Plan in `ribbon-rig-plan.md`. Nothing built.
+
 ## 2026-12-20
 
 - **Ribbon: the camera rig is built in three stages** (Jesse, Dec 20): a new
