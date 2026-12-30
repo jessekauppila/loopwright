@@ -492,6 +492,27 @@ def move_gripper(robot, target, seconds=2.0):
     return robot.get_observation()["gripper.pos"]
 
 
+LIFT_PCT = 30.0                # how far from the middle of the fork's travel, of 100, the stick is lifted before the
+                               # arm leaves rest: about 20 deg above in line for v2
+
+
+def lift_pct():
+    """Where on LeRobot's 0-100 scale the fork holds the stick up, clear of the table, while the arm goes from rest
+    to home: toward the end of its travel where the model puts the tip higher with the arm at home."""
+    import jaw
+    lo, hi = jaw.JAW_LIMITS
+    up_is_hi = jaw.tip(np.r_[np.zeros(5), hi], STICK)[2] > jaw.tip(np.r_[np.zeros(5), lo], STICK)[2]
+    # the model's jaw angle grows with the encoder, and so with the 0-100 scale, when JAW_SIGN is +1
+    return 50.0 + LIFT_PCT * (1 if up_is_hi == (JAW_SIGN > 0) else -1)
+
+
+def lift_stick(robot):
+    """Before leaving rest with the v2 fork on: raise the stick, which settle_stick left at the low end of its
+    travel. Left there, a 29 cm stick's tip comes down to the table as the arm reaches out to home (seen Dec 30)."""
+    if HOLDER and HOLDER != "v1":
+        move_gripper(robot, lift_pct(), seconds=2.0)
+
+
 def settle_stick(robot, off=None):
     """At rest, with a holder on: lower the stick slowly to the end of its travel that gravity takes it to, so it
     does not drop there when the motors go limp. v1: against the fixed jaw, 98 of 100 (seen Dec 26). v2: the end
@@ -547,6 +568,7 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
         robot.configure()
         holder_gain(robot)
         moves = []
+        lift_stick(robot)
         ap.move(robot, off, {j: 0.0 for j in ap.JOINTS}, moves, "home")    # from rest, through the upright pose
         first = steps[0]
         to_start(robot, off, moves, corrected(first["poses"], first["correction"])[0], True)
@@ -777,6 +799,7 @@ def jaw_level(port, cal):
         robot.configure()
         holder_gain(robot)
         moves = []
+        lift_stick(robot)
         ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")
         robot.bus.disable_torque("gripper")
         print("\nAt home; the stick is now limp. Two readings, by hand:")
@@ -838,6 +861,7 @@ def jaw_check(port, cal, grip):
         robot.configure()
         holder_gain(robot)
         moves = []
+        lift_stick(robot)
         ap.move(robot, off, {j: 0.0 for j in JOINTS}, moves, "home")
         input(f"\nAt home. Enter to turn the stick slowly to {JAW_DEG:g} deg ")
         got = move_gripper(robot, grip)

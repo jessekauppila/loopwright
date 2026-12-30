@@ -119,3 +119,19 @@ def test_jaw_sign_is_measured_from_tip_up_and_level(monkeypatch):
     assert up in (-1, 1)
     assert ac.sign_from(1808 - 340, 1808, q, j) == -up    # the other way round gives the other sign
     assert ac.sign_from(1808 + 50, 1808, q, j) is None    # too close together to tell
+
+
+def test_the_fork_lifts_the_stick_before_the_arm_leaves_rest():
+    import jaw
+    old = (ac.HOLDER, ac.JAW_SIGN, ac.STICK)
+    try:
+        jaw.use_holder("v2")
+        ac.HOLDER, ac.STICK = "v2", 0.29
+        lo, hi = jaw.JAW_LIMITS
+        up_is_hi = jaw.tip(np.r_[np.zeros(5), hi], 0.29)[2] > jaw.tip(np.r_[np.zeros(5), lo], 0.29)[2]
+        ac.JAW_SIGN = 1
+        assert ac.lift_pct() == (80.0 if up_is_hi else 20.0)
+        ac.JAW_SIGN = -1
+        assert ac.lift_pct() == (20.0 if up_is_hi else 80.0)
+    finally:
+        ac.HOLDER, ac.JAW_SIGN, ac.STICK = old
