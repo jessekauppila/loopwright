@@ -64,8 +64,11 @@ Tag size waits on the camera models and distances.
 
 ## Not known yet
 
-- The exact Pis and cameras. Jesse has five Pis (Dec 30): two "3+", two
-  "nano", models not read off the boards. Frame rate depends on the camera.
+- The cameras' models. Frame rate depends on them.
+- The Pis are known (Jesse's photo, Dec 30): two Pi 3 Model A+, one Pi Zero
+  2 W, one Pi Zero W v1.1. Proposed: the two 3A+ are cameras one and two;
+  the Zero 2 W is the third camera or, later, the arm's Pi; the Zero W is
+  too slow to film and can switch the sync light.
 - Where the cameras stand (see "where the camera goes", open in
   `decisions.md`).
 - Whether a Pi 3A+ can film at 120 frames a second and keep up writing it.
