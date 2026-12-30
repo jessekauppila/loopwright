@@ -207,3 +207,45 @@ def test_the_fork_starts_out_led_by_its_measured_lag(dome):
     g = np.array([p["gripper"] for p in poses])
     assert np.allclose(g[:-n] + c[:-n, k], g[n:])                    # each command is the plan 0.2 s ahead
     assert np.allclose(np.delete(c, k, axis=1), 0)                  # the other joints are left alone
+
+
+def test_each_run_of_a_ladder_is_filmed_under_its_own_name(dome, fake_clock, monkeypatch, tmp_path):
+    import argparse
+
+    import film
+
+    calls = []
+
+    class Stub:
+        def __init__(self, pi):
+            calls.append(("open", pi))
+
+        def start(self, name, seconds):
+            calls.append(("start", name, round(seconds, 1)))
+            return True
+
+        def finish(self, started, stopped=None):
+            calls.append(("finish", stopped))
+
+        def close(self):
+            calls.append(("close",))
+
+    monkeypatch.setattr(film, "Camera", Stub)
+    (tmp_path / "runs").mkdir()
+    monkeypatch.setattr(dome, "HERE", tmp_path)
+    monkeypatch.setattr(ac, "HERE", tmp_path)
+    monkeypatch.setattr(dome, "FIGURE", "eight")
+    off = ap.offsets(dome.CAL)
+    rest = ap.rest_pose()
+    robot = FakeArm({j: rest[j] + off[j] for j in ap.JOINTS} | {"gripper": 98.0})
+    monkeypatch.setattr(ap, "open_arm", lambda *a, **k: robot)
+    monkeypatch.setattr(ap, "close_arm", lambda *a, **k: None)
+    a = argparse.Namespace(port="fake", size=100, share=0.4, stick=29, holder="v1", loops=1, runs=1, fresh=True, dry=False,
+                           ladder=(0.3, 0.3, 0.6), follow_mm=20.0, film="jesse@ribboncam")
+    s = dome.ladder(a, dict(ac.HOLDER_TORQUE), dome.limits6(off))
+    runs = [r for step in s["steps"] for r in step["runs"]]
+    assert len(runs) == 2
+    assert [c[1] for c in calls if c[0] == "start"] == runs               # the video's name is the run's
+    assert [c for c in calls if c[0] == "finish"] == [("finish", None)] * 2
+    assert calls[0] == ("open", "jesse@ribboncam") and calls[-1] == ("close",)
+    assert "started_monotonic" in json.loads((tmp_path / "runs" / f"{runs[0]}.json").read_text())

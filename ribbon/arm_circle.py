@@ -546,21 +546,22 @@ def view(size, speed, loops):
 
 
 def run_series(port, settings, t, poses, correction, history, cfile, lim, numbers, size, runs, to_start, kind, prefix,
-               torque=None, cal=None, centre_label="fwd, up", steps=None, follow_mm=None):
+               torque=None, cal=None, centre_label="fwd, up", steps=None, follow_mm=None, camera=None):
     """Home, to the start, then `runs` runs, each corrected by the one before, each logged; then rest and go limp.
     to_start(robot, off, moves, first_command, from_home) takes the arm from home (or the end of a run) to the start.
 
     steps: for a ladder, a list of dicts with keys t, poses, correction, history, cfile, numbers, settings, label,
     run one after the other in one sitting, each `runs` times; the first step that ends early ends the ladder, and
     so does one whose last run strays more than follow_mm (rms) off its figure. Without steps, the arguments make
-    the one step. Returns, per step run: {"label", "runs", "ended" (why it ended early, or None), "scores"}."""
+    the one step. camera: a film.Camera, to film each run under its own name; it never raises.
+    Returns, per step run: {"label", "runs", "ended" (why it ended early, or None), "scores"}."""
     if steps is None:
         steps = [{"t": t, "poses": poses, "correction": correction, "history": history, "cfile": cfile,
                   "numbers": numbers, "settings": settings, "label": None}]
     off = ap.offsets(cal)
     limits = {**ap.TORQUE, **(torque or {})}
     robot = ap.open_arm(port, torque=torque)
-    record, done = None, []
+    record, done, filming = None, [], None
     try:
         start = ap.read(robot, off)
         input("Keep a hand near the arm and the space in front clear. Enter switches torque on and moves to the "
@@ -601,6 +602,9 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
                 record = {"run": run, "kind": kind, "settings": step["settings"], "plan": step["numbers"],
                           "correction_from_runs": list(history), "correction_largest_deg":
                               round(float(np.abs(correction).max()), 2)}
+                if camera and camera.start(run, t[-1]):
+                    filming = True
+                started = record["started_monotonic"] = time.monotonic()
                 trace = stream(robot, off, list(t), poses, commands)
                 s = scores(trace, size, limits)
                 temps = {j: int(v) for j, v in robot.bus.sync_read("Present_Temperature", normalize=False).items()}
@@ -616,6 +620,9 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
                       f"          {s['off_circle_mm']['rms']:>6.1f}            {s['drawn_centre_offset_mm'][0]:+6.1f}, "
                       f"{s['drawn_centre_offset_mm'][1]:+6.1f}            {s['late_ms']:>4}     "
                       f"{max(s['peak_load'].values()):>5}       {max(temps.values()):>3}")
+                if filming:
+                    camera.finish(started)
+                    filming = None
                 history.append(run)
                 pinned = {j: ms for j, ms in s["at_limit_ms"].items() if ms}
                 if pinned:
@@ -667,6 +674,8 @@ def run_series(port, settings, t, poses, correction, history, cfile, lim, number
         ap.close_arm(robot)
         if record:                                            # a run that did not finish
             (HERE / "runs" / f"{record['run']}.json").write_text(json.dumps(record, indent=1))
+        if camera and filming:                                # its video too, now the arm is safe
+            camera.finish(started, stopped=(record or {}).get("stopped", "ended early"))
         if len(steps) == 1:
             print(f"Correction kept in {steps[0]['cfile']}" if steps[0]["cfile"].exists() else "")
     return done

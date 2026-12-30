@@ -247,6 +247,9 @@ def main():
                         "a summary goes to runs/ladder-*.json")
     p.add_argument("--follow-mm", type=float, default=20.0,
                    help="with --ladder: stop once the last run at a speed is this far off the figure, rms (default 20)")
+    p.add_argument("--film", metavar="PI",
+                   help="film each run with the camera Pi, as you would ssh to it (jesse@ribboncam), or: pretend. "
+                        "Leaves runs/<run>.mp4 and runs/<run>-video.json beside the run")
     p.add_argument("--dry", action="store_true")
     p.add_argument("--view", action="store_true")
     a = p.parse_args()
@@ -336,12 +339,25 @@ def to_start(robot, off, moves, first, from_home):
 
 def series(a, torque, lim, steps, follow_mm=None):
     first = steps[0]
+    camera = None
+    if getattr(a, "film", None):
+        import film
+        camera = film.Camera(a.film)
+    try:
+        return _series(a, torque, lim, steps, follow_mm, camera)
+    finally:
+        if camera:
+            camera.close()
+
+
+def _series(a, torque, lim, steps, follow_mm, camera):
+    first = steps[0]
     return ac.run_series(a.port, first["settings"], first["t"], first["poses"], first["correction"], first["history"],
                          first["cfile"], lim, first["numbers"], a.size / 100, a.runs, to_start,
                          kind="dome circle" if FIGURE == "circle" else "figure-eight",
                          prefix="dome" if FIGURE == "circle" else "eight", torque=torque, cal=CAL,
                          centre_label="fwd, side", steps=steps if len(steps) > 1 or follow_mm else None,
-                         follow_mm=follow_mm)
+                         follow_mm=follow_mm, camera=camera)
 
 
 def ladder(a, torque, lim):

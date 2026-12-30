@@ -50,7 +50,8 @@ Tag size waits on the camera models and distances.
 
 1. One camera Pi films a hand swing with `take.py --check`, then a take.
 2. The same Pi films an arm run: `arm_dome.py --film`, one run number for
-   the video and the scores. (Can be written now against the pretend Pi.)
+   the video and the scores. Written Dec 30 (`ribbon/film.py`), tested with
+   the pretend Pi and a pretend arm only; not yet run on the arm or a Pi.
 3. Sync light, and a second camera Pi at 90 degrees. Check the two videos
    agree on the light to within a frame.
 4. Tag plate. Each camera's place from the tags, checked against a tape
