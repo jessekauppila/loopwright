@@ -64,7 +64,11 @@ Tag size waits on the camera models and distances.
 
 ## Not known yet
 
-- The cameras' models. Frame rate depends on them.
+- The cameras are two Camera Module 3 Wide (Jesse, Dec 30). Expected, not
+  measured: the whole view at about 56 frames a second, the middle
+  two-thirds at about 120. A wide lens bends straight lines, so each camera
+  needs its lens measured once (a printed board held at many angles) before
+  its pictures are used to measure; nothing here corrects for that yet.
 - The Pis are known (Jesse's photo, Dec 30): two Pi 3 Model A+, one Pi Zero
   2 W, one Pi Zero W v1.1. Proposed: the two 3A+ are cameras one and two;
   the Zero 2 W is the third camera or, later, the arm's Pi; the Zero W is
